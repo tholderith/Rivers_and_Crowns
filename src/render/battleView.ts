@@ -5,7 +5,7 @@
 import { Application, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
 import { type BattleEvent, type BattleState, type Stack, alive, byId, has, unitOf } from '../sim/battle';
 import { type Hex, COLS, allHexes } from '../sim/hex';
-import { PROPS, asset, poseUrl, type Pose } from './assets';
+import { PROPS, SIEGE_WALLS, WALL_SLICE, asset, poseUrl, type Pose } from './assets';
 import { sfx } from '../audio/sfx';
 
 export const W = 1600, H = 900;
@@ -108,8 +108,42 @@ export class BattleView {
       this.addProp(kind, h, 0.86, -18);
     });
     for (const k of st.rocks) this.addProp(PROPS.boulder, fromKeyLocal(k), 0.8, 18);
+    this.buildWalls(st);
     for (const s of st.stacks) this.addUnit(st, s);
     this.sync(st);
+  }
+
+  /** A besieged town's walls: one slice per wall row of the column (the works the siege starts with), cut from
+   * one continuous wall that runs up the screen with its outer face toward the attackers on the left. Upgraded
+   * walls also get the gate slice in the gap. Each slice sits at the z of its row, so units on or beside the wall
+   * layer correctly. Fieldworks dug later keep the fence prop (see sync). */
+  private buildWalls(st: BattleState) {
+    const art = st.walls && SIEGE_WALLS[st.walls.faction];
+    if (!art) return;
+    const lvl = art[Math.min(st.walls!.level, 2)] ?? art[1];
+    const rowsByCol = new Map<number, number[]>();
+    for (const k of st.works) {
+      this.works.add(k);
+      const h = fromKeyLocal(k);
+      rowsByCol.set(h.col, [...(rowsByCol.get(h.col) ?? []), h.row]);
+      this.addWall(lvl[h.row], h);
+    }
+    if (st.walls!.level < 2) return;
+    for (const [col, rows] of rowsByCol) {
+      for (let row = Math.min(...rows) + 1; row < Math.max(...rows); row++) {
+        if (!rows.includes(row)) this.addWall(lvl[row], { col, row });
+      }
+    }
+  }
+
+  private addWall(url: string | undefined, h: Hex) {
+    if (!url) return;
+    const sp = new Sprite(this.tex[url]);
+    sp.scale.set(WALL_SLICE.w / sp.texture.width);
+    const c = center(h);
+    sp.position.set(X0 + h.col * HW + HW / 4 + WALL_SLICE.dx, c.y + WALL_SLICE.dy); // same x for even and odd rows
+    sp.zIndex = c.y + 39; // just under a unit standing on this hex (units sit at y + 40)
+    this.objects.addChild(sp);
   }
 
   private addProp(url: string, h: Hex, widthFrac: number, dy: number) {

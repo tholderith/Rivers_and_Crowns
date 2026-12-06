@@ -25,11 +25,27 @@ export const PROPS = {
   iconDefend: sprite('I-05', 1),
 } as const;
 
+/** Town walls are drawn as one sprite per hex row of wall column 8 (art/incoming/siege-walls/v5/tools/make_walls_v5.py).
+ * The walls follow the attackers' (west) edges of the column-8 hexes, so defenders in those hexes stand behind them.
+ * Every slice is a 160 x 192 px canvas whose left edge sits WALL_SLICE.dx px from the wall line (between the
+ * column's even and odd row centres) and whose top sits WALL_SLICE.dy px above the row centre; the slices join into
+ * one continuous structure. */
+export const WALL_SLICE = { w: 160, dx: -100, dy: -132 };
+const wallSlice = (kind: string, row: number): string => asset(`sprites/B-10/${kind}-r${row}.webp`);
+const rowsOf = (kind: string, rows: number[]): Record<number, string> => Object.fromEntries(rows.map(r => [r, wallSlice(kind, r)]));
+const ALL_ROWS = [0, 1, 2, 3, 4, 5, 6];
+/** Faction -> wall level -> row -> slice url (walls 2 has a gate/entrance slice in row 3). */
+export const SIEGE_WALLS: Record<string, Record<number, Record<number, string>>> = {
+  french: { 1: rowsOf('fr1', [1, 3, 5]), 2: rowsOf('fr2', ALL_ROWS) },
+  haudenosaunee: { 1: rowsOf('hd1', [1, 3, 5]), 2: rowsOf('hd2', ALL_ROWS) },
+};
+
 export type Pose = 'ready' | 'attack' | 'reload' | 'defeated';
 export const poseUrl = (unit: string, pose: Pose): string => sprite(unit, UNITS[unit].poses[pose]);
 
 export async function loadBattleTextures(background: string): Promise<Record<string, Texture>> {
   const urls: string[] = [asset(`scenes/${background}.webp`), ...Object.values(PROPS)];
+  for (const w of Object.values(SIEGE_WALLS)) for (const lvl of Object.values(w)) urls.push(...Object.values(lvl));
   for (const id of Object.keys(UNITS)) for (const p of ['ready', 'attack', 'reload', 'defeated'] as Pose[]) urls.push(poseUrl(id, p));
   const loaded = await Assets.load(urls);
   return loaded as Record<string, Texture>;
