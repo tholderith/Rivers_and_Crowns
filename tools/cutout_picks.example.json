@@ -1,0 +1,21 @@
+{
+  "fortified_settlement": ["rc-fortified-settlement-edit-1", 2, 44],
+  "sawmill":              ["rc-sawmill-edit-1",              2, 44],
+  "mine":                 ["rc-mine-edit-1",                 2, 44],
+  "watchtower":           ["rc-watchtower-edit-1",           1, 44],
+  "signal_tower":         ["rc-signal-tower-edit-1",         1, 44],
+  "port":                 ["rc-port-edit-1",                 2, 44],
+  "terrain_grass":        ["rc-terrain-grass-moss-1",        1, 44],
+  "terrain_autumn_trees": ["rc-terrain-autumn-trees-moss-1", 1, 44],
+  "terrain_mountains":    ["rc-terrain-mountains-moss-1",    1, 44],
+  "terrain_river":        ["rc-terrain-river-moss-1",        1, 44],
+  "cavalry_officer":      ["rc-cavalry-officer-moss-1",      1, 44],
+  "infantry":             ["rc-infantry-edit-1",             1, 44],
+  "scout":                ["rc-scout-moss-1",                1, 44],
+  "artillery":            ["rc-artillery-edit-1",            1, 44],
+  "logs":                 ["rc-logs-moss-1",                 1, 44],
+  "iron":                 ["rc-iron-moss-1",                 1, 44],
+  "gold":                 ["rc-gold-moss-1",                 1, 44],
+  "supplies":             ["rc-supplies-edit-1",             1, 44],
+  "depot_standard":       {"match": "standard_depot_s", "tiles": 2, "tol": 28, "keep": 0.30}
+}
