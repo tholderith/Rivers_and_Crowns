@@ -5,10 +5,10 @@
 import { UNITS } from './battle';
 import {
   type ArmyStack, type Difficulty, type HeroState, type Res, type Tile, type WObject, type WorldEvent, type WorldState,
-  ALLIANCE_COST, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
+  ALLIANCE_COST, BUILDINGS, MAX_HEROES, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
   RESOURCES, agreementDiscount, armyPower, createWorld, build, canPay, canTake, cannotBuild, chooseSkill, findPath, garrisonOf, heroById, heroNear,
-  heroPool, hireCost, hireHero, isExplored, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
-  townHere, transfer, unitCost,
+  heroPool, hireCost, hireHero, isExplored, maxMove, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
+  skillValue, townDefs, townHere, transfer, unitCost,
 } from './world';
 
 const cheb = (a: Tile, b: Tile) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
@@ -28,6 +28,12 @@ export interface AiProfile {
   attackRatio: number;
   /** Army-power ratio the AI wants over neutral guards before attacking them. */
   guardRatio: number;
+  /** Share of (home garrison + main army) power the main army leaves at home when it collects troops. */
+  homeReserve: number;
+  /** Garrison power the AI wants per point of the strongest enemy hero it sees coming. */
+  defendRatio: number;
+  /** Army-power ratio the AI wants over an enemy hero standing by a river post while it holds two or more posts. */
+  contestRatio: number;
 }
 
 // Easy starts short of building materials (fewer early buildings, no quick village alliance; its
@@ -37,9 +43,9 @@ export interface AiProfile {
 // iron and provisions (a bigger army and earlier buildings, no new rules) and attacks at a slimmer
 // edge. AI-vs-AI results for each are in tests/campaign.test.ts (DIFF / DIFF0).
 export const AI_PROFILES: Record<Difficulty, AiProfile> = {
-  easy: { startBonus: { timber: -8, iron: -4, provisions: -8 }, attackRatio: 2.0, guardRatio: 2.2 },
-  normal: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6 },
-  hard: { startBonus: { coin: 2000, iron: 2, provisions: 5 }, attackRatio: 1.25, guardRatio: 1.45 },
+  easy: { startBonus: { timber: -8, iron: -4, provisions: -8 }, attackRatio: 2.0, guardRatio: 2.2, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
+  normal: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
+  hard: { startBonus: { coin: 2000, iron: 2, provisions: 5 }, attackRatio: 1.25, guardRatio: 1.45, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
 };
 
 /** The difficulty of player p (normal when unset, e.g. in older saves). */
@@ -88,6 +94,7 @@ export async function aiTurn(st: WorldState, hooks: AiTurnHooks): Promise<void> 
       if (!ev.length) break;
       await hooks.moved?.(id, from, ev);
       if (st.encounter) await hooks.fight();
+      else if (ev.some(e => e.type === 'town')) aiGarrison(st); // at the gate: hand over or collect troops now
     }
   }
   aiManageTowns(st);
@@ -110,15 +117,29 @@ export function aiHeroes(st: WorldState, p = st.turn): string[] {
   return st.players[p].heroes.map((h, i) => ({ id: h.id, i, power: armyPower(h.army) })).sort((a, b) => b.power - a.power || a.i - b.i).map(x => x.id);
 }
 
-/** Pick where the active (AI) hero should go next, or null to end its move. The main army collects garrison troops; the others take mines, pickups and the village. */
+/** Pick where the active (AI) hero should go next, or null to end its move (or to hold where it
+ * stands). The main army collects garrison troops and storms the enemy town when it is strong
+ * enough, else plays for the river routes; the others take mines, pickups and the village. Every
+ * hero runs home when a seen enemy would beat the garrison, and while all three route posts are
+ * held, guards stand by the most exposed ones. Targets near a seen enemy army that outclasses
+ * the hero are worth much less. */
 export function aiTarget(st: WorldState): Tile | null {
   const p = st.turn, pl = st.players[p], hero = pl.heroes[pl.active];
   if (!hero || st.encounter) return null;
-  const main = aiHeroes(st)[0] === hero.id;
+  const order = aiHeroes(st);
+  const main = order[0] === hero.id;
   const power = armyPower(hero.army);
   const prof = aiProfile(st, p);
+  const seen = seenEnemies(st, p);
+  const home = homeTown(st, p);
+  const beatable = (e: SeenHero) => power > e.power * prof.attackRatio;
   let best: { t: Tile; v: number } | null = null;
+  let stay = 0; // the worth of holding this spot, on the same scale as best.v
+  // seen enemy heroes that would happily attack this one; going near them throws the army away
+  const hunters = seen.filter(e => e.power > power * prof.attackRatio);
+  const risk = (t: Tile) => (home && cheb(t, home.tile) <= 1) || !hunters.some(e => cheb(e.hero.tile, t) <= Math.ceil(dayMarch(st, e.player, e.hero)) + 1) ? 1 : DANGER;
   const consider = (t: Tile, value: number) => {
+    value *= risk(t);
     const r = findPath(st, p, t);
     if (!r) return;
     // a stable per-game, per-target nudge so AI games don't all play out the same way
@@ -127,41 +148,104 @@ export function aiTarget(st: WorldState): Tile | null {
     const v = value * (0.75 + 0.5 * (h / 4294967296)) / (r.cost[r.cost.length - 1] / 10 + 8);
     if (!best || v > best.v) best = { t, v };
   };
-  const routesHeld = ROUTE_OBJECTS.filter(id => st.objects.find(o => o.id === id)?.owner === p).length;
+  const hold = (value: number) => { stay = Math.max(stay, value * risk(hero.tile) / 8); };
+
+  // the enemy town, and what storming it takes: its garrison, plus seen heroes within a day of it
+  const foe = st.objects.find(o => o.type === 'town' && !o.gone && o.owner != null && o.owner !== p);
+  const foeStrength = foe ? townDefence(foe) + enemiesNear(st, seen, foe.tile, 1).reduce((n, e) => n + e.power, 0) : Infinity;
+  // the main army plays for the routes when it can't take the town, even with the troops waiting at home
+  const mainHero = pl.heroes.find(h => h.id === order[0])!;
+  const mainPower = armyPower(mainHero.army);
+  const mainSpare = home ? garrisonSpare(st, p, home, mainPower, seen) : 0;
+  const routesPlay = !foe || mainPower + mainSpare <= foeStrength * prof.attackRatio;
+  // the main army stands guard on the posts only while no big surplus waits for it at home
+  const mainGuards = routesPlay && mainSpare < mainPower * 0.5;
+
+  const routes = ROUTE_OBJECTS.map(id => st.objects.find(o => o.id === id)).filter((o): o is WObject => !!o);
+  const routesHeld = routes.filter(o => o.owner === p).length;
   // the rival's grip on the river routes: posts they hold, and turns they have held all three
-  const rivalHeld = (q: number) => ROUTE_OBJECTS.filter(id => st.objects.find(o => o.id === id)?.owner === q).length;
+  const rivalHeld = (q: number) => routes.filter(o => o.owner === q).length;
   const routeValue = (o: WObject) => {
     if (o.owner != null && o.owner !== p) {
       const held = rivalHeld(o.owner);
       if (held === 3) return 300 + 60 * st.players[o.owner].routeDays; // break their hold before it wins
-      if (held === 2) return 160;
     }
-    // side heroes work the routes harder than the main army does
-    return (main ? 75 : 120) + (main ? 25 : 45) * routesHeld;
+    // an enemy hero camped by the post that this one can't beat just takes it back next turn
+    if (seen.some(e => cheb(e.hero.tile, o.tile) <= 2 && power <= e.power * prof.contestRatio)) return 20;
+    if (o.owner != null && o.owner !== p && rivalHeld(o.owner) === 2) return 160;
+    if (routesHeld === routes.length - 1) return 260; // the last post: the hold starts counting
+    // side heroes work the routes harder than the main army does, unless the town is out of reach
+    if (!main) return 120 + 45 * routesHeld;
+    return routesPlay ? 150 + 60 * routesHeld : 75 + 25 * routesHeld;
   };
+  const lacking = home ? buildShortfall(st, p, home) : [];
   for (const o of st.objects) {
     if (o.gone) continue;
     if (o.type === 'pickup') consider(o.tile, 30);
-    else if (o.type === 'mine' && o.owner !== p) consider(o.tile, ROUTE_OBJECTS.includes(o.id) ? routeValue(o) : o.kind === 'coin' ? 70 : 45);
+    else if (o.type === 'mine' && o.owner !== p) {
+      // a mine making what the next building lacks is worth a detour, and a long one if nothing else makes it
+      const lacks = RESOURCES.filter(r => o.income?.[r] && lacking.includes(r));
+      const mineValue = lacks.some(r => !incomeOf(st, p, r)) ? 250 : lacks.length ? 120 : o.kind === 'coin' ? 70 : 45;
+      consider(o.tile, ROUTE_OBJECTS.includes(o.id) ? routeValue(o) : mineValue);
+    }
     else if (o.type === 'tower' && !isExplored(st, p, [o.tile[0] + 6, o.tile[1]])) consider(o.tile, 12);
     else if (o.type === 'guard' && power > armyPower(o.army!) * prof.guardRatio) consider(o.tile, 25);
-    else if (o.type === 'town' && o.owner !== p && power > armyPower(garrisonOf(o)) * prof.attackRatio) consider(o.tile, 400);
+    else if (o.type === 'town' && o.owner !== p && power > (o === foe ? foeStrength : townDefence(o)) * prof.attackRatio) consider(o.tile, 400);
     else if (o.type === 'village' && cheb(o.tile, hero.tile) > 1) {
       if (o.owner === null && canPay(pl, scaleCost(ALLIANCE_COST, agreementDiscount(st, p)))) consider(o.tile, 90);
       else if (o.owner === p && Object.values(o.stock ?? {}).some(n => n > 0) && pl.resources.coin >= 120) consider(o.tile, 40);
     }
   }
-  for (let i = 0; i < st.players.length; i++) {
-    if (i === p) continue;
-    for (const other of st.players[i].heroes) if (power > armyPower(other.army) * prof.attackRatio) consider(other.tile, 120);
+
+  // enemy heroes it can see and beat; those closing on home or on the held posts come first
+  const nearHome = home ? enemiesNear(st, seen, home.tile, THREAT_DAYS) : [];
+  const nearPosts = routesHeld >= 2 ? routes.filter(o => o.owner === p).flatMap(o => enemiesNear(st, seen, o.tile, 1)) : [];
+  // a hero camped by a post, re-flagging it every turn, stops the hold from counting: fight it at a lower edge
+  const contesting = (e: SeenHero) => routesHeld >= 2 && routes.some(o => cheb(o.tile, e.hero.tile) <= 2);
+  for (const e of seen) {
+    if (beatable(e)) consider(e.hero.tile, nearHome.includes(e) || nearPosts.includes(e) ? 300 : 120);
+    else if (contesting(e) && power > e.power * prof.contestRatio) consider(e.hero.tile, 300);
   }
-  // go home to collect troops when the garrison holds a meaningful army (the main army only)
-  const home = st.objects.find(o => o.type === 'town' && o.owner === p);
-  if (main && home && cheb(home.tile, hero.tile) > 1) {
-    const spare = armyPower(garrisonToCollect(home));
-    if (spare > 0 && spare >= power * 0.25) consider(home.tile, Math.min(250, 60 + (100 * spare) / Math.max(1, power)));
+
+  if (home) {
+    // defend: a seen enemy would beat the garrison, and this hero can't simply beat it in the field
+    const deficit = homeNeed(st, p, seen) - townDefence(home);
+    if (deficit > 0 && !nearHome.some(beatable)) {
+      const worth = DEFEND_VALUE * Math.min(1, power / deficit);
+      if (cheb(home.tile, hero.tile) <= 1) hold(worth); else consider(home.tile, worth);
+    }
+    // go home to collect troops when the garrison holds a meaningful army (the main army only)
+    if (main && cheb(home.tile, hero.tile) > 1) {
+      const spare = garrisonSpare(st, p, home, power, seen);
+      if (spare > 0 && spare >= power * 0.25) consider(home.tile, Math.min(1200, 60 + (150 * spare) / Math.max(1, power))); // a garrison bigger than the army is worth a long walk
+    }
   }
-  return best ? (best as { t: Tile }).t : null;
+
+  // all the posts held: guards (side heroes, and the main army when it plays for the routes) stand
+  // by the posts. The most exposed post (nearest seen enemy, then nearest the enemy town) gets the
+  // nearest guard, the next post the nearest guard left, and so on.
+  if (routes.length && routesHeld === routes.length && (!main || mainGuards)) {
+    const exposure = (o: WObject) => Math.min(99, ...seen.map(e => cheb(e.hero.tile, o.tile) / Math.max(1, dayMarch(st, e.player, e.hero))));
+    const away = (o: WObject) => (foe ? cheb(o.tile, foe.tile) : 0);
+    const ranked = [...routes].sort((a, b) => exposure(a) - exposure(b) || away(a) - away(b));
+    const free = pl.heroes.filter(h => h.id !== order[0] || mainGuards);
+    let post: WObject | undefined;
+    for (const o of ranked) {
+      if (!free.length) break;
+      let gi = 0;
+      for (let i = 1; i < free.length; i++) if (cheb(free[i].tile, o.tile) < cheb(free[gi].tile, o.tile)) gi = i;
+      if (free[gi] === hero) { post = o; break; }
+      free.splice(gi, 1);
+    }
+    if (post) {
+      const worth = 150 + 60 * pl.routeDays + (exposure(post) <= THREAT_DAYS ? 100 : 0);
+      if (cheb(post.tile, hero.tile) <= 1) hold(worth); else consider(post.tile, worth);
+    }
+  }
+
+  const b = best as { t: Tile; v: number } | null;
+  if (stay > 0 && (!b || stay >= b.v)) return null;
+  return b ? b.t : null;
 }
 
 /** The AI picks a skill for every pending level-up: skills it already has first, then the priority order. */
@@ -171,6 +255,65 @@ export function aiChooseSkills(st: WorldState, p: number) {
   }
 }
 
+// ------------------------------------------------------------------ what the AI sees and fears
+
+/** An enemy hero the AI can see, with its army power. */
+export interface SeenHero { player: number; hero: HeroState; power: number }
+
+/** Whether player p sees tile t right now, by the fog's own sight rule: heroes 8 tiles (+ Scouting),
+ * towns 9 or their lookout, the allied village 10, other flagged sites 4. The map AI reacts only to
+ * enemy heroes it can see. */
+export function aiSees(st: WorldState, p: number, t: Tile): boolean {
+  const near = (c: Tile, r: number) => (t[0] - c[0]) ** 2 + (t[1] - c[1]) ** 2 <= r * r + r;
+  if (st.players[p].heroes.some(h => near(h.tile, 8 + skillValue(h, 'scouting')))) return true;
+  return st.objects.some(o => o.owner === p && !o.gone && near(o.tile, o.type === 'town' ? Math.max(9, ...townDefs(o).map(b => b.reveal ?? 0)) : o.type === 'village' ? 10 : 4));
+}
+
+/** The enemy heroes player p can see right now. */
+export function seenEnemies(st: WorldState, p: number): SeenHero[] {
+  const out: SeenHero[] = [];
+  st.players.forEach((pl, q) => {
+    if (q !== p) for (const hero of pl.heroes) if (aiSees(st, p, hero.tile)) out.push({ player: q, hero, power: armyPower(hero.army) });
+  });
+  return out;
+}
+
+/** Roughly how many tiles a hero marches in a day over open ground. */
+const dayMarch = (st: WorldState, q: number, h: HeroState) => maxMove(st, q, h) / 20;
+/** The seen enemy heroes within `days` days' march of a tile. */
+const enemiesNear = (st: WorldState, seen: SeenHero[], t: Tile, days: number) =>
+  seen.filter(e => cheb(e.hero.tile, t) <= Math.ceil(days * dayMarch(st, e.player, e.hero)) + 1);
+/** How far off (in days' march) an enemy hero counts as a threat to the home town. */
+const THREAT_DAYS = 2;
+/** What a target is still worth when a seen enemy hero that outclasses the hero is within a day of it. */
+const DANGER = 0.25;
+/** The worth of going home to save the town (a captured town loses the game). */
+const DEFEND_VALUE = 500;
+
+/** The player's town (each side has one; losing it loses the game). */
+export const homeTown = (st: WorldState, p: number) => st.objects.find(o => o.type === 'town' && !o.gone && o.owner === p);
+
+/** What a town fights a siege with, in army power: its garrison. (The gun an Artillery adds is left
+ * out on purpose: armyPower rates a field gun far above what it does in battle.) */
+export const townDefence = (o: WObject): number => armyPower(garrisonOf(o));
+
+/** The army power of the strongest seen enemy hero within THREAT_DAYS' march of p's town (0 if none). */
+export function homeThreat(st: WorldState, p: number, seen = seenEnemies(st, p)): number {
+  const home = homeTown(st, p);
+  return home ? Math.max(0, ...enemiesNear(st, seen, home.tile, THREAT_DAYS).map(e => e.power)) : 0;
+}
+/** The defence (townDefence) player p wants at home against what it sees coming: homeThreat times defendRatio. */
+export const homeNeed = (st: WorldState, p: number, seen = seenEnemies(st, p)): number => homeThreat(st, p, seen) * aiProfile(st, p).defendRatio;
+
+/** Garrison power the main army (of power `heroPower`) leaves at home: its homeReserve share of the
+ * two together, or what a seen enemy calls for, whichever is more. */
+export function garrisonKeep(st: WorldState, p: number, town: WObject, heroPower: number, seen = seenEnemies(st, p)): number {
+  return Math.max(aiProfile(st, p).homeReserve * (townDefence(town) + heroPower), homeNeed(st, p, seen));
+}
+/** Garrison power the main army may take with it. */
+const garrisonSpare = (st: WorldState, p: number, town: WObject, heroPower: number, seen?: SeenHero[]) =>
+  Math.max(0, townDefence(town) - garrisonKeep(st, p, town, heroPower, seen));
+
 // ------------------------------------------------------------------ AI town management
 
 const AI_BUILD_ORDER: Record<string, string[]> = {
@@ -178,18 +321,38 @@ const AI_BUILD_ORDER: Record<string, string[]> = {
   haudenosaunee: ['three_sisters_fields', 'family_longhouses', 'trade_house', 'gunsmith_forge', 'storehouse', 'canoe_landing', 'fortified_palisade'],
 };
 
-/** Garrison stacks the AI would hand to its hero: everything but the weakest stack. */
-function garrisonToCollect(o: WObject): ArmyStack[] {
-  const g = garrisonOf(o);
-  if (g.length < 2) return [];
-  const weakest = weakestIndex(g);
-  return g.filter((_, i) => i !== weakest);
+/** The resources the town's next planned building (from AI_BUILD_ORDER) is short of. */
+function buildShortfall(st: WorldState, p: number, town: WObject): Res[] {
+  const defs = BUILDINGS[town.faction!]?.buildings ?? {};
+  const built = town.built ?? [];
+  const next = (AI_BUILD_ORDER[town.faction!] ?? []).find(id => !built.includes(id) && !(defs[id]?.branch && built.some(b => defs[b]?.branch === defs[id].branch)));
+  const cost = next ? defs[next]?.cost ?? {} : {};
+  return RESOURCES.filter(r => (cost[r] ?? 0) > st.players[p].resources[r]);
 }
+
+/** Player p's daily income of one resource, from its towns' buildings and its mines. */
+function incomeOf(st: WorldState, p: number, r: Res): number {
+  return st.objects.reduce((n, o) => o.owner !== p || o.gone ? n : n + (o.type === 'town' ? townDefs(o).reduce((m, b) => m + (b.income?.[r] ?? 0), 0) : o.income?.[r] ?? 0), 0);
+}
+
 const stackPower = (a: ArmyStack) => armyPower([a]);
-function weakestIndex(g: ArmyStack[]): number {
-  let w = 0;
-  for (let i = 1; i < g.length; i++) if (stackPower(g[i]) < stackPower(g[w])) w = i;
-  return w;
+
+/** Move about `amount` army power between a town's garrison and a hero at its gate, strongest stacks
+ * first, splitting a stack where needed. Collecting ('garrison', to the hero) stops short of the
+ * amount; shoring up ('hero', to the garrison) reaches it, the hero keeping at least one figure. */
+function shiftTroops(st: WorldState, town: WObject, hero: HeroState, from: 'garrison' | 'hero', amount: number) {
+  const skip = new Set<string>();
+  for (let guard = 0; guard < 4 * MAX_STACKS && amount > 0; guard++) {
+    const src = from === 'garrison' ? garrisonOf(town) : hero.army;
+    let best = -1;
+    for (let i = 0; i < src.length; i++) if (!skip.has(src[i].unit) && (best < 0 || stackPower(src[i]) > stackPower(src[best]))) best = i;
+    if (best < 0) break;
+    const s = src[best], per = stackPower({ unit: s.unit, count: 1 });
+    let n = Math.min(s.count, from === 'garrison' ? Math.floor(amount / per) : Math.ceil(amount / per));
+    if (from === 'hero') n = Math.min(n, hero.army.reduce((m, a) => m + a.count, 0) - 1);
+    if (n <= 0 || !transfer(st, town.id, from, best, n, hero.id)) { skip.add(s.unit); continue; }
+    amount -= n * per;
+  }
 }
 
 const AI_MAX_HEROES = 2;
@@ -221,29 +384,43 @@ export function aiManageTowns(st: WorldState) {
     if (next) build(st, o.id, next);
     if (o.stock) {
       const units = Object.keys(o.stock).sort((a, b) => UNITS[b].tier - UNITS[a].tier);
+      // no hero on the map: save for a hire first, or the garrison can never take the field
       for (const u of units) {
-        const n = Math.min(o.stock[u], Math.floor((pl.resources.coin - reserve) / unitCost(u)));
+        const n = Math.min(o.stock[u], Math.floor((pl.resources.coin - reserve - (pl.heroes.length ? 0 : hireCost(st, p))) / unitCost(u)));
         if (n > 0) recruit(st, o.id, u, n);
       }
     }
-  }
-  // only the main army collects the garrison
-  const main = pl.heroes.find(h => h.id === aiHeroes(st)[0]);
-  const town = main && townHere(st, p, main);
-  if (main && town) {
-    const g = garrisonOf(town);
-    const skip = new Set<string>();
-    // strongest first, always leaving the weakest stack behind
-    for (let guard = 0; guard < 2 * MAX_STACKS && g.length > 1; guard++) {
-      const weakest = weakestIndex(g);
-      let best = -1;
-      for (let i = 0; i < g.length; i++) {
-        if (i === weakest || skip.has(g[i].unit)) continue;
-        if (best < 0 || stackPower(g[i]) > stackPower(g[best])) best = i;
-      }
-      if (best < 0) break;
-      const unit = g[best].unit;
-      if (!transfer(st, town.id, 'garrison', best, g[best].count, main.id)) skip.add(unit);
+    // coin left over after recruiting: a third hero to work the mines and hold the river posts
+    if (pl.heroes.length < MAX_HEROES && pl.resources.coin - reserve >= hireCost(st, p)) {
+      const def = heroPool(st, p)[0];
+      if (def) hireHero(st, o.id, def.id);
     }
+  }
+  aiGarrison(st);
+}
+
+/** Balance the home garrison against the heroes at its gate: when a seen enemy would beat the
+ * garrison, heroes there hand over troops until it can hold; otherwise the main army collects
+ * whatever is above the reserve (garrisonKeep). Runs when the towns are managed and whenever an AI
+ * hero reaches its gate. */
+export function aiGarrison(st: WorldState) {
+  const p = st.turn, pl = st.players[p];
+  const home = homeTown(st, p);
+  if (!home) return;
+  const seen = seenEnemies(st, p);
+  // a seen enemy would beat the garrison: heroes at the gate that can't beat it in the field hand
+  // over troops until the garrison can hold, the weakest hero first
+  const threat = homeThreat(st, p, seen);
+  for (const id of [...aiHeroes(st)].reverse()) {
+    const deficit = homeNeed(st, p, seen) - townDefence(home);
+    if (deficit <= 0) break;
+    const h = pl.heroes.find(x => x.id === id)!;
+    if (cheb(h.tile, home.tile) <= 1 && armyPower(h.army) <= threat * aiProfile(st, p).attackRatio) shiftTroops(st, home, h, 'hero', deficit);
+  }
+  // only the main army collects the garrison, leaving a reserve behind (garrisonKeep)
+  const main = pl.heroes.find(h => h.id === aiHeroes(st)[0]);
+  if (main && townHere(st, p, main) === home) {
+    const spare = garrisonSpare(st, p, home, armyPower(main.army), seen);
+    if (spare > 0) shiftTroops(st, home, main, 'garrison', spare);
   }
 }
