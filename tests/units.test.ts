@@ -4,13 +4,15 @@
 //
 // 1. Duels: one stack against one stack of equal cost (TIER_COST), over many seeds,
 //    alternating sides and terrain (open field / the forest edge). Every faction unit meets
-//    the other faction's units of its tier and the neutral guards within one tier of it.
-//    This measures raw stats.
-// 2. Mixed armies: random 4-stack armies of equal cost per stack, faction against faction.
-//    Per unit: surviving share, kill value per own cost, and "focus" (its share of its side's
-//    losses relative to its share of the army's cost; 1 = fair share, 2 = twice as targeted).
-//    Low survival with good kill value and high focus is a role issue (the AI focuses it),
-//    low survival with low kill value is a stats issue.
+//    every unit of the other faction, every other unit of its own faction, and the neutral
+//    guards within one tier of it. This measures raw stats. The two factions are not equal
+//    per coin (the standard armies give the Haudenosaunee more coin's worth), so judge a unit
+//    mainly by "own" (worth buying over its stablemates?) and "tier" (lopsided matchups).
+// 2. Mixed armies: 4 random units a side, each stack 3 weeks of its town growth (how campaign
+//    armies are built), faction against faction. Per unit: surviving share, "pull" (share of the
+//    kills relative to share of the cost) and "focus" (share of the losses relative to share of
+//    the cost; 1 = fair share). Low survival with fair pull and high focus is a role issue (the
+//    enemy goes for it); low pull is a stats issue.
 // 3. Map guards: each guard group on the world map against the starting armies and a fresh
 //    hired hero's army (8 tier-1 + 4 tier-2), so their placement can be judged.
 // 4. Standard battle: the same forest-edge battle as tests/balance.test.ts (UNITS_STD battles,
@@ -68,6 +70,13 @@ function fight(seed: number, left: ArmySetup, right: ArmySetup, terrain: { woods
   return { winner: st.winner === null ? 'draw' : st.winner, lost, startCost, byUnit };
 }
 
+/** Weekly town growth, a copy of GROWTH in src/sim/world.ts (not exported there); keep in step. */
+const GROWTH: Record<string, number> = {
+  'U-FR-01': 12, 'U-FR-02': 6, 'U-FR-03': 5, 'U-FR-04': 2, 'U-FR-05': 1, 'U-FR-06': 3, 'U-FR-07': 4,
+  'U-HD-01': 9, 'U-HD-02': 8, 'U-HD-03': 5, 'U-HD-04': 4, 'U-HD-05': 2, 'U-HD-06': 3, 'U-HD-07': 4,
+};
+const WEEKS = 3;
+
 const side = (faction: string, army: { unit: string; count: number }[]): ArmySetup => ({ faction, name: faction, hero: HERO, army });
 const pct = (x: number) => (x * 100).toFixed(0).padStart(4) + '%';
 const num = (x: number, d = 2) => x.toFixed(d).padStart(6);
@@ -77,20 +86,20 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
   const BUDGET = 2400; // per stack: 80 tier-1, 40 tier-2, 21 tier-3, 12 tier-4, 4 tier-5 (+ rounding)
 
   it('duels at equal cost', () => {
-    // every faction unit meets every unit of the other faction (any tier, equal cost),
+    // every faction unit meets every other unit of both factions (any tier, equal cost),
     // and every neutral guard within one tier of it
     const pairs: [string, string][] = [];
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
       const [a, b] = [ids[i], ids[j]];
       const fa = factionOf(a), fb = factionOf(b);
-      if (fa === fb) continue;
+      if (fa === 'neutral' && fb === 'neutral') continue;
       if (fa !== 'neutral' && fb !== 'neutral') pairs.push([a, b]);
       else if (Math.abs(tierOf(a) - tierOf(b)) <= 1) pairs.push([a, b]);
     }
     type Tally = { games: number; wins: number };
-    type Row = { tier: Tally; all: Tally; guard: Tally; surv: number; games: number; dealt: number; lost: number; vs: Map<string, Tally> };
+    type Row = { tier: Tally; all: Tally; own: Tally; guard: Tally; surv: number; games: number; dealt: number; lost: number; vs: Map<string, Tally> };
     const t0 = (): Tally => ({ games: 0, wins: 0 });
-    const rows = new Map<string, Row>(ids.map(u => [u, { tier: t0(), all: t0(), guard: t0(), surv: 0, games: 0, dealt: 0, lost: 0, vs: new Map() }]));
+    const rows = new Map<string, Row>(ids.map(u => [u, { tier: t0(), all: t0(), own: t0(), guard: t0(), surv: 0, games: 0, dealt: 0, lost: 0, vs: new Map() }]));
     const count = (u: string) => Math.max(1, Math.round(BUDGET / unitCost(u)));
     for (const [a, b] of pairs) {
       for (let i = 0; i < N; i++) {
@@ -102,6 +111,8 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
           const me = [...res.byUnit.values()].find(x => x.side === s)!;
           const add = (t: Tally) => { t.games++; t.wins += w; };
           const neutral = factionOf(u) === 'neutral' || factionOf(o) === 'neutral';
+          const mirror = factionOf(u) === factionOf(o);
+          if (mirror) { add(row.own); return; }
           if (neutral) add(row.guard); else add(row.all);
           if (!neutral && tierOf(u) === tierOf(o)) add(row.tier);
           if (neutral || tierOf(u) === tierOf(o)) {
@@ -119,8 +130,9 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
     const lines = [`DUELS (one stack each, ${BUDGET} coin a side, ${N} seeds per pairing, half open field / half forest edge; draws count half)`,
       'tier  = win% against the units of the other faction with the same tier',
       'all   = win% against every unit of the other faction at equal cost (cost efficiency across tiers)',
+      'own   = win% against the other units of its own faction at equal cost (is it worth buying over its stablemates?)',
       'guard = win% against neutral guards within one tier;  surv / eff over same-tier and guard duels (eff = enemy cost destroyed / own cost lost)',
-      'unit                     T   tier   all  guard   surv    eff   same-tier and guard opponents (win%)'];
+      'unit                     T   tier   all   own  guard   surv    eff   same-tier and guard opponents (win%)'];
     const order = [...ids].sort((a, b) => factionOf(a).localeCompare(factionOf(b)) || tierOf(a) - tierOf(b));
     const sum: Record<string, Tally> = {};
     for (const u of order) {
@@ -129,7 +141,7 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
       sum[f] ??= t0();
       sum[f].games += r.all.games; sum[f].wins += r.all.wins;
       const vs = [...r.vs.entries()].map(([o, t]) => `${nameOf(o)} ${Math.round(100 * t.wins / t.games)}`).join(', ');
-      lines.push(`${nameOf(u).padEnd(24)} ${tierOf(u)} ${rate(r.tier)} ${rate(r.all)} ${rate(r.guard)} ${pct(r.surv / Math.max(1, r.games))} ${num(r.dealt / Math.max(1, r.lost))}   ${vs}`);
+      lines.push(`${nameOf(u).padEnd(24)} ${tierOf(u)} ${rate(r.tier)} ${rate(r.all)} ${rate(r.own)} ${rate(r.guard)} ${pct(r.surv / Math.max(1, r.games))} ${num(r.dealt / Math.max(1, r.lost))}   ${vs}`);
     }
     lines.push('faction average "all": ' + Object.entries(sum).filter(([f]) => f !== 'neutral').map(([f, t]) => `${f} ${rate(t).trim()}`).join(', '));
     console.log(lines.join('\n'));
@@ -138,17 +150,17 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
   it('mixed armies: role versus stats', () => {
     const M = Number(process.env.UNITS_MIXED ?? 300);
     const pool = (f: string) => ids.filter(u => factionOf(u) === f);
-    type Row = { games: number; surv: number; kills: number; cost: number; focus: number };
-    const rows = new Map<string, Row>(ids.map(u => [u, { games: 0, surv: 0, kills: 0, cost: 0, focus: 0 }]));
+    type Row = { games: number; surv: number; pull: number; focus: number };
+    const rows = new Map<string, Row>(ids.map(u => [u, { games: 0, surv: 0, pull: 0, focus: 0 }]));
     const wins = { french: 0, haudenosaunee: 0, draw: 0 };
     let seed = 77;
-    const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+    const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >>> 16) % n; };
     for (let g = 0; g < M; g++) {
       const pick = (f: string) => {
         const p = pool(f).slice();
         const out: string[] = [];
         while (out.length < 4) out.push(p.splice(rnd(p.length), 1)[0]);
-        return out.sort((a, b) => tierOf(a) - tierOf(b)).map(u => ({ unit: u, count: Math.max(1, Math.round(1200 / unitCost(u))) }));
+        return out.sort((a, b) => tierOf(a) - tierOf(b)).map(u => ({ unit: u, count: WEEKS * GROWTH[u] }));
       };
       const flip = g % 2 === 1;
       const fr = side('french', pick('french')), hd = side('haudenosaunee', pick('haudenosaunee'));
@@ -156,27 +168,29 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
       const w = res.winner === 'draw' ? 'draw' : (res.winner === 0) !== flip ? 'french' : 'haudenosaunee';
       wins[w]++;
       const stacks = [...res.byUnit.entries()];
+      const sideKills = [0, 0];
+      for (const [, x] of stacks) sideKills[x.side] += x.kills;
       for (const [id, x] of stacks) {
         const army = (x.side === 0) !== flip ? fr.army : hd.army;
         const unit = army[Number(id.split('-')[1])].unit;
         const row = rows.get(unit)!;
-        const sideCost = res.startCost[x.side], sideLost = res.lost[x.side];
-        const myCost = x.start * unitCost(unit);
+        const costShare = (x.start * unitCost(unit)) / res.startCost[x.side];
         row.games++;
         row.surv += x.end / x.start;
-        row.kills += x.kills;
-        row.cost += myCost;
-        row.focus += sideLost > 0 ? (x.lostCost / sideLost) / (myCost / sideCost) : 1;
+        row.pull += sideKills[x.side] > 0 ? (x.kills / sideKills[x.side]) / costShare : 1;
+        row.focus += res.lost[x.side] > 0 ? (x.lostCost / res.lost[x.side]) / costShare : 1;
       }
     }
-    const lines = [`MIXED ARMIES (${M} battles, 4 random stacks a side, equal cost per stack): wins ${JSON.stringify(wins)}`,
-      'unit                     tier games  surv  kill/cost  focus  verdict'];
+    const lines = [`MIXED ARMIES (${M} battles, 4 random units a side, ${WEEKS} weeks of town growth each): wins ${JSON.stringify(wins)}`,
+      'pull  = its share of the enemy cost its side destroyed / its share of the cost of its side (1 = pulls its weight per coin)',
+      'focus = its share of the losses of its side / its share of the cost of its side (above 1 = the enemy goes for it)',
+      'unit                     tier games  surv   pull  focus  verdict'];
     for (const u of ids) {
       const r = rows.get(u)!;
       if (!r.games) continue;
-      const surv = r.surv / r.games, kpc = r.kills / r.cost, focus = r.focus / r.games;
-      const verdict = surv < 0.2 ? (kpc >= 0.6 && focus > 1.15 ? 'role: focused' : 'stats: weak') : surv > 0.7 && kpc > 1.2 ? 'strong' : '';
-      lines.push(`${nameOf(u).padEnd(24)} ${String(tierOf(u)).padStart(4)} ${String(r.games).padStart(5)} ${pct(surv)} ${num(kpc)}    ${num(focus)}  ${verdict}`);
+      const surv = r.surv / r.games, pull = r.pull / r.games, focus = r.focus / r.games;
+      const verdict = pull < 0.6 ? 'weak for its cost' : pull > 1.6 ? 'strong for its cost' : surv < 0.2 && focus > 1.15 ? 'role: focused' : '';
+      lines.push(`${nameOf(u).padEnd(24)} ${String(tierOf(u)).padStart(4)} ${String(r.games).padStart(5)} ${pct(surv)} ${num(pull)} ${num(focus)}  ${verdict}`);
     }
     console.log(lines.join('\n'));
   }, 600000);
