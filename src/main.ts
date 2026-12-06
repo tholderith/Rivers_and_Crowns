@@ -10,6 +10,7 @@ import { type Hex, distance, fromKey, key, neighbors, same } from './sim/hex';
 import { BattleView, center } from './render/battleView';
 import { asset, loadBattleTextures, poseUrl } from './render/assets';
 import { startCampaign, savedCampaign, continueCampaign } from './ui/mapScreen';
+import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './sim/mapAi';
 import { music, mountMusicControl } from './audio/music';
 
 type Controller = 'human' | 'ai';
@@ -39,6 +40,22 @@ let hover: Hex | null = null;
 let retreatArmed = false;
 let seed = Date.now() % 100000;
 
+// ------------------------------------------------------------------ campaign rival's difficulty, remembered in this browser
+
+const DIFF_KEY = 'rivers-and-crowns-difficulty';
+const DIFF_TEXT: Record<Difficulty, string> = {
+  easy: 'The rival starts poorer and picks fights it can lose.',
+  normal: 'The rival starts as you do and attacks with a clear edge.',
+  hard: 'The rival starts richer and attacks at a slimmer edge.',
+};
+function storedDifficulty(): Difficulty {
+  try {
+    const v = localStorage.getItem(DIFF_KEY) as Difficulty | null;
+    return v && DIFFICULTIES.includes(v) ? v : 'normal';
+  } catch { return 'normal'; }
+}
+let difficulty: Difficulty = storedDifficulty();
+
 // ------------------------------------------------------------------ start
 
 function startScreen() {
@@ -52,9 +69,16 @@ function startScreen() {
     <p><b>The River Basin.</b> Explore, claim mines, cross the ford and the portage, and take the enemy town.</p>
     <div class="choices">
       ${saved ? `<button class="choice primary" id="contGame"><b>Continue</b><span>${saved}</span></button>` : ''}
-      <button class="choice${saved ? '' : ' primary'}" data-camp="french"><b>Campaign: New France</b><span>Against the Haudenosaunee AI</span></button>
-      <button class="choice" data-camp="haudenosaunee"><b>Campaign: Haudenosaunee</b><span>Against the New France AI</span></button>
+      <button class="choice${saved ? '' : ' primary'}" data-camp="french"><b>Campaign: New France</b><span>Against the Haudenosaunee AI · <i class="campdiff"></i></span></button>
+      <button class="choice" data-camp="haudenosaunee"><b>Campaign: Haudenosaunee</b><span>Against the New France AI · <i class="campdiff"></i></span></button>
       <button class="choice" data-camp="hotseat"><b>Campaign hotseat</b><span>Two players, one screen</span></button>
+    </div>
+    <div class="diffpick">
+      <span class="lbl" id="diffLbl">Rival AI</span>
+      <div class="seg" role="radiogroup" aria-labelledby="diffLbl">
+        ${DIFFICULTIES.map(d => `<button type="button" role="radio" data-diff="${d}">${DIFF_NAME[d]}</button>`).join('')}
+      </div>
+      <span class="hint" id="diffHint"></span>
     </div>
     <p><b>Quick battle.</b> ${battleInfo(BATTLE).name}.</p>
     <div class="choices">
@@ -71,13 +95,39 @@ function startScreen() {
     </ul>
     <p class="credits">Sound effects: “Oculus Audio Pack 01” by Oculus VR, LLC (CC BY 4.0); Kenney (CC0); Musket Mod by ewewukek (MIT/CC0). Details in assets/sfx/CREDITS.md.</p>
   </div>`;
+  const showDifficulty = () => {
+    el.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach(b => {
+      const on = b.dataset.diff === difficulty;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    el.querySelectorAll('.campdiff').forEach(i => { i.textContent = DIFF_NAME[difficulty]; });
+    $('diffHint').textContent = DIFF_TEXT[difficulty];
+  };
+  const pickDifficulty = (d: Difficulty) => {
+    difficulty = d;
+    try { localStorage.setItem(DIFF_KEY, d); } catch { /* best-effort */ }
+    showDifficulty();
+  };
+  el.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach(b => {
+    b.onclick = () => pickDifficulty(b.dataset.diff as Difficulty);
+    b.onkeydown = e => { // arrow keys move through the radio group
+      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const next = DIFFICULTIES[(DIFFICULTIES.indexOf(difficulty) + step + DIFFICULTIES.length) % DIFFICULTIES.length];
+      pickDifficulty(next);
+      el.querySelector<HTMLButtonElement>(`[data-diff="${next}"]`)?.focus();
+    };
+  });
+  showDifficulty();
   const cont = document.getElementById('contGame');
   if (cont) cont.onclick = () => { el.hidden = true; void continueCampaign(playBattle, startScreen).then(ok => { if (!ok) startScreen(); }); };
   el.querySelectorAll<HTMLButtonElement>('[data-camp]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.camp!;
     const ctrl: [Controller, Controller] = m === 'french' ? ['human', 'ai'] : m === 'haudenosaunee' ? ['ai', 'human'] : ['human', 'human'];
     el.hidden = true;
-    void startCampaign(ctrl, playBattle, startScreen);
+    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty);
   }));
   el.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.mode!;
