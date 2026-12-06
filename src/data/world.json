@@ -70,6 +70,20 @@
    "sprite": "L-04/L-04-01"
   },
   {
+   "id": "mine-lumber",
+   "type": "mine",
+   "kind": "timber",
+   "name": "Lumber Camp",
+   "income": {
+    "timber": 2
+   },
+   "tile": [
+    30,
+    18
+   ],
+   "sprite": "L-04/L-04-01"
+  },
+  {
    "id": "mine-farm",
    "type": "mine",
    "kind": "provisions",
