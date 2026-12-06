@@ -1,0 +1,91 @@
+{
+ "_note": "Pieces at 2x on-screen size. anchor = ground-line midpoint as a fraction of the image (Pixi sprite.anchor). Mock-ups put it at (x of even-row col-8 centre + HW/4 - 10, hex centre y + 30), drawn at screen_width px.",
+ "fr-l1-palisade-A-edit": {
+  "size": [
+   251,
+   263
+  ],
+  "screen_width": 125.5,
+  "anchor": [
+   0.498,
+   0.85
+  ]
+ },
+ "fr-l1-palisade-B-moss": {
+  "size": [
+   306,
+   296
+  ],
+  "screen_width": 152.9,
+  "anchor": [
+   0.503,
+   0.852
+  ]
+ },
+ "fr-l2-rampart-A-edit": {
+  "size": [
+   297,
+   281
+  ],
+  "screen_width": 148.7,
+  "anchor": [
+   0.497,
+   0.733
+  ]
+ },
+ "fr-l2-rampart-B-moss": {
+  "size": [
+   267,
+   271
+  ],
+  "screen_width": 133.7,
+  "anchor": [
+   0.498,
+   0.725
+  ]
+ },
+ "hd-l1-palisade-A-edit": {
+  "size": [
+   307,
+   317
+  ],
+  "screen_width": 153.3,
+  "anchor": [
+   0.498,
+   0.768
+  ]
+ },
+ "hd-l1-palisade-B-moss": {
+  "size": [
+   321,
+   278
+  ],
+  "screen_width": 160.7,
+  "anchor": [
+   0.498,
+   0.824
+  ]
+ },
+ "hd-l2-fortified-A-edit": {
+  "size": [
+   321,
+   292
+  ],
+  "screen_width": 160.7,
+  "anchor": [
+   0.498,
+   0.746
+  ]
+ },
+ "hd-l2-fortified-B-moss": {
+  "size": [
+   321,
+   255
+  ],
+  "screen_width": 160.7,
+  "anchor": [
+   0.498,
+   0.79
+  ]
+ }
+}

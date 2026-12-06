@@ -81,6 +81,19 @@ describe('battle rules', () => {
     expect(Math.abs(covered - open / 2)).toBeLessThanOrEqual(1);
   });
 
+  it('town walls are cover like fieldworks; the walls tag only changes the drawing', () => {
+    const { st, a, d } = duel('U-FR-03', 'U-HD-04');
+    const open = preview(st, a, d, true).damage;
+    st.works = ['6,3'];
+    const works = preview(st, a, d, true);
+    st.walls = { faction: 'haudenosaunee', level: 2 };
+    const walled = preview(st, a, d, true);
+    expect(works.cover).toBe(true);
+    expect(walled).toEqual(works);
+    expect(Math.abs(walled.damage - open / 2)).toBeLessThanOrEqual(1);
+    expect(JSON.parse(JSON.stringify(st)).walls).toEqual({ faction: 'haudenosaunee', level: 2 });
+  });
+
   it('a shooter next to an enemy cannot fire', () => {
     const { st, a, d } = duel('U-FR-01', 'U-HD-04');
     d.hex = { col: 3, row: 3 };

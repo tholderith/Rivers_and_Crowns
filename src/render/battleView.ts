@@ -5,7 +5,7 @@
 import { Application, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
 import { type BattleEvent, type BattleState, type Stack, alive, byId, has, unitOf } from '../sim/battle';
 import { type Hex, COLS, allHexes } from '../sim/hex';
-import { PROPS, asset, poseUrl, type Pose } from './assets';
+import { PROPS, SIEGE_WALLS, asset, poseUrl, type Pose, type WallPiece } from './assets';
 import { sfx } from '../audio/sfx';
 
 export const W = 1600, H = 900;
@@ -108,8 +108,42 @@ export class BattleView {
       this.addProp(kind, h, 0.86, -18);
     });
     for (const k of st.rocks) this.addProp(PROPS.boulder, fromKeyLocal(k), 0.8, 18);
+    this.buildWalls(st);
     for (const s of st.stacks) this.addUnit(st, s);
     this.sync(st);
+  }
+
+  /** A besieged town's walls: one wall piece per wall hex (the works the siege starts with), all on
+   * one straight vertical line through their column, so the zig-zag of the hex column reads as a
+   * single wall. Upgraded walls also get an open entrance in each gap. Fieldworks dug later keep
+   * the fence prop (see sync). */
+  private buildWalls(st: BattleState) {
+    const art = st.walls && SIEGE_WALLS[st.walls.faction];
+    if (!art) return;
+    const piece = art.levels[Math.min(st.walls!.level, 2)] ?? art.levels[1];
+    const rowsByCol = new Map<number, number[]>();
+    for (const k of st.works) {
+      this.works.add(k);
+      const h = fromKeyLocal(k);
+      rowsByCol.set(h.col, [...(rowsByCol.get(h.col) ?? []), h.row]);
+      this.addWall(piece, h);
+    }
+    if (st.walls!.level < 2) return;
+    for (const [col, rows] of rowsByCol) {
+      for (let row = Math.min(...rows) + 1; row < Math.max(...rows); row++) {
+        if (!rows.includes(row)) this.addWall(art.entrance, { col, row });
+      }
+    }
+  }
+
+  private addWall(p: WallPiece, h: Hex) {
+    const sp = new Sprite(this.tex[p.url]);
+    sp.anchor.set(p.anchor[0], p.anchor[1]);
+    sp.scale.set(p.width / sp.texture.width);
+    const c = center(h);
+    sp.position.set(X0 + h.col * HW + HW / 4 - 10, c.y + 30); // same x for even and odd rows
+    sp.zIndex = c.y + 39; // just under a unit standing on this hex (units sit at y + 40)
+    this.objects.addChild(sp);
   }
 
   private addProp(url: string, h: Hex, widthFrac: number, dy: number) {

@@ -80,7 +80,8 @@ export interface BattleState {
   stacks: Stack[];
   woods: string[];
   rocks: string[];
-  works: string[]; // hexes fortified by Fieldworks
+  works: string[]; // hexes fortified by Fieldworks, and a besieged town's wall hexes (same cover rules)
+  walls?: { faction: string; level: number }; // town siege only: whose walls, which level (for drawing; rules use works)
   queue: string[]; // stacks still to act this round, in order
   active: string | null;
   inspired: boolean; // the active stack rolled good morale this turn

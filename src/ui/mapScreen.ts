@@ -363,6 +363,7 @@ async function fight() {
   if (e.kind === 'town') {
     const walls = wallsOf(world.objects.find(x => x.id === e.object)!);
     bst.works = walls >= 2 ? ['8,0', '8,1', '8,2', '8,4', '8,5', '8,6'] : walls === 1 ? ['8,1', '8,3', '8,5'] : [];
+    if (walls > 0) bst.walls = { faction: d.defenderFaction, level: walls };
   }
   const ctrl: [Ctrl, Ctrl] = [control[p], defenderPlayer != null ? control[defenderPlayer] : 'ai'];
   let result: BattleState;
