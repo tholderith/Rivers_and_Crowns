@@ -2,16 +2,18 @@
 
 _Last updated 2026-12-06. Current state: [STATUS.md](STATUS.md)._
 
-Ordered by value for effort. Phases 1 and 2 cost no art credit; later phases need some.
+Ordered by value for effort. Art is now made on the Mac Studio (see [art-pipeline.md](art-pipeline.md)), so the
+OpenRouter costs below are only a guide to how much art a phase needs.
 
-## Phase 1: AI and balance (no art cost)
+## Phase 1: AI and balance (done 2026-12-06)
 
-- [ ] AI keeps a garrison home and returns to defend when an enemy hero approaches.
-- [ ] AI guards the route posts it holds, and plays for the routes win when the enemy town is
+- [x] AI keeps a garrison home and returns to defend when an enemy hero approaches.
+- [x] AI guards the route posts it holds, and plays for the routes win when the enemy town is
       too strong to take.
-- [ ] Battle AI uses Fieldworks.
-- [ ] Stat pass for weak early units (Voyageurs, Scouts) and for the six new units.
-- [ ] Difficulty settings (Easy / Normal / Hard): AI starting resources and how boldly it attacks.
+- [x] Battle AI uses Fieldworks.
+- [x] Stat pass for weak early units (Voyageurs, Scouts) and for the six new units.
+- [x] Difficulty settings (Easy / Normal / Hard), chosen per AI rival: starting resources, how boldly it
+      attacks, how much it keeps at home.
 - [ ] Decide the route-hold length (now 4 turns; was 7) once the AI defends properly.
 - Check: 30 AI-vs-AI campaigns roughly even, with some routes wins; balance test near 50/50.
 
@@ -20,7 +22,7 @@ Ordered by value for effort. Phases 1 and 2 cost no art credit; later phases nee
 - [ ] Short guided first turn: move, claim a mine, recruit, build.
 - [ ] End-of-day summary: income, new recruits, enemy moves you saw.
 - [ ] Hotkeys: next hero, end turn, open town; clearer reasons when a tile can't be reached.
-- [ ] Siege walls drawn as wall art instead of cover hexes.
+- [x] Siege walls drawn as wall art instead of cover hexes (moved up into Phase 1).
 - [ ] Confirm the melee sword cursor and the sound effects in real play.
 
 ## Phase 3: Desktop build (no art cost, about a day)
@@ -52,6 +54,6 @@ Ordered by value for effort. Phases 1 and 2 cost no art credit; later phases nee
 
 ## Tooling debt
 
-- [ ] Commit the walk-cycle generation and frame-normalising scripts to `tools/` (they were lost
-      with the cloud scratch folder; see STATUS.md).
-- [ ] Commit the artifact packaging step as a script (copy `dist/`, strip `index.html`).
+- [x] Walk-cycle scripts in `tools/` (`walk_prepare.py`, `walk_normalise.py`, `walk_preview.py`, `walk_README.md`).
+- [x] Artifact packaging script (`npm run package:artifact`).
+- [x] Studio cutout script as a CLI (`tools/cutout.py`).
