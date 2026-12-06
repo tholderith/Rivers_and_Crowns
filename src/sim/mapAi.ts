@@ -324,9 +324,12 @@ const DEFEND_VALUE = 500;
 export const homeTown = (st: WorldState, p: number) => st.objects.find(o => o.type === 'town' && !o.gone && o.owner === p);
 
 /** What a town's walls are worth to its garrison in a siege, by wall level, as a multiple of the garrison's army power.
- * Measured with the siege report (SIEGE=1 tests/siegeReport.test.ts): the strength ratio attackers need for an even
- * fight rises by about 10-15% against the palisade strongpoints and 30-40% against a full wall. */
-export const WALL_WORTH = [1, 1.12, 1.35];
+ * The siege report (SIEGE=1 tests/siegeReport.test.ts) puts a full wall at 30-40% and the palisade at 0-25% (little
+ * for a French garrison). Set lower than that on purpose: at 1.12 / 1.35 the AI counted on its walls, kept too few
+ * troops at home and lost its town to armies of 2-4 times the garrison (30 campaigns against a Haudenosaunee Easy AI:
+ * French-Haudenosaunee wins 17-13, against 26-4 with these values). The palisade counts for nothing, the full wall
+ * for 20%. */
+export const WALL_WORTH = [1, 1, 1.2];
 /** What a town fights a siege with, in army power: its garrison, made stronger by its walls. (The gun an Artillery
  * adds is left out on purpose: armyPower rates a field gun far above what it does in battle.) */
 export const townDefence = (o: WObject): number => armyPower(garrisonOf(o)) * wallWorth(o);

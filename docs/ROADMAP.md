@@ -14,15 +14,19 @@ OpenRouter costs below are only a guide to how much art a phase needs.
 - [x] Stat pass for weak early units (Voyageurs, Scouts) and for the six new units.
 - [x] Difficulty settings (Easy / Normal / Hard), chosen per AI rival: starting resources, how boldly it
       attacks, how much it keeps at home.
-- [ ] Decide the route-hold length (now 4 turns; was 7) once the AI defends properly.
-- Check: 30 AI-vs-AI campaigns roughly even, with some routes wins; balance test near 50/50.
+- [x] Route-hold length settled at 4 turns (was 7): at 5, routes wins fell from 10 to 3 in 30 games and games ran
+      five days longer.
+- [x] Siege walls block movement, with a gate, storming at half damage and manned walls; the AI-vs-AI campaigns
+      fight the same sieges as the game.
+- Check: 30 AI-vs-AI campaigns roughly even, with some routes wins; balance test near 50/50. Normal vs Normal still
+  leans Haudenosaunee (see STATUS known issues).
 
 ## Phase 2: Onboarding and feedback (no art cost)
 
 - [ ] Short guided first turn: move, claim a mine, recruit, build.
 - [ ] End-of-day summary: income, new recruits, enemy moves you saw.
 - [ ] Hotkeys: next hero, end turn, open town; clearer reasons when a tile can't be reached.
-- [x] Siege walls drawn as wall art instead of cover hexes (moved up into Phase 1).
+- [x] Siege walls drawn as wall art instead of cover hexes, and blocking movement (moved up into Phase 1).
 - [ ] Confirm the melee sword cursor and the sound effects in real play.
 
 ## Phase 3: Desktop build (no art cost, about a day)

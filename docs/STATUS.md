@@ -11,7 +11,7 @@ North America around 1700. This is a personal project; none of it is meant as re
 |---|---|
 | Playable | Two factions (New France, Haudenosaunee) on one river map, vs AI or hotseat |
 | Code | ~4,700 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 108 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`) |
+| Tests | 118 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
 | Units | 19: 7 per faction + 5 neutral guards |
 | Heroes | 6 (3 per faction), each with a portrait, a map figure and a walk cycle |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
@@ -24,9 +24,16 @@ North America around 1700. This is a personal project; none of it is meant as re
 - Melee with strike-backs, charge bonuses, morale, units that steady or inspire their neighbours.
 - Hero Command abilities: Rally, Coordinated Volley, Fieldworks (one per round).
 - Hero skills feed in: Leadership (morale), Marksmanship (ranged), Tactics (melee).
-- Town sieges: the town's walls are cover hexes in column 8, drawn as wall art along the attackers' edges of those
-  hexes (palisade or stone rampart; level 2 has a gate). A French town with Artillery adds a gun to its defence.
-- A scoring battle AI; AI-vs-AI fights auto-resolve.
+- Town sieges (`fortify`): the walls run along the attackers' edges of column 8 and block movement both ways.
+  Level 1 (palisade) is three walled strongpoints with gaps between; level 2 (rampart or fortified palisade) closes
+  the column except for the gate on the middle row. A blow struck over a wall does half damage and the strike-back
+  is full; fire at a wall hex does half damage, a third on a level-2 rampart. Enemies across a wall don't pin
+  shooters. The garrison mans the walls with its shooters and holds the gate or gaps with its melee. A French town
+  with Artillery adds a gun.
+- Game and AI-vs-AI campaigns build a battle the same way (`encounterBattle` in `world.ts`), so the campaign
+  reports include real sieges.
+- A scoring battle AI; AI-vs-AI fights auto-resolve. In a siege it marches for the gate, keeps the gate held and
+  doesn't sally out past the wall without good reason.
 - HoMM-style cursors: boot (move), crosshair or arrow (fire, with a "½" badge for half damage),
   a sword pointing the way the blow lands, flag (Rally), spade (Fieldworks).
 
@@ -84,28 +91,35 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 
 ## Latest test results (2026-12-06)
 
-- 108 unit tests pass; browser playtest of the difficulty card, three AI turns and all four sieges, no console
-  errors apart from a missing favicon.
-- 30 AI-vs-AI campaigns per row (French–Haudenosaunee wins, about ±3 noise per row):
+- 118 unit tests pass; browser playtest of the difficulty card, three AI turns and sieges (no way across a wall,
+  storming over it at half damage, the gate), no console errors apart from a missing favicon.
+- 30 AI-vs-AI campaigns per row, with sieges fought behind real walls (French–Haudenosaunee wins, about ±3 noise per
+  row):
 
   | Row | Wins | By routes | Avg days |
   |---|---|---|---|
-  | Normal vs Normal | 11–19 | 8 | 31 |
-  | Haudenosaunee Easy | 28–2 | 16 | 27 |
-  | Haudenosaunee Hard | 2–28 | 10 | 26 |
-  | French Easy | ROW_E0 |
-  | French Hard | 22–8 | 11 | 22 |
+  | Normal vs Normal | 9–21 | 10 | 32 |
+  | Haudenosaunee Easy | 26–4 | 16 | 30 |
+  | Haudenosaunee Hard | 0–30 | 8 | 27 |
+  | French Easy | 3–27 | 6 | 34 |
+  | French Hard | 21–9 | 10 | 23 |
 
   No stalemates. Before Phase 1 games took 46–52 days.
 - 200 AI-vs-AI battles (standard armies): 106–94.
+- Siege report (`SIEGE=1`, 120 armies a side): at a strength ratio of 1.1–1.5 the attackers win 95% / 92% / 38%
+  against a French town with walls 0 / 1 / 2, and 66% / 41% / 21% against a Haudenosaunee town.
 
 ## Known issues
 
-- Normal vs Normal leans Haudenosaunee (about 11–19); their start army is stronger by the new measure (862 against
-  694). Worth a look at the French start or the Lumber Camp's income.
-- Hard is stronger for the Haudenosaunee than for the French (28–2 against 22–8).
+- Normal vs Normal leans Haudenosaunee (9–21); their start army is stronger by the new measure (862 against 694),
+  and `armyPower` underrates them in attack: at the same ratio they win a siege with no walls 95% of the time, the
+  French 66%. Worth a per-faction look at `armyPower`, the French start or the Lumber Camp's income.
+- Hard is stronger for the Haudenosaunee than for the French (30–0 against 21–9).
+- The palisade (walls 1) does little for a French garrison against Haudenosaunee attackers (95% to 92% at a ratio
+  of 1.1–1.5); the full wall does a lot. The map AI counts the palisade as worth nothing and a full wall as 20%
+  (`WALL_WORTH`); higher values made it leave its town too thin.
 - Battles favour the right-hand seat (about 80/120 in the standard battle test).
-- ROUTE_NOTE
+- Route hold stays at 4 turns: at 5, routes wins fell from 10 to 3 in 30 games and games ran five days longer.
 - Not yet checked by a person: the melee sword cursor in a live fight, and how the recorded sound effects sound.
 - The favicon is missing (a 404 on every page load).
 
@@ -123,7 +137,8 @@ BALANCE=1 npx vitest run tests/balance.test.ts --reporter=verbose
   post-process). Walk cycles: `tools/walk_README.md`. Siege walls are modelled in code:
   `art/incoming/siege-walls/v5/tools/make_walls_v5.py`.
 - Legacy: `tools/gen_art.py`, `tools/cut_all.py` and `tools/gen_music.py` (OpenRouter; need `OPENROUTER_API_KEY`).
-- More reports: `UNITS=1` (unit stat harness), `POWER=1` (army-strength calibration); the campaign report takes
+- More reports: `UNITS=1` (unit stat harness), `POWER=1` (army-strength calibration), `SIEGE=1` (attackers' win
+  rate at walls 0, 1 and 2); the campaign report takes
   `DIFF` / `DIFF0` (easy, normal, hard) for the Haudenosaunee / French AI.
 - Sound conversion used ffmpeg.
 - The playable artifact: `npm run build && npm run package:artifact`, then publish `artifact/` to the same
