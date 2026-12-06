@@ -74,6 +74,21 @@ button { font: inherit; color: inherit; }
 .screen .choice.primary span { color: #3b2a17; }
 .screen ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 3px; }
 @media (max-width: 520px) { .screen .choices { grid-template-columns: 1fr; } }
+/* title card: the campaign rival's difficulty, a segmented radio group */
+.screen .choice span i { font-style: normal; font-weight: 700; color: var(--gold-hi); }
+.screen .choice.primary span i { color: var(--navy); }
+.diffpick { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; margin-top: -4px; }
+.diffpick .lbl { font: 700 14px/1 var(--ui); color: var(--ink); }
+.diffpick .seg { display: inline-flex; border: 1px solid #6d5a2f; border-radius: 6px; overflow: hidden; }
+.diffpick .seg button { font: 700 13px/1 var(--ui); padding: 7px 14px; background: #0e1a33; border: 0; border-left: 1px solid #6d5a2f; cursor: pointer; }
+.diffpick .seg button:first-child { border-left: 0; }
+.diffpick .seg button:hover { background: #1d2f57; }
+.diffpick .seg button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: -2px; }
+.diffpick .seg button[aria-checked="true"] { background: var(--gold); color: var(--navy); }
+.diffpick .hint { flex: 1 1 200px; font-size: 13px; color: var(--muted); }
+#mapday .rival { display: block; font-size: 11px; color: var(--ink); }
+#mapday .rival.diff-easy { color: var(--good); }
+#mapday .rival.diff-hard { color: var(--bad); }
 
 @media (max-width: 640px) {
   .topbar { grid-template-columns: 1fr 1fr; padding: 6px 8px; }
