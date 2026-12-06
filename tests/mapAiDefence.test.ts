@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type HeroState, type Tile, type WorldState, ROSTER, armyPower, createWorld, garrisonOf, heroById, selectHero } from '../src/sim/world';
-import { aiManageTowns, aiProfile, aiSees, aiTarget, aiTurn, homeNeed, townDefence } from '../src/sim/mapAi';
+import { type HeroState, type Tile, type WorldState, ROSTER, findPath, armyPower, createWorld, garrisonOf, heroById, selectHero } from '../src/sim/world';
+import { aiManageTowns, aiProfile, aiSees, aiTarget, aiTurn, homeNeed, stepAsideBlocker, townDefence } from '../src/sim/mapAi';
 
 const town = (st: WorldState, id: string) => st.objects.find(o => o.id === id)!;
 const obj = (st: WorldState, id: string) => st.objects.find(o => o.id === id)!;
@@ -176,5 +176,40 @@ describe('the map AI keeps its heroes out of harm', () => {
     const foe = raider(st, [first[0] + 1, first[1] + 2]);
     const t = aiTarget(st);
     expect(t === null || Math.max(Math.abs(t[0] - foe.tile[0]), Math.abs(t[1] - foe.tile[1])) > 12).toBe(true);
+  });
+});
+
+describe('a friendly hero parked on a one-tile ford', () => {
+  /** Two land banks joined by a single ford tile at (10,10); the main army west of it, a side hero on it. */
+  function fordWorld() {
+    const st = createWorld(1);
+    st.terrain = st.terrain.map((row, y) => [...row].map((_, x) => (y >= 8 && y <= 12 && ((x >= 3 && x <= 9) || (x >= 11 && x <= 17)) ? '.' : y === 10 && x === 10 ? '.' : '~')).join(''));
+    st.players[1].heroes = [];
+    st.objects = st.objects.filter(o => !(o.tile[1] >= 5 && o.tile[1] <= 15 && o.tile[0] <= 20));
+    const main = st.players[0].heroes[0];
+    main.tile = [5, 10];
+    const side = sideHero(st, [10, 10]);
+    return { st, main, side };
+  }
+
+  it('blocks findPath, so the main army has no way across', () => {
+    const { st } = fordWorld();
+    expect(findPath(st, 0, [15, 10])).toBeNull();
+    expect(findPath(st, 0, [15, 10], true)).not.toBeNull();
+  });
+
+  it('steps off the ford (with its own movement) so the main army can cross', () => {
+    const { st, main, side } = fordWorld();
+    expect(stepAsideBlocker(st, main.id, [15, 10])).toBe(true);
+    expect(side.tile).not.toEqual([10, 10]);
+    expect(st.players[0].heroes[st.players[0].active].id).toBe(main.id);
+    expect(findPath(st, 0, [15, 10])).not.toBeNull();
+  });
+
+  it('leaves a hero alone that does not block the way', () => {
+    const { st, main, side } = fordWorld();
+    side.tile = [6, 12];
+    expect(stepAsideBlocker(st, main.id, [15, 10])).toBe(false);
+    expect(side.tile).toEqual([6, 12]);
   });
 });

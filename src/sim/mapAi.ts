@@ -7,7 +7,7 @@ import {
   type ArmyStack, type Difficulty, type HeroState, type Res, type Tile, type WObject, type WorldEvent, type WorldState,
   ALLIANCE_COST, BUILDINGS, MAX_HEROES, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
   RESOURCES, agreementDiscount, armyPower, createWorld, build, canPay, canTake, cannotBuild, chooseSkill, findPath, garrisonOf, heroById, heroNear,
-  heroPool, hireCost, hireHero, isExplored, maxMove, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
+  heroPool, hireCost, objectAt, guardsNear, hireHero, isExplored, maxMove, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
   skillValue, townDefs, townHere, transfer, unitCost,
 } from './world';
 
@@ -89,7 +89,8 @@ export async function aiTurn(st: WorldState, hooks: AiTurnHooks): Promise<void> 
       if (!h) break; // beaten in battle
       const t = aiTarget(st);
       if (!t) break;
-      const r = findPath(st, st.turn, t);
+      let r = findPath(st, st.turn, t);
+      if (!r && stepAsideBlocker(st, id, t)) r = findPath(st, st.turn, t);
       if (!r) break;
       const from = [...h.hero.tile] as Tile;
       const ev = moveHero(st, r.path);
@@ -100,6 +101,32 @@ export async function aiTurn(st: WorldState, hooks: AiTurnHooks): Promise<void> 
     }
   }
   aiManageTowns(st);
+}
+
+/** A hero standing on a one-tile crossing blocks every other hero of its own side (the rules stop a
+ * hero before a friend; nothing swaps or merges on the map). If `goal` is reachable for hero `id`
+ * only through a friendly hero, that friend steps to a free neighbouring tile off the route, with
+ * its own movement, as a human would do first. Returns whether one moved. */
+export function stepAsideBlocker(st: WorldState, id: string, goal: Tile): boolean {
+  const p = st.turn, pl = st.players[p];
+  const through = findPath(st, p, goal, true);
+  if (!through) return false;
+  const blocker = pl.heroes.find(h => h.id !== id && through.path.some(t => t[0] === h.tile[0] && t[1] === h.tile[1]));
+  if (!blocker) return false;
+  const onRoute = new Set(through.path.map(t => `${t[0]},${t[1]}`));
+  const taken = new Set(st.players.flatMap(q => q.heroes.map(h => `${h.tile[0]},${h.tile[1]}`)));
+  selectHero(st, blocker.id);
+  let step: Tile | null = null, best = Infinity;
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    const n: Tile = [blocker.tile[0] + dx, blocker.tile[1] + dy];
+    const key = `${n[0]},${n[1]}`;
+    if ((!dx && !dy) || onRoute.has(key) || taken.has(key) || objectAt(st, n) || guardsNear(st, n).length) continue;
+    const r = findPath(st, p, n);
+    if (r && r.path.length === 1 && r.cost[0] <= blocker.mp && r.cost[0] < best) { step = n; best = r.cost[0]; }
+  }
+  const moved = !!step && moveHero(st, [step]).length > 0;
+  selectHero(st, id);
+  return moved;
 }
 
 // ------------------------------------------------------------------ skills
@@ -142,7 +169,8 @@ export function aiTarget(st: WorldState): Tile | null {
   const risk = (t: Tile) => (home && cheb(t, home.tile) <= 1) || !hunters.some(e => cheb(e.hero.tile, t) <= Math.ceil(dayMarch(st, e.player, e.hero)) + 1) ? 1 : DANGER;
   const consider = (t: Tile, value: number) => {
     value *= risk(t);
-    const r = findPath(st, p, t);
+    // a route through a friendly hero counts: aiTurn asks that hero to step aside (stepAsideBlocker)
+    const r = findPath(st, p, t) ?? findPath(st, p, t, true);
     if (!r) return;
     // a stable per-game, per-target nudge so AI games don't all play out the same way
     let h = Math.imul(st.seed ^ (t[0] * 73856093) ^ (t[1] * 19349663) ^ (p * 83492791), 2654435761) >>> 0;
