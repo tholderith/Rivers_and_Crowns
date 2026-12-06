@@ -4,7 +4,7 @@ import {
   findPath, grantXp, heroById, heroPool, hireCost, hireHero, isExplored, levelForXp, moveHero, moveMods, recruitAtVillage, resolveBattle, routeHold,
   selectHero, serializeWorld, signAgreement, stepCost, swapArmies, transfer, villageOffer, xpForLevel, type HeroState, type Tile, type WorldState,
 } from '../src/sim/world';
-import { begin, createCustomBattle, moraleOf, preview } from '../src/sim/battle';
+import { begin, createCustomBattle, moraleOf, preview, UNITS } from '../src/sim/battle';
 import { aiChooseSkills, aiHeroes, aiManageTowns, aiTarget } from '../src/sim/mapAi';
 
 const rich = (st: WorldState, p = 0) => { st.players[p].resources = { coin: 99999, timber: 999, iron: 999, provisions: 999 }; };
@@ -266,7 +266,7 @@ describe('experience, levels and skills', () => {
     const st = createWorld();
     st.encounter = { kind: 'guard', attacker: 'fr-elise', object: 'g-deserters' };
     resolveBattle(st, true, [20, 10, 8, 1], [0, 0]);
-    expect(hero0(st).xp).toBe(14 * 5 + 6 * 5);
+    expect(hero0(st).xp).toBe(14 * UNITS['U-NE-03'].hp + 6 * UNITS['U-NE-01'].hp); // 14 Deserters and 6 Wolves
     const st2 = createWorld();
     rich(st2); hireOne(st2, 'fr-jb');
     st2.encounter = { kind: 'guard', attacker: 'fr-jb', object: 'g-bear' };

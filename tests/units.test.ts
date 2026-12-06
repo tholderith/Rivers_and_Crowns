@@ -226,6 +226,7 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
   it('standard battle (as tests/balance.test.ts)', () => {
     const S = Number(process.env.UNITS_STD ?? 200);
     const wins: Record<string, number> = { french: 0, haudenosaunee: 0, draw: 0 };
+    const seat = { left: 0, right: 0 };
     const surv: Record<string, number> = {};
     let rounds = 0;
     for (let i = 0; i < S; i++) {
@@ -239,11 +240,11 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
       }
       rounds += st.round;
       wins[st.winner === 'draw' || st.winner === null ? 'draw' : st.sides[st.winner].faction]++;
+      if (typeof st.winner === 'number') seat[st.winner === 0 ? 'left' : 'right']++;
       for (const s of alive(st)) surv[unitOf(s).name] = (surv[unitOf(s).name] ?? 0) + s.count / s.startCount;
     }
     const units = [...new Set(createBattle('forest-edge', 1).stacks.map(s => unitOf(s).name))];
-    console.log(`STANDARD BATTLE (${S}): wins ${JSON.stringify(wins)}, avg rounds ${(rounds / S).toFixed(1)}
-surviving share: ` +
+    console.log(`STANDARD BATTLE (${S}): wins ${JSON.stringify(wins)}, by seat ${JSON.stringify(seat)}, avg rounds ${(rounds / S).toFixed(1)}\nsurviving share: ` +
       units.map(u => `${u} ${((surv[u] ?? 0) / S).toFixed(2)}`).join(', '));
   }, 600000);
 });

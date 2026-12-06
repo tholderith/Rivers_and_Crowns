@@ -30,7 +30,7 @@
   "faction": "french",
   "tier": 2,
   "job": "Scouts and skirmishers",
-  "hp": 5,
+  "hp": 6,
   "attack": 5,
   "defense": 3,
   "dmg": [
@@ -58,7 +58,7 @@
   "job": "Steady line infantry",
   "hp": 8,
   "attack": 6,
-  "defense": 6,
+  "defense": 7,
   "dmg": [
    4,
    6
@@ -82,11 +82,11 @@
   "faction": "french",
   "tier": 4,
   "job": "Support: steadies nearby units",
-  "hp": 13,
+  "hp": 15,
   "attack": 5,
   "defense": 8,
   "dmg": [
-   2,
+   3,
    4
   ],
   "speed": 4,
@@ -137,7 +137,7 @@
   "defense": 3,
   "dmg": [
    2,
-   4
+   3
   ],
   "speed": 7,
   "range": 5,
@@ -234,12 +234,12 @@
   "faction": "haudenosaunee",
   "tier": 5,
   "job": "Elite support: inspires nearby units",
-  "hp": 18,
+  "hp": 20,
   "attack": 9,
   "defense": 7,
   "dmg": [
-   6,
-   9
+   7,
+   10
   ],
   "speed": 5,
   "range": 6,
@@ -261,7 +261,7 @@
   "faction": "neutral",
   "tier": 2,
   "job": "Fast pack hunters",
-  "hp": 5,
+  "hp": 6,
   "attack": 5,
   "defense": 2,
   "dmg": [
@@ -285,7 +285,7 @@
   "faction": "neutral",
   "tier": 4,
   "job": "Hits very hard",
-  "hp": 30,
+  "hp": 26,
   "attack": 9,
   "defense": 6,
   "dmg": [
@@ -309,12 +309,12 @@
   "faction": "neutral",
   "tier": 2,
   "job": "Desperate musket men",
-  "hp": 5,
-  "attack": 4,
+  "hp": 6,
+  "attack": 5,
   "defense": 3,
   "dmg": [
    2,
-   3
+   4
   ],
   "speed": 4,
   "range": 5,
@@ -340,7 +340,7 @@
    4,
    7
   ],
-  "speed": 4,
+  "speed": 5,
   "range": 3,
   "traits": [
    "musket",
@@ -384,12 +384,12 @@
   "faction": "haudenosaunee",
   "tier": 4,
   "job": "Long-range marksmen, deadly from cover",
-  "hp": 8,
+  "hp": 9,
   "attack": 7,
-  "defense": 4,
+  "defense": 5,
   "dmg": [
-   5,
-   8
+   6,
+   9
   ],
   "speed": 5,
   "range": 8,
@@ -436,11 +436,11 @@
   "tier": 3,
   "job": "A fast, dangerous big cat",
   "hp": 12,
-  "attack": 8,
+  "attack": 7,
   "defense": 4,
   "dmg": [
    4,
-   7
+   6
   ],
   "speed": 8,
   "range": 0,
