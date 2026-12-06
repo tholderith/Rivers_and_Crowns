@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { type HeroState, type Tile, type WorldState, ROSTER, armyPower, createWorld, garrisonOf, heroById, selectHero } from '../src/sim/world';
-import { aiManageTowns, aiProfile, aiSees, aiTarget, homeNeed, townDefence } from '../src/sim/mapAi';
+import { aiManageTowns, aiProfile, aiSees, aiTarget, aiTurn, homeNeed, townDefence } from '../src/sim/mapAi';
 
 const town = (st: WorldState, id: string) => st.objects.find(o => o.id === id)!;
 const obj = (st: WorldState, id: string) => st.objects.find(o => o.id === id)!;
@@ -38,6 +38,27 @@ describe('the map AI keeps a home garrison', () => {
     expect(g + armyPower(main.army)).toBe(before);
     expect(g).toBeGreaterThanOrEqual(aiProfile(st, 0).homeReserve * before - 1e-6);
     expect(g).toBeGreaterThan(Math.min(...garrisonOf(createWorld(1).objects.find(o => o.id === 'town-fr')!).map(a => armyPower([a]))));
+  });
+
+  it('a main army that walks home collects the surplus at the gate, not only when it ends its turn there', async () => {
+    const st = createWorld(1);
+    st.players[0].resources.coin = 0;
+    const home = town(st, 'town-fr');
+    home.army = [{ unit: 'U-FR-03', count: 80 }]; // 3200: far more than the army
+    const main = st.players[0].heroes[0];
+    main.tile = [9, 16];
+    const before = armyPower(main.army);
+    await aiTurn(st, { fight: () => { throw new Error('no fights expected'); } });
+    expect(armyPower(main.army)).toBeGreaterThan(before + 1000);
+    expect(armyPower(garrisonOf(home))).toBeGreaterThanOrEqual(aiProfile(st, 0).homeReserve * (before + 3200) - 1e-6);
+  });
+
+  it('with no hero on the map, it saves its coin for a hire instead of recruiting', () => {
+    const st = createWorld(1);
+    st.players[0].heroes = [];
+    st.players[0].resources = { coin: 1000, timber: 0, iron: 0, provisions: 0 }; // nothing to build
+    aiManageTowns(st);
+    expect(st.players[0].resources.coin).toBe(1000);
   });
 });
 

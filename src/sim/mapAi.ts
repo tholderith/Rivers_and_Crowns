@@ -156,7 +156,10 @@ export function aiTarget(st: WorldState): Tile | null {
   // the main army plays for the routes when it can't take the town, even with the troops waiting at home
   const mainHero = pl.heroes.find(h => h.id === order[0])!;
   const mainPower = armyPower(mainHero.army);
-  const routesPlay = !foe || mainPower + (home ? garrisonSpare(st, p, home, mainPower, seen) : 0) <= foeStrength * prof.attackRatio;
+  const mainSpare = home ? garrisonSpare(st, p, home, mainPower, seen) : 0;
+  const routesPlay = !foe || mainPower + mainSpare <= foeStrength * prof.attackRatio;
+  // the main army stands guard on the posts only while no big surplus waits for it at home
+  const mainGuards = routesPlay && mainSpare < mainPower * 0.5;
 
   const routes = ROUTE_OBJECTS.map(id => st.objects.find(o => o.id === id)).filter((o): o is WObject => !!o);
   const routesHeld = routes.filter(o => o.owner === p).length;
@@ -214,18 +217,18 @@ export function aiTarget(st: WorldState): Tile | null {
     // go home to collect troops when the garrison holds a meaningful army (the main army only)
     if (main && cheb(home.tile, hero.tile) > 1) {
       const spare = garrisonSpare(st, p, home, power, seen);
-      if (spare > 0 && spare >= power * 0.25) consider(home.tile, Math.min(400, 60 + (150 * spare) / Math.max(1, power)));
+      if (spare > 0 && spare >= power * 0.25) consider(home.tile, Math.min(1200, 60 + (150 * spare) / Math.max(1, power))); // a garrison bigger than the army is worth a long walk
     }
   }
 
   // all the posts held: guards (side heroes, and the main army when it plays for the routes) stand
   // by the posts. The most exposed post (nearest seen enemy, then nearest the enemy town) gets the
   // nearest guard, the next post the nearest guard left, and so on.
-  if (routes.length && routesHeld === routes.length && (!main || routesPlay)) {
+  if (routes.length && routesHeld === routes.length && (!main || mainGuards)) {
     const exposure = (o: WObject) => Math.min(99, ...seen.map(e => cheb(e.hero.tile, o.tile) / Math.max(1, dayMarch(st, e.player, e.hero))));
     const away = (o: WObject) => (foe ? cheb(o.tile, foe.tile) : 0);
     const ranked = [...routes].sort((a, b) => exposure(a) - exposure(b) || away(a) - away(b));
-    const free = pl.heroes.filter(h => h.id !== order[0] || routesPlay);
+    const free = pl.heroes.filter(h => h.id !== order[0] || mainGuards);
     let post: WObject | undefined;
     for (const o of ranked) {
       if (!free.length) break;
@@ -381,8 +384,9 @@ export function aiManageTowns(st: WorldState) {
     if (next) build(st, o.id, next);
     if (o.stock) {
       const units = Object.keys(o.stock).sort((a, b) => UNITS[b].tier - UNITS[a].tier);
+      // no hero on the map: save for a hire first, or the garrison can never take the field
       for (const u of units) {
-        const n = Math.min(o.stock[u], Math.floor((pl.resources.coin - reserve) / unitCost(u)));
+        const n = Math.min(o.stock[u], Math.floor((pl.resources.coin - reserve - (pl.heroes.length ? 0 : hireCost(st, p))) / unitCost(u)));
         if (n > 0) recruit(st, o.id, u, n);
       }
     }
