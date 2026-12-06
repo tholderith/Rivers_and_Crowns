@@ -75,7 +75,7 @@
    "kind": "timber",
    "name": "Lumber Camp",
    "income": {
-    "timber": 2
+    "timber": 1
    },
    "tile": [
     30,

@@ -36,6 +36,8 @@ export interface AiProfile {
   contestRatio: number;
 }
 
+// Ratios are army-power ratios (armyPower: about 1.1 is a 70% predicted win, 1.25 about 90%). Defence matters most for
+// difficulty: a garrison and reserve that is kept big (Easy) holds the main army back, one kept lean (Hard) lets it press.
 // Easy starts short of building materials (fewer early buildings, no quick village alliance; its
 // coin is left alone, so it still hires its second hero on day 1) and waits for a much bigger edge (about a 85% predicted win) before
 // it fights, so it is slow to take guarded mines and lets the player choose the battles. A reckless
@@ -43,9 +45,9 @@ export interface AiProfile {
 // iron and provisions (a bigger army and earlier buildings, no new rules) and attacks at a slimmer
 // edge. AI-vs-AI results for each are in tests/campaign.test.ts (DIFF / DIFF0).
 export const AI_PROFILES: Record<Difficulty, AiProfile> = {
-  easy: { startBonus: { timber: -8, iron: -4, provisions: -8 }, attackRatio: 1.22, guardRatio: 1.25, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.03 },
+  easy: { startBonus: { timber: -8, iron: -4, provisions: -8 }, attackRatio: 1.22, guardRatio: 1.25, homeReserve: 0.3, defendRatio: 1.3, contestRatio: 1.03 },
   normal: { startBonus: {}, attackRatio: 1.1, guardRatio: 1.15, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.03 },
-  hard: { startBonus: { coin: 2000, iron: 2, provisions: 5 }, attackRatio: 1.06, guardRatio: 1.1, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.03 },
+  hard: { startBonus: { coin: 2000, iron: 2, provisions: 5 }, attackRatio: 1.06, guardRatio: 1.1, homeReserve: 0.15, defendRatio: 0.85, contestRatio: 1.03 },
 };
 
 /** The difficulty of player p (normal when unset, e.g. in older saves). */
