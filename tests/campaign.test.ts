@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { battleHero, createWorld, encounterArmies, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
+import { createWorld, encounterArmies, encounterBattle, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
 import { type AiProfile, type Difficulty, AI_PROFILES, DIFFICULTIES, aiTurn as playAiTurn, newWorld } from '../src/sim/mapAi';
-import { act, begin, createCustomBattle } from '../src/sim/battle';
+import { act, begin } from '../src/sim/battle';
 import { chooseAbility, chooseAction } from '../src/sim/ai';
 
 function fightOut(world: WorldState, seed: number) {
   const d = encounterArmies(world);
-  const att = heroById(world, d.attacker)!;
-  const pl = world.players[att.player];
-  const plain = { name: 'x', portrait: 'x', attack: 0, defense: 0, command: 3 };
-  const st = createCustomBattle('t', seed, { faction: pl.faction, name: pl.name, hero: battleHero(world, att.hero.id), army: att.hero.army },
-    { faction: d.defenderFaction, name: d.defenderName, hero: d.defenderHero ? battleHero(world, d.defenderHero) : plain, army: d.army }, 'B-01', [], []);
+  if (!d.army.some(a => a.count > 0)) { // nobody home: walk in unopposed, as in the game
+    resolveBattle(world, true, heroById(world, d.attacker)!.hero.army.map(a => a.count), []);
+    return;
+  }
+  const st = encounterBattle(world, 't', seed); // the game's own setup: battlefield, town command, walls
   begin(st);
   for (let n = 0; n < 3000 && st.winner === null; n++) { const ab = chooseAbility(st); if (ab) act(st, ab); act(st, chooseAction(st)); }
   resolveBattle(world, st.winner === 0, st.stacks.filter(s => s.side === 0).map(s => s.count), st.stacks.filter(s => s.side === 1).map(s => s.count));

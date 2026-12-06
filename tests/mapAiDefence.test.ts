@@ -31,12 +31,13 @@ describe('the map AI keeps a home garrison', () => {
     st.players[0].resources.coin = 0; // no recruits or hires muddying the sums
     const armyBefore = armyPower(st.players[0].heroes[0].army);
     const before = armyPower(garrisonOf(home)) + armyBefore;
+    const defenceBefore = townDefence(home) + armyBefore; // the reserve is a share of the defence (walls count)
     aiManageTowns(st);
     const main = heroById(st, 'fr-elise')!.hero;
     const g = armyPower(garrisonOf(home));
     expect(armyPower(main.army)).toBeGreaterThan(armyBefore); // it did collect
     expect(g + armyPower(main.army)).toBeCloseTo(before, 6); // power is additive over stacks
-    expect(g).toBeGreaterThanOrEqual(aiProfile(st, 0).homeReserve * before - 1e-6);
+    expect(townDefence(home)).toBeGreaterThanOrEqual(aiProfile(st, 0).homeReserve * defenceBefore - 1e-6);
     expect(g).toBeGreaterThan(Math.min(...garrisonOf(createWorld(1).objects.find(o => o.id === 'town-fr')!).map(a => armyPower([a]))));
   });
 
@@ -96,10 +97,10 @@ describe('the map AI defends its town', () => {
     expect(main.army.reduce((n, a) => n + a.count, 0)).toBeGreaterThan(0);
     // the threat goes away: the main army takes the surplus back, leaving the reserve
     foe.tile = [36, 14];
-    const total = armyPower(garrisonOf(home)) + armyPower(main.army);
+    const total = townDefence(home) + armyPower(main.army);
     aiManageTowns(st);
     expect(armyPower(garrisonOf(home))).toBeLessThan(armyPower(foe.army));
-    expect(armyPower(garrisonOf(home))).toBeGreaterThanOrEqual(aiProfile(st, 0).homeReserve * total - 1e-6);
+    expect(townDefence(home)).toBeGreaterThanOrEqual(aiProfile(st, 0).homeReserve * total - 1e-6);
   });
 
   it('attacks a seen enemy near home instead of hiding when it can beat it', () => {

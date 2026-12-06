@@ -2,8 +2,8 @@ import { type BattleCursor, battleCursor } from './ui/battleCursors';
 import './ui/style.css';
 import {
   ABILITIES, type Ability, type Action, type BattleState, type SideIndex, type Stack, abilityAllowed, act, activeStack,
-  adjacentEnemies, alive, battleInfo, begin, canFire, createBattle, firePositions, has, isCover, isShooter, preview,
-  reachable, stackAt, unitOf, UNITS, moraleOf,
+  alive, engagedBy, battleInfo, begin, canFire, createBattle, firePositions, has, isCover, isShooter, preview,
+  reachable, stackAt, unitOf, UNITS, moraleOf, isWallHex, isWoods, onRampart,
 } from './sim/battle';
 import { chooseAbility, chooseAction } from './sim/ai';
 import { type Hex, distance, fromKey, key, neighbors, same } from './sim/hex';
@@ -91,6 +91,7 @@ function startScreen() {
       <li>Click an enemy to shoot it, or to march up and attack it in melee.</li>
       <li>Muskets must <b>reload</b> after every shot. Bows never do. That pause is your opponent's chance to close in.</li>
       <li><b>Woods</b> halve incoming fire. Woodland units cross them at full speed.</li>
+      <li>In a siege no one crosses the town's <b>walls</b>: the way in is the gate, or the gaps between palisaded strongpoints. Troops on the walls take half damage from fire (a third behind a stone rampart or fortified palisade) and from blows struck over the wall.</li>
       <li>Your hero's <b>Command</b> points pay for Rally, Coordinated Volley and Fieldworks, one per round.</li>
     </ul>
     <p class="credits">Sound effects: “Oculus Audio Pack 01” by Oculus VR, LLC (CC BY 4.0); Kenney (CC0); Musket Mod by ewewukek (MIT/CC0). Details in assets/sfx/CREDITS.md.</p>
@@ -152,6 +153,9 @@ function playBattle(state: BattleState, ctrl: [Controller, Controller], campaign
     if (!campaign) res(state);
   });
 }
+
+// dev builds only: lets a browser test open any prepared battle (a siege, say) on the real battle screen
+if (import.meta.env.DEV) (window as unknown as { __playBattle?: typeof playBattle }).__playBattle = playBattle;
 
 async function setupBattle(state: BattleState, ctrl: [Controller, Controller]) {
   music.play('battle');
@@ -240,14 +244,16 @@ function intent(h: Hex, px = 0, py = 0): { action: Action; label: string; detail
     if (isShooter(s) && canFire(st, s)) {
       const p = preview(st, s, t, true);
       const long = distance(s.hex, t.hex) > unitOf(s).range;
-      return { action: { type: 'fire', target: t.id }, label: `Fire: about ${p.damage} damage, ${p.killed} fall`, detail: p.cover ? 'Target is in cover: half damage' : long ? 'Long shot: half damage' : undefined, cursor: { kind: 'fire', bow: !has(s, 'musket'), half: !!p.cover || long } };
+      const rampart = p.cover && onRampart(st, t.hex);
+      const why = rampart ? 'Target is on the rampart: a third of the damage' : p.cover ? `Target is ${isWallHex(st, t.hex) ? 'behind the wall' : 'in cover'}: half damage` : undefined;
+      return { action: { type: 'fire', target: t.id }, label: `Fire: about ${p.damage} damage, ${p.killed} fall`, detail: why ?? (long ? 'Long shot: half damage' : undefined), cursor: { kind: 'fire', bow: !has(s, 'musket'), half: !!p.cover || long, third: rampart } };
     }
     if (isShooter(s) && has(s, 'skirmish') && (s.loaded || !has(s, 'musket'))) {
       const spots = [...firePositions(st, s)].map(([k]) => fromKey(k)).filter(f => withHex(s, f, () => canFire(st, s)));
       spots.sort((a, b) => distance(a, s.hex) - distance(b, s.hex));
       if (spots.length) {
         const p = preview(st, s, t, true, spots[0]);
-        return { action: { type: 'fire', target: t.id, from: spots[0] }, label: `Skirmish and fire: about ${p.damage} damage, ${p.killed} fall`, cursor: { kind: 'fire', bow: !has(s, 'musket'), half: !!p.cover || distance(spots[0], t.hex) > unitOf(s).range } };
+        return { action: { type: 'fire', target: t.id, from: spots[0] }, label: `Skirmish and fire: about ${p.damage} damage, ${p.killed} fall`, cursor: { kind: 'fire', bow: !has(s, 'musket'), half: !!p.cover || distance(spots[0], t.hex) > unitOf(s).range, third: p.cover && onRampart(st, t.hex) } };
       }
     }
     const reach = reachable(st, s);
@@ -262,11 +268,13 @@ function intent(h: Hex, px = 0, py = 0): { action: Action; label: string; detail
     const p = preview(st, s, t, false, from, moved);
     const back = p.killed < t.count && !t.retaliated ? preview(st, t, s, false, t.hex) : null;
     const cf = center(from), ct = center(t.hex);
-    return { cursor: { kind: 'melee', angle: (Math.atan2(ct.y - cf.y, ct.x - cf.x) * 180) / Math.PI }, action: { type: 'attack', target: t.id, from }, label: `Attack: about ${p.damage} damage, ${p.killed} fall`, detail: back ? `They strike back for about ${Math.round(back.damage * (t.count - p.killed) / t.count)}` : 'No strike back' };
+    const backText = back ? `They strike back for about ${Math.round(back.damage * (t.count - p.killed) / t.count)}` : 'No strike back';
+    return { cursor: { kind: 'melee', angle: (Math.atan2(ct.y - cf.y, ct.x - cf.x) * 180) / Math.PI, half: p.cover }, action: { type: 'attack', target: t.id, from }, label: `${p.cover ? 'Storm the wall' : 'Attack'}: about ${p.damage} damage, ${p.killed} fall`, detail: p.cover ? `Over the wall: half damage. ${backText}` : backText };
   }
   if (!t) {
     const r = reachable(st, s).get(key(h));
-    if (r && r.cost > 0) return { action: { type: 'move', to: h }, label: `Move here`, detail: isCover(st, h) ? 'Woods: cover from fire' : undefined, cursor: { kind: 'move' } };
+    const coverText = onRampart(st, h) ? 'On the rampart: fire does a third of its damage' : isWallHex(st, h) ? 'Behind the wall: cover from fire' : st.works.includes(key(h)) ? 'Fieldworks: cover from fire' : isWoods(st, h) ? 'Woods: cover from fire' : undefined;
+    if (r && r.cost > 0) return { action: { type: 'move', to: h }, label: `Move here`, detail: coverText, cursor: { kind: 'move' } };
   }
   return null;
 }
@@ -351,7 +359,7 @@ function render() {
   }).join('') + (st.queue.length < 10 ? '<span class="sep">Next round</span>' : '');
   // actions
   const human = isHumanTurn() && !busy;
-  const canReload = !!s && has(s, 'musket') && !s.loaded && adjacentEnemies(st, s).length === 0;
+  const canReload = !!s && has(s, 'musket') && !s.loaded && engagedBy(st, s).length === 0;
   $('actions').innerHTML = [
     `<button class="btn" data-a="reload" ${human && canReload ? '' : 'disabled'}>Reload</button>`,
     `<button class="btn" data-a="defend" ${human ? '' : 'disabled'}>Defend</button>`,

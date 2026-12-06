@@ -4,17 +4,16 @@
 import {
   type Tile, type WorldEvent, type WorldState, type HeroState, type Res, RESOURCES, dayOfWeek, encounterArmies, endTurn,
   findPath, guardsNear, isExplored, moveHero, objectAt, recruit, resolveBattle, terrainAt, townHere, unitCost, weekOf, armyPower,
-  garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, wallsOf, type WObject,
-  activeHero, selectHero, heroById, battleHero, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
+  garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, type WObject, encounterBattle,
+  activeHero, selectHero, heroById, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
   routeHold, ROUTE_OBJECTS, ROUTE_DAYS, serializeWorld, deserializeWorld,
 } from '../sim/world';
-import { type ArmySetup, type BattleState, UNITS, act, begin, createCustomBattle } from '../sim/battle';
+import { type BattleState, UNITS, act, begin } from '../sim/battle';
 import { chooseAbility, chooseAction } from '../sim/ai';
 import { type Difficulty, DIFFICULTY_NAME, aiTurn as playAiTurn, difficultyOf, newWorld } from '../sim/mapAi';
 import { MapView, loadMapTextures } from '../render/mapView';
 import { asset, poseUrl } from '../render/assets';
-import battlesJson from '../data/battles.json';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { type MapAction, cursorFor, ACTION_COLOR, ACTION_LABEL } from './cursors';
@@ -26,18 +25,6 @@ type PlayBattle = (st: BattleState, ctrl: [Ctrl, Ctrl]) => Promise<BattleState>;
 const $ = (id: string) => document.getElementById(id)!;
 const RES_ICON: Record<string, string> = { coin: 'I-01/I-01-01', timber: 'I-01/I-01-02', provisions: 'I-01/I-01-03', iron: 'I-01/I-01-04' };
 const TERRAIN_NAME: Record<string, string> = { '.': 'Open ground', f: 'Forest', F: 'Ford', P: 'Portage', '~': 'River', '^': 'Rock' };
-const forestEdge = (battlesJson as Record<string, { woods: string[]; rocks: string[] }>)['forest-edge'];
-const PRESETS: Record<string, { woods: string[]; rocks: string[] }> = {
-  'B-01': forestEdge,
-  'B-02': { woods: ['0,0', '1,0', '9,0', '10,0', '0,6', '10,6', '4,3'], rocks: ['5,1', '6,5'] },
-  'B-03': { woods: ['2,1', '3,4', '7,2', '8,5', '5,0', '5,6', '1,5', '9,1', '6,3'], rocks: ['4,2', '6,5'] },
-  'B-04': { woods: ['0,0', '0,6'], rocks: ['5,3'] },
-  'B-05': { woods: ['0,0', '0,6', '10,0'], rocks: ['5,3'] },
-};
-const TOWN_HERO: Record<string, { name: string; portrait: string }> = {
-  french: { name: 'Town Commandant', portrait: 'H-FR-02' },
-  haudenosaunee: { name: 'Town Elders', portrait: 'H-HD-01' },
-};
 const SAVE_KEY = 'rivers-and-crowns-save';
 
 let world: WorldState;
@@ -336,7 +323,7 @@ async function animate(p: number, heroId: string, from: Tile, events: WorldEvent
 }
 
 async function fight() {
-  const p = world.turn, att = world.players[p];
+  const p = world.turn;
   const e = world.encounter!;
   const d = encounterArmies(world);
   const attacker = heroById(world, d.attacker)!.hero;
@@ -346,25 +333,8 @@ async function fight() {
     view.float('Taken unopposed!', at, 0x8fd07a);
     return;
   }
-  const left: ArmySetup = { faction: att.faction, name: att.name, hero: battleHero(world, d.attacker), army: attacker.army };
-  let rightHero: ArmySetup['hero'] = { name: d.defenderName, portrait: d.army[0]?.unit ?? '', attack: 0, defense: 0, command: 0 };
-  let defenderPlayer: number | null = null;
-  if (e.kind === 'hero') {
-    rightHero = battleHero(world, e.hero);
-    defenderPlayer = e.player;
-  } else if (e.kind === 'town') {
-    const o = world.objects.find(x => x.id === e.object)!;
-    rightHero = { ...TOWN_HERO[o.faction!], attack: 1, defense: 2, command: 3 };
-    defenderPlayer = o.owner ?? null;
-  }
-  const bg = e.kind === 'town' ? (d.defenderFaction === 'french' ? 'B-04' : 'B-05') : d.terrain === 'f' ? 'B-03' : d.terrain === 'F' || d.terrain === 'P' ? 'B-02' : 'B-01';
-  const right: ArmySetup = { faction: d.defenderFaction, name: d.defenderName, hero: rightHero, army: d.army };
-  const bst = createCustomBattle(`map-${battleSeed}`, world.day * 1000 + battleSeed++, left, right, bg, PRESETS[bg].woods, PRESETS[bg].rocks);
-  if (e.kind === 'town') {
-    const walls = wallsOf(world.objects.find(x => x.id === e.object)!);
-    bst.works = walls >= 2 ? ['8,0', '8,1', '8,2', '8,4', '8,5', '8,6'] : walls === 1 ? ['8,1', '8,3', '8,5'] : [];
-    if (walls > 0) bst.walls = { faction: d.defenderFaction, level: walls };
-  }
+  const defenderPlayer = e.kind === 'hero' ? e.player : e.kind === 'town' ? world.objects.find(x => x.id === e.object)!.owner ?? null : null;
+  const bst = encounterBattle(world, `map-${battleSeed}`, world.day * 1000 + battleSeed++);
   const ctrl: [Ctrl, Ctrl] = [control[p], defenderPlayer != null ? control[defenderPlayer] : 'ai'];
   let result: BattleState;
   if (ctrl[0] === 'ai' && ctrl[1] === 'ai') {

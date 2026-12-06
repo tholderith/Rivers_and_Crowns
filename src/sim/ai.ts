@@ -2,10 +2,10 @@
 // Deterministic (no dice): uses expected damage from `preview`.
 
 import {
-  type Action, type BattleState, type Stack, ABILITIES, abilityAllowed, activeStack, adjacentEnemies, alive,
-  canFire, firePositions, has, isCover, isShooter, preview, reachable, unitOf,
+  type Action, type BattleState, type Stack, ABILITIES, abilityAllowed, activeStack, alive, engagedBy,
+  WALL_COL, canFire, firePositions, has, isCover, isShooter, preview, reachable, unitOf, walled,
 } from './battle';
-import { type Hex, distance, fromKey, key, neighbors, same } from './hex';
+import { type Hex, allHexes, distance, fromKey, key, neighbors, same } from './hex';
 
 /**
  * What one figure is worth: its fighting strength, sqrt(hp x threat) as in Lanchester's square law
@@ -143,7 +143,7 @@ export function chooseAction(st: BattleState): Action {
   const s = activeStack(st);
   if (!s) throw new Error('no active stack');
   const enemies = alive(st).filter(o => o.side !== s.side);
-  const options: Option[] = [{ action: { type: 'defend' }, value: 0.05 }];
+  const options: Option[] = [{ action: { type: 'defend' }, value: 0.05 + holdsGate(st, s, s.hex, enemies) }];
   const reach = reachable(st, s);
 
   // a stack that moves before it strikes answers for the extra danger where it ends up
@@ -175,14 +175,14 @@ export function chooseAction(st: BattleState): Action {
       const p = preview(st, s, t, false, h, r.cost);
       const left = Math.max(0, t.count - p.killed);
       const back = left > 0 && !t.retaliated ? preview(st, t, s, false, t.hex).damage * (left / t.count) : 0;
-      let v = worth(t, p.damage) + (left === 0 ? 3 : 0) - worth(s, back) * 0.7;
+      let v = worth(t, p.damage) + (left === 0 ? 3 : 0) - worth(s, back) * 0.7 - sally(st, s, h) + holdsGate(st, s, h, enemies);
       if (isShooter(s) && !has(s, 'bayonet')) v -= 1 + (h === s.hex ? 0 : (danger(st, s, h, enemies) - here) * 0.5); // shooters belong at range
       options.push({ action: { type: 'attack', target: t.id, from: h }, value: v });
     }
   }
 
   // reload
-  if (has(s, 'musket') && !s.loaded && adjacentEnemies(st, s).length === 0) {
+  if (has(s, 'musket') && !s.loaded && engagedBy(st, s).length === 0) {
     const spots = has(s, 'drilled') ? [...reachable(st, s, 2).keys()].map(fromKey) : [s.hex];
     for (const h of spots) {
       const shot = bestShot(st, s, h, enemies);
@@ -192,6 +192,7 @@ export function chooseAction(st: BattleState): Action {
   }
 
   // move into position
+  const march = !isShooter(s) && st.barriers?.length ? marchField(st, enemies) : null;
   for (const [k, r] of reach) {
     if (r.cost === 0) continue;
     const h = fromKey(k);
@@ -201,16 +202,68 @@ export function chooseAction(st: BattleState): Action {
       const adjacent = enemies.some(e => distance(e.hex, h) === 1);
       v = adjacent ? -2 : inRange.length ? 0.4 : 0.1 - nearest(enemies, h) * 0.02;
     } else {
-      const d = nearest(enemies, h);
+      const d = march ? march.get(k)! : nearest(enemies, h);
       v = 0.6 - d * 0.08;
     }
-    v += isCover(st, h) ? 0.35 : 0; // woods or Fieldworks alike
+    v += isCover(st, h) ? 0.35 : 0; // woods, Fieldworks or a town's wall alike
+    v -= sally(st, s, h);
+    v += holdsGate(st, s, h, enemies);
     v -= danger(st, s, h, enemies) * 0.25;
     options.push({ action: { type: 'move', to: h }, value: v });
   }
 
   options.sort((a, b) => b.value - a.value);
   return options[0].action;
+}
+
+/**
+ * Steps from every hex to the nearest enemy, walking round rocks and walls (other stacks ignored, they move): the
+ * march distance a melee stack should close, so attackers head for a town's gate instead of piling up against
+ * its wall. A hex next to an enemy, over a wall or not, counts 1 (a blow can be struck over a wall).
+ */
+function marchField(st: BattleState, enemies: Stack[]): Map<string, number> {
+  const dist = new Map<string, number>();
+  let frontier: Hex[] = [];
+  for (const e of enemies) for (const n of neighbors(e.hex)) {
+    if (st.rocks.includes(key(n)) || dist.has(key(n))) continue;
+    dist.set(key(n), 1);
+    frontier.push(n);
+  }
+  while (frontier.length) {
+    const next: Hex[] = [];
+    for (const h of frontier) {
+      const d = dist.get(key(h))! + 1;
+      for (const n of neighbors(h)) {
+        if (dist.has(key(n)) || st.rocks.includes(key(n)) || walled(st, h, n)) continue;
+        dist.set(key(n), d);
+        next.push(n);
+      }
+    }
+    frontier = next;
+  }
+  for (const h of allHexes()) if (!dist.has(key(h))) dist.set(key(h), 99);
+  return dist;
+}
+
+/** What a town's defenders give up by stepping out beyond their walls (they fight there without the walls' help). */
+const SALLY = 0.8;
+/** The cost of ending on h for a stack of the side holding the walls, if it starts inside them and h is outside. */
+function sally(st: BattleState, s: Stack, h: Hex): number {
+  if (!st.walls || s.side !== 1) return 0;
+  const inside = (x: Hex) => x.col >= WALL_COL;
+  return inside(s.hex) && !inside(h) ? SALLY : 0;
+}
+
+/** What holding the way into a walled town is worth to a melee stack of the garrison, while enemy melee is about. */
+const HOLD_GATE = 2.5;
+/** The ways in through a town's walls: the gate, or the gaps between strongpoints. */
+function wayIn(st: BattleState, h: Hex): boolean {
+  if (!st.walls || h.col !== WALL_COL) return false;
+  return st.walls.level >= 2 ? h.row === 3 : h.row % 2 === 0;
+}
+function holdsGate(st: BattleState, s: Stack, h: Hex, enemies: Stack[]): number {
+  if (!st.walls || s.side !== 1 || isShooter(s) || !enemies.some(e => !isShooter(e))) return 0;
+  return wayIn(st, h) ? HOLD_GATE : 0;
 }
 
 function nearest(enemies: Stack[], h: Hex): number {

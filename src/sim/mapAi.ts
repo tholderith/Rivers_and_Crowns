@@ -6,7 +6,7 @@ import { UNITS } from './battle';
 import {
   type ArmyStack, type Difficulty, type HeroState, type Res, type Tile, type WObject, type WorldEvent, type WorldState,
   ALLIANCE_COST, BUILDINGS, MAX_HEROES, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
-  RESOURCES, agreementDiscount, armyPower, createWorld, build, canPay, canTake, cannotBuild, chooseSkill, findPath, garrisonOf, heroById, heroNear,
+  RESOURCES, agreementDiscount, armyPower, createWorld, build, canPay, canTake, cannotBuild, chooseSkill, findPath, garrisonOf, heroById, heroNear, wallsOf,
   heroPool, hireCost, objectAt, guardsNear, hireHero, isExplored, maxMove, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
   skillValue, townDefs, townHere, transfer, unitCost,
 } from './world';
@@ -241,7 +241,7 @@ export function aiTarget(st: WorldState): Tile | null {
     // defend: a seen enemy would beat the garrison, and this hero can't simply beat it in the field
     const deficit = homeNeed(st, p, seen) - townDefence(home);
     if (deficit > 0 && !nearHome.some(beatable)) {
-      const worth = DEFEND_VALUE * Math.min(1, power / deficit);
+      const worth = DEFEND_VALUE * Math.min(1, (power * wallWorth(home)) / deficit);
       if (cheb(home.tile, hero.tile) <= 1) hold(worth); else consider(home.tile, worth);
     }
     // go home to collect troops when the garrison holds a meaningful army (the main army only)
@@ -323,9 +323,16 @@ const DEFEND_VALUE = 500;
 /** The player's town (each side has one; losing it loses the game). */
 export const homeTown = (st: WorldState, p: number) => st.objects.find(o => o.type === 'town' && !o.gone && o.owner === p);
 
-/** What a town fights a siege with, in army power: its garrison. (The gun an Artillery adds is left
- * out on purpose: armyPower rates a field gun far above what it does in battle.) */
-export const townDefence = (o: WObject): number => armyPower(garrisonOf(o));
+/** What a town's walls are worth to its garrison in a siege, by wall level, as a multiple of the garrison's army power.
+ * Measured with the siege report (SIEGE=1 tests/siegeReport.test.ts): the strength ratio attackers need for an even
+ * fight rises by about 10-15% against the palisade strongpoints and 30-40% against a full wall. */
+export const WALL_WORTH = [1, 1.12, 1.35];
+/** What a town fights a siege with, in army power: its garrison, made stronger by its walls. (The gun an Artillery
+ * adds is left out on purpose: armyPower rates a field gun far above what it does in battle.) */
+export const townDefence = (o: WObject): number => armyPower(garrisonOf(o)) * wallWorth(o);
+/** The walls' multiplier for a town (WALL_WORTH). Troops move between garrison and heroes in plain army power, so
+ * a defence figure is divided by it to say how many troops that takes. */
+export const wallWorth = (o: WObject): number => WALL_WORTH[Math.min(2, wallsOf(o))];
 
 /** The army power of the strongest seen enemy hero within THREAT_DAYS' march of p's town (0 if none). */
 export function homeThreat(st: WorldState, p: number, seen = seenEnemies(st, p)): number {
@@ -340,9 +347,9 @@ export const homeNeed = (st: WorldState, p: number, seen = seenEnemies(st, p)): 
 export function garrisonKeep(st: WorldState, p: number, town: WObject, heroPower: number, seen = seenEnemies(st, p)): number {
   return Math.max(aiProfile(st, p).homeReserve * (townDefence(town) + heroPower), homeNeed(st, p, seen));
 }
-/** Garrison power the main army may take with it. */
+/** Army power the main army may take from the garrison (plain power, the walls' share taken off). */
 const garrisonSpare = (st: WorldState, p: number, town: WObject, heroPower: number, seen?: SeenHero[]) =>
-  Math.max(0, townDefence(town) - garrisonKeep(st, p, town, heroPower, seen));
+  Math.max(0, townDefence(town) - garrisonKeep(st, p, town, heroPower, seen)) / wallWorth(town);
 
 // ------------------------------------------------------------------ AI town management
 
@@ -445,7 +452,7 @@ export function aiGarrison(st: WorldState) {
     const deficit = homeNeed(st, p, seen) - townDefence(home);
     if (deficit <= 0) break;
     const h = pl.heroes.find(x => x.id === id)!;
-    if (cheb(h.tile, home.tile) <= 1 && armyPower(h.army) <= threat * aiProfile(st, p).attackRatio) shiftTroops(st, home, h, 'hero', deficit);
+    if (cheb(h.tile, home.tile) <= 1 && armyPower(h.army) <= threat * aiProfile(st, p).attackRatio) shiftTroops(st, home, h, 'hero', deficit / wallWorth(home));
   }
   // only the main army collects the garrison, leaving a reserve behind (garrisonKeep)
   const main = pl.heroes.find(h => h.id === aiHeroes(st)[0]);

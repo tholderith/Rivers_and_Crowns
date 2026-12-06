@@ -6,7 +6,9 @@ const url = (body: string, hx = 16, hy = 16, fallback = 'pointer') =>
   `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${body}</svg>`)}") ${hx} ${hy}, ${fallback}`;
 
 const BOOT = (fill: string) => `<path d="M12 4c4 0 6 3 6 7v6c0 2 1 3 3 4l4 2c2 1 2 4 0 5H11c-2 0-3-1-3-3V9c0-3 1-5 4-5z" fill="${fill}" ${OUT}/>`;
-const HALF = '<circle cx="25" cy="25" r="6.5" fill="#f2d68c" stroke="#0b1428" stroke-width="1.6"/><text x="25" y="28.5" font-family="Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#0b1428">½</text>';
+/** A small badge in the corner saying how much of the damage lands: ½ (cover, a long shot, a blow over a wall) or ⅓ (a rampart). */
+const CUT = (t: string) => `<circle cx="25" cy="25" r="6.5" fill="#f2d68c" stroke="#0b1428" stroke-width="1.6"/><text x="25" y="28.5" font-family="Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#0b1428">${t}</text>`;
+const HALF = CUT('½');
 
 /** A sword pointing right (tip at the right edge), rotated so it points along the blow. */
 function sword(angleDeg: number): string {
@@ -26,8 +28,8 @@ const SVG = {
 
 export type BattleCursor =
   | { kind: 'move' | 'rally' | 'dig' }
-  | { kind: 'fire'; bow: boolean; half: boolean }
-  | { kind: 'melee'; angle: number } // degrees, direction the blow travels (0 = to the right)
+  | { kind: 'fire'; bow: boolean; half: boolean; third?: boolean }
+  | { kind: 'melee'; angle: number; half?: boolean } // degrees, direction the blow travels (0 = to the right); half: over a wall
   | { kind: 'none' };
 
 export function battleCursor(c: BattleCursor | null): string {
@@ -37,13 +39,13 @@ export function battleCursor(c: BattleCursor | null): string {
     case 'move': return url(SVG.move);
     case 'rally': return url(SVG.rally, 8, 30);
     case 'dig': return url(SVG.dig);
-    case 'fire': return url((c.bow ? SVG.arrow : SVG.fire) + (c.half ? HALF : ''), c.bow ? 27 : 16, c.bow ? 5 : 16);
+    case 'fire': return url((c.bow ? SVG.arrow : SVG.fire) + (c.third ? CUT('⅓') : c.half ? HALF : ''), c.bow ? 27 : 16, c.bow ? 5 : 16);
     case 'melee': {
       // snap to 30° steps so there are only a handful of distinct cursors
       const a = Math.round(c.angle / 30) * 30;
       // hotspot at the sword's tip, which sits on the target
       const r = (a * Math.PI) / 180;
-      return url(sword(a), Math.round(16 + Math.cos(r) * 12), Math.round(16 + Math.sin(r) * 12));
+      return url(sword(a) + (c.half ? HALF : ''), Math.round(16 + Math.cos(r) * 12), Math.round(16 + Math.sin(r) * 12));
     }
   }
 }

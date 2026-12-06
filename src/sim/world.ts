@@ -9,7 +9,7 @@
 import worldJson from '../data/world.json';
 import buildingsJson from '../data/buildings.json';
 import skillsJson from '../data/skills.json';
-import { UNITS, type Hero } from './battle';
+import { type ArmySetup, type BattleState, type Hero, UNITS, battleInfo, createCustomBattle, fortify } from './battle';
 
 export interface BuildingDef {
   name: string;
@@ -999,4 +999,42 @@ export function deserializeWorld(json: string): WorldState {
   const s = data.state;
   if (!s || !Array.isArray(s.players) || !Array.isArray(s.objects) || !Array.isArray(s.terrain) || typeof s.day !== 'number') throw new Error('Save file is damaged: the game state is incomplete.');
   return s;
+}
+
+// ------------------------------------------------------------------ the battle for the pending encounter
+
+/** Woods and rocks of each battlefield painting. */
+export const BATTLEFIELDS: Record<string, { woods: string[]; rocks: string[] }> = {
+  'B-01': { woods: battleInfo('forest-edge').woods, rocks: battleInfo('forest-edge').rocks },
+  'B-02': { woods: ['0,0', '1,0', '9,0', '10,0', '0,6', '10,6', '4,3'], rocks: ['5,1', '6,5'] },
+  'B-03': { woods: ['2,1', '3,4', '7,2', '8,5', '5,0', '5,6', '1,5', '9,1', '6,3'], rocks: ['4,2', '6,5'] },
+  'B-04': { woods: ['0,0', '0,6'], rocks: ['5,3'] },
+  'B-05': { woods: ['0,0', '0,6', '10,0'], rocks: ['5,3'] },
+};
+/** Who commands a town's garrison when no hero is home. */
+export const TOWN_HERO: Record<string, { name: string; portrait: string }> = {
+  french: { name: 'Town Commandant', portrait: 'H-FR-02' },
+  haudenosaunee: { name: 'Town Elders', portrait: 'H-HD-01' },
+};
+
+/**
+ * The battle for the pending encounter, set up the same way for a human, the AI and the AI-vs-AI tests:
+ * the battlefield for the terrain (or the town's own), the defending hero or town command, and a town's walls.
+ */
+export function encounterBattle(st: WorldState, id: string, seed: number): BattleState {
+  const e = st.encounter!;
+  const d = encounterArmies(st);
+  const att = st.players[st.turn];
+  const attacker = heroById(st, d.attacker)!.hero;
+  const left: ArmySetup = { faction: att.faction, name: att.name, hero: battleHero(st, d.attacker), army: attacker.army };
+  let rightHero: ArmySetup['hero'] = { name: d.defenderName, portrait: d.army[0]?.unit ?? '', attack: 0, defense: 0, command: 0 };
+  const town = e.kind === 'town' ? st.objects.find(x => x.id === e.object)! : null;
+  if (e.kind === 'hero' && d.defenderHero) rightHero = battleHero(st, d.defenderHero);
+  else if (town) rightHero = { ...TOWN_HERO[town.faction!], attack: 1, defense: 2, command: 3 };
+  const bg = town ? (d.defenderFaction === 'french' ? 'B-04' : 'B-05')
+    : d.terrain === 'f' ? 'B-03' : d.terrain === 'F' || d.terrain === 'P' ? 'B-02' : 'B-01';
+  const right: ArmySetup = { faction: d.defenderFaction, name: d.defenderName, hero: rightHero, army: d.army };
+  const bst = createCustomBattle(id, seed, left, right, bg, BATTLEFIELDS[bg].woods, BATTLEFIELDS[bg].rocks);
+  if (town) fortify(bst, d.defenderFaction, wallsOf(town));
+  return bst;
 }

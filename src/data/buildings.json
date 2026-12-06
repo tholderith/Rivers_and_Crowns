@@ -13,7 +13,7 @@
      "coin": 500,
      "timber": 10
     },
-    "text": "Log walls. Sieges against the town face cover on the walls.",
+    "text": "Log walls. In a siege, three palisaded strongpoints face the attackers: no one crosses them, and the defenders behind them take half damage from fire and from blows struck over the wall.",
     "walls": 1,
     "built": true
    },
@@ -29,7 +29,7 @@
      "timber": 5,
      "iron": 6
     },
-    "text": "Fieldstone walls with gun platforms. Stronger siege defence.",
+    "text": "Fieldstone walls with gun platforms. In a siege, one wall closes the whole line: attackers must come through the gate or storm the wall, and the defenders on it take half damage from fire and from blows struck over it.",
     "walls": 2
    },
    "lodge": {
@@ -171,7 +171,7 @@
      "coin": 500,
      "timber": 10
     },
-    "text": "A ring of sharpened logs. Sieges against the town face cover on the walls.",
+    "text": "A ring of sharpened logs. In a siege, three palisaded strongpoints face the attackers: no one crosses them, and the defenders behind them take half damage from fire and from blows struck over the palisade.",
     "walls": 1,
     "built": true
    },
@@ -186,7 +186,7 @@
      "coin": 1200,
      "timber": 15
     },
-    "text": "Fighting platforms and a watch post. Stronger siege defence.",
+    "text": "Fighting platforms and a watch post. In a siege, one palisade closes the whole line: attackers must come through the entrance or storm the palisade, and the defenders on it take half damage from fire and from blows struck over it.",
     "walls": 2
    },
    "hunting_camp": {

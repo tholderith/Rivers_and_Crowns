@@ -81,7 +81,8 @@ export interface BattleState {
   woods: string[];
   rocks: string[];
   works: string[]; // hexes fortified by Fieldworks, and a besieged town's wall hexes (same cover rules)
-  walls?: { faction: string; level: number }; // town siege only: whose walls, which level (for drawing; rules use works)
+  barriers?: string[]; // walled hex edges (edgeKey): no one crosses them; a blow struck over one into a wall hex does half damage
+  walls?: { faction: string; level: number }; // town siege only: whose walls, which level (drawing; rules use works and barriers)
   queue: string[]; // stacks still to act this round, in order
   active: string | null;
   inspired: boolean; // the active stack rolled good morale this turn
@@ -188,6 +189,33 @@ export function createCustomBattle(id: string, seed: number, left: ArmySetup, ri
   return st;
 }
 
+/**
+ * Raise a besieged town's walls on a new battle (side 1 defends) and man them, as a garrison would: shooters take
+ * the wall hexes, middle first; melee stacks hold the way in (the gate, or the gaps between strongpoints), then the
+ * rest of the wall, then the ground behind it.
+ */
+export function fortify(st: BattleState, faction: string, level: number) {
+  const t = townDefences(level);
+  st.works = t.works;
+  st.barriers = t.barriers;
+  if (level <= 0) return;
+  st.walls = { faction, level };
+  const middleFirst = (keys: string[]) => [...keys].sort((a, b) => Math.abs(fromKey(a).row - 3) - Math.abs(fromKey(b).row - 3));
+  const col = (c: number) => middleFirst([0, 1, 2, 3, 4, 5, 6].map(row => key({ col: c, row })));
+  const ways = level >= 2 ? [key({ col: WALL_COL, row: 3 })] : middleFirst(['8,0', '8,2', '8,4', '8,6']);
+  const order = { shoot: [...middleFirst(t.works), ...col(9), ...col(10)], melee: [...ways, ...middleFirst(t.works), ...col(9), ...col(10)] };
+  const taken = new Set(st.stacks.filter(s => s.side === 0).map(s => key(s.hex)));
+  const blocked = (k: string) => taken.has(k) || st.rocks.includes(k);
+  const garrison = st.stacks.filter(s => s.side === 1);
+  for (const s of [...garrison.filter(isShooter), ...garrison.filter(s => !isShooter(s))]) {
+    const k = (isShooter(s) ? order.shoot : order.melee).find(x => !blocked(x));
+    if (!k) continue;
+    s.hex = fromKey(k);
+    taken.add(k);
+  }
+  st.woods = st.woods.filter(k => !taken.has(k));
+}
+
 interface BattleJson {
   name: string;
   background: string;
@@ -210,8 +238,57 @@ export const isWoods = (st: BattleState, h: Hex): boolean => st.woods.includes(k
 export const isCover = (st: BattleState, h: Hex): boolean => isWoods(st, h) || st.works.includes(key(h));
 export const isShooter = (s: Stack): boolean => unitOf(s).range > 0;
 
+/** A hex edge, the same whichever way round. */
+export const edgeKey = (a: Hex, b: Hex): string => {
+  const ka = key(a), kb = key(b);
+  return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+};
+/** Is there a wall on the edge between two neighbouring hexes? */
+export const walled = (st: BattleState, a: Hex, b: Hex): boolean => !!st.barriers?.length && st.barriers.includes(edgeKey(a, b));
+/** A blow from `from` into `to` goes over a wall: the wall is between them and `to` is a wall hex behind it. */
+export const overWall = (st: BattleState, from: Hex, to: Hex): boolean => walled(st, from, to) && st.works.includes(key(to));
+
+/** Fire at a unit on a strong town wall (walls 2: a stone rampart or a fortified palisade) does a third of its damage. */
+export const RAMPART_COVER = 1 / 3;
+/** Is h a hex of a strong town wall (walls 2 or more)? */
+export const onRampart = (st: BattleState, h: Hex): boolean =>
+  !!st.walls && st.walls.level >= 2 && h.col === WALL_COL && h.row !== 3 && st.works.includes(key(h));
+
+/** Is h one of a besieged town's wall hexes (as opposed to Fieldworks dug in the battle)? */
+export const isWallHex = (st: BattleState, h: Hex): boolean => !!st.walls && townDefences(st.walls.level).works.includes(key(h));
+
+/** A hex's NW, W and SW neighbours (the attackers' side). */
+const westSide = (h: Hex): Hex[] =>
+  (h.row & 1 ? [[0, -1], [-1, 0], [0, 1]] : [[-1, -1], [-1, 0], [-1, 1]]).map(([dc, dr]) => ({ col: h.col + dc, row: h.row + dr })).filter(inBounds);
+
+/** Column of the battlefield a besieged town's walls stand in (the defenders deploy behind it, in columns 9 and 10). */
+export const WALL_COL = 8;
+
+/**
+ * A besieged town's defences: its wall hexes (cover, as Fieldworks) and the walled edges on the attackers' side,
+ * matching the wall art. Walls 1: three palisaded strongpoints (rows 1, 3, 5), walled on their NW, W and SW edges
+ * and open at the back, so attackers can pass between them. Walls 2 and up: one wall down the column, open only at
+ * the gate (row 3's west edge).
+ */
+export function townDefences(level: number): { works: string[]; barriers: string[] } {
+  if (level <= 0) return { works: [], barriers: [] };
+  const rows = level >= 2 ? [0, 1, 2, 4, 5, 6] : [1, 3, 5];
+  const works: string[] = [], barriers: string[] = [];
+  for (const row of rows) {
+    const h = { col: WALL_COL, row };
+    works.push(key(h));
+    for (const n of westSide(h)) if (level < 2 || n.col === WALL_COL - 1) barriers.push(edgeKey(h, n));
+  }
+  return { works, barriers };
+}
+
 export function adjacentEnemies(st: BattleState, s: Stack): Stack[] {
   return neighbors(s.hex).map(h => stackAt(st, h)).filter((o): o is Stack => !!o && o.side !== s.side);
+}
+
+/** Enemies close enough to fight this stack hand to hand without a wall between them: they stop it reloading. */
+export function engagedBy(st: BattleState, s: Stack): Stack[] {
+  return adjacentEnemies(st, s).filter(o => !walled(st, s.hex, o.hex));
 }
 
 function adjacentAllyWith(st: BattleState, s: Stack, t: Trait): boolean {
@@ -250,7 +327,7 @@ export function reachable(st: BattleState, s: Stack, budget = unitOf(s).speed): 
     const cur = frontier.shift()!;
     const here = out.get(key(cur))!;
     for (const n of neighbors(cur)) {
-      if (stackAt(st, n)) continue;
+      if (stackAt(st, n) || walled(st, cur, n)) continue;
       const c = here.cost + moveCost(st, s, n);
       if (c > budget) continue;
       const prev = out.get(key(n));
@@ -266,9 +343,10 @@ export function reachable(st: BattleState, s: Stack, budget = unitOf(s).speed): 
 export function canFire(st: BattleState, s: Stack, from: Hex = s.hex): boolean {
   if (!isShooter(s)) return false;
   if (has(s, 'musket') && !s.loaded) return false;
+  // an enemy next to a shooter pins it, unless a wall stands between them (a man on a rampart can still shoot)
   const blocked = neighbors(from).some(h => {
     const o = stackAt(st, h);
-    return !!o && o.side !== s.side && o.id !== s.id;
+    return !!o && o.side !== s.side && o.id !== s.id && !walled(st, from, h);
   });
   return !blocked;
 }
@@ -307,9 +385,10 @@ export function damageRoll(st: BattleState, a: Stack, d: Stack, o: HitOpts): { d
   if (d.defending) def = Math.round(def * 1.3);
   const diff = atk - def;
   let mult = diff >= 0 ? 1 + 0.05 * Math.min(diff, 40) : 1 - 0.025 * Math.min(-diff, 28);
-  const cover = o.ranged && isCover(st, d.hex);
+  // cover: shots at a unit in woods or works, and blows struck over a wall at the unit behind it
+  const cover = o.ranged ? isCover(st, d.hex) : overWall(st, o.from, d.hex);
+  if (cover) mult *= o.ranged && onRampart(st, d.hex) ? RAMPART_COVER : 0.5;
   if (o.ranged) {
-    if (cover) mult *= 0.5;
     if (distance(o.from, d.hex) > ua.range) mult *= 0.5;
     if (has(a, 'ambush') && isWoods(st, o.from)) mult *= 1.25;
     if (a.volley) mult *= 1.3;
@@ -440,7 +519,7 @@ export function act(st: BattleState, action: Action): BattleEvent[] {
       const ev = { type: 'melee' as const, stack: s.id, target: t.id, damage: hit.damage, killed: 0, retaliation: false };
       events.push(ev);
       ev.killed = applyDamage(st, t, hit.damage, events);
-      st.log.push(`${name} attack ${unitOf(t).name}: ${ev.killed} fall.`);
+      st.log.push(`${name} attack ${unitOf(t).name}${hit.cover ? ' over the wall' : ''}: ${ev.killed} fall.`);
       if (t.count > 0 && !t.retaliated) {
         t.retaliated = true;
         const back = damageRoll(st, t, s, { ranged: false, from: t.hex, moved: 0 });
