@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
-    "check": "tsc --noEmit && vitest run"
+    "check": "tsc --noEmit && vitest run",
+    "package:artifact": "node tools/package_artifact.mjs"
   },
   "dependencies": {
     "pixi.js": "^8.23.0"
