@@ -1,6 +1,6 @@
 # Rivers & Crowns: development status
 
-_Last updated 2026-12-06 · Phase 1 (AI and balance) nearly done: `armyPower` traits and a republish left · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
+_Last updated 2026-12-06 · end of Phase 1 (AI and balance) · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
 
 A HoMM II-style turn-based strategy game set in a fictional river basin inspired by northeastern
 North America around 1700. This is a personal project; none of it is meant as real history.
@@ -63,8 +63,9 @@ North America around 1700. This is a personal project; none of it is meant as re
   hires up to three heroes; picks skills; uses the village.
 - Keeps a home garrison and runs home when it sees a threat; guards and retakes the river-route posts and plays for
   the routes win when the enemy town is too strong; a friendly hero on a one-tile crossing steps aside.
-- Judges fights with `armyPower`, a per-figure strength calibrated on 1,500 simulated battles (96% of outcomes
-  predicted, against 83% for the old hp × damage sum).
+- Judges fights with `armyPower`: a per-figure strength from health, damage, attack and defence, times what the
+  unit's traits and speed are worth, fitted on 1,400 simulated battles. It predicts 98% of outcomes on fresh battles
+  with no lean between the factions (bias 0.002).
 - Difficulty per AI rival, picked on the title card: **Easy** starts short of materials, wants a bigger edge and
   keeps more at home; **Hard** starts with extra coin, iron and provisions, fights at a slimmer edge and travels
   light. The rules are the same for every level.
@@ -92,36 +93,38 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 ## Latest test results (2026-12-06)
 
 - 118 unit tests pass; browser playtest of the difficulty card, three AI turns and sieges (no way across a wall,
-  storming over it at half damage, the gate), no console errors apart from a missing favicon.
+  storming over it at half damage, the gate), no console errors.
 - 30 AI-vs-AI campaigns per row, with sieges fought behind real walls (French–Haudenosaunee wins, about ±3 noise per
   row):
 
   | Row | Wins | By routes | Avg days |
   |---|---|---|---|
-  | Normal vs Normal | 9–21 | 10 | 32 |
-  | Haudenosaunee Easy | 26–4 | 16 | 30 |
-  | Haudenosaunee Hard | 0–30 | 8 | 27 |
-  | French Easy | 3–27 | 6 | 34 |
-  | French Hard | 21–9 | 10 | 23 |
+  | Normal vs Normal | 2–28 | 11 | 33 |
+  | Haudenosaunee Easy | 15–15 | 10 | 39 |
+  | Haudenosaunee Hard | 2–28 | 9 | 30 |
+  | French Easy | 4–26 | 8 | 34 |
+  | French Hard | 20–10 | 9 | 21 |
 
   No stalemates. Before Phase 1 games took 46–52 days.
 - 200 AI-vs-AI battles (standard armies): 106–94.
-- Siege report (`SIEGE=1`, 120 armies a side): at a strength ratio of 1.1–1.5 the attackers win 95% / 92% / 38%
-  against a French town with walls 0 / 1 / 2, and 66% / 41% / 21% against a Haudenosaunee town.
+- Siege report (`SIEGE=1`, 120 armies a side): at a strength ratio of 1.1–1.5 the attackers win 91% / 88% / 27%
+  against a French town with walls 0 / 1 / 2, and 82% / 61% / 42% against a Haudenosaunee town.
+- Army-strength calibration (`POWER=1`, 700 fresh army pairs): `armyPower` picks the winner 98% of the time,
+  French–Haudenosaunee bias 0.002.
 
 ## Known issues
 
-- Normal vs Normal leans Haudenosaunee (9–21); their start army is stronger by the new measure (862 against 694),
-  and `armyPower` underrates them in attack: at the same ratio they win a siege with no walls 95% of the time, the
-  French 66%. The `armyPower` fix is in Phase 1; faction tuning waits for Phase 5 (three factions).
-- Hard is stronger for the Haudenosaunee than for the French (30–0 against 21–9).
-- The palisade (walls 1) does little for a French garrison against Haudenosaunee attackers (95% to 92% at a ratio
+- Normal vs Normal leans Haudenosaunee (2–28). Now that `armyPower` is fair, this is the factions themselves: their
+  start army is 991 against the French 722 (a ratio of 1.37, which wins almost every straight fight). The old
+  measure rated French armies too high, which made the French AI bolder and hid part of the gap (9–21 then).
+  Faction tuning waits for Phase 5 (three factions); the start armies are the first thing to look at.
+- Hard is stronger for the Haudenosaunee than for the French (28–2 against 20–10).
+- The palisade (walls 1) does little for a French garrison against Haudenosaunee attackers (91% to 88% at a ratio
   of 1.1–1.5); the full wall does a lot. The map AI counts the palisade as worth nothing and a full wall as 20%
   (`WALL_WORTH`); higher values made it leave its town too thin.
 - Battles favour the right-hand seat (about 80/120 in the standard battle test).
 - Route hold stays at 4 turns: at 5, routes wins fell from 10 to 3 in 30 games and games ran five days longer.
 - Not yet checked by a person: the melee sword cursor in a live fight, and how the recorded sound effects sound.
-- The favicon is missing (a 404 on every page load).
 
 ## Working on it
 

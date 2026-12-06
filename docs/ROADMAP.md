@@ -5,7 +5,7 @@ _Last updated 2026-12-06. Current state: [STATUS.md](STATUS.md)._
 Ordered by value for effort. Art is now made on the Mac Studio (see [art-pipeline.md](art-pipeline.md)), so the
 OpenRouter costs below are only a guide to how much art a phase needs.
 
-## Phase 1: AI and balance
+## Phase 1: AI and balance (done 2026-12-06)
 
 - [x] AI keeps a garrison home and returns to defend when an enemy hero approaches.
 - [x] AI guards the route posts it holds, and plays for the routes win when the enemy town is
@@ -18,14 +18,16 @@ OpenRouter costs below are only a guide to how much art a phase needs.
       five days longer.
 - [x] Siege walls block movement, with a gate, storming at half damage and manned walls; the AI-vs-AI campaigns
       fight the same sieges as the game.
-- [ ] `armyPower` counts unit traits as well as stats: reloading (bows never reload), speed, charge, moving through
-      woods. It now rates a unit by health, damage and range only, the likely reason it underrates the Haudenosaunee.
+- [x] `armyPower` counts unit traits as well as stats (bows, skirmish, charge, colours, woodland, grapeshot, musket and
+      bayonet shooters, speed), fitted on 1,400 battles. French–Haudenosaunee bias on fresh battles: 0.030 → 0.002.
       The formula carries over to new factions without tuning.
-- [ ] Rebuild and republish the playable build.
-- Check: a given strength ratio wins about as often for either faction (siege report, `POWER=1`); campaigns finish
-  with some routes wins and no stalemates. Faction balance itself waits for Phase 5 (see below): tuning two
-  factions against each other now would be redone once a third arrives. Starting point recorded on 2026-12-06:
-  Normal vs Normal 9–21, Hard 30–0 for the Haudenosaunee against 21–9 for the French.
+- [x] Playable build republished (walls, ford fix, `armyPower`, favicon).
+- Check passed: a given strength ratio wins about as often for either faction (`POWER=1` bias 0.002; siege report with
+  no walls at a ratio of 1.1–1.5: 91% / 82%, was 95% / 66%); campaigns finish with routes wins and no stalemates.
+  Faction balance itself waits for Phase 5 (see below). Starting point on 2026-12-06, 30 campaigns a row: Normal vs
+  Normal 2–28, Hard 2–28 for the Haudenosaunee against 20–10 for the French. With a fair measure the Haudenosaunee
+  start army is 991 against 722 (the old measure said 862 against 694); the old measure's lean towards the French
+  had hidden part of this.
 
 ## Phase 2: Onboarding and feedback (no art cost)
 
@@ -55,7 +57,8 @@ OpenRouter costs below are only a guide to how much art a phase needs.
 - [ ] Buildings, growth and AI build order.
 - [ ] Faction balance across all three (moved here from Phase 1): unit stats, start armies and income tuned so
       every pairing comes out roughly even in 30 AI-vs-AI campaigns, at every difficulty, with Easy and Hard
-      mirrored between factions. Includes the right-hand-seat lean in battles and the French palisade.
+      mirrored between factions. Start with the start armies (Haudenosaunee 991 against French 722). Includes the
+      right-hand-seat lean in battles and the French palisade.
 - Theme from the design docs: productive ports, organised infantry, expensive artillery.
 
 ## Later
@@ -70,3 +73,4 @@ OpenRouter costs below are only a guide to how much art a phase needs.
 - [x] Walk-cycle scripts in `tools/` (`walk_prepare.py`, `walk_normalise.py`, `walk_preview.py`, `walk_README.md`).
 - [x] Artifact packaging script (`npm run package:artifact`).
 - [x] Studio cutout script as a CLI (`tools/cutout.py`).
+- [x] Favicon.
