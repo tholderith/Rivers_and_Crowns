@@ -1,6 +1,6 @@
 # Rivers & Crowns: development status
 
-_Last updated 2026-12-06 · end of Phase 1 (AI and balance) · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
+_Last updated 2026-12-06 · Phase 1 (AI and balance) nearly done: `armyPower` traits and a republish left · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
 
 A HoMM II-style turn-based strategy game set in a fictional river basin inspired by northeastern
 North America around 1700. This is a personal project; none of it is meant as real history.
@@ -113,7 +113,7 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 
 - Normal vs Normal leans Haudenosaunee (9–21); their start army is stronger by the new measure (862 against 694),
   and `armyPower` underrates them in attack: at the same ratio they win a siege with no walls 95% of the time, the
-  French 66%. Worth a per-faction look at `armyPower`, the French start or the Lumber Camp's income.
+  French 66%. The `armyPower` fix is in Phase 1; faction tuning waits for Phase 5 (three factions).
 - Hard is stronger for the Haudenosaunee than for the French (30–0 against 21–9).
 - The palisade (walls 1) does little for a French garrison against Haudenosaunee attackers (95% to 92% at a ratio
   of 1.1–1.5); the full wall does a lot. The map AI counts the palisade as worth nothing and a full wall as 20%

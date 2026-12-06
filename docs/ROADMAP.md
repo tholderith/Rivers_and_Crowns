@@ -5,7 +5,7 @@ _Last updated 2026-12-06. Current state: [STATUS.md](STATUS.md)._
 Ordered by value for effort. Art is now made on the Mac Studio (see [art-pipeline.md](art-pipeline.md)), so the
 OpenRouter costs below are only a guide to how much art a phase needs.
 
-## Phase 1: AI and balance (done 2026-12-06)
+## Phase 1: AI and balance
 
 - [x] AI keeps a garrison home and returns to defend when an enemy hero approaches.
 - [x] AI guards the route posts it holds, and plays for the routes win when the enemy town is
@@ -18,8 +18,14 @@ OpenRouter costs below are only a guide to how much art a phase needs.
       five days longer.
 - [x] Siege walls block movement, with a gate, storming at half damage and manned walls; the AI-vs-AI campaigns
       fight the same sieges as the game.
-- Check: 30 AI-vs-AI campaigns roughly even, with some routes wins; balance test near 50/50. Normal vs Normal still
-  leans Haudenosaunee (see STATUS known issues).
+- [ ] `armyPower` counts unit traits as well as stats: reloading (bows never reload), speed, charge, moving through
+      woods. It now rates a unit by health, damage and range only, the likely reason it underrates the Haudenosaunee.
+      The formula carries over to new factions without tuning.
+- [ ] Rebuild and republish the playable build.
+- Check: a given strength ratio wins about as often for either faction (siege report, `POWER=1`); campaigns finish
+  with some routes wins and no stalemates. Faction balance itself waits for Phase 5 (see below): tuning two
+  factions against each other now would be redone once a third arrives. Starting point recorded on 2026-12-06:
+  Normal vs Normal 9–21, Hard 30–0 for the Haudenosaunee against 21–9 for the French.
 
 ## Phase 2: Onboarding and feedback (no art cost)
 
@@ -46,7 +52,10 @@ OpenRouter costs below are only a guide to how much art a phase needs.
 
 - [ ] About 7 units (4 poses each), 3 heroes with walk cycles, a layered town with ~10 buildings,
       map and town music.
-- [ ] Buildings, growth and AI build order; three-way balance tests.
+- [ ] Buildings, growth and AI build order.
+- [ ] Faction balance across all three (moved here from Phase 1): unit stats, start armies and income tuned so
+      every pairing comes out roughly even in 30 AI-vs-AI campaigns, at every difficulty, with Easy and Hard
+      mirrored between factions. Includes the right-hand-seat lean in battles and the French palisade.
 - Theme from the design docs: productive ports, organised infantry, expensive artillery.
 
 ## Later
