@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  aiTarget, heroPool, build, cannotBuild, createWorld, endTurn, findPath, guardsNear, moveHero, objectAt, recruit, resolveBattle, terrainAt, townFootprint, townHere, transfer, type Tile, type WorldState,
+  heroPool, build, cannotBuild, createWorld, endTurn, findPath, guardsNear, moveHero, objectAt, recruit, resolveBattle, terrainAt, townFootprint, townHere, transfer, type Tile, type WorldState,
 } from '../src/sim/world';
+import { aiTarget } from '../src/sim/mapAi';
 
 const teleport = (st: WorldState, p: number, t: Tile) => { st.players[p].heroes[0].tile = t; };
 

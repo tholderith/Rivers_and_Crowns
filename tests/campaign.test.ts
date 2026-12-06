@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  aiHeroes, aiManageTowns, aiTarget, battleHero, createWorld, encounterArmies, endTurn, findPath, heroById, moveHero, resolveBattle, selectHero, type WorldState,
-} from '../src/sim/world';
+import { battleHero, createWorld, encounterArmies, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
+import { aiTurn as playAiTurn } from '../src/sim/mapAi';
 import { act, begin, createCustomBattle } from '../src/sim/battle';
 import { chooseAbility, chooseAction } from '../src/sim/ai';
 
@@ -17,30 +16,19 @@ function fightOut(world: WorldState, seed: number) {
   resolveBattle(world, st.winner === 0, st.stacks.filter(s => s.side === 0).map(s => s.count), st.stacks.filter(s => s.side === 1).map(s => s.count));
 }
 
-/** One AI turn for the current player: every hero moves, strongest first. */
+/** One AI turn for the current player (the game's own loop), battles fought out by the battle AI. */
 export function aiTurn(w: WorldState, nextSeed: () => number) {
-  aiManageTowns(w);
-  for (const id of aiHeroes(w)) {
-    if (w.winner !== null) break;
-    if (!selectHero(w, id)) continue; // fell in an earlier fight
-    for (let i = 0; i < 10 && w.winner === null; i++) {
-      const t = aiTarget(w); if (!t) break;
-      const r = findPath(w, w.turn, t); if (!r) break;
-      const ev = moveHero(w, r.path); if (!ev.length) break;
-      if (w.encounter) { fightOut(w, nextSeed()); if (!w.players[w.turn].heroes.some(h => h.id === id)) break; }
-    }
-  }
-  aiManageTowns(w);
+  return playAiTurn(w, { fight: () => fightOut(w, nextSeed()) });
 }
 
 describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
-  it('AI vs AI campaigns finish', () => {
+  it('AI vs AI campaigns finish', async () => {
     const rows: { winner: number | null; how: string | null; day: number; xp: number; heroes: number }[] = [];
     for (let g = 0; g < Number(process.env.GAMES ?? 10); g++) {
       const w = createWorld(g + 1);
       let seed = g * 100;
       for (let turn = 0; turn < 400 && w.winner === null; turn++) {
-        aiTurn(w, () => seed++);
+        await aiTurn(w, () => seed++);
         endTurn(w);
       }
       rows.push({ winner: w.winner, how: w.winReason, day: w.day, xp: w.players.reduce((n, p) => n + p.heroes.reduce((m, h) => m + h.xp, 0), 0), heroes: w.players.reduce((n, p) => n + p.heroes.length, 0) });

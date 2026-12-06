@@ -2,15 +2,16 @@
 // village, and hands encounters to the battle screen (or resolves them instantly when no human fights).
 
 import {
-  type Tile, type WorldEvent, type WorldState, type HeroState, type Res, RESOURCES, aiTarget, createWorld, dayOfWeek, encounterArmies, endTurn,
+  type Tile, type WorldEvent, type WorldState, type HeroState, type Res, RESOURCES, createWorld, dayOfWeek, encounterArmies, endTurn,
   findPath, guardsNear, isExplored, moveHero, objectAt, recruit, resolveBattle, terrainAt, townHere, unitCost, weekOf, armyPower,
-  garrisonOf, transfer, MAX_STACKS, BUILDINGS, aiManageTowns, build, cannotBuild, wallsOf, type WObject,
-  activeHero, selectHero, heroById, aiHeroes, battleHero, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
+  garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, wallsOf, type WObject,
+  activeHero, selectHero, heroById, battleHero, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
   routeHold, ROUTE_OBJECTS, ROUTE_DAYS, serializeWorld, deserializeWorld,
 } from '../sim/world';
 import { type ArmySetup, type BattleState, UNITS, act, begin, createCustomBattle } from '../sim/battle';
 import { chooseAbility, chooseAction } from '../sim/ai';
+import { aiTurn as playAiTurn } from '../sim/mapAi';
 import { MapView, loadMapTextures } from '../render/mapView';
 import { asset, poseUrl } from '../render/assets';
 import battlesJson from '../data/battles.json';
@@ -383,28 +384,12 @@ function autoResolve(bst: BattleState): BattleState {
 
 async function aiTurn() {
   busy = true;
-  aiManageTowns(world);
+  await playAiTurn(world, {
+    managed: render,
+    moved: async (id, from, ev) => { await animate(world.turn, id, from, ev); render(); await new Promise(res => setTimeout(res, 150)); },
+    fight: async () => { await fight(); render(); },
+  });
   render();
-  for (const id of aiHeroes(world)) {
-    if (world.winner !== null) break;
-    if (!selectHero(world, id)) continue;
-    for (let i = 0; i < 10 && world.winner === null; i++) {
-      const h = heroById(world, id);
-      if (!h) break; // beaten in battle
-      const t = aiTarget(world);
-      if (!t) break;
-      const r = findPath(world, world.turn, t);
-      if (!r) break;
-      const from = [...h.hero.tile] as Tile;
-      const ev = moveHero(world, r.path);
-      if (!ev.length) break;
-      await animate(world.turn, id, from, ev);
-      if (world.encounter) await fight();
-      render();
-      await new Promise(res => setTimeout(res, 150));
-    }
-  }
-  aiManageTowns(world);
   busy = false;
   if (world.winner !== null) return finish();
   await nextTurn();

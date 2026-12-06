@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  MAX_HEROES, ROUTE_DAYS, SKILL_IDS, aiChooseSkills, aiHeroes, aiManageTowns, aiTarget, battleHero, chooseSkill, createWorld, deserializeWorld, endTurn,
+  MAX_HEROES, ROUTE_DAYS, SKILL_IDS, battleHero, chooseSkill, createWorld, deserializeWorld, endTurn,
   findPath, grantXp, heroById, heroPool, hireCost, hireHero, isExplored, levelForXp, moveHero, moveMods, recruitAtVillage, resolveBattle, routeHold,
   selectHero, serializeWorld, signAgreement, stepCost, swapArmies, transfer, villageOffer, xpForLevel, type HeroState, type Tile, type WorldState,
 } from '../src/sim/world';
 import { begin, createCustomBattle, moraleOf, preview } from '../src/sim/battle';
+import { aiChooseSkills, aiHeroes, aiManageTowns, aiTarget } from '../src/sim/mapAi';
 
 const rich = (st: WorldState, p = 0) => { st.players[p].resources = { coin: 99999, timber: 999, iron: 999, provisions: 999 }; };
 const nextDay = (st: WorldState) => { endTurn(st); endTurn(st); };

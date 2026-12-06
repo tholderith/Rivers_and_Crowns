@@ -120,6 +120,8 @@ export type Encounter =
   | { kind: 'hero'; attacker: string; player: number; hero: string };
 
 export type WinReason = 'town' | 'routes' | 'elimination';
+/** How hard an AI player plays (see mapAi.ts). Ignored for human players. */
+export type Difficulty = 'easy' | 'normal' | 'hard';
 
 export interface WorldState {
   seed: number; // varies the AI's choices between games
@@ -132,6 +134,7 @@ export interface WorldState {
   winner: number | null;
   winReason: WinReason | null;
   log: string[];
+  difficulty?: Difficulty[]; // per player; missing in older saves (= normal)
 }
 
 export type WorldEvent =
@@ -198,10 +201,12 @@ function makeHero(def: HeroDef, tile: Tile, army: ArmyStack[]): HeroState {
   return h;
 }
 
-export function createWorld(seed = 1): WorldState {
+/** A new game. Use mapAi's newWorld to also apply the AI difficulty's starting bonus. */
+export function createWorld(seed = 1, difficulty?: Difficulty[]): WorldState {
   const wj = worldJson as unknown as { terrain: string[]; objects: WObject[]; players: { faction: string; name: string; start: Tile; army: ArmyStack[]; resources: Record<Res, number> }[] };
   const st: WorldState = {
     seed, day: 1, turn: 0, terrain: [...wj.terrain], encounter: null, winner: null, winReason: null, log: [],
+    ...(difficulty ? { difficulty: [...difficulty] } : {}),
     objects: wj.objects.map(o => {
       const obj: WObject = { ...o, tile: [...o.tile] as Tile, owner: o.owner ?? null, army: o.army?.map(a => ({ ...a })), stock: o.stock ? { ...o.stock } : undefined };
       if (o.type === 'town') {
@@ -306,7 +311,7 @@ export function grantXp(st: WorldState, p: number, hero: HeroState, xp: number, 
   return events;
 }
 
-const canTake = (hero: HeroState, skill: string) => !!SKILLS[skill] && (hero.skills[skill] ? hero.skills[skill] < MAX_SKILL_LEVEL : Object.keys(hero.skills).length < MAX_SKILLS);
+export const canTake = (hero: HeroState, skill: string) => !!SKILLS[skill] && (hero.skills[skill] ? hero.skills[skill] < MAX_SKILL_LEVEL : Object.keys(hero.skills).length < MAX_SKILLS);
 
 /** Apply the hero's first pending pair of skills by picking one of them. A pair whose choices can no longer be taken is dropped (returns false). */
 export function chooseSkill(st: WorldState, heroId: string, skill: string): boolean {
@@ -321,14 +326,6 @@ export function chooseSkill(st: WorldState, heroId: string, skill: string): bool
   st.log.push(`${hero.name} learns ${SKILLS[skill].name} (level ${hero.skills[skill]}).`);
   if (skill === 'scouting') revealAround(st, f.player);
   return true;
-}
-
-/** The AI's pick from a pair: skills it already holds first, then the fixed priority order. */
-function aiPickSkill(hero: HeroState, pair: [string, string]): string {
-  const ok = pair.filter(s => canTake(hero, s));
-  const options = ok.length ? ok : pair;
-  const rank = (s: string) => (hero.skills[s] ? 0 : 100) + SKILL_PRIORITY.indexOf(s);
-  return [...options].sort((a, b) => rank(a) - rank(b))[0];
 }
 
 /** Fields of a hero for a battle's `ArmySetup`, including its skill bonuses. */
@@ -747,7 +744,7 @@ export function townHere(st: WorldState, p: number, hero: HeroState | undefined 
 }
 
 /** A hero of the player standing next to a tile: the one asked for, else the active one, else the first. */
-function heroNear(st: WorldState, p: number, t: Tile, heroId?: string): HeroState | undefined {
+export function heroNear(st: WorldState, p: number, t: Tile, heroId?: string): HeroState | undefined {
   const pl = st.players[p];
   const near = pl.heroes.filter(h => cheb(h.tile, t) <= 1);
   if (heroId) return near.find(h => h.id === heroId);
@@ -815,8 +812,8 @@ export function swapArmies(st: WorldState, from: string, to: string, index: numb
 // ------------------------------------------------------------------ the independent village
 
 const villageOf = (st: WorldState, id: string) => st.objects.find(o => o.id === id && o.type === 'village' && !o.gone);
-const scaleCost = (cost: Partial<Record<Res, number>>, discount: number) => Object.fromEntries(RESOURCES.filter(r => cost[r]).map(r => [r, Math.round(cost[r]! * (1 - discount))])) as Partial<Record<Res, number>>;
-const canPay = (pl: PlayerState, cost: Partial<Record<Res, number>>) => RESOURCES.every(r => pl.resources[r] >= (cost[r] ?? 0));
+export const scaleCost = (cost: Partial<Record<Res, number>>, discount: number) => Object.fromEntries(RESOURCES.filter(r => cost[r]).map(r => [r, Math.round(cost[r]! * (1 - discount))])) as Partial<Record<Res, number>>;
+export const canPay = (pl: PlayerState, cost: Partial<Record<Res, number>>) => RESOURCES.every(r => pl.resources[r] >= (cost[r] ?? 0));
 const pay = (pl: PlayerState, cost: Partial<Record<Res, number>>) => { for (const r of RESOURCES) pl.resources[r] -= cost[r] ?? 0; };
 
 export interface VillageOffer {
@@ -966,150 +963,6 @@ export const dayOfWeek = (day: number) => ((day - 1) % 7) + 1;
 
 export function armyPower(army: ArmyStack[]): number {
   return army.reduce((n, a) => { const u = UNITS[a.unit]; return n + a.count * u.hp * (u.dmg[0] + u.dmg[1]) / 2; }, 0);
-}
-
-// ------------------------------------------------------------------ AI
-
-/** The order the AI moves its heroes in (ids): the main army (its strongest) first, then the others. */
-export function aiHeroes(st: WorldState, p = st.turn): string[] {
-  return st.players[p].heroes.map((h, i) => ({ id: h.id, i, power: armyPower(h.army) })).sort((a, b) => b.power - a.power || a.i - b.i).map(x => x.id);
-}
-
-/** Pick where the active (AI) hero should go next, or null to end its move. The main army collects garrison troops; the others take mines, pickups and the village. */
-export function aiTarget(st: WorldState): Tile | null {
-  const p = st.turn, pl = st.players[p], hero = pl.heroes[pl.active];
-  if (!hero || st.encounter) return null;
-  const main = aiHeroes(st)[0] === hero.id;
-  const power = armyPower(hero.army);
-  let best: { t: Tile; v: number } | null = null;
-  const consider = (t: Tile, value: number) => {
-    const r = findPath(st, p, t);
-    if (!r) return;
-    // a stable per-game, per-target nudge so AI games don't all play out the same way
-    let h = Math.imul(st.seed ^ (t[0] * 73856093) ^ (t[1] * 19349663) ^ (p * 83492791), 2654435761) >>> 0;
-    h = (h ^ (h >>> 15)) >>> 0;
-    const v = value * (0.75 + 0.5 * (h / 4294967296)) / (r.cost[r.cost.length - 1] / 10 + 8);
-    if (!best || v > best.v) best = { t, v };
-  };
-  const routesHeld = ROUTE_OBJECTS.filter(id => st.objects.find(o => o.id === id)?.owner === p).length;
-  // the rival's grip on the river routes: posts they hold, and turns they have held all three
-  const rivalHeld = (q: number) => ROUTE_OBJECTS.filter(id => st.objects.find(o => o.id === id)?.owner === q).length;
-  const routeValue = (o: WObject) => {
-    if (o.owner != null && o.owner !== p) {
-      const held = rivalHeld(o.owner);
-      if (held === 3) return 300 + 60 * st.players[o.owner].routeDays; // break their hold before it wins
-      if (held === 2) return 160;
-    }
-    // side heroes work the routes harder than the main army does
-    return (main ? 75 : 120) + (main ? 25 : 45) * routesHeld;
-  };
-  for (const o of st.objects) {
-    if (o.gone) continue;
-    if (o.type === 'pickup') consider(o.tile, 30);
-    else if (o.type === 'mine' && o.owner !== p) consider(o.tile, ROUTE_OBJECTS.includes(o.id) ? routeValue(o) : o.kind === 'coin' ? 70 : 45);
-    else if (o.type === 'tower' && !isExplored(st, p, [o.tile[0] + 6, o.tile[1]])) consider(o.tile, 12);
-    else if (o.type === 'guard' && power > armyPower(o.army!) * 1.6) consider(o.tile, 25);
-    else if (o.type === 'town' && o.owner !== p && power > armyPower(garrisonOf(o)) * 1.4) consider(o.tile, 400);
-    else if (o.type === 'village' && cheb(o.tile, hero.tile) > 1) {
-      if (o.owner === null && canPay(pl, scaleCost(ALLIANCE_COST, agreementDiscount(st, p)))) consider(o.tile, 90);
-      else if (o.owner === p && Object.values(o.stock ?? {}).some(n => n > 0) && pl.resources.coin >= 120) consider(o.tile, 40);
-    }
-  }
-  for (let i = 0; i < st.players.length; i++) {
-    if (i === p) continue;
-    for (const other of st.players[i].heroes) if (power > armyPower(other.army) * 1.4) consider(other.tile, 120);
-  }
-  // go home to collect troops when the garrison holds a meaningful army (the main army only)
-  const home = st.objects.find(o => o.type === 'town' && o.owner === p);
-  if (main && home && cheb(home.tile, hero.tile) > 1) {
-    const spare = armyPower(garrisonToCollect(home));
-    if (spare > 0 && spare >= power * 0.25) consider(home.tile, Math.min(250, 60 + (100 * spare) / Math.max(1, power)));
-  }
-  return best ? (best as { t: Tile }).t : null;
-}
-
-/** The AI picks a skill for every pending level-up: skills it already has first, then the priority order. */
-export function aiChooseSkills(st: WorldState, p: number) {
-  for (const h of st.players[p].heroes) {
-    for (let guard = 0; h.pendingSkills.length && guard < 20; guard++) chooseSkill(st, h.id, aiPickSkill(h, h.pendingSkills[0]));
-  }
-}
-
-// ------------------------------------------------------------------ AI town management
-
-const AI_BUILD_ORDER: Record<string, string[]> = {
-  french: ['barracks', 'sawmill', 'wharf', 'artillery', 'commercial_harbor', 'warehouse', 'stone_rampart', 'watchtower'],
-  haudenosaunee: ['three_sisters_fields', 'family_longhouses', 'trade_house', 'gunsmith_forge', 'storehouse', 'canoe_landing', 'fortified_palisade'],
-};
-
-/** Garrison stacks the AI would hand to its hero: everything but the weakest stack. */
-function garrisonToCollect(o: WObject): ArmyStack[] {
-  const g = garrisonOf(o);
-  if (g.length < 2) return [];
-  const weakest = weakestIndex(g);
-  return g.filter((_, i) => i !== weakest);
-}
-const stackPower = (a: ArmyStack) => armyPower([a]);
-function weakestIndex(g: ArmyStack[]): number {
-  let w = 0;
-  for (let i = 1; i < g.length; i++) if (stackPower(g[i]) < stackPower(g[w])) w = i;
-  return w;
-}
-
-const AI_MAX_HEROES = 2;
-
-/** The AI levels up, builds what it can from its plan, hires a second hero, recruits into each garrison, deals with the village, and arms its main army if it is at the gate. */
-export function aiManageTowns(st: WorldState) {
-  const p = st.turn, pl = st.players[p];
-  aiChooseSkills(st, p);
-  const village = st.objects.find(o => o.type === 'village' && !o.gone);
-  // a village visit: sign the alliance when affordable, then buy warriors for the hero there
-  if (village) {
-    if (village.owner === null && signAgreement(st, village.id, 'alliance')) { /* signed */ }
-    if (village.owner === p) {
-      const hero = heroNear(st, p, village.tile);
-      if (hero) for (const unit of Object.keys(village.stock ?? {}).sort((a, b) => UNITS[b].tier - UNITS[a].tier)) {
-        const n = Math.min(village.stock![unit], Math.floor(pl.resources.coin / unitCost(unit)));
-        if (n > 0) recruitAtVillage(st, village.id, unit, n, hero.id);
-      }
-    }
-  }
-  const reserve = village && village.owner === null && pl.resources.provisions >= (ALLIANCE_COST.provisions ?? 0) ? (ALLIANCE_COST.coin ?? 0) : 0;
-  for (const o of st.objects) {
-    if (o.type !== 'town' || o.owner !== p) continue;
-    if (pl.heroes.length < AI_MAX_HEROES && pl.resources.coin >= hireCost(st, p)) {
-      const def = heroPool(st, p)[0];
-      if (def) hireHero(st, o.id, def.id);
-    }
-    const next = (AI_BUILD_ORDER[o.faction!] ?? []).find(id => !cannotBuild(st, o.id, id));
-    if (next) build(st, o.id, next);
-    if (o.stock) {
-      const units = Object.keys(o.stock).sort((a, b) => UNITS[b].tier - UNITS[a].tier);
-      for (const u of units) {
-        const n = Math.min(o.stock[u], Math.floor((pl.resources.coin - reserve) / unitCost(u)));
-        if (n > 0) recruit(st, o.id, u, n);
-      }
-    }
-  }
-  // only the main army collects the garrison
-  const main = pl.heroes.find(h => h.id === aiHeroes(st)[0]);
-  const town = main && townHere(st, p, main);
-  if (main && town) {
-    const g = garrisonOf(town);
-    const skip = new Set<string>();
-    // strongest first, always leaving the weakest stack behind
-    for (let guard = 0; guard < 2 * MAX_STACKS && g.length > 1; guard++) {
-      const weakest = weakestIndex(g);
-      let best = -1;
-      for (let i = 0; i < g.length; i++) {
-        if (i === weakest || skip.has(g[i].unit)) continue;
-        if (best < 0 || stackPower(g[i]) > stackPower(g[best])) best = i;
-      }
-      if (best < 0) break;
-      const unit = g[best].unit;
-      if (!transfer(st, town.id, 'garrison', best, g[best].count, main.id)) skip.add(unit);
-    }
-  }
 }
 
 // ------------------------------------------------------------------ save and load
