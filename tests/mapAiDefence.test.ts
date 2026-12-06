@@ -125,4 +125,32 @@ describe('the map AI and the river routes', () => {
     obj(st, 'post-island').owner = 0;
     expect(same(aiTarget(st), obj(st, 'portage-camp').tile)).toBe(true);
   });
+
+  it('leaves a post alone while an enemy army it cannot beat is camped beside it', () => {
+    const st = createWorld(1);
+    const main = st.players[0].heroes[0];
+    main.tile = [29, 14];
+    main.army = [{ unit: 'U-FR-03', count: 40 }]; // 1600
+    town(st, 'town-hd').army = [{ unit: 'U-HD-04', count: 60 }]; // out of reach: routes play
+    obj(st, 'ford-blockhouse').owner = 0;
+    obj(st, 'post-island').owner = 0;
+    obj(st, 'portage-camp').owner = 1;
+    raider(st, [27, 16]); // 1600, camped by the portage camp
+    expect(same(aiTarget(st), obj(st, 'portage-camp').tile)).toBe(false);
+    st.players[1].heroes[0].tile = [36, 24]; // gone: worth taking again
+    expect(same(aiTarget(st), obj(st, 'portage-camp').tile)).toBe(true);
+  });
+});
+
+describe('the map AI keeps its heroes out of harm', () => {
+  it('a weak side hero does not walk up to an enemy army that would crush it', () => {
+    const st = createWorld(1);
+    const side = sideHero(st, [30, 13]);
+    selectHero(st, side.id);
+    const first = aiTarget(st)!; // something close by: the portage camp or a pickup
+    expect(Math.max(Math.abs(first[0] - 30), Math.abs(first[1] - 13))).toBeLessThanOrEqual(6);
+    const foe = raider(st, [first[0] + 1, first[1] + 2]);
+    const t = aiTarget(st);
+    expect(t === null || Math.max(Math.abs(t[0] - foe.tile[0]), Math.abs(t[1] - foe.tile[1])) > 12).toBe(true);
+  });
 });

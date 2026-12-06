@@ -36,9 +36,9 @@ export interface AiProfile {
 }
 
 export const AI_PROFILES: Record<Difficulty, AiProfile> = {
-  easy: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.3, defendRatio: 1, contestRatio: 1.15 },
-  normal: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.3, defendRatio: 1, contestRatio: 1.15 },
-  hard: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.3, defendRatio: 1, contestRatio: 1.15 },
+  easy: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
+  normal: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
+  hard: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
 };
 
 /** The difficulty of player p (normal when unset, e.g. in older saves). */
@@ -114,7 +114,8 @@ export function aiHeroes(st: WorldState, p = st.turn): string[] {
  * stands). The main army collects garrison troops and storms the enemy town when it is strong
  * enough, else plays for the river routes; the others take mines, pickups and the village. Every
  * hero runs home when a seen enemy would beat the garrison, and while all three route posts are
- * held, guards stand by the most exposed ones. */
+ * held, guards stand by the most exposed ones. Targets near a seen enemy army that outclasses
+ * the hero are worth much less. */
 export function aiTarget(st: WorldState): Tile | null {
   const p = st.turn, pl = st.players[p], hero = pl.heroes[pl.active];
   if (!hero || st.encounter) return null;
@@ -167,13 +168,13 @@ export function aiTarget(st: WorldState): Tile | null {
     if (!main) return 120 + 45 * routesHeld;
     return routesPlay ? 150 + 60 * routesHeld : 75 + 25 * routesHeld;
   };
-  const short = home ? buildShortfall(st, p, home) : [];
+  const lacking = home ? buildShortfall(st, p, home) : [];
   for (const o of st.objects) {
     if (o.gone) continue;
     if (o.type === 'pickup') consider(o.tile, 30);
     else if (o.type === 'mine' && o.owner !== p) {
       // a mine making what the next building lacks is worth a detour, and a long one if nothing else makes it
-      const lacks = RESOURCES.filter(r => o.income?.[r] && short.includes(r));
+      const lacks = RESOURCES.filter(r => o.income?.[r] && lacking.includes(r));
       const mineValue = lacks.some(r => !incomeOf(st, p, r)) ? 250 : lacks.length ? 120 : o.kind === 'coin' ? 70 : 45;
       consider(o.tile, ROUTE_OBJECTS.includes(o.id) ? routeValue(o) : mineValue);
     }
@@ -198,9 +199,9 @@ export function aiTarget(st: WorldState): Tile | null {
 
   if (home) {
     // defend: a seen enemy would beat the garrison, and this hero can't simply beat it in the field
-    const short = homeNeed(st, p, seen) - townDefence(home);
-    if (short > 0 && !nearHome.some(beatable)) {
-      const worth = DEFEND_VALUE * Math.min(1, power / short);
+    const deficit = homeNeed(st, p, seen) - townDefence(home);
+    if (deficit > 0 && !nearHome.some(beatable)) {
+      const worth = DEFEND_VALUE * Math.min(1, power / deficit);
       if (cheb(home.tile, hero.tile) <= 1) hold(worth); else consider(home.tile, worth);
     }
     // go home to collect troops when the garrison holds a meaningful army (the main army only)
@@ -400,10 +401,10 @@ export function aiGarrison(st: WorldState) {
   // over troops until the garrison can hold, the weakest hero first
   const threat = homeThreat(st, p, seen);
   for (const id of [...aiHeroes(st)].reverse()) {
-    const short = homeNeed(st, p, seen) - townDefence(home);
-    if (short <= 0) break;
+    const deficit = homeNeed(st, p, seen) - townDefence(home);
+    if (deficit <= 0) break;
     const h = pl.heroes.find(x => x.id === id)!;
-    if (cheb(h.tile, home.tile) <= 1 && armyPower(h.army) <= threat * aiProfile(st, p).attackRatio) shiftTroops(st, home, h, 'hero', short);
+    if (cheb(h.tile, home.tile) <= 1 && armyPower(h.army) <= threat * aiProfile(st, p).attackRatio) shiftTroops(st, home, h, 'hero', deficit);
   }
   // only the main army collects the garrison, leaving a reserve behind (garrisonKeep)
   const main = pl.heroes.find(h => h.id === aiHeroes(st)[0]);
