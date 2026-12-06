@@ -1,0 +1,52 @@
+{
+ "hero": "fr-jb",
+ "style": "edit",
+ "image_path": "art/incoming/walk-trial/fr-jb/canvas.png",
+ "canvas_size": [
+  960,
+  1152
+ ],
+ "idle_size": [
+  204,
+  297
+ ],
+ "upscale": 3,
+ "frames": [
+  {
+   "frame": 1,
+   "prompt": "Change the pose of the legs of the man in front (the voyageur in the darker blue capote with the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The voyageur behind him keeps the legs as they are. Keep their trousers and leather boots the same. Keep everything else exactly the same: faces, clothing, colours, paddle, packs and red tuques, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 363864543,
+   "output": "Osprey Studio/20261206-103841_edit_walk-fr-jb-f1_s363864543.png -> raw/pose-1.webp"
+  },
+  {
+   "frame": 2,
+   "prompt": "Change the pose of the legs of the man in front (the voyageur in the darker blue capote with the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The voyageur behind him keeps the legs as they are. Keep their trousers and leather boots the same. Keep everything else exactly the same: faces, clothing, colours, paddle, packs and red tuques, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 915184716,
+   "output": "Osprey Studio/20261206-103900_edit_walk-fr-jb-f2_s915184716.png -> raw/pose-2.webp"
+  },
+  {
+   "frame": 3,
+   "prompt": "Change the pose of the legs of the man in front (the voyageur in the darker blue capote with the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The voyageur behind him keeps the legs as they are. Keep their trousers and leather boots the same. Keep everything else exactly the same: faces, clothing, colours, paddle, packs and red tuques, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1149492124,
+   "output": "Osprey Studio/20261206-103919_edit_walk-fr-jb-f3_s1149492124.png -> raw/pose-3.webp"
+  },
+  {
+   "frame": 4,
+   "prompt": "Change the pose of the legs of the man in front (the voyageur in the darker blue capote with the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The voyageur behind him keeps the legs as they are. Keep their trousers and leather boots the same. Keep everything else exactly the same: faces, clothing, colours, paddle, packs and red tuques, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1251779744,
+   "output": "Osprey Studio/20261206-103949_edit_walk-fr-jb-f4_s1251779744.png -> raw/pose-4.webp"
+  },
+  {
+   "frame": 5,
+   "prompt": "Change the pose of the legs of the man in front (the voyageur in the darker blue capote with the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The voyageur behind him keeps the legs as they are. Keep their trousers and leather boots the same. Keep everything else exactly the same: faces, clothing, colours, paddle, packs and red tuques, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 2002587382,
+   "output": "Osprey Studio/20261206-104008_edit_walk-fr-jb-f5_s2002587382.png -> raw/pose-5.webp"
+  },
+  {
+   "frame": 6,
+   "prompt": "Change the pose of the legs of the man in front (the voyageur in the darker blue capote with the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The voyageur behind him keeps the legs as they are. Keep their trousers and leather boots the same. Keep everything else exactly the same: faces, clothing, colours, paddle, packs and red tuques, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 643890712,
+   "output": "Osprey Studio/20261206-104227_edit_walk-fr-jb-f6-r2_s643890712.png -> raw/pose-6.webp"
+  }
+ ]
+}
