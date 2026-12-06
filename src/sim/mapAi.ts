@@ -37,15 +37,15 @@ export interface AiProfile {
 }
 
 // Easy starts short of building materials (fewer early buildings, no quick village alliance; its
-// coin is left alone, so it still hires its second hero on day 1) and waits for a 2:1 edge before
+// coin is left alone, so it still hires its second hero on day 1) and waits for a much bigger edge (about a 85% predicted win) before
 // it fights, so it is slow to take guarded mines and lets the player choose the battles. A reckless
 // Easy was tried and made this AI stronger: pressing attacks pays. Hard starts with extra coin,
 // iron and provisions (a bigger army and earlier buildings, no new rules) and attacks at a slimmer
 // edge. AI-vs-AI results for each are in tests/campaign.test.ts (DIFF / DIFF0).
 export const AI_PROFILES: Record<Difficulty, AiProfile> = {
-  easy: { startBonus: { timber: -8, iron: -4, provisions: -8 }, attackRatio: 2.0, guardRatio: 2.2, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
-  normal: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
-  hard: { startBonus: { coin: 2000, iron: 2, provisions: 5 }, attackRatio: 1.25, guardRatio: 1.45, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
+  easy: { startBonus: { timber: -8, iron: -4, provisions: -8 }, attackRatio: 1.22, guardRatio: 1.25, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.03 },
+  normal: { startBonus: {}, attackRatio: 1.1, guardRatio: 1.15, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.03 },
+  hard: { startBonus: { coin: 2000, iron: 2, provisions: 5 }, attackRatio: 1.06, guardRatio: 1.1, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.03 },
 };
 
 /** The difficulty of player p (normal when unset, e.g. in older saves). */

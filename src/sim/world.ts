@@ -961,8 +961,23 @@ export function endTurn(st: WorldState): WorldEvent[] {
 export const weekOf = (day: number) => Math.floor((day - 1) / 7) + 1;
 export const dayOfWeek = (day: number) => ((day - 1) % 7) + 1;
 
+/** What one figure of a unit is worth in a fight: sqrt(hp x damage) as in Lanchester's law (it matters both for
+ * what it deals and for how long it lasts), with hp raised by defence and damage by attack (+5% a point over 5),
+ * grapeshot's splash, and shooters a fifth more. */
+export function figurePower(unit: string): number {
+  const u = UNITS[unit];
+  const hp = u.hp * (1 + 0.05 * (u.defense - 5));
+  const dmg = (u.dmg[0] + u.dmg[1]) / 2 * (1 + 0.05 * (u.attack - 5)) * (u.traits.includes('grapeshot') ? 1.3 : 1);
+  return Math.sqrt(hp * dmg) * (u.range > 0 ? 1.2 : 1);
+}
+
+/** How strong an army is in battle terms: the sum of count x figurePower, scaled so one Habitant Militia is about
+ * 10. Calibrated against battles fought out by the battle AI (tests/power.test.ts, POWER=1): the stronger army by
+ * this measure wins about 96% of the time (the old hp x damage sum: about 83%). A ratio of 1.0 is an even fight;
+ * 1.09 wins about 70% of the time, 1.12 75%, 1.15 80%, 1.25 90%. Additive over stacks, so garrisons and field
+ * armies can be added up and shared out. */
 export function armyPower(army: ArmyStack[]): number {
-  return army.reduce((n, a) => { const u = UNITS[a.unit]; return n + a.count * u.hp * (u.dmg[0] + u.dmg[1]) / 2; }, 0);
+  return 3 * army.reduce((n, a) => n + a.count * figurePower(a.unit), 0);
 }
 
 // ------------------------------------------------------------------ save and load
