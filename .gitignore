@@ -5,3 +5,4 @@ dist/
 __pycache__/
 artifact/
 .claude/worktrees/
+.impeccable/hook.cache.json

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/ui/style.css"
+        ],
+        "createdAt": "2026-12-06T18:17:24.508Z",
+        "reason": "Claude triage: the flagged rule is .side, the full-height adventure-map sidebar whose 2px gold left border divides it from the map (since commit d4ae174, M2), not a card accent tab"
+      }
+    ]
+  }
+}

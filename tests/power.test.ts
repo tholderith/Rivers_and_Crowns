@@ -1,6 +1,8 @@
 // Army-strength calibration: how well does a metric's ratio predict who wins a battle?
 // Run with:  POWER=1 npx vitest run tests/power.test.ts --reporter=verbose
 // Options:   POWER_N=<random army pairs, default 400>  POWER_SEEDS=<battle seeds per pair, default 2>
+//            POWER_SEED=<army generator seed, default 12345>  POWER_DUMP=<file> also writes the fought pairs as
+//            JSON, for fitting a metric offline
 //
 // Random army pairs (French, Haudenosaunee and neutral stacks; counts from the towns' weekly growth
 // and guard-sized neutrals) are fought out by the battle AI. Every pair is fought from both sides, so
@@ -10,6 +12,7 @@
 // wins 60/70/75/80/90% of the time (used to set the AI thresholds). A ratio of 1.0 is an even fight
 // by construction of the symmetrical fit; "bias" reports the French vs Haudenosaunee residual (the
 // mean predicted minus actual win share of French armies in French-vs-Haudenosaunee pairs; 0 = fair).
+import { writeFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { act, begin, createCustomBattle, battleInfo, UNITS, type ArmySetup } from '../src/sim/battle';
 import { chooseAbility, chooseAction } from '../src/sim/ai';
@@ -77,7 +80,7 @@ if (process.env.POWER_FAMILY) { // POWER_FAMILY=k,d,shoot,p adds a custom candid
 describe.skipIf(!process.env.POWER)('army power calibration', () => {
   it('which metric predicts battles', () => {
     const N = Number(process.env.POWER_N ?? 400), SEEDS = Number(process.env.POWER_SEEDS ?? 2);
-    const r = rng(12345);
+    const r = rng(Number(process.env.POWER_SEED ?? 12345));
     const factions = ['french', 'haudenosaunee', 'neutral'];
     const games: { left: Army; right: Army; win: number; lf: string; rf: string }[] = [];
     for (let i = 0; i < N; i++) {
@@ -91,6 +94,7 @@ describe.skipIf(!process.env.POWER)('army power calibration', () => {
       }
       games.push({ left, right, win: w / (2 * SEEDS), lf, rf });
     }
+    if (process.env.POWER_DUMP) writeFileSync(process.env.POWER_DUMP, JSON.stringify(games));
     const decisive = games.filter(g => g.win !== 0.5);
     const lines = [`${games.length} army pairs, ${SEEDS} seeds x 2 sides each; ${decisive.length} with a clear favourite`,
       'metric                                   accuracy  slope  bias(FR v HD)  ratio for 60%/70%/75%/80%/90% win'];

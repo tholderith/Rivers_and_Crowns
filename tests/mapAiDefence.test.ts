@@ -8,10 +8,10 @@ const same = (a: Tile | null, b: Tile) => !!a && a[0] === b[0] && a[1] === b[1];
 const near = (a: HeroState, b: Tile) => Math.max(Math.abs(a.tile[0] - b[0]), Math.abs(a.tile[1] - b[1])) <= 1;
 
 /** Haudenosaunee's starting hero, moved to a tile and given a big army. */
-function raider(st: WorldState, tile: Tile, clubs = 55): HeroState {
+function raider(st: WorldState, tile: Tile, clubs = 42): HeroState {
   const h = st.players[1].heroes[0];
   h.tile = [...tile] as Tile;
-  h.army = [{ unit: 'U-HD-04', count: clubs }]; // about 1120 power
+  h.army = [{ unit: 'U-HD-04', count: clubs }]; // about 1110 power
   return h;
 }
 
@@ -106,7 +106,7 @@ describe('the map AI defends its town', () => {
   it('attacks a seen enemy near home instead of hiding when it can beat it', () => {
     const st = createWorld(1);
     st.players[0].resources.coin = 0;
-    const foe = raider(st, [10, 13], 10); // about 200 power: the starting army beats it easily
+    const foe = raider(st, [10, 13], 10); // about 265 power: the starting army beats it easily
     expect(same(aiTarget(st), foe.tile)).toBe(true);
   });
 });

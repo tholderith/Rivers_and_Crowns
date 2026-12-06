@@ -9,7 +9,7 @@
 import worldJson from '../data/world.json';
 import buildingsJson from '../data/buildings.json';
 import skillsJson from '../data/skills.json';
-import { type ArmySetup, type BattleState, type Hero, UNITS, battleInfo, createCustomBattle, fortify } from './battle';
+import { type ArmySetup, type BattleState, type Hero, type Trait, UNITS, battleInfo, createCustomBattle, fortify } from './battle';
 
 export interface BuildingDef {
   name: string;
@@ -962,21 +962,35 @@ export function endTurn(st: WorldState): WorldEvent[] {
 export const weekOf = (day: number) => Math.floor((day - 1) / 7) + 1;
 export const dayOfWeek = (day: number) => ((day - 1) % 7) + 1;
 
+/** What a trait is worth, as a multiple of a figure's power. Fitted on 1,400 army pairs fought out by the battle AI
+ * (tests/power.test.ts, POWER=1 POWER_DUMP=...), half used to fit and half to check, then rounded. Traits not listed
+ * (drilled, inspire, ambush, heavy) came out near 1 or unstable between the halves. `musket` and `bayonet` count
+ * only for shooters: a musket shooter fires every other turn, a bow every turn, and a shooter without a bayonet
+ * fights at half strength in melee. */
+const TRAIT_WORTH: Partial<Record<Trait, number>> = { rapid: 1.25, skirmish: 1.15, charge: 1.15, colours: 0.85, woodland: 1.1, grapeshot: 1.45 };
+const SHOOTER_TRAIT_WORTH: Partial<Record<Trait, number>> = { musket: 1.1, bayonet: 1.15 };
+/** Speed's worth: (speed / 5) to this power. */
+const SPEED_WORTH = 0.15;
+
 /** What one figure of a unit is worth in a fight: sqrt(hp x damage) as in Lanchester's law (it matters both for
  * what it deals and for how long it lasts), with hp raised by defence and damage by attack (+5% a point over 5),
- * grapeshot's splash, and shooters a fifth more. */
+ * times what its traits and speed are worth (TRAIT_WORTH). The traits make it fair between the factions: the old
+ * figure (a fifth more for every shooter, nothing for traits) rated French armies about 3% too strong against
+ * Haudenosaunee ones, and missed that bows never reload and Club Warriors charge. */
 export function figurePower(unit: string): number {
   const u = UNITS[unit];
   const hp = u.hp * (1 + 0.05 * (u.defense - 5));
-  const dmg = (u.dmg[0] + u.dmg[1]) / 2 * (1 + 0.05 * (u.attack - 5)) * (u.traits.includes('grapeshot') ? 1.3 : 1);
-  return Math.sqrt(hp * dmg) * (u.range > 0 ? 1.2 : 1);
+  const dmg = (u.dmg[0] + u.dmg[1]) / 2 * (1 + 0.05 * (u.attack - 5));
+  let worth = (u.speed / 5) ** SPEED_WORTH;
+  for (const t of u.traits) worth *= (TRAIT_WORTH[t] ?? 1) * (u.range > 0 ? SHOOTER_TRAIT_WORTH[t] ?? 1 : 1);
+  return Math.sqrt(hp * dmg) * worth;
 }
 
 /** How strong an army is in battle terms: the sum of count x figurePower, scaled so one Habitant Militia is about
- * 10. Calibrated against battles fought out by the battle AI (tests/power.test.ts, POWER=1): the stronger army by
- * this measure wins about 96% of the time (the old hp x damage sum: about 83%). A ratio of 1.0 is an even fight;
- * 1.09 wins about 70% of the time, 1.12 75%, 1.15 80%, 1.25 90%. Additive over stacks, so garrisons and field
- * armies can be added up and shared out. */
+ * 10. Calibrated against battles fought out by the battle AI (tests/power.test.ts, POWER=1): on 700 fresh army pairs
+ * the stronger army by this measure wins 98% of the time, with no lean between French and Haudenosaunee armies
+ * (bias 0.002). A ratio of 1.0 is an even fight; 1.08 wins about 70% of the time, 1.10 75%, 1.13 80%, 1.21 90%.
+ * Additive over stacks, so garrisons and field armies can be added up and shared out. */
 export function armyPower(army: ArmyStack[]): number {
   return 3 * army.reduce((n, a) => n + a.count * figurePower(a.unit), 0);
 }
