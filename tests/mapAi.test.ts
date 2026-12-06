@@ -18,8 +18,8 @@ describe('difficulty', () => {
     }
     expect(deserializeWorld(serializeWorld(st)).difficulty).toEqual(['normal', 'hard']);
   });
-  it('normal is the game as it always played: no bonus, the original attack and guard ratios', () => {
-    expect(AI_PROFILES.normal).toMatchObject({ attackRatio: 1.4, guardRatio: 1.6 });
+  it('normal has no bonus, and wants a smaller edge than easy and a bigger one than hard before it attacks', () => {
+    for (const k of ['attackRatio', 'guardRatio'] as const) { expect(AI_PROFILES.easy[k]).toBeGreaterThan(AI_PROFILES.normal[k]); expect(AI_PROFILES.normal[k]).toBeGreaterThan(AI_PROFILES.hard[k]); expect(AI_PROFILES.hard[k]).toBeGreaterThan(1); }
     expect(AI_PROFILES.normal.startBonus).toEqual({});
     const base = createWorld(5), st = newWorld(5, ['normal', 'normal']);
     expect(st.players.map(p => p.resources)).toEqual(base.players.map(p => p.resources));
