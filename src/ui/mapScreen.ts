@@ -2,7 +2,7 @@
 // village, and hands encounters to the battle screen (or resolves them instantly when no human fights).
 
 import {
-  type Tile, type WorldEvent, type WorldState, type HeroState, type Res, RESOURCES, createWorld, dayOfWeek, encounterArmies, endTurn,
+  type Tile, type WorldEvent, type WorldState, type HeroState, type Res, RESOURCES, dayOfWeek, encounterArmies, endTurn,
   findPath, guardsNear, isExplored, moveHero, objectAt, recruit, resolveBattle, terrainAt, townHere, unitCost, weekOf, armyPower,
   garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, wallsOf, type WObject,
   activeHero, selectHero, heroById, battleHero, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
@@ -11,7 +11,7 @@ import {
 } from '../sim/world';
 import { type ArmySetup, type BattleState, UNITS, act, begin, createCustomBattle } from '../sim/battle';
 import { chooseAbility, chooseAction } from '../sim/ai';
-import { aiTurn as playAiTurn } from '../sim/mapAi';
+import { type Difficulty, DIFFICULTY_NAME, aiTurn as playAiTurn, difficultyOf, newWorld } from '../sim/mapAi';
 import { MapView, loadMapTextures } from '../render/mapView';
 import { asset, poseUrl } from '../render/assets';
 import battlesJson from '../data/battles.json';
@@ -63,11 +63,18 @@ const homeTile = (): Tile => hero()?.tile ?? world.objects.find(o => o.type === 
 
 // ------------------------------------------------------------------ start, save and load
 
-export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState) {
+/** The AI rival in a one-human game: its player index and difficulty, or null (hotseat). */
+function aiRival(st: WorldState, ctrl: [Ctrl, Ctrl]): { p: number; difficulty: Difficulty } | null {
+  const p = ctrl.indexOf('ai');
+  return p >= 0 && ctrl.includes('human') ? { p, difficulty: difficultyOf(st, p) } : null;
+}
+
+/** Start a new campaign (the AI player at `aiDifficulty`, humans at normal), or resume a saved one. */
+export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState, aiDifficulty: Difficulty = 'normal') {
   control = ctrl;
   playBattle = play;
   exitToMenu = onExit;
-  world = saved ?? createWorld(Date.now() % 100000);
+  world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')));
   busy = false;
   planned = null;
   $('map').hidden = false;
@@ -94,7 +101,8 @@ export function savedCampaign(): string | null {
     const { ctrl, world: w } = JSON.parse(raw) as { ctrl: [Ctrl, Ctrl]; world: string };
     const st = deserializeWorld(w);
     const who = ctrl[0] === 'human' && ctrl[1] === 'human' ? 'Hotseat' : st.players[ctrl.indexOf('human')].name;
-    return `${who} · week ${weekOf(st.day)}, day ${dayOfWeek(st.day)}`;
+    const rival = aiRival(st, ctrl);
+    return `${who}${rival ? ` vs ${DIFFICULTY_NAME[rival.difficulty]} AI` : ''} · week ${weekOf(st.day)}, day ${dayOfWeek(st.day)}`;
   } catch { return null; }
 }
 
@@ -139,7 +147,9 @@ function render() {
   const pl = world.players[world.turn], me = world.players[v];
   $('mapres').innerHTML = resBar(me.resources);
   const held = ROUTE_OBJECTS.filter(id => world.objects.find(o => o.id === id)?.owner === v).length;
+  const rival = aiRival(world, control);
   $('mapday').innerHTML = `<b>Week ${weekOf(world.day)} · Day ${dayOfWeek(world.day)}</b>${pl.name} to move
+    ${rival ? `<span class="rival diff-${rival.difficulty}" title="The AI rival's difficulty, chosen at the start of the campaign">Rival: ${world.players[rival.p].name} AI · ${DIFFICULTY_NAME[rival.difficulty]}</span>` : ''}
     <span class="routes" title="Hold the ford blockhouse, the portage camp and the Island Trading Post at the start of ${ROUTE_DAYS} of your turns in a row to win">River routes ${held}/3${held === 3 ? ` · ${routeHold(world, v)}/${ROUTE_DAYS} days` : ''}</span>`;
   const h = hero();
   const ok = humanTurn() && !busy;

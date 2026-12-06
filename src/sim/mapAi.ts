@@ -17,6 +17,7 @@ const cheb = (a: Tile, b: Tile) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1]
 
 export type { Difficulty };
 export const DIFFICULTIES: Difficulty[] = ['easy', 'normal', 'hard'];
+export const DIFFICULTY_NAME: Record<Difficulty, string> = { easy: 'Easy', normal: 'Normal', hard: 'Hard' };
 
 /** How an AI player plays at its difficulty. Rules are the same for everyone: difficulty only
  * changes starting resources and how much of an edge the AI wants before it attacks. */
@@ -35,10 +36,16 @@ export interface AiProfile {
   contestRatio: number;
 }
 
+// Easy starts short of building materials (fewer early buildings, no quick village alliance; its
+// coin is left alone, so it still hires its second hero on day 1) and waits for a 2:1 edge before
+// it fights, so it is slow to take guarded mines and lets the player choose the battles. A reckless
+// Easy was tried and made this AI stronger: pressing attacks pays. Hard starts with extra coin,
+// iron and provisions (a bigger army and earlier buildings, no new rules) and attacks at a slimmer
+// edge. AI-vs-AI results for each are in tests/campaign.test.ts (DIFF / DIFF0).
 export const AI_PROFILES: Record<Difficulty, AiProfile> = {
-  easy: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
+  easy: { startBonus: { timber: -8, iron: -4, provisions: -8 }, attackRatio: 2.0, guardRatio: 2.2, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
   normal: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
-  hard: { startBonus: {}, attackRatio: 1.4, guardRatio: 1.6, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
+  hard: { startBonus: { coin: 2000, iron: 2, provisions: 5 }, attackRatio: 1.25, guardRatio: 1.45, homeReserve: 0.2, defendRatio: 1, contestRatio: 1.15 },
 };
 
 /** The difficulty of player p (normal when unset, e.g. in older saves). */
@@ -46,12 +53,12 @@ export const difficultyOf = (st: WorldState, p: number): Difficulty => st.diffic
 export const aiProfile = (st: WorldState, p: number): AiProfile => AI_PROFILES[difficultyOf(st, p)];
 
 /** A new game with a difficulty per player (only AI players' entries matter): createWorld plus
- * each AI's starting bonus. Pass 'normal' for human players. */
+ * each AI's starting bonus (or penalty, never below zero). Pass 'normal' for human players. */
 export function newWorld(seed: number, difficulty: Difficulty[]): WorldState {
   const st = createWorld(seed, difficulty);
   st.players.forEach((pl, p) => {
     const bonus = aiProfile(st, p).startBonus;
-    for (const r of RESOURCES) pl.resources[r] += bonus[r] ?? 0;
+    for (const r of RESOURCES) pl.resources[r] = Math.max(0, pl.resources[r] + (bonus[r] ?? 0));
   });
   return st;
 }

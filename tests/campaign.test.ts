@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { battleHero, createWorld, encounterArmies, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
-import { aiTurn as playAiTurn } from '../src/sim/mapAi';
+import { type AiProfile, type Difficulty, AI_PROFILES, DIFFICULTIES, aiTurn as playAiTurn, newWorld } from '../src/sim/mapAi';
 import { act, begin, createCustomBattle } from '../src/sim/battle';
 import { chooseAbility, chooseAction } from '../src/sim/ai';
 
@@ -21,11 +21,25 @@ export function aiTurn(w: WorldState, nextSeed: () => number) {
   return playAiTurn(w, { fight: () => fightOut(w, nextSeed()) });
 }
 
+/** A player's difficulty from the environment (DIFF0 for New France, DIFF for the Haudenosaunee), or undefined. */
+function envDifficulty(name: string): Difficulty | undefined {
+  const v = process.env[name];
+  if (!v) return undefined;
+  if (!DIFFICULTIES.includes(v as Difficulty)) throw new Error(`${name} must be one of ${DIFFICULTIES.join(', ')}`);
+  return v as Difficulty;
+}
+
 describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
   it('AI vs AI campaigns finish', async () => {
+    const d0 = envDifficulty('DIFF0'), d1 = envDifficulty('DIFF');
+    // tuning aid: TUNE='{"hard":{"attackRatio":1.25}}' overrides profile fields for this run only
+    const tune = JSON.parse(process.env.TUNE ?? '{}') as Partial<Record<Difficulty, Partial<AiProfile>>>;
+    for (const d of DIFFICULTIES) Object.assign(AI_PROFILES[d], tune[d]);
+    // unset: the plain createWorld game, exactly as before difficulty existed
+    const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal']) : createWorld(seed));
     const rows: { winner: number | null; how: string | null; day: number; xp: number; heroes: number }[] = [];
     for (let g = 0; g < Number(process.env.GAMES ?? 10); g++) {
-      const w = createWorld(g + 1);
+      const w = make(g + 1);
       let seed = g * 100;
       for (let turn = 0; turn < 400 && w.winner === null; turn++) {
         await aiTurn(w, () => seed++);
@@ -36,6 +50,7 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     const done = rows.filter(r => r.winner !== null);
     const count = (f: (r: typeof rows[number]) => boolean) => rows.filter(f).length;
     console.log([
+      `difficulty: French ${d0 ?? 'normal'}, Haudenosaunee ${d1 ?? 'normal'}${process.env.TUNE ? ` (tuned: ${process.env.TUNE})` : ''}`,
       ...rows.map((r, i) => `game ${i + 1}: ${r.winner === null ? 'none' : ['french', 'haudenosaunee'][r.winner]} (${r.how ?? '-'}) day ${r.day}, xp on the map ${r.xp}, heroes left ${r.heroes}`),
       `finished ${done.length}/${rows.length}; French ${count(r => r.winner === 0)}, Haudenosaunee ${count(r => r.winner === 1)}, stalemates ${count(r => r.winner === null)}`,
       `by town ${count(r => r.how === 'town')}, by routes ${count(r => r.how === 'routes')}, elimination ${count(r => r.how === 'elimination')}`,

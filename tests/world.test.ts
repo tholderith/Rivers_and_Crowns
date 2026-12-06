@@ -130,7 +130,7 @@ describe('adventure map', () => {
       return tiles.join(';');
     };
     expect(run()).toBe(run());
-  });
+  }, 30000); // about 5 s on its own: give headroom under load
 });
 
 describe('towns', () => {

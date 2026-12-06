@@ -1,0 +1,52 @@
+{
+ "hero": "hd-pathfinder",
+ "style": "edit",
+ "image_path": "art/incoming/walk-trial/hd-pathfinder/canvas.png",
+ "canvas_size": [
+  896,
+  1088
+ ],
+ "idle_size": [
+  190,
+  284
+ ],
+ "upscale": 3,
+ "frames": [
+  {
+   "frame": 1,
+   "prompt": "Change the pose of the legs of the man in front (the young pathfinder in the blue coat with the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps the legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle, musket, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 808856533,
+   "output": "Osprey Studio/20261206-102542_edit_walk-hd-pathfinder-f1_s808856533.png -> raw/pose-1.webp"
+  },
+  {
+   "frame": 2,
+   "prompt": "Change the pose of the legs of the man in front (the young pathfinder in the blue coat with the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps the legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle, musket, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 449850915,
+   "output": "Osprey Studio/20261206-102749_edit_walk-hd-pathfinder-f2_s449850915.png -> raw/pose-2.webp"
+  },
+  {
+   "frame": 3,
+   "prompt": "Change the pose of the legs of the man in front (the young pathfinder in the blue coat with the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps the legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle, musket, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 917646526,
+   "output": "Osprey Studio/20261206-102957_edit_walk-hd-pathfinder-f3_s917646526.png -> raw/pose-3.webp"
+  },
+  {
+   "frame": 4,
+   "prompt": "Change the pose of the legs of the man in front (the young pathfinder in the blue coat with the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps the legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle, musket, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 372528690,
+   "output": "Osprey Studio/20261206-103205_edit_walk-hd-pathfinder-f4_s372528690.png -> raw/pose-4.webp"
+  },
+  {
+   "frame": 5,
+   "prompt": "Change the pose of the legs of the man in front (the young pathfinder in the blue coat with the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps the legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle, musket, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1879574115,
+   "output": "Osprey Studio/20261206-103411_edit_walk-hd-pathfinder-f5_s1879574115.png -> raw/pose-5.webp"
+  },
+  {
+   "frame": 6,
+   "prompt": "Change the pose of the legs of the man in front (the young pathfinder in the blue coat with the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps the legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle, musket, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 2025462846,
+   "output": "Osprey Studio/20261206-103431_edit_walk-hd-pathfinder-f6_s2025462846.png -> raw/pose-6.webp"
+  }
+ ]
+}
