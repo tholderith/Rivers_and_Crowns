@@ -458,8 +458,9 @@ const heroAt = (st: WorldState, t: Tile, except?: HeroState): { player: number; 
 /** Guards standing next to this tile; stepping here starts a fight. */
 export const guardsNear = (st: WorldState, t: Tile) => st.objects.filter(o => o.type === 'guard' && !o.gone && cheb(o.tile, t) <= 1);
 
-/** Cheapest path for a player's active hero to a tile, or null. Objects, other heroes (yours too) and guard zones can only be the last step. */
-export function findPath(st: WorldState, p: number, goal: Tile): { path: Tile[]; cost: number[] } | null {
+/** Cheapest path for a player's active hero to a tile, or null. Objects, other heroes (yours too) and guard zones can only be the last step.
+ * With `throughOwn` your own heroes are ignored (the map AI uses it to find which of them blocks a crossing; moveHero still stops before one). */
+export function findPath(st: WorldState, p: number, goal: Tile, throughOwn = false): { path: Tile[]; cost: number[] } | null {
   const hero = activeHero(st, p);
   if (!hero || !inMap(goal)) return null;
   const mods = moveMods(st, p, hero);
@@ -478,7 +479,7 @@ export function findPath(st: WorldState, p: number, goal: Tile): { path: Tile[];
     if (o.type === 'town') for (const f of townFootprint(o)) body.add(k(f));
     if (o.type === 'guard') for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) zoneAt.add(k([o.tile[0] + x, o.tile[1] + y]));
   }
-  for (const pl of st.players) for (const h of pl.heroes) if (h !== hero) heroTiles.add(k(h.tile));
+  st.players.forEach((pl, q) => { if (!(throughOwn && q === p)) for (const h of pl.heroes) if (h !== hero) heroTiles.add(k(h.tile)); });
   while (open.length) {
     let bi = 0;
     for (let i = 1; i < open.length; i++) if (dist.get(k(open[i]))! < dist.get(k(open[bi]))!) bi = i;
