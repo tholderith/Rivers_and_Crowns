@@ -7,11 +7,20 @@ import {
 } from './battle';
 import { type Hex, distance, fromKey, key, neighbors, same } from './hex';
 
+/**
+ * What one figure is worth: its fighting strength, sqrt(hp x threat) as in Lanchester's square law
+ * (a figure matters both for what it deals and for how long it lasts). Threat is its average damage,
+ * raised by its attack (about +5% a point over an average defence of 5) and by grapeshot's splash;
+ * shooters count a little more. Scaled so a Habitant Militia figure is worth about 1.
+ */
 const perFigure = (s: Stack): number => {
   const u = unitOf(s);
-  return u.hp * ((u.dmg[0] + u.dmg[1]) / 2) * (u.range > 0 ? 1.2 : 1) / 10;
+  const threat = (u.dmg[0] + u.dmg[1]) / 2 * (1 + 0.05 * (u.attack - 5)) * (u.traits.includes('grapeshot') ? 1.3 : 1);
+  return Math.sqrt(u.hp * threat) * (u.range > 0 ? 1.2 : 1) * 0.3;
 };
-const worth = (s: Stack, damage: number): number => (damage / unitOf(s).hp) * perFigure(s);
+/** Worth of dealing damage to a stack: expected figures killed x worth per figure. */
+const worth = (s: Stack, damage: number): number => (Math.min(damage, hpLeft(s)) / unitOf(s).hp) * perFigure(s);
+const hpLeft = (s: Stack): number => (s.count - 1) * unitOf(s).hp + s.topHp;
 
 interface Option { action: Action; value: number }
 
@@ -115,15 +124,18 @@ function bestShot(st: BattleState, s: Stack, from: Hex, enemies: Stack[]): Optio
 
 /** Danger of standing on a hex: expected fire from loaded enemy shooters and reach of melee enemies. */
 function danger(st: BattleState, s: Stack, h: Hex, enemies: Stack[]): number {
+  const saved = s.hex;
+  s.hex = h; // so the preview sees the cover at h, not where the stack stands now
   let d = 0;
   for (const e of enemies) {
     const dist = distance(e.hex, h);
     if (isShooter(e) && (!has(e, 'musket') || e.loaded) && dist <= unitOf(e).range) {
-      d += worth(s, preview(st, e, s, true, e.hex).damage) * (isCover(st, h) ? 0.5 : 1) * 0.35;
+      d += worth(s, preview(st, e, s, true, e.hex).damage) * 0.35;
     } else if (!isShooter(e) && dist <= unitOf(e).speed + 1) {
       d += worth(s, preview(st, e, s, false, e.hex, 3).damage) * 0.3;
     }
   }
+  s.hex = saved;
   return d;
 }
 
@@ -134,7 +146,10 @@ export function chooseAction(st: BattleState): Action {
   const options: Option[] = [{ action: { type: 'defend' }, value: 0.05 }];
   const reach = reachable(st, s);
 
-  // shoot
+  // a stack that moves before it strikes answers for the extra danger where it ends up
+  const here = danger(st, s, s.hex, enemies);
+
+  // shoot (a skirmisher may step up to 2 hexes first)
   if (isShooter(s) && (!has(s, 'musket') || s.loaded)) {
     for (const [k] of firePositions(st, s)) {
       const from = fromKey(k);
@@ -145,7 +160,7 @@ export function chooseAction(st: BattleState): Action {
       s.hex = saved;
       if (shot) {
         shot.value += isCover(st, from) ? 0.3 : 0;
-        if (k !== key(s.hex)) shot.value -= 0.05;
+        if (k !== key(s.hex)) shot.value -= 0.05 + (danger(st, s, from, enemies) - here) * 0.5;
         options.push(shot);
       }
     }
@@ -161,7 +176,7 @@ export function chooseAction(st: BattleState): Action {
       const left = Math.max(0, t.count - p.killed);
       const back = left > 0 && !t.retaliated ? preview(st, t, s, false, t.hex).damage * (left / t.count) : 0;
       let v = worth(t, p.damage) + (left === 0 ? 3 : 0) - worth(s, back) * 0.7;
-      if (isShooter(s) && !has(s, 'bayonet')) v -= 1; // shooters belong at range
+      if (isShooter(s) && !has(s, 'bayonet')) v -= 1 + (h === s.hex ? 0 : (danger(st, s, h, enemies) - here) * 0.5); // shooters belong at range
       options.push({ action: { type: 'attack', target: t.id, from: h }, value: v });
     }
   }
@@ -170,7 +185,7 @@ export function chooseAction(st: BattleState): Action {
   if (has(s, 'musket') && !s.loaded && adjacentEnemies(st, s).length === 0) {
     const spots = has(s, 'drilled') ? [...reachable(st, s, 2).keys()].map(fromKey) : [s.hex];
     for (const h of spots) {
-      const shot = bestShot(st, s, h, enemies.filter(e => distance(e.hex, h) <= unitOf(s).range + 2));
+      const shot = bestShot(st, s, h, enemies);
       const v = (shot ? shot.value * 0.75 : 0.2) + (isCover(st, h) ? 0.3 : 0) - danger(st, s, h, enemies) * 0.5;
       options.push({ action: { type: 'reload', to: h }, value: v });
     }
