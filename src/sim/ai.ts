@@ -5,7 +5,7 @@ import {
   type Action, type BattleState, type Stack, ABILITIES, abilityAllowed, activeStack, adjacentEnemies, alive,
   canFire, firePositions, has, isCover, isShooter, preview, reachable, unitOf,
 } from './battle';
-import { type Hex, distance, fromKey, key, neighbors } from './hex';
+import { type Hex, distance, fromKey, key, neighbors, same } from './hex';
 
 const perFigure = (s: Stack): number => {
   const u = unitOf(s);
@@ -15,18 +15,90 @@ const worth = (s: Stack, damage: number): number => (damage / unitOf(s).hp) * pe
 
 interface Option { action: Action; value: number }
 
-/** The hero ability to use before this turn's action, if any. */
+/** What a command point held back for later is worth: an ability must beat cost x this to be ordered. */
+const POINT = 2;
+/** Rounds a shooter is expected to keep standing in its Fieldworks: line troops hold, skirmishers shift about as they fire. */
+const HOLD = 2;
+const HOLD_SKIRMISH = 1;
+
+/** The hero ability to use before this turn's action, if any: Rally, Volley or Fieldworks, whichever pays best for its cost. */
 export function chooseAbility(st: BattleState): Action | null {
   const s = activeStack(st);
   if (!s) return null;
   const mine = alive(st).filter(o => o.side === s.side);
+  const enemies = alive(st).filter(o => o.side !== s.side);
+  const options: Option[] = [];
   if (abilityAllowed(st, s.side, 'rally')) {
-    const shaken = mine.filter(o => o.wavering).sort((a, b) => b.count * perFigure(b) - a.count * perFigure(a))[0];
-    if (shaken) return { type: 'ability', ability: 'rally', target: shaken.id };
+    // a wavering unit falters often and hits for 3/4; Rally fixes both and adds morale for two rounds
+    const shaken = mine.filter(o => o.wavering).map(o => ({ o, v: 0.6 * output(st, o, enemies) / 0.75 })).sort((a, b) => b.v - a.v)[0];
+    if (shaken) options.push({ action: { type: 'ability', ability: 'rally', target: shaken.o.id }, value: shaken.v });
   }
   if (abilityAllowed(st, s.side, 'volley')) {
     const ready = mine.filter(o => isShooter(o) && (!has(o, 'musket') || o.loaded) && (st.queue.includes(o.id) || o.id === s.id) && canFire(st, o));
-    if (ready.length >= 3 && st.sides[s.side].hero.command >= ABILITIES.volley.cost) return { type: 'ability', ability: 'volley' };
+    if (ready.length >= 2) options.push({ action: { type: 'ability', ability: 'volley' }, value: 0.3 * ready.reduce((sum, o) => sum + output(st, o, enemies), 0) });
+  }
+  if (abilityAllowed(st, s.side, 'fieldworks')) {
+    const spot = fieldworksSpot(st, s, mine, enemies);
+    if (spot) options.push({ action: { type: 'ability', ability: 'fieldworks', hex: spot.hex }, value: spot.value });
+  }
+  let best: Option | null = null;
+  for (const o of options) {
+    if (o.action.type !== 'ability') continue;
+    const net = o.value - ABILITIES[o.action.ability].cost * POINT;
+    if (net > 0 && (!best || net > best.value)) best = { action: o.action, value: net };
+  }
+  return best?.action ?? null;
+}
+
+/** Expected worth of the best blow a stack could strike at any enemy from where it stands. */
+function output(st: BattleState, s: Stack, enemies: Stack[]): number {
+  const ranged = isShooter(s) && (!has(s, 'musket') || s.loaded);
+  let best = 0;
+  for (const t of enemies) best = Math.max(best, worth(t, preview(st, s, t, ranged, s.hex).damage));
+  return best;
+}
+
+/** Enemy fire a stack could expect per round standing on h in the open, shared with the targets at least as close. */
+function exposure(st: BattleState, s: Stack, h: Hex, mine: Stack[], enemies: Stack[]): number {
+  const saved = s.hex;
+  s.hex = h;
+  let d = 0;
+  for (const e of enemies) {
+    if (!isShooter(e)) continue;
+    const ready = !has(e, 'musket') || e.loaded ? 1 : 0.6;
+    const reach = Math.max(unitOf(e).range, distance(h, e.hex));
+    const targets = Math.max(1, mine.filter(o => distance(o.hex, e.hex) <= reach).length);
+    d += worth(s, preview(st, e, s, true, e.hex).damage) * ready / targets;
+  }
+  s.hex = saved;
+  return d;
+}
+
+/** Where an action leaves the active stack. */
+function endHex(s: Stack, a: Action): Hex {
+  if (a.type === 'move') return a.to;
+  if (a.type === 'reload') return a.to ?? s.hex;
+  if (a.type === 'fire' || a.type === 'attack') return a.from ?? s.hex;
+  return s.hex;
+}
+
+/**
+ * Fieldworks for the active shooter: an open hex under enemy fire that it can reach this turn and would
+ * actually choose to stand on once fortified (moving up, a drilled reload, a skirmisher's move-and-fire).
+ * Works only halve shots, so they are never raised against melee.
+ */
+function fieldworksSpot(st: BattleState, s: Stack, mine: Stack[], enemies: Stack[]): { hex: Hex; value: number } | null {
+  if (!isShooter(s) || !enemies.some(isShooter)) return null;
+  const spots = [...reachable(st, s).keys()].map(fromKey)
+    .filter(h => !same(h, s.hex) && !isCover(st, h) && !st.rocks.includes(key(h)) && mine.some(o => distance(o.hex, h) === 1))
+    .map(h => ({ hex: h, value: 0.5 * (has(s, 'skirmish') ? HOLD_SKIRMISH : HOLD) * exposure(st, s, h, mine, enemies) }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 6);
+  for (const spot of spots) {
+    st.works.push(key(spot.hex));
+    const a = chooseAction(st);
+    st.works.pop();
+    if (same(endHex(s, a), spot.hex)) return spot;
   }
   return null;
 }
@@ -117,7 +189,7 @@ export function chooseAction(st: BattleState): Action {
       const d = nearest(enemies, h);
       v = 0.6 - d * 0.08;
     }
-    v += isCover(st, h) ? 0.35 : 0;
+    v += isCover(st, h) ? 0.35 : 0; // woods or Fieldworks alike
     v -= danger(st, s, h, enemies) * 0.25;
     options.push({ action: { type: 'move', to: h }, value: v });
   }

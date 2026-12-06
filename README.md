@@ -47,18 +47,28 @@ headquarters. Local hotseat play plus a basic AI.
 
 ## Art workflow
 
-Images come from Google's Nano Banana 2.1 through OpenRouter, chosen in a five-model comparison
-for matching the concept art best. Each image costs about $0.06; generating all 84 cards,
-including tests and redos, cost $5.50.
+New art is generated locally on a Mac Studio with the Osprey Studio `studio_image` tool: no
+keys and no per-image cost. It must match the game's existing painterly look (the S-01 style
+anchor, the references in `art/reference/` and the style text in `art/prompts.json`), seen from
+the game's 3/4 overhead view. Full guide: [docs/art-pipeline.md](docs/art-pipeline.md).
 
-1. **Generate.** `python3 tools/gen_art.py <IDs>` (or `--priority P0 --skip-existing`) sends each
-   card's prompt with its references (the S-01 style anchor and R1–R5) and saves
-   `art/incoming/<ID>.webp`. It reads `OPENROUTER_API_KEY` and stops before passing `--budget`.
-2. **Cut.** `python3 tools/cut_all.py` turns sprite sheets into one transparent sprite per pose,
-   portraits into cut-outs, and textures into seamless 512 px tiles under `public/assets/`.
-3. **Towns.** Each town is painted fully built, then edited into an empty version and into each
-   upgrade. `python3 tools/town_layers.py art/towns/french.json` compares them and writes an
-   empty base plus one layer per building, positioned by `layers.json`.
+1. **Standard explore** (~8 s a roll): check the subject and composition.
+2. **MOSS generate** (~60–80 s): the keeper. Prompts have four blocks: subject, camera and
+   framing, style, and a flat parchment (#F0E2C0) background.
+3. **Edit cleanup** (~20–35 s): edit away the terrain MOSS always adds, leaving the subject on
+   parchment. Then the quality gate: accept, edit (at most two fixes) or re-roll (at most three
+   MOSS tries); record the seed of every accepted image.
+4. **Cut out.** `python tools/cutout.py "<studio png>" --tiles 2 --name sawmill` flood-fills the
+   background away (`--tol` 44 for moss/edit, about 28 for standard) and writes a full-size and a
+   game-size (128 px per tile) transparent image; `--picks` runs a whole batch.
+5. **Post-process** into `public/assets/`. Sprite sheets still go through
+   `tools/cut_sprites.py`, textures through `tools/make_seamless.py`, and town screens (built,
+   empty and upgrade edits) through `python tools/town_layers.py art/towns/french.json`.
+
+**Legacy.** The first 84 cards came from Google's Nano Banana 2.1 through OpenRouter (about
+$0.06 an image, $5.50 in all). `tools/gen_art.py <IDs> --budget <usd>` (needs
+`OPENROUTER_API_KEY`; spend logged in `art/incoming/_spend.json`) and `tools/cut_all.py` still
+work, and are the way to go when an asset must be generated against a reference image.
 
 ## Running the game
 
