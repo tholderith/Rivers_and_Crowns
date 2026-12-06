@@ -44,9 +44,9 @@ let seed = Date.now() % 100000;
 
 const DIFF_KEY = 'rivers-and-crowns-difficulty';
 const DIFF_TEXT: Record<Difficulty, string> = {
-  easy: 'The rival starts poorer and picks fights it can lose.',
-  normal: 'The rival starts as you do and attacks with a clear edge.',
-  hard: 'The rival starts richer and attacks at a slimmer edge.',
+  easy: 'The rival starts short of timber, iron and provisions and only fights with a big edge.',
+  normal: 'An even start. The rival fights once it has a clear edge.',
+  hard: 'The rival starts with extra coin, iron and provisions and fights at a slimmer edge.',
 };
 function storedDifficulty(): Difficulty {
   try {
