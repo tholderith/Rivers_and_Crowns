@@ -13,6 +13,7 @@ describe.skipIf(!process.env.BALANCE)('balance', () => {
     // hero abilities ordered per faction, and shooter turns that ended standing in Fieldworks
     const abilities: Record<string, Record<string, number>> = {};
     const inWorks: Record<string, number> = {};
+    const deaths: Record<string, { n: number; round: number; first: number }> = {};
     const N = Number(process.env.BALANCE_N ?? 200);
     for (let i = 0; i < N; i++) {
       const flip = i % 2 === 1;
@@ -29,7 +30,11 @@ describe.skipIf(!process.env.BALANCE)('balance', () => {
           const a = (abilities[faction] ??= { rally: 0, volley: 0, fieldworks: 0 });
           a[ab.ability]++;
         }
-        act(st, chooseAction(st));
+        for (const e of act(st, chooseAction(st))) {
+          if (e.type !== 'destroyed') continue;
+          const d = (deaths[unitOf(st.stacks.find(o => o.id === e.stack)!).name] ??= { n: 0, round: 0, first: 0 });
+          d.n++; d.round += st.round; if (st.round === 1) d.first++;
+        }
         if (s.count > 0 && unitOf(s).range > 0 && st.works.includes(`${s.hex.col},${s.hex.row}`)) inWorks[faction] = (inWorks[faction] ?? 0) + 1;
       }
       rounds += st.round;
@@ -42,5 +47,6 @@ describe.skipIf(!process.env.BALANCE)('balance', () => {
     console.log('avg surviving share by unit', Object.fromEntries(Object.entries(survivors).map(([k, v]) => [k, (v / N).toFixed(2)])));
     console.log('abilities ordered, all battles', JSON.stringify(abilities));
     console.log('shooter turns ended in Fieldworks', JSON.stringify(inWorks));
+    console.log('destroyed: battles / avg round / in round 1\n' + Object.entries(deaths).map(([k, d]) => `  ${k.padEnd(22)} ${String(d.n).padStart(4)}  ${(d.round / d.n).toFixed(1).padStart(5)}  ${String(d.first).padStart(4)}`).join('\n'));
   }, 300_000);
 });

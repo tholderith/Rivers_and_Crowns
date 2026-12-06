@@ -98,6 +98,30 @@ describe('battle AI: Fieldworks', () => {
     expect(chooseAbility(remnant.st)).toBeNull();
   });
 
+  it('a skirmisher does not step into charge reach just to fire from closer', () => {
+    // Voyageurs could step up 2 hexes to bring the Musket Warriors into full range, but Club Warriors wait beyond
+    const { st, stacks: [voy, , club] } = field([
+      { unit: 'U-FR-02', at: [2, 3] },
+      { unit: 'U-HD-03', at: [9, 2] },
+      { unit: 'U-HD-04', at: [10, 4] },
+    ]);
+    const a = chooseAction(st);
+    expect(a.type).toBe('fire');
+    const end = a.type === 'fire' && a.from ? a.from : voy.hex;
+    expect(distance(end, club.hex)).toBeGreaterThan(7); // Club Warriors move 6 and strike
+  });
+
+  it('aims for the firepower it can strip, not for hit points', () => {
+    // 10 Troupes take ~9 of 15 Voyageurs (~36 damage a turn) or ~2.5 of 5 of the Band (~25 a turn): shoot the Voyageurs
+    const { st, stacks: [, voy] } = field([
+      { unit: 'U-FR-03', at: [3, 3], count: 10 },
+      { unit: 'U-FR-02', at: [8, 2], count: 15 },
+      { unit: 'U-HD-05', at: [8, 4], count: 5 },
+    ]);
+    voy.side = 1;
+    expect(chooseAction(st)).toMatchObject({ type: 'fire', target: voy.id });
+  });
+
   it('orders Fieldworks in ordinary AI-vs-AI battles, always legally', () => {
     let works = 0;
     for (let seed = 1; seed <= 12; seed++) {
