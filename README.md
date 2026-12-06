@@ -19,6 +19,7 @@ crossings and trade routes that hold the map together.
 | `art/towns/` | How each town screen is split into building layers. |
 | `public/assets/` | Game-ready art: sprites, portraits, seamless textures and layered town screens. |
 | `tools/` | The art pipeline (below). |
+| `docs/STATUS.md` · `docs/ROADMAP.md` | Where development stands, and what comes next. |
 
 Online copies: [design](https://claude.ai/artifact/HhqbjSYEn2YR5BNLxdP8Aj) ·
 [art list](https://claude.ai/artifact/NEckq8AxSLxcsDtNkmwdJi)
@@ -81,9 +82,11 @@ Playable prototype: [play it in the browser](https://claude.ai/artifact/FueUfCZq
 | M1 Combat slice | Done. Hex battles with fire / reload / maneuver, woods as cover, morale, strike-backs, hero Command abilities, a scoring AI. 145–155 over 300 AI-vs-AI battles. |
 | M2 River map | Done. The painted basin as a tile map, where the ford and the portage are the only river crossings. Heroes with movement and pathing, guards, mines with daily income, pickups, lookouts, fog of war, a map AI. |
 | M3 Settlements | Done. Ten buildings per faction drawn onto the town painting as they are built: dwellings, income, movement, sight and walls, plus either/or upgrades. Weekly recruits. |
-| M4 Playable scenario | Mostly done. Capture-the-town victory, hotseat, AI rival. Not yet done: agreements with the independent community, the route-control victory, and multiple heroes per side. |
+| M4 Playable scenario | Done. Up to three heroes per side with levels and skills, the Riverside Village (alliance, guides, trade), town-capture and river-routes victories, save/load, hotseat and AI. |
+| Polish | Recorded sound effects, HoMM-style map and battle cursors, six more units (19 in all). |
 
-Known issues: AI-vs-AI campaigns favour New France 45–14, because games hinge on one decisive clash between the heroes. The battle AI doesn't use Fieldworks. Siege walls are drawn as cover, not as wall art.
+Full status, test results and known issues: [docs/STATUS.md](docs/STATUS.md).
+What's next: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Test reports: `BALANCE=1 npx vitest run tests/balance.test.ts --reporter=verbose` (battles) and
 `CAMPAIGN=1 GAMES=30 npx vitest run tests/campaign.test.ts --reporter=verbose` (whole campaigns).
