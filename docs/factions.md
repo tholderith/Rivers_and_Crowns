@@ -25,13 +25,18 @@ Productive ports, organised infantry, expensive artillery. Strong where develope
 
 | Id | Unit | Tier | HP | Atk | Def | Dmg | Spd | Range | Traits | Growth |
 |---|---|---|---|---|---|---|---|---|---|---|
-| U-EN-01 | Provincial Militia | 1 | 5 | 3 | 4 | 2–3 | 4 | 5 | musket | 12 |
-| U-EN-02 | Rangers | 2 | 6 | 5 | 3 | 3–4 | 6 | 6 | musket, woodland, skirmish | 6 |
-| U-EN-03 | Redcoat Regulars | 3 | 8 | 6 | 7 | 4–6 | 4 | 6 | musket, drilled, bayonet, volley | 5 |
+| U-EN-02 | Provincial Militia | 1 | 5 | 3 | 4 | 2–3 | 4 | 5 | musket | 12 |
+| U-EN-03 | Rangers | 2 | 6 | 5 | 3 | 3–4 | 6 | 6 | musket, woodland, skirmish | 6 |
+| U-EN-01 | Redcoat Regulars | 3 | 8 | 6 | 7 | 4–6 | 4 | 6 | musket, drilled, bayonet, volley | 5 |
 | U-EN-04 | Pioneers | 3 | 11 | 5 | 7 | 3–5 | 4 | 0 | heavy | 4 |
-| U-EN-05 | Highlanders | 4 | 12 | 8 | 5 | 5–8 | 5 | 0 | charge | 3 |
-| U-EN-06 | Royal Americans | 4 | 10 | 7 | 6 | 4–6 | 5 | 7 | musket, skirmish, volley | 3 |
+| U-EN-05 | Provincial Troopers | 4 | 12 | 8 | 5 | 5–8 | 7 | 0 | charge | 3 |
+| U-EN-06 | Marines | 4 | 11 | 7 | 7 | 4–6 | 4 | 6 | musket, bayonet, volley | 3 |
 | U-EN-07 | Royal Artillery | 5 | 45 | 10 | 7 | 16–24 | 2 | 11 | musket, grapeshot, heavy | 1 |
+
+U-EN-01 (redcoat line) and U-EN-02 (New England militia) already have sprite sheets from the prototype. The setting
+is around 1700 (Queen Anne's War), so the roster avoids later units such as Highland regiments: Rangers follow
+Benjamin Church's companies, Troopers the mounted New England companies, Marines the sea soldiers of the 1710 Port
+Royal expedition.
 
 **Heroes** (3; portraits and map walk cycles)
 - Colonel of Foot: Leadership, leans Command.
@@ -39,8 +44,8 @@ Productive ports, organised infantry, expensive artillery. Strong where develope
 - Ranger Captain: Pathfinding, leans Attack.
 
 **Town** (about 10 buildings): Palisade → Star Fort (walls), Barracks (Militia, Pioneers), Ranger Camp (Rangers),
-Regimental Depot (Regulars, Highlanders; +50% growth), Harbour (+coin), Market (+coin, needs Harbour), Farms
-(+provisions), Foundry (+iron; Royal Artillery), Officers' Mess (Royal Americans).
+Regimental Depot (Regulars, Troopers; +50% growth), Harbour (+coin; Marines), Market (+coin, needs Harbour), Farms
+(+provisions), Foundry (+iron; Royal Artillery).
 
 ## Wabanaki
 
