@@ -5,10 +5,22 @@
 import { Application, Assets, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
 import { type Tile, type WorldState, type WObject, MAP_W, MAP_H, TILE, isExplored, ROSTER, activeHero } from '../sim/world';
 import { asset } from './assets';
+import { factionColor } from '../data/factions';
 import { sfx } from '../audio/sfx';
 
 const MW = MAP_W * TILE, MH = MAP_H * TILE;
-const FLAG: number[] = [0x2f5aa8, 0x7a3b8f];
+/** Seat colours, used when both players play the same faction. */
+const SEAT_COLOUR = ['#2f5aa8', '#7a3b8f'];
+/** A player's colour: their faction's, or their seat's when both sides play the same faction. */
+function ownerColour(world: WorldState, p: number): string {
+  const [a, b] = world.players.map(pl => pl.faction);
+  return a === b ? SEAT_COLOUR[p] ?? SEAT_COLOUR[0] : factionColor(world.players[p].faction);
+}
+/** A lighter tint of a #rrggbb colour, for the dark minimap. */
+const lighten = (hex: string, k = 0.25): string => '#' + [1, 3, 5].map(i => {
+  const v = parseInt(hex.slice(i, i + 2), 16);
+  return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0');
+}).join('');
 /** Sprite width in tiles. Towns fill their 6×4 footprint. */
 const SIZE: Record<string, number> = { town: 6.6, mine: 2.2, tower: 2.0, pickup: 1.2, guard: 1.8, hero: 1.7, village: 2.6 };
 const VISIBLE_TILES = 20; // tiles across the view at the default zoom
@@ -84,7 +96,7 @@ export class MapView {
     const bg = new Sprite(this.tex[asset(BG)]);
     bg.scale.set(MW / bg.texture.width);
     this.objLayer.sortableChildren = true;
-    this.worldLayer.addChild(bg, this.flags, this.pathG, this.objLayer, this.markG, this.ring, this.fog, this.fx);
+    this.worldLayer.addChild(bg, this.pathG, this.objLayer, this.flags, this.markG, this.ring, this.fog, this.fx);
     this.app.stage.addChild(this.worldLayer);
 
     for (const o of world.objects) {
@@ -288,7 +300,7 @@ export class MapView {
     for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) if (!isExplored(world, this.lastViewer, [x, y])) g.fillRect(x * sx, y * sy, sx + 0.5, sy + 0.5);
     for (const o of world.objects) {
       if (o.gone || !isExplored(world, this.lastViewer, o.tile)) continue;
-      const colour = o.owner != null ? (o.owner === 0 ? '#4a7ad8' : '#a35bbf') : o.type === 'guard' ? '#e0705a' : null;
+      const colour = o.owner != null ? lighten(ownerColour(world, o.owner)) : o.type === 'guard' ? '#e0705a' : null;
       if (!colour) continue;
       const big = o.type === 'town';
       g.fillStyle = colour;
@@ -342,7 +354,7 @@ export class MapView {
       const x = base.x + TILE * (town ? 2.4 : 0.75), y = base.y - TILE * (town ? 4.2 : 0.9);
       const h = town ? 44 : 30;
       f.rect(x, y, 3, h).fill({ color: 0xe9e4d6 });
-      f.poly([x + 3, y, x + (town ? 34 : 22), y + 8, x + 3, y + (town ? 17 : 12)]).fill({ color: FLAG[o.owner] }).stroke({ width: 1, color: 0x0b1428 });
+      f.poly([x + 3, y, x + (town ? 34 : 22), y + 8, x + 3, y + (town ? 17 : 12)]).fill({ color: parseInt(ownerColour(world, o.owner).slice(1), 16) }).stroke({ width: 1, color: 0x0b1428 });
     }
     const cur = activeHero(world);
     this.ring.clear();
