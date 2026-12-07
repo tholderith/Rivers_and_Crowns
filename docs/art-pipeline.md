@@ -97,9 +97,68 @@ plus the crowns as the difference). It works at about 1 megapixel, so the 2528×
 about four overlapping pieces with invisible joins, and dense woods came back as a flat dark square
 that needs a better prompt or a touch-up.
 
-**Units and portraits:** not yet tried with `game`. New unit sheets should keep the method in
-[New units](#new-units-edit-an-existing-sheet-dont-generate-from-scratch), with `game` edits in place
-of `edit`. Check the first one carefully against the sense check.
+### Units: one sheet per unit, repainted, then single changes (all 33 done 2026-12-07)
+
+A unit's four poses are repainted together, so the men stay the same men. `tools/unit_sheet.py` does the
+bookkeeping:
+
+```bash
+python tools/unit_sheet.py build U-FR-03 --out <folder>    # 2x2 sheet of the current poses on parchment
+# studio_image: style game, reference_mode edit, transparent true, image_paths [the sheet], the repaint prompt
+python tools/unit_sheet.py cut U-FR-03 rc-U-FR-03-repaint --note "Qwen repaint pass"
+python tools/unit_sheet.py preview U-FR-03 --out <folder> # magenta, full size and game size: open it
+python tools/unit_sheet.py holes U-FR-03                  # see-through holes inside the silhouette
+```
+The repaint prompt:
+```
+Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours,
+weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove
+the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through
+between legs, under arms, inside the clothing or under bodies, paint what should be there instead.
+```
+- **Shadows:** ask for none. Qwen paints them as solid black discs; `cut` adds the same soft shadow under
+  every pose in code.
+- `cut` gives each piece to the cell its centre falls in (a flag or musket crossing a cell line stays whole)
+  and scales all four poses so the ready pose keeps its old height on the board.
+- A repaint closes cut-out holes and keeps the look, but **keeps every inconsistency** (a missing man, a
+  changed hat). Fix those after it, one change per edit.
+
+**Single changes.** An instruction aimed at one figure in a whole sheet often does nothing, or changes the
+wrong pose. Edit the one cell alone instead and paste it back:
+```bash
+python tools/unit_sheet.py crop U-FR-03 rc-U-FR-03-repaint 2 --out <folder>   # cell 2 (reload) on parchment
+# studio_image on <folder>/U-FR-03-q2.png, transparent; to ADD a figure, give a cell that has him as picture 2
+python tools/unit_sheet.py paste U-FR-03 rc-U-FR-03-repaint 2 rc-U-FR-03-q2fix --out <folder>
+python tools/unit_sheet.py cut U-FR-03 <folder>/U-FR-03-patched.png --chain rc-U-FR-03-repaint rc-U-FR-03-q2fix --note "..."
+```
+- Cells are 0 ready, 1 attack, 2 reload, 3 defeated.
+- **Adding a figure** works with a second picture: "In picture 1, add the drummer from picture 2 standing to
+  the right of the flag-bearer, the same size … Keep the flag-bearer exactly as he is." Say what the new man
+  is doing, or he copies picture 2's pose (a raised sword in a reload pose).
+- **Changes that apply to every figure** (plain wooden shields everywhere, tan leggings on everyone) can go
+  to the whole sheet, but expect it to catch only some of them; finish the rest cell by cell.
+- Qwen keeps what it was not asked to change, so a chain of single changes is fine: the usual two-pass
+  limit is for MOSS and the older `edit`.
+
+### Portraits: fill holes, repaint, trim
+
+```bash
+python tools/fill_holes.py public/assets/portraits/H-HD-03/H-HD-03-01.webp <folder>/H-HD-03-filled.png
+# studio_image on the filled PNG, transparent, with the repaint prompt below
+python tools/fit_sprite.py rc-H-HD-03-repaint public/assets/portraits/H-HD-03/H-HD-03-01.webp --trim --note "..."
+```
+```
+Keep this painted character portrait exactly as it is: the same man, face, expression, hair, {his gear},
+clothes, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not
+pixel art). No background: nothing outside the figure.
+```
+- **Fill holes first.** Qwen paints a hole as part of the picture (a grey patch in a coat); `fill_holes.py`
+  fills enclosed holes with the neighbouring colour and puts the result on grey.
+- **"(not pixel art)"** is needed: without it portraits drift into pixel art.
+- `--trim` crops to the figure and keeps its proportions at the old height. The game shows portraits with
+  `object-fit: cover` in circles, so the canvas size does not matter.
+
+The 2026-12-07 pass and what it left: [art/review-2026-12-07-units-portraits.md](../art/review-2026-12-07-units-portraits.md).
 
 ### `tools/fit_sprite.py`: into the game, with provenance
 
@@ -242,6 +301,9 @@ pixel-art shading, the level of detail, the dark outlines, the scale and the pla
 - The battle scales each unit by its ready sprite to 118 px tall, so a tall weapon in the ready pose shrinks the
   men. Check every unit at that size beside U-HD-03 and U-FR-03 before accepting it.
 - Portraits are still made with MOSS ("soft painterly, gouache texture, not pixel art"), matching H-FR-01.
+- Since 2026-12-07, use `game` edits (`reference_mode: "edit"`, `transparent: true`) in place of `edit`, then
+  [repaint and fix the sheet](#units-one-sheet-per-unit-repainted-then-single-changes-all-33-done-2026-12-07)
+  with `tools/unit_sheet.py`.
 
 ## Quality gate: accept, edit or re-roll
 

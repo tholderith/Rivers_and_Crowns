@@ -1,6 +1,6 @@
 # Rivers & Crowns: development status
 
-_Last updated 2026-12-06 · Phase 2 (new factions) under way · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
+_Last updated 2026-12-07 · Phase 2 (new factions) under way · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
 
 A HoMM II-style turn-based strategy game set in a fictional river basin inspired by northeastern
 North America around 1700. This is a personal project; none of it is meant as real history.
@@ -11,7 +11,7 @@ North America around 1700. This is a personal project; none of it is meant as re
 |---|---|
 | Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing, on one river map, vs AI or hotseat |
 | Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 147 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
+| Tests | 154 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
 | Heroes | 12 (3 per faction), each with a portrait and a map figure; walk cycles for the French and Haudenosaunee only |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
@@ -176,6 +176,13 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
     it is swimming. The other way round, a few river tiles on the east bank are painted as dry rock (25, 6–9 and
     18–20): harmless, nothing stands there. Fixing it means editing the terrain grid, which narrows the ford and
     changes paths and balance, so it is left for now.
+- **Units and portraits regenerated 2026-12-07** with Qwen-Image 2.1 (personal, non-commercial licence; every
+  asset is in `art/model-provenance.json`): one repaint pass for all 33 unit sheets and 13 portraits, with real
+  transparency and code-drawn shadows, then single-change edits for 16 units whose men changed from pose to pose
+  (missing men, swapped clothes, a canoe on dry land, metal-bossed shields). What was fixed and the small things
+  left (the English units' smoother look, a few reload poses that hold rather than load, one-man defeated poses)
+  are in [the review](../art/review-2026-12-07-units-portraits.md); the method is in
+  [art-pipeline.md](art-pipeline.md).
 - Art review: after a hero portrait shipped with a musket nobody was holding, every new image was rechecked at
   full size (see the sense check in [art-pipeline.md](art-pipeline.md)). Three portraits were redone, and 12 of the
   14 new units had sprite fixes: props (paddle, harpoons, a leftover grenade), the same men in the same clothes in

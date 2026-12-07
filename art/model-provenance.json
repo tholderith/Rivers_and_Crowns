@@ -129,6 +129,3246 @@
      "made": "2026-12-07T14:08:09"
     }
    ]
+  },
+  "public/assets/sprites/U-EN-01/U-EN-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144145_game_rc-U-EN-01-repaint2_s2012850101.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2012850101,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:41:45"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-01/U-EN-01-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144145_game_rc-U-EN-01-repaint2_s2012850101.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2012850101,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:41:45"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-01/U-EN-01-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144145_game_rc-U-EN-01-repaint2_s2012850101.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2012850101,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:41:45"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-01/U-EN-01-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144145_game_rc-U-EN-01-repaint2_s2012850101.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2012850101,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:41:45"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-01/U-FR-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then a single-change edit: red leggings made grey like the rest of the poses",
+   "passes": [
+    {
+     "file": "20261207-144213_game_rc-U-FR-01-repaint2_s1839617707.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1839617707,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:42:13"
+    },
+    {
+     "file": "20261207-151751_game_rc-U-FR-01-fix_s96331323.png",
+     "prompt": "Wherever a man wears red leggings or red knee wraps, make them the same dark grey leggings the other men wear. Keep everything else in the picture exactly the same.",
+     "seed": 96331323,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:51"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-01/U-FR-01-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then a single-change edit: red leggings made grey like the rest of the poses",
+   "passes": [
+    {
+     "file": "20261207-144213_game_rc-U-FR-01-repaint2_s1839617707.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1839617707,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:42:13"
+    },
+    {
+     "file": "20261207-151751_game_rc-U-FR-01-fix_s96331323.png",
+     "prompt": "Wherever a man wears red leggings or red knee wraps, make them the same dark grey leggings the other men wear. Keep everything else in the picture exactly the same.",
+     "seed": 96331323,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:51"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-01/U-FR-01-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then a single-change edit: red leggings made grey like the rest of the poses",
+   "passes": [
+    {
+     "file": "20261207-144213_game_rc-U-FR-01-repaint2_s1839617707.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1839617707,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:42:13"
+    },
+    {
+     "file": "20261207-151751_game_rc-U-FR-01-fix_s96331323.png",
+     "prompt": "Wherever a man wears red leggings or red knee wraps, make them the same dark grey leggings the other men wear. Keep everything else in the picture exactly the same.",
+     "seed": 96331323,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:51"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-01/U-FR-01-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then a single-change edit: red leggings made grey like the rest of the poses",
+   "passes": [
+    {
+     "file": "20261207-144213_game_rc-U-FR-01-repaint2_s1839617707.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same men, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1839617707,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:42:13"
+    },
+    {
+     "file": "20261207-151751_game_rc-U-FR-01-fix_s96331323.png",
+     "prompt": "Wherever a man wears red leggings or red knee wraps, make them the same dark grey leggings the other men wear. Keep everything else in the picture exactly the same.",
+     "seed": 96331323,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:51"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-02/U-FR-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then a single-change edit: red trousers in the reload pose made grey",
+   "passes": [
+    {
+     "file": "20261207-144335_game_rc-U-FR-02-repaint_s332032891.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 332032891,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:43:35"
+    },
+    {
+     "file": "20261207-151819_game_rc-U-FR-02-fix_s1198947976.png",
+     "prompt": "In the bottom-left group, the kneeling man in the red cap wears red trousers: make them the same dark grey trousers he wears in the other groups. Keep everything else in the picture exactly the same.",
+     "seed": 1198947976,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:18:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-02/U-FR-02-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then a single-change edit: red trousers in the reload pose made grey",
+   "passes": [
+    {
+     "file": "20261207-144335_game_rc-U-FR-02-repaint_s332032891.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 332032891,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:43:35"
+    },
+    {
+     "file": "20261207-151819_game_rc-U-FR-02-fix_s1198947976.png",
+     "prompt": "In the bottom-left group, the kneeling man in the red cap wears red trousers: make them the same dark grey trousers he wears in the other groups. Keep everything else in the picture exactly the same.",
+     "seed": 1198947976,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:18:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-02/U-FR-02-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then a single-change edit: red trousers in the reload pose made grey",
+   "passes": [
+    {
+     "file": "20261207-144335_game_rc-U-FR-02-repaint_s332032891.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 332032891,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:43:35"
+    },
+    {
+     "file": "20261207-151819_game_rc-U-FR-02-fix_s1198947976.png",
+     "prompt": "In the bottom-left group, the kneeling man in the red cap wears red trousers: make them the same dark grey trousers he wears in the other groups. Keep everything else in the picture exactly the same.",
+     "seed": 1198947976,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:18:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-02/U-FR-02-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then a single-change edit: red trousers in the reload pose made grey",
+   "passes": [
+    {
+     "file": "20261207-144335_game_rc-U-FR-02-repaint_s332032891.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 332032891,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:43:35"
+    },
+    {
+     "file": "20261207-151819_game_rc-U-FR-02-fix_s1198947976.png",
+     "prompt": "In the bottom-left group, the kneeling man in the red cap wears red trousers: make them the same dark grey trousers he wears in the other groups. Keep everything else in the picture exactly the same.",
+     "seed": 1198947976,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:18:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-03/U-FR-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint; ready and reload poses edited one at a time to show two soldiers, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-144403_game_rc-U-FR-03-repaint_s1929241167.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1929241167,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:03"
+    },
+    {
+     "file": "20261207-152907_game_rc-U-FR-03-q0fix_s1890692926.png",
+     "prompt": "In picture 1, add a second soldier standing just to the right of and slightly behind the first one: the second soldier from picture 2, the same size, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging and cartridge box, standing at ease holding his musket the same way. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1890692926,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:29:07"
+    },
+    {
+     "file": "20261207-153229_game_rc-U-FR-03-q2fix2_s50378094.png",
+     "prompt": "In picture 1, add a second grown soldier exactly as tall as the first one, standing beside him on his right: the second soldier from picture 2, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging, cartridge box, holding his musket upright in front of him and pushing the ramrod down its muzzle. Both men's feet on the same line. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 50378094,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:32:29"
+    },
+    {
+     "file": "U-FR-03-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-03/U-FR-03-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint; ready and reload poses edited one at a time to show two soldiers, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-144403_game_rc-U-FR-03-repaint_s1929241167.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1929241167,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:03"
+    },
+    {
+     "file": "20261207-152907_game_rc-U-FR-03-q0fix_s1890692926.png",
+     "prompt": "In picture 1, add a second soldier standing just to the right of and slightly behind the first one: the second soldier from picture 2, the same size, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging and cartridge box, standing at ease holding his musket the same way. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1890692926,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:29:07"
+    },
+    {
+     "file": "20261207-153229_game_rc-U-FR-03-q2fix2_s50378094.png",
+     "prompt": "In picture 1, add a second grown soldier exactly as tall as the first one, standing beside him on his right: the second soldier from picture 2, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging, cartridge box, holding his musket upright in front of him and pushing the ramrod down its muzzle. Both men's feet on the same line. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 50378094,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:32:29"
+    },
+    {
+     "file": "U-FR-03-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-03/U-FR-03-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint; ready and reload poses edited one at a time to show two soldiers, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-144403_game_rc-U-FR-03-repaint_s1929241167.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1929241167,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:03"
+    },
+    {
+     "file": "20261207-152907_game_rc-U-FR-03-q0fix_s1890692926.png",
+     "prompt": "In picture 1, add a second soldier standing just to the right of and slightly behind the first one: the second soldier from picture 2, the same size, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging and cartridge box, standing at ease holding his musket the same way. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1890692926,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:29:07"
+    },
+    {
+     "file": "20261207-153229_game_rc-U-FR-03-q2fix2_s50378094.png",
+     "prompt": "In picture 1, add a second grown soldier exactly as tall as the first one, standing beside him on his right: the second soldier from picture 2, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging, cartridge box, holding his musket upright in front of him and pushing the ramrod down its muzzle. Both men's feet on the same line. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 50378094,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:32:29"
+    },
+    {
+     "file": "U-FR-03-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-03/U-FR-03-06.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint; ready and reload poses edited one at a time to show two soldiers, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-144403_game_rc-U-FR-03-repaint_s1929241167.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1929241167,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:03"
+    },
+    {
+     "file": "20261207-152907_game_rc-U-FR-03-q0fix_s1890692926.png",
+     "prompt": "In picture 1, add a second soldier standing just to the right of and slightly behind the first one: the second soldier from picture 2, the same size, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging and cartridge box, standing at ease holding his musket the same way. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1890692926,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:29:07"
+    },
+    {
+     "file": "20261207-153229_game_rc-U-FR-03-q2fix2_s50378094.png",
+     "prompt": "In picture 1, add a second grown soldier exactly as tall as the first one, standing beside him on his right: the second soldier from picture 2, same grey-white coat with blue cuffs and breeches, black tricorn with gold edging, cartridge box, holding his musket upright in front of him and pushing the ramrod down its muzzle. Both men's feet on the same line. Keep the first soldier exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 50378094,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:32:29"
+    },
+    {
+     "file": "U-FR-03-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-04/U-FR-04-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the missing drummer added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-144432_game_rc-U-FR-04-repaint_s655336965.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, flag, drum, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 655336965,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:32"
+    },
+    {
+     "file": "20261207-152645_game_rc-U-FR-04-q2fix_s345318099.png",
+     "prompt": "In picture 1, add the young drummer from picture 2 standing to the right of the flag-bearer, the same size, the same blue coat with red cuffs, black tricorn and drum, his drumsticks resting on the drum. Keep the flag-bearer and his flag exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 345318099,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:26:45"
+    },
+    {
+     "file": "U-FR-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-04/U-FR-04-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the missing drummer added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-144432_game_rc-U-FR-04-repaint_s655336965.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, flag, drum, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 655336965,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:32"
+    },
+    {
+     "file": "20261207-152645_game_rc-U-FR-04-q2fix_s345318099.png",
+     "prompt": "In picture 1, add the young drummer from picture 2 standing to the right of the flag-bearer, the same size, the same blue coat with red cuffs, black tricorn and drum, his drumsticks resting on the drum. Keep the flag-bearer and his flag exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 345318099,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:26:45"
+    },
+    {
+     "file": "U-FR-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-04/U-FR-04-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the missing drummer added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-144432_game_rc-U-FR-04-repaint_s655336965.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, flag, drum, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 655336965,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:32"
+    },
+    {
+     "file": "20261207-152645_game_rc-U-FR-04-q2fix_s345318099.png",
+     "prompt": "In picture 1, add the young drummer from picture 2 standing to the right of the flag-bearer, the same size, the same blue coat with red cuffs, black tricorn and drum, his drumsticks resting on the drum. Keep the flag-bearer and his flag exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 345318099,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:26:45"
+    },
+    {
+     "file": "U-FR-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-04/U-FR-04-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the missing drummer added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-144432_game_rc-U-FR-04-repaint_s655336965.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, flag, drum, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 655336965,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:44:32"
+    },
+    {
+     "file": "20261207-152645_game_rc-U-FR-04-q2fix_s345318099.png",
+     "prompt": "In picture 1, add the young drummer from picture 2 standing to the right of the flag-bearer, the same size, the same blue coat with red cuffs, black tricorn and drum, his drumsticks resting on the drum. Keep the flag-bearer and his flag exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 345318099,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:26:45"
+    },
+    {
+     "file": "U-FR-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-05/U-FR-05-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144501_game_rc-U-FR-05-repaint_s239211577.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same gunners, faces, clothes, colours, cannon, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, wheel spokes or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 239211577,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:45:01"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-05/U-FR-05-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144501_game_rc-U-FR-05-repaint_s239211577.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same gunners, faces, clothes, colours, cannon, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, wheel spokes or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 239211577,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:45:01"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-05/U-FR-05-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144501_game_rc-U-FR-05-repaint_s239211577.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same gunners, faces, clothes, colours, cannon, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, wheel spokes or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 239211577,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:45:01"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-05/U-FR-05-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144501_game_rc-U-FR-05-repaint_s239211577.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same gunners, faces, clothes, colours, cannon, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, wheel spokes or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 239211577,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:45:01"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-06/U-FR-06-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass (second seed: first had see-through coat tails)",
+   "passes": [
+    {
+     "file": "20261207-145056_game_rc-U-FR-06-repaint2_s1575725175.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, grenades, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. The coats and coat tails are solid opaque cloth. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1575725175,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:50:56"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-06/U-FR-06-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass (second seed: first had see-through coat tails)",
+   "passes": [
+    {
+     "file": "20261207-145056_game_rc-U-FR-06-repaint2_s1575725175.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, grenades, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. The coats and coat tails are solid opaque cloth. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1575725175,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:50:56"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-06/U-FR-06-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass (second seed: first had see-through coat tails)",
+   "passes": [
+    {
+     "file": "20261207-145056_game_rc-U-FR-06-repaint2_s1575725175.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, grenades, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. The coats and coat tails are solid opaque cloth. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1575725175,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:50:56"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-06/U-FR-06-21.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass (second seed: first had see-through coat tails)",
+   "passes": [
+    {
+     "file": "20261207-145056_game_rc-U-FR-06-repaint2_s1575725175.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, grenades, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. The coats and coat tails are solid opaque cloth. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1575725175,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:50:56"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-07/U-FR-07-21.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144611_game_rc-U-FR-07-repaint_s1532489459.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1532489459,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:11"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-07/U-FR-07-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144611_game_rc-U-FR-07-repaint_s1532489459.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1532489459,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:11"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-07/U-FR-07-22.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144611_game_rc-U-FR-07-repaint_s1532489459.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1532489459,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:11"
+    }
+   ]
+  },
+  "public/assets/sprites/U-FR-07/U-FR-07-23.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144611_game_rc-U-FR-07-repaint_s1532489459.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1532489459,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:11"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-01/U-HD-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144639_game_rc-U-HD-01-repaint_s1812655468.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1812655468,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:39"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-01/U-HD-01-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144639_game_rc-U-HD-01-repaint_s1812655468.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1812655468,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:39"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-01/U-HD-01-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144639_game_rc-U-HD-01-repaint_s1812655468.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1812655468,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:39"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-01/U-HD-01-08.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144639_game_rc-U-HD-01-repaint_s1812655468.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1812655468,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:46:39"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-02/U-HD-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144708_game_rc-U-HD-02-repaint_s1161178562.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, bows, arrows, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1161178562,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:47:08"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-02/U-HD-02-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144708_game_rc-U-HD-02-repaint_s1161178562.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, bows, arrows, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1161178562,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:47:08"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-02/U-HD-02-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144708_game_rc-U-HD-02-repaint_s1161178562.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, bows, arrows, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1161178562,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:47:08"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-02/U-HD-02-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-144708_game_rc-U-HD-02-repaint_s1161178562.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, bows, arrows, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1161178562,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:47:08"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-03/U-HD-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145124_game_rc-U-HD-03-repaint_s1073658955.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1073658955,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:24"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-03/U-HD-03-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145124_game_rc-U-HD-03-repaint_s1073658955.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1073658955,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:24"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-03/U-HD-03-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145124_game_rc-U-HD-03-repaint_s1073658955.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1073658955,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:24"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-03/U-HD-03-08.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145124_game_rc-U-HD-03-repaint_s1073658955.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1073658955,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:24"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-04/U-HD-04-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then a single-change edit of the ready pose alone (second man made the same young man in a white shirt and red head-wrap as in the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145151_game_rc-U-HD-04-repaint_s1718498552.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718498552,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:51"
+    },
+    {
+     "file": "20261207-152330_game_rc-U-HD-04-q0fix_s1909356148.png",
+     "prompt": "Change the man on the right: replace his red knitted cap with a red cloth head-wrap tied at the back over long black hair, make him a clean-shaven young man, and replace his long pale coat with a white shirt to mid-thigh with a red sash, over grey-green leggings and moccasins. Keep his standing pose and hatchet. Keep the man on the left exactly the same. No shadow, no ground.",
+     "seed": 1909356148,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:30"
+    },
+    {
+     "file": "U-HD-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-04/U-HD-04-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then a single-change edit of the ready pose alone (second man made the same young man in a white shirt and red head-wrap as in the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145151_game_rc-U-HD-04-repaint_s1718498552.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718498552,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:51"
+    },
+    {
+     "file": "20261207-152330_game_rc-U-HD-04-q0fix_s1909356148.png",
+     "prompt": "Change the man on the right: replace his red knitted cap with a red cloth head-wrap tied at the back over long black hair, make him a clean-shaven young man, and replace his long pale coat with a white shirt to mid-thigh with a red sash, over grey-green leggings and moccasins. Keep his standing pose and hatchet. Keep the man on the left exactly the same. No shadow, no ground.",
+     "seed": 1909356148,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:30"
+    },
+    {
+     "file": "U-HD-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-04/U-HD-04-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then a single-change edit of the ready pose alone (second man made the same young man in a white shirt and red head-wrap as in the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145151_game_rc-U-HD-04-repaint_s1718498552.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718498552,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:51"
+    },
+    {
+     "file": "20261207-152330_game_rc-U-HD-04-q0fix_s1909356148.png",
+     "prompt": "Change the man on the right: replace his red knitted cap with a red cloth head-wrap tied at the back over long black hair, make him a clean-shaven young man, and replace his long pale coat with a white shirt to mid-thigh with a red sash, over grey-green leggings and moccasins. Keep his standing pose and hatchet. Keep the man on the left exactly the same. No shadow, no ground.",
+     "seed": 1909356148,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:30"
+    },
+    {
+     "file": "U-HD-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-04/U-HD-04-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then a single-change edit of the ready pose alone (second man made the same young man in a white shirt and red head-wrap as in the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145151_game_rc-U-HD-04-repaint_s1718498552.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718498552,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:51:51"
+    },
+    {
+     "file": "20261207-152330_game_rc-U-HD-04-q0fix_s1909356148.png",
+     "prompt": "Change the man on the right: replace his red knitted cap with a red cloth head-wrap tied at the back over long black hair, make him a clean-shaven young man, and replace his long pale coat with a white shirt to mid-thigh with a red sash, over grey-green leggings and moccasins. Keep his standing pose and hatchet. Keep the man on the left exactly the same. No shadow, no ground.",
+     "seed": 1909356148,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:30"
+    },
+    {
+     "file": "U-HD-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-05/U-HD-05-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the two missing musket men added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145220_game_rc-U-HD-05-repaint_s122549588.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, canoe and paddles, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 122549588,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:52:20"
+    },
+    {
+     "file": "20261207-152749_game_rc-U-HD-05-q2fix_s375669704.png",
+     "prompt": "In picture 1, add the two musket men from picture 2, one on each side of the war captain, the same size and dressed the same (white shirts, blue breechclouts, tan leggings, scalp-locks with feathers), each standing and pushing a ramrod down the muzzle of his upright musket. Keep the war captain exactly as he is, in the middle. Same pixel-art style. No shadow, no ground.",
+     "seed": 375669704,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:27:49"
+    },
+    {
+     "file": "U-HD-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-05/U-HD-05-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the two missing musket men added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145220_game_rc-U-HD-05-repaint_s122549588.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, canoe and paddles, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 122549588,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:52:20"
+    },
+    {
+     "file": "20261207-152749_game_rc-U-HD-05-q2fix_s375669704.png",
+     "prompt": "In picture 1, add the two musket men from picture 2, one on each side of the war captain, the same size and dressed the same (white shirts, blue breechclouts, tan leggings, scalp-locks with feathers), each standing and pushing a ramrod down the muzzle of his upright musket. Keep the war captain exactly as he is, in the middle. Same pixel-art style. No shadow, no ground.",
+     "seed": 375669704,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:27:49"
+    },
+    {
+     "file": "U-HD-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-05/U-HD-05-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the two missing musket men added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145220_game_rc-U-HD-05-repaint_s122549588.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, canoe and paddles, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 122549588,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:52:20"
+    },
+    {
+     "file": "20261207-152749_game_rc-U-HD-05-q2fix_s375669704.png",
+     "prompt": "In picture 1, add the two musket men from picture 2, one on each side of the war captain, the same size and dressed the same (white shirts, blue breechclouts, tan leggings, scalp-locks with feathers), each standing and pushing a ramrod down the muzzle of his upright musket. Keep the war captain exactly as he is, in the middle. Same pixel-art style. No shadow, no ground.",
+     "seed": 375669704,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:27:49"
+    },
+    {
+     "file": "U-HD-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-05/U-HD-05-06.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then an edit of the reload pose alone with the ready pose as a second picture: the two missing musket men added back, pasted into the sheet",
+   "passes": [
+    {
+     "file": "20261207-145220_game_rc-U-HD-05-repaint_s122549588.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, canoe and paddles, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 122549588,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:52:20"
+    },
+    {
+     "file": "20261207-152749_game_rc-U-HD-05-q2fix_s375669704.png",
+     "prompt": "In picture 1, add the two musket men from picture 2, one on each side of the war captain, the same size and dressed the same (white shirts, blue breechclouts, tan leggings, scalp-locks with feathers), each standing and pushing a ramrod down the muzzle of his upright musket. Keep the war captain exactly as he is, in the middle. Same pixel-art style. No shadow, no ground.",
+     "seed": 375669704,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:27:49"
+    },
+    {
+     "file": "U-HD-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-06/U-HD-06-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145329_game_rc-U-HD-06-repaint_s1034418602.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1034418602,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:29"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-06/U-HD-06-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145329_game_rc-U-HD-06-repaint_s1034418602.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1034418602,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:29"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-06/U-HD-06-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145329_game_rc-U-HD-06-repaint_s1034418602.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1034418602,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:29"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-06/U-HD-06-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145329_game_rc-U-HD-06-repaint_s1034418602.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1034418602,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:29"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-07/U-HD-07-21.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "passes": [
+    {
+     "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, wooden slat armour, colours, shields, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between the armour slats or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 958575234,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:56"
+    },
+    {
+     "file": "20261207-152303_game_rc-U-HD-07-q1fix_s2052865239.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers, and make him clean-shaven with no moustache. Keep his pose, armour and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 2052865239,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:03"
+    },
+    {
+     "file": "20261207-152408_game_rc-U-HD-07-q2fix_s113796033.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers. Keep his face, pose, armour, shield and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 113796033,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:24:08"
+    },
+    {
+     "file": "20261207-154310_game_rc-U-HD-07-wood_s195189400.png",
+     "prompt": "On every shield, remove the round metal boss in the centre: the shields are plain round wooden shields with painted designs, no metal. The ball-headed war clubs are carved from one piece of dark wood, with wooden balls, not iron. Keep everything else exactly as it is: the men, their faces, headbands, feathered caps, slat armour, clothes, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 195189400,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:10"
+    },
+    {
+     "file": "20261207-154348_game_rc-U-HD-07-legs_s777515841.png",
+     "prompt": "Every man in every pose wears the same tan buckskin leggings and moccasins: repaint all red, blue and grey trousers and knees as tan buckskin. Keep everything else exactly as it is: faces, blue headbands, feathered caps, slat armour, sashes, breechcloths, wooden shields, wooden clubs, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 777515841,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:48"
+    },
+    {
+     "file": "20261207-154429_game_rc-U-HD-07-q0legs_s1745061966.png",
+     "prompt": "Repaint both men's trousers and knees as tan buckskin leggings, the same colour as their tan moccasins: the right man's blue trousers become tan, and the left man's dark knees become tan. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1745061966,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:29"
+    },
+    {
+     "file": "20261207-154456_game_rc-U-HD-07-q1legs_s2059463701.png",
+     "prompt": "Repaint the right man's grey trousers as tan buckskin leggings, the same tan as the left man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 2059463701,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:56"
+    },
+    {
+     "file": "20261207-154524_game_rc-U-HD-07-q3legs_s1017521365.png",
+     "prompt": "Repaint the lying man's red trousers as tan buckskin leggings, the same tan as the kneeling man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1017521365,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "U-HD-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-07/U-HD-07-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "passes": [
+    {
+     "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, wooden slat armour, colours, shields, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between the armour slats or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 958575234,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:56"
+    },
+    {
+     "file": "20261207-152303_game_rc-U-HD-07-q1fix_s2052865239.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers, and make him clean-shaven with no moustache. Keep his pose, armour and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 2052865239,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:03"
+    },
+    {
+     "file": "20261207-152408_game_rc-U-HD-07-q2fix_s113796033.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers. Keep his face, pose, armour, shield and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 113796033,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:24:08"
+    },
+    {
+     "file": "20261207-154310_game_rc-U-HD-07-wood_s195189400.png",
+     "prompt": "On every shield, remove the round metal boss in the centre: the shields are plain round wooden shields with painted designs, no metal. The ball-headed war clubs are carved from one piece of dark wood, with wooden balls, not iron. Keep everything else exactly as it is: the men, their faces, headbands, feathered caps, slat armour, clothes, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 195189400,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:10"
+    },
+    {
+     "file": "20261207-154348_game_rc-U-HD-07-legs_s777515841.png",
+     "prompt": "Every man in every pose wears the same tan buckskin leggings and moccasins: repaint all red, blue and grey trousers and knees as tan buckskin. Keep everything else exactly as it is: faces, blue headbands, feathered caps, slat armour, sashes, breechcloths, wooden shields, wooden clubs, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 777515841,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:48"
+    },
+    {
+     "file": "20261207-154429_game_rc-U-HD-07-q0legs_s1745061966.png",
+     "prompt": "Repaint both men's trousers and knees as tan buckskin leggings, the same colour as their tan moccasins: the right man's blue trousers become tan, and the left man's dark knees become tan. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1745061966,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:29"
+    },
+    {
+     "file": "20261207-154456_game_rc-U-HD-07-q1legs_s2059463701.png",
+     "prompt": "Repaint the right man's grey trousers as tan buckskin leggings, the same tan as the left man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 2059463701,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:56"
+    },
+    {
+     "file": "20261207-154524_game_rc-U-HD-07-q3legs_s1017521365.png",
+     "prompt": "Repaint the lying man's red trousers as tan buckskin leggings, the same tan as the kneeling man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1017521365,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "U-HD-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-07/U-HD-07-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "passes": [
+    {
+     "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, wooden slat armour, colours, shields, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between the armour slats or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 958575234,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:56"
+    },
+    {
+     "file": "20261207-152303_game_rc-U-HD-07-q1fix_s2052865239.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers, and make him clean-shaven with no moustache. Keep his pose, armour and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 2052865239,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:03"
+    },
+    {
+     "file": "20261207-152408_game_rc-U-HD-07-q2fix_s113796033.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers. Keep his face, pose, armour, shield and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 113796033,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:24:08"
+    },
+    {
+     "file": "20261207-154310_game_rc-U-HD-07-wood_s195189400.png",
+     "prompt": "On every shield, remove the round metal boss in the centre: the shields are plain round wooden shields with painted designs, no metal. The ball-headed war clubs are carved from one piece of dark wood, with wooden balls, not iron. Keep everything else exactly as it is: the men, their faces, headbands, feathered caps, slat armour, clothes, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 195189400,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:10"
+    },
+    {
+     "file": "20261207-154348_game_rc-U-HD-07-legs_s777515841.png",
+     "prompt": "Every man in every pose wears the same tan buckskin leggings and moccasins: repaint all red, blue and grey trousers and knees as tan buckskin. Keep everything else exactly as it is: faces, blue headbands, feathered caps, slat armour, sashes, breechcloths, wooden shields, wooden clubs, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 777515841,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:48"
+    },
+    {
+     "file": "20261207-154429_game_rc-U-HD-07-q0legs_s1745061966.png",
+     "prompt": "Repaint both men's trousers and knees as tan buckskin leggings, the same colour as their tan moccasins: the right man's blue trousers become tan, and the left man's dark knees become tan. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1745061966,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:29"
+    },
+    {
+     "file": "20261207-154456_game_rc-U-HD-07-q1legs_s2059463701.png",
+     "prompt": "Repaint the right man's grey trousers as tan buckskin leggings, the same tan as the left man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 2059463701,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:56"
+    },
+    {
+     "file": "20261207-154524_game_rc-U-HD-07-q3legs_s1017521365.png",
+     "prompt": "Repaint the lying man's red trousers as tan buckskin leggings, the same tan as the kneeling man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1017521365,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "U-HD-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-HD-07/U-HD-07-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "passes": [
+    {
+     "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, wooden slat armour, colours, shields, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between the armour slats or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 958575234,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:53:56"
+    },
+    {
+     "file": "20261207-152303_game_rc-U-HD-07-q1fix_s2052865239.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers, and make him clean-shaven with no moustache. Keep his pose, armour and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 2052865239,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:23:03"
+    },
+    {
+     "file": "20261207-152408_game_rc-U-HD-07-q2fix_s113796033.png",
+     "prompt": "Change the man on the left: replace his red head-wrap with a blue cloth headband with two white feathers. Keep his face, pose, armour, shield and club. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 113796033,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:24:08"
+    },
+    {
+     "file": "20261207-154310_game_rc-U-HD-07-wood_s195189400.png",
+     "prompt": "On every shield, remove the round metal boss in the centre: the shields are plain round wooden shields with painted designs, no metal. The ball-headed war clubs are carved from one piece of dark wood, with wooden balls, not iron. Keep everything else exactly as it is: the men, their faces, headbands, feathered caps, slat armour, clothes, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 195189400,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:10"
+    },
+    {
+     "file": "20261207-154348_game_rc-U-HD-07-legs_s777515841.png",
+     "prompt": "Every man in every pose wears the same tan buckskin leggings and moccasins: repaint all red, blue and grey trousers and knees as tan buckskin. Keep everything else exactly as it is: faces, blue headbands, feathered caps, slat armour, sashes, breechcloths, wooden shields, wooden clubs, poses and positions, in the same crisp pixel-art style. No shadows.",
+     "seed": 777515841,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:43:48"
+    },
+    {
+     "file": "20261207-154429_game_rc-U-HD-07-q0legs_s1745061966.png",
+     "prompt": "Repaint both men's trousers and knees as tan buckskin leggings, the same colour as their tan moccasins: the right man's blue trousers become tan, and the left man's dark knees become tan. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1745061966,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:29"
+    },
+    {
+     "file": "20261207-154456_game_rc-U-HD-07-q1legs_s2059463701.png",
+     "prompt": "Repaint the right man's grey trousers as tan buckskin leggings, the same tan as the left man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 2059463701,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:44:56"
+    },
+    {
+     "file": "20261207-154524_game_rc-U-HD-07-q3legs_s1017521365.png",
+     "prompt": "Repaint the lying man's red trousers as tan buckskin leggings, the same tan as the kneeling man's leggings. Keep everything else exactly as it is. Same crisp pixel-art style. No shadow.",
+     "seed": 1017521365,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "U-HD-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-01/U-NE-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint; attack pose edited alone to show two wolves, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145424_game_rc-U-NE-01-repaint_s1250462758.png",
+     "prompt": "Repaint this sprite sheet of a pack of wolves exactly as it is: the same wolves, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the animals: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (fur, or nothing).",
+     "seed": 1250462758,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:24"
+    },
+    {
+     "file": "20261207-154003_game_rc-U-NE-01-q1fix_s1642034052.png",
+     "prompt": "In picture 1, add a second grey wolf just behind and to the right of the first, the same size, lunging forward with its teeth bared, like the wolves in picture 2. Keep the first wolf exactly as it is. Same crisp pixel-art style with clean dark outlines. No shadow, no ground.",
+     "seed": 1642034052,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:03"
+    },
+    {
+     "file": "U-NE-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-01/U-NE-01-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint; attack pose edited alone to show two wolves, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145424_game_rc-U-NE-01-repaint_s1250462758.png",
+     "prompt": "Repaint this sprite sheet of a pack of wolves exactly as it is: the same wolves, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the animals: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (fur, or nothing).",
+     "seed": 1250462758,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:24"
+    },
+    {
+     "file": "20261207-154003_game_rc-U-NE-01-q1fix_s1642034052.png",
+     "prompt": "In picture 1, add a second grey wolf just behind and to the right of the first, the same size, lunging forward with its teeth bared, like the wolves in picture 2. Keep the first wolf exactly as it is. Same crisp pixel-art style with clean dark outlines. No shadow, no ground.",
+     "seed": 1642034052,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:03"
+    },
+    {
+     "file": "U-NE-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-01/U-NE-01-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint; attack pose edited alone to show two wolves, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145424_game_rc-U-NE-01-repaint_s1250462758.png",
+     "prompt": "Repaint this sprite sheet of a pack of wolves exactly as it is: the same wolves, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the animals: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (fur, or nothing).",
+     "seed": 1250462758,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:24"
+    },
+    {
+     "file": "20261207-154003_game_rc-U-NE-01-q1fix_s1642034052.png",
+     "prompt": "In picture 1, add a second grey wolf just behind and to the right of the first, the same size, lunging forward with its teeth bared, like the wolves in picture 2. Keep the first wolf exactly as it is. Same crisp pixel-art style with clean dark outlines. No shadow, no ground.",
+     "seed": 1642034052,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:03"
+    },
+    {
+     "file": "U-NE-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-01/U-NE-01-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint; attack pose edited alone to show two wolves, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145424_game_rc-U-NE-01-repaint_s1250462758.png",
+     "prompt": "Repaint this sprite sheet of a pack of wolves exactly as it is: the same wolves, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the animals: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (fur, or nothing).",
+     "seed": 1250462758,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:24"
+    },
+    {
+     "file": "20261207-154003_game_rc-U-NE-01-q1fix_s1642034052.png",
+     "prompt": "In picture 1, add a second grey wolf just behind and to the right of the first, the same size, lunging forward with its teeth bared, like the wolves in picture 2. Keep the first wolf exactly as it is. Same crisp pixel-art style with clean dark outlines. No shadow, no ground.",
+     "seed": 1642034052,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:03"
+    },
+    {
+     "file": "U-NE-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-02/U-NE-02-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145453_game_rc-U-NE-02-repaint_s143854433.png",
+     "prompt": "Repaint this sprite sheet of a black bear exactly as it is: the same bear, fur colours, muzzle, claws, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the bear: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 143854433,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:53"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-02/U-NE-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145453_game_rc-U-NE-02-repaint_s143854433.png",
+     "prompt": "Repaint this sprite sheet of a black bear exactly as it is: the same bear, fur colours, muzzle, claws, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the bear: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 143854433,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:53"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-02/U-NE-02-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145453_game_rc-U-NE-02-repaint_s143854433.png",
+     "prompt": "Repaint this sprite sheet of a black bear exactly as it is: the same bear, fur colours, muzzle, claws, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the bear: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 143854433,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:53"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-02/U-NE-02-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145453_game_rc-U-NE-02-repaint_s143854433.png",
+     "prompt": "Repaint this sprite sheet of a black bear exactly as it is: the same bear, fur colours, muzzle, claws, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the bear: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 143854433,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:54:53"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-03/U-NE-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then a single-change edit: the kneeling red-coat deserter gets back his tricorn in the defeated pose",
+   "passes": [
+    {
+     "file": "20261207-145550_game_rc-U-NE-03-repaint_s2057655264.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2057655264,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:55:50"
+    },
+    {
+     "file": "20261207-151723_game_rc-U-NE-03-fix_s1543632984.png",
+     "prompt": "In the bottom-right group, the kneeling man in the red coat wears a green head-wrap: replace it with the same black tricorn hat with gold edging that the red-coated man wears in the top-left group. Keep everything else in the picture exactly the same.",
+     "seed": 1543632984,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:23"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-03/U-NE-03-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then a single-change edit: the kneeling red-coat deserter gets back his tricorn in the defeated pose",
+   "passes": [
+    {
+     "file": "20261207-145550_game_rc-U-NE-03-repaint_s2057655264.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2057655264,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:55:50"
+    },
+    {
+     "file": "20261207-151723_game_rc-U-NE-03-fix_s1543632984.png",
+     "prompt": "In the bottom-right group, the kneeling man in the red coat wears a green head-wrap: replace it with the same black tricorn hat with gold edging that the red-coated man wears in the top-left group. Keep everything else in the picture exactly the same.",
+     "seed": 1543632984,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:23"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-03/U-NE-03-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then a single-change edit: the kneeling red-coat deserter gets back his tricorn in the defeated pose",
+   "passes": [
+    {
+     "file": "20261207-145550_game_rc-U-NE-03-repaint_s2057655264.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2057655264,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:55:50"
+    },
+    {
+     "file": "20261207-151723_game_rc-U-NE-03-fix_s1543632984.png",
+     "prompt": "In the bottom-right group, the kneeling man in the red coat wears a green head-wrap: replace it with the same black tricorn hat with gold edging that the red-coated man wears in the top-left group. Keep everything else in the picture exactly the same.",
+     "seed": 1543632984,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:23"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-03/U-NE-03-06.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then a single-change edit: the kneeling red-coat deserter gets back his tricorn in the defeated pose",
+   "passes": [
+    {
+     "file": "20261207-145550_game_rc-U-NE-03-repaint_s2057655264.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 2057655264,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:55:50"
+    },
+    {
+     "file": "20261207-151723_game_rc-U-NE-03-fix_s1543632984.png",
+     "prompt": "In the bottom-right group, the kneeling man in the red coat wears a green head-wrap: replace it with the same black tricorn hat with gold edging that the red-coated man wears in the top-left group. Keep everything else in the picture exactly the same.",
+     "seed": 1543632984,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:17:23"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-04/U-NE-04-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145619_game_rc-U-NE-04-repaint_s1989194165.png",
+     "prompt": "Repaint this sprite sheet of a catamount (mountain lion) exactly as it is: the same big cat, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the cat: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 1989194165,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-04/U-NE-04-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145619_game_rc-U-NE-04-repaint_s1989194165.png",
+     "prompt": "Repaint this sprite sheet of a catamount (mountain lion) exactly as it is: the same big cat, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the cat: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 1989194165,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-04/U-NE-04-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145619_game_rc-U-NE-04-repaint_s1989194165.png",
+     "prompt": "Repaint this sprite sheet of a catamount (mountain lion) exactly as it is: the same big cat, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the cat: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 1989194165,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-04/U-NE-04-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145619_game_rc-U-NE-04-repaint_s1989194165.png",
+     "prompt": "Repaint this sprite sheet of a catamount (mountain lion) exactly as it is: the same big cat, fur colours, markings, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the cat: no shadow and no ground at all. Where the pale parchment background shows through between legs or under the body, paint what should be there instead (fur, or nothing).",
+     "seed": 1989194165,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:19"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-05/U-NE-05-21.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint; reload pose edited alone to take away the canoe",
+   "passes": [
+    {
+     "file": "20261207-145648_game_rc-U-NE-05-repaint_s496789185.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 496789185,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:48"
+    },
+    {
+     "file": "20261207-154050_game_rc-U-NE-05-q2fix_s1564482848.png",
+     "prompt": "In picture 1, remove the canoe completely. Both men now stand on their own feet with no boat: the left man stands upright ramming a charge down his musket's muzzle with the ramrod; the right man kneels on one knee loading his pistol. Show their full legs and boots, dressed like the men in picture 2: green trousers, grey stockings, brown shoes. Keep their faces, knit caps, neckerchiefs, shirts and weapons exactly as they are. Same crisp pixel-art style. No shadow, no ground.",
+     "seed": 1564482848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:50"
+    },
+    {
+     "file": "U-NE-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-05/U-NE-05-22.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint; reload pose edited alone to take away the canoe",
+   "passes": [
+    {
+     "file": "20261207-145648_game_rc-U-NE-05-repaint_s496789185.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 496789185,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:48"
+    },
+    {
+     "file": "20261207-154050_game_rc-U-NE-05-q2fix_s1564482848.png",
+     "prompt": "In picture 1, remove the canoe completely. Both men now stand on their own feet with no boat: the left man stands upright ramming a charge down his musket's muzzle with the ramrod; the right man kneels on one knee loading his pistol. Show their full legs and boots, dressed like the men in picture 2: green trousers, grey stockings, brown shoes. Keep their faces, knit caps, neckerchiefs, shirts and weapons exactly as they are. Same crisp pixel-art style. No shadow, no ground.",
+     "seed": 1564482848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:50"
+    },
+    {
+     "file": "U-NE-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-05/U-NE-05-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint; reload pose edited alone to take away the canoe",
+   "passes": [
+    {
+     "file": "20261207-145648_game_rc-U-NE-05-repaint_s496789185.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 496789185,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:48"
+    },
+    {
+     "file": "20261207-154050_game_rc-U-NE-05-q2fix_s1564482848.png",
+     "prompt": "In picture 1, remove the canoe completely. Both men now stand on their own feet with no boat: the left man stands upright ramming a charge down his musket's muzzle with the ramrod; the right man kneels on one knee loading his pistol. Show their full legs and boots, dressed like the men in picture 2: green trousers, grey stockings, brown shoes. Keep their faces, knit caps, neckerchiefs, shirts and weapons exactly as they are. Same crisp pixel-art style. No shadow, no ground.",
+     "seed": 1564482848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:50"
+    },
+    {
+     "file": "U-NE-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-NE-05/U-NE-05-23.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint; reload pose edited alone to take away the canoe",
+   "passes": [
+    {
+     "file": "20261207-145648_game_rc-U-NE-05-repaint_s496789185.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 496789185,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:56:48"
+    },
+    {
+     "file": "20261207-154050_game_rc-U-NE-05-q2fix_s1564482848.png",
+     "prompt": "In picture 1, remove the canoe completely. Both men now stand on their own feet with no boat: the left man stands upright ramming a charge down his musket's muzzle with the ramrod; the right man kneels on one knee loading his pistol. Show their full legs and boots, dressed like the men in picture 2: green trousers, grey stockings, brown shoes. Keep their faces, knit caps, neckerchiefs, shirts and weapons exactly as they are. Same crisp pixel-art style. No shadow, no ground.",
+     "seed": 1564482848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:40:50"
+    },
+    {
+     "file": "U-NE-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-02/U-EN-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint; attack pose edited alone to show the second man, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145715_game_rc-U-EN-02-repaint_s1580193176.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1580193176,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:57:15"
+    },
+    {
+     "file": "20261207-153315_game_rc-U-EN-02-q1fix2_s164278391.png",
+     "prompt": "In picture 1, add the man in the grey coat from picture 2 standing a step behind and to the left of the man firing, the same height, in the same grey coat, black broad-brimmed hat and white stockings, also raising his musket to his shoulder and aiming it to the right, parallel to the first man's musket and just above it. Keep the first man, his musket and the smoke exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 164278391,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:33:15"
+    },
+    {
+     "file": "U-EN-02-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-02/U-EN-02-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint; attack pose edited alone to show the second man, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145715_game_rc-U-EN-02-repaint_s1580193176.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1580193176,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:57:15"
+    },
+    {
+     "file": "20261207-153315_game_rc-U-EN-02-q1fix2_s164278391.png",
+     "prompt": "In picture 1, add the man in the grey coat from picture 2 standing a step behind and to the left of the man firing, the same height, in the same grey coat, black broad-brimmed hat and white stockings, also raising his musket to his shoulder and aiming it to the right, parallel to the first man's musket and just above it. Keep the first man, his musket and the smoke exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 164278391,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:33:15"
+    },
+    {
+     "file": "U-EN-02-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-02/U-EN-02-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint; attack pose edited alone to show the second man, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145715_game_rc-U-EN-02-repaint_s1580193176.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1580193176,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:57:15"
+    },
+    {
+     "file": "20261207-153315_game_rc-U-EN-02-q1fix2_s164278391.png",
+     "prompt": "In picture 1, add the man in the grey coat from picture 2 standing a step behind and to the left of the man firing, the same height, in the same grey coat, black broad-brimmed hat and white stockings, also raising his musket to his shoulder and aiming it to the right, parallel to the first man's musket and just above it. Keep the first man, his musket and the smoke exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 164278391,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:33:15"
+    },
+    {
+     "file": "U-EN-02-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-02/U-EN-02-07.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint; attack pose edited alone to show the second man, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145715_game_rc-U-EN-02-repaint_s1580193176.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1580193176,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:57:15"
+    },
+    {
+     "file": "20261207-153315_game_rc-U-EN-02-q1fix2_s164278391.png",
+     "prompt": "In picture 1, add the man in the grey coat from picture 2 standing a step behind and to the left of the man firing, the same height, in the same grey coat, black broad-brimmed hat and white stockings, also raising his musket to his shoulder and aiming it to the right, parallel to the first man's musket and just above it. Keep the first man, his musket and the smoke exactly as they are. Same pixel-art style. No shadow, no ground.",
+     "seed": 164278391,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:33:15"
+    },
+    {
+     "file": "U-EN-02-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-03/U-EN-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145812_game_rc-U-EN-03-repaint_s278643799.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 278643799,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:12"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-03/U-EN-03-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145812_game_rc-U-EN-03-repaint_s278643799.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 278643799,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:12"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-03/U-EN-03-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145812_game_rc-U-EN-03-repaint_s278643799.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 278643799,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:12"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-03/U-EN-03-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145812_game_rc-U-EN-03-repaint_s278643799.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 278643799,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:12"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-04/U-EN-04-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint; attack pose edited alone to give the right man an axe",
+   "passes": [
+    {
+     "file": "20261207-145840_game_rc-U-EN-04-repaint_s1718019139.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, aprons, colours, axes, tools, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718019139,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:40"
+    },
+    {
+     "file": "20261207-154118_game_rc-U-EN-04-q1fix_s1515064556.png",
+     "prompt": "The man on the right now swings a long-handled felling axe raised high over his right shoulder with both hands, the iron axe head behind his hat. Keep everything else exactly as it is: both men, their faces, hats, waistcoats, aprons, boots and running poses, and the left man with his axe. Same style. No shadow, no ground.",
+     "seed": 1515064556,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:41:18"
+    },
+    {
+     "file": "U-EN-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-04/U-EN-04-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint; attack pose edited alone to give the right man an axe",
+   "passes": [
+    {
+     "file": "20261207-145840_game_rc-U-EN-04-repaint_s1718019139.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, aprons, colours, axes, tools, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718019139,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:40"
+    },
+    {
+     "file": "20261207-154118_game_rc-U-EN-04-q1fix_s1515064556.png",
+     "prompt": "The man on the right now swings a long-handled felling axe raised high over his right shoulder with both hands, the iron axe head behind his hat. Keep everything else exactly as it is: both men, their faces, hats, waistcoats, aprons, boots and running poses, and the left man with his axe. Same style. No shadow, no ground.",
+     "seed": 1515064556,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:41:18"
+    },
+    {
+     "file": "U-EN-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-04/U-EN-04-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint; attack pose edited alone to give the right man an axe",
+   "passes": [
+    {
+     "file": "20261207-145840_game_rc-U-EN-04-repaint_s1718019139.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, aprons, colours, axes, tools, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718019139,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:40"
+    },
+    {
+     "file": "20261207-154118_game_rc-U-EN-04-q1fix_s1515064556.png",
+     "prompt": "The man on the right now swings a long-handled felling axe raised high over his right shoulder with both hands, the iron axe head behind his hat. Keep everything else exactly as it is: both men, their faces, hats, waistcoats, aprons, boots and running poses, and the left man with his axe. Same style. No shadow, no ground.",
+     "seed": 1515064556,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:41:18"
+    },
+    {
+     "file": "U-EN-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-04/U-EN-04-21.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint; attack pose edited alone to give the right man an axe",
+   "passes": [
+    {
+     "file": "20261207-145840_game_rc-U-EN-04-repaint_s1718019139.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, aprons, colours, axes, tools, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1718019139,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:58:40"
+    },
+    {
+     "file": "20261207-154118_game_rc-U-EN-04-q1fix_s1515064556.png",
+     "prompt": "The man on the right now swings a long-handled felling axe raised high over his right shoulder with both hands, the iron axe head behind his hat. Keep everything else exactly as it is: both men, their faces, hats, waistcoats, aprons, boots and running poses, and the left man with his axe. Same style. No shadow, no ground.",
+     "seed": 1515064556,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:41:18"
+    },
+    {
+     "file": "U-EN-04-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-05/U-EN-05-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint; ready and reload poses edited one at a time to show two riders, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145909_game_rc-U-EN-05-repaint_s680259710.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 680259710,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:09"
+    },
+    {
+     "file": "20261207-153401_game_rc-U-EN-05-q0fix2_s1427160848.png",
+     "prompt": "In picture 1, add a second mounted trooper just to the right of the first, the same size, sitting still at rest exactly like the first rider: buff coat, brown hat, sword hanging down at his side, both hands low on the reins, on a brown horse standing still facing right. Keep the first rider exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1427160848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:34:01"
+    },
+    {
+     "file": "20261207-153647_game_rc-U-EN-05-q2fix2_s1511976260.png",
+     "prompt": "In picture 1, add a second mounted trooper standing just behind and to the right of the first, the same size, copied from the riders in picture 2: buff coat, brown hat, brown horse. His horse stands still with all four hooves down. Both of his hands hold the reins low; his sword stays in its scabbard, no weapon raised. Keep the first rider and his horse exactly as they are. Same style. No shadow, no ground.",
+     "seed": 1511976260,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:36:47"
+    },
+    {
+     "file": "U-EN-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-05/U-EN-05-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint; ready and reload poses edited one at a time to show two riders, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145909_game_rc-U-EN-05-repaint_s680259710.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 680259710,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:09"
+    },
+    {
+     "file": "20261207-153401_game_rc-U-EN-05-q0fix2_s1427160848.png",
+     "prompt": "In picture 1, add a second mounted trooper just to the right of the first, the same size, sitting still at rest exactly like the first rider: buff coat, brown hat, sword hanging down at his side, both hands low on the reins, on a brown horse standing still facing right. Keep the first rider exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1427160848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:34:01"
+    },
+    {
+     "file": "20261207-153647_game_rc-U-EN-05-q2fix2_s1511976260.png",
+     "prompt": "In picture 1, add a second mounted trooper standing just behind and to the right of the first, the same size, copied from the riders in picture 2: buff coat, brown hat, brown horse. His horse stands still with all four hooves down. Both of his hands hold the reins low; his sword stays in its scabbard, no weapon raised. Keep the first rider and his horse exactly as they are. Same style. No shadow, no ground.",
+     "seed": 1511976260,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:36:47"
+    },
+    {
+     "file": "U-EN-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-05/U-EN-05-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint; ready and reload poses edited one at a time to show two riders, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145909_game_rc-U-EN-05-repaint_s680259710.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 680259710,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:09"
+    },
+    {
+     "file": "20261207-153401_game_rc-U-EN-05-q0fix2_s1427160848.png",
+     "prompt": "In picture 1, add a second mounted trooper just to the right of the first, the same size, sitting still at rest exactly like the first rider: buff coat, brown hat, sword hanging down at his side, both hands low on the reins, on a brown horse standing still facing right. Keep the first rider exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1427160848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:34:01"
+    },
+    {
+     "file": "20261207-153647_game_rc-U-EN-05-q2fix2_s1511976260.png",
+     "prompt": "In picture 1, add a second mounted trooper standing just behind and to the right of the first, the same size, copied from the riders in picture 2: buff coat, brown hat, brown horse. His horse stands still with all four hooves down. Both of his hands hold the reins low; his sword stays in its scabbard, no weapon raised. Keep the first rider and his horse exactly as they are. Same style. No shadow, no ground.",
+     "seed": 1511976260,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:36:47"
+    },
+    {
+     "file": "U-EN-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-05/U-EN-05-06.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint; ready and reload poses edited one at a time to show two riders, as in the other poses",
+   "passes": [
+    {
+     "file": "20261207-145909_game_rc-U-EN-05-repaint_s680259710.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same riders, horses, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and pale ground patches under the horses and figures: no shadow and no ground at all. Where the pale parchment background shows through between legs or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 680259710,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:09"
+    },
+    {
+     "file": "20261207-153401_game_rc-U-EN-05-q0fix2_s1427160848.png",
+     "prompt": "In picture 1, add a second mounted trooper just to the right of the first, the same size, sitting still at rest exactly like the first rider: buff coat, brown hat, sword hanging down at his side, both hands low on the reins, on a brown horse standing still facing right. Keep the first rider exactly as he is. Same pixel-art style. No shadow, no ground.",
+     "seed": 1427160848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:34:01"
+    },
+    {
+     "file": "20261207-153647_game_rc-U-EN-05-q2fix2_s1511976260.png",
+     "prompt": "In picture 1, add a second mounted trooper standing just behind and to the right of the first, the same size, copied from the riders in picture 2: buff coat, brown hat, brown horse. His horse stands still with all four hooves down. Both of his hands hold the reins low; his sword stays in its scabbard, no weapon raised. Keep the first rider and his horse exactly as they are. Same style. No shadow, no ground.",
+     "seed": 1511976260,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:36:47"
+    },
+    {
+     "file": "U-EN-05-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-06/U-EN-06-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145937_game_rc-U-EN-06-repaint_s151203263.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 151203263,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:37"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-06/U-EN-06-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145937_game_rc-U-EN-06-repaint_s151203263.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 151203263,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:37"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-06/U-EN-06-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145937_game_rc-U-EN-06-repaint_s151203263.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 151203263,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:37"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-06/U-EN-06-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-145937_game_rc-U-EN-06-repaint_s151203263.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, hats, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 151203263,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:59:37"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-07/U-EN-07-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150036_game_rc-U-EN-07-repaint_s2026618451.png",
+     "prompt": "Repaint this sprite sheet of one artillery unit exactly as it is: the same gunners, faces, clothes, hats, colours, cannon, wheel spokes, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, between wheel spokes, under the cannon or under bodies, paint what should be there instead (or nothing).",
+     "seed": 2026618451,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:00:36"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-07/U-EN-07-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150036_game_rc-U-EN-07-repaint_s2026618451.png",
+     "prompt": "Repaint this sprite sheet of one artillery unit exactly as it is: the same gunners, faces, clothes, hats, colours, cannon, wheel spokes, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, between wheel spokes, under the cannon or under bodies, paint what should be there instead (or nothing).",
+     "seed": 2026618451,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:00:36"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-07/U-EN-07-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150036_game_rc-U-EN-07-repaint_s2026618451.png",
+     "prompt": "Repaint this sprite sheet of one artillery unit exactly as it is: the same gunners, faces, clothes, hats, colours, cannon, wheel spokes, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, between wheel spokes, under the cannon or under bodies, paint what should be there instead (or nothing).",
+     "seed": 2026618451,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:00:36"
+    }
+   ]
+  },
+  "public/assets/sprites/U-EN-07/U-EN-07-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150036_game_rc-U-EN-07-repaint_s2026618451.png",
+     "prompt": "Repaint this sprite sheet of one artillery unit exactly as it is: the same gunners, faces, clothes, hats, colours, cannon, wheel spokes, tools, smoke, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows and the pale ground patches under the cannon and the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, between wheel spokes, under the cannon or under bodies, paint what should be there instead (or nothing).",
+     "seed": 2026618451,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:00:36"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-01/U-WB-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then single-change edits of the ready and reload poses alone (the cape, missing from the other poses, removed), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150104_game_rc-U-WB-01-repaint_s1211067550.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1211067550,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:04"
+    },
+    {
+     "file": "20261207-152508_game_rc-U-WB-01-q0fix_s1943096803.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1943096803,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:08"
+    },
+    {
+     "file": "20261207-152536_game_rc-U-WB-01-q2fix_s1989713127.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1989713127,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:36"
+    },
+    {
+     "file": "U-WB-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-01/U-WB-01-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then single-change edits of the ready and reload poses alone (the cape, missing from the other poses, removed), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150104_game_rc-U-WB-01-repaint_s1211067550.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1211067550,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:04"
+    },
+    {
+     "file": "20261207-152508_game_rc-U-WB-01-q0fix_s1943096803.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1943096803,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:08"
+    },
+    {
+     "file": "20261207-152536_game_rc-U-WB-01-q2fix_s1989713127.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1989713127,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:36"
+    },
+    {
+     "file": "U-WB-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-01/U-WB-01-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then single-change edits of the ready and reload poses alone (the cape, missing from the other poses, removed), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150104_game_rc-U-WB-01-repaint_s1211067550.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1211067550,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:04"
+    },
+    {
+     "file": "20261207-152508_game_rc-U-WB-01-q0fix_s1943096803.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1943096803,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:08"
+    },
+    {
+     "file": "20261207-152536_game_rc-U-WB-01-q2fix_s1989713127.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1989713127,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:36"
+    },
+    {
+     "file": "U-WB-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-01/U-WB-01-08.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then single-change edits of the ready and reload poses alone (the cape, missing from the other poses, removed), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150104_game_rc-U-WB-01-repaint_s1211067550.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1211067550,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:04"
+    },
+    {
+     "file": "20261207-152508_game_rc-U-WB-01-q0fix_s1943096803.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1943096803,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:08"
+    },
+    {
+     "file": "20261207-152536_game_rc-U-WB-01-q2fix_s1989713127.png",
+     "prompt": "Remove the dark blue cape from the man on the left, so his checked white shirt and arms show fully, like the man beside him. Keep his face, pose, legs and musket. Keep the man on the right exactly the same. No shadow, no ground.",
+     "seed": 1989713127,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:25:36"
+    },
+    {
+     "file": "U-WB-01-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-02/U-WB-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150133_game_rc-U-WB-02-repaint_s1169985785.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, harpoons, lines, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1169985785,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:33"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-02/U-WB-02-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150133_game_rc-U-WB-02-repaint_s1169985785.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, harpoons, lines, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1169985785,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:33"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-02/U-WB-02-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150133_game_rc-U-WB-02-repaint_s1169985785.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, harpoons, lines, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1169985785,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:33"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-02/U-WB-02-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150133_game_rc-U-WB-02-repaint_s1169985785.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, harpoons, lines, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1169985785,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:01:33"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-03/U-WB-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150200_game_rc-U-WB-03-repaint_s235586430.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, canoe, paddles, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures and canoe: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 235586430,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:00"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-03/U-WB-03-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150200_game_rc-U-WB-03-repaint_s235586430.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, canoe, paddles, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures and canoe: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 235586430,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:00"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-03/U-WB-03-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150200_game_rc-U-WB-03-repaint_s235586430.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, canoe, paddles, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures and canoe: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 235586430,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:00"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-03/U-WB-03-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150200_game_rc-U-WB-03-repaint_s235586430.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, canoe, paddles, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures and canoe: no shadow, no water and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 235586430,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:00"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-04/U-WB-04-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150258_game_rc-U-WB-04-repaint_s197221788.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 197221788,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:58"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-04/U-WB-04-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150258_game_rc-U-WB-04-repaint_s197221788.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 197221788,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:58"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-04/U-WB-04-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150258_game_rc-U-WB-04-repaint_s197221788.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 197221788,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:58"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-04/U-WB-04-08.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150258_game_rc-U-WB-04-repaint_s197221788.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, between each bow and its string, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 197221788,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:02:58"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-05/U-WB-05-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150326_game_rc-U-WB-05-repaint_s757969817.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 757969817,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:26"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-05/U-WB-05-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150326_game_rc-U-WB-05-repaint_s757969817.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 757969817,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:26"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-05/U-WB-05-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150326_game_rc-U-WB-05-repaint_s757969817.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 757969817,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:26"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-05/U-WB-05-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass",
+   "passes": [
+    {
+     "file": "20261207-150326_game_rc-U-WB-05-repaint_s757969817.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 757969817,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:26"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-06/U-WB-06-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then a single-change edit of the reload pose alone (hooded cloak replaced by his short coat), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150354_game_rc-U-WB-06-repaint_s1965743921.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1965743921,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:54"
+    },
+    {
+     "file": "20261207-152209_game_rc-U-WB-06-q2fix_s1150878956.png",
+     "prompt": "Take the hood off the man on the right: show his bare head with long loose black hair to his shoulders, and make his long hooded cloak a short black coat to mid-thigh with red trim and a woven sash. Keep his face, pose, legs and axe. Keep the bare-chested man on the left exactly the same. No shadow, no ground.",
+     "seed": 1150878956,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:09"
+    },
+    {
+     "file": "U-WB-06-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-06/U-WB-06-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then a single-change edit of the reload pose alone (hooded cloak replaced by his short coat), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150354_game_rc-U-WB-06-repaint_s1965743921.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1965743921,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:54"
+    },
+    {
+     "file": "20261207-152209_game_rc-U-WB-06-q2fix_s1150878956.png",
+     "prompt": "Take the hood off the man on the right: show his bare head with long loose black hair to his shoulders, and make his long hooded cloak a short black coat to mid-thigh with red trim and a woven sash. Keep his face, pose, legs and axe. Keep the bare-chested man on the left exactly the same. No shadow, no ground.",
+     "seed": 1150878956,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:09"
+    },
+    {
+     "file": "U-WB-06-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-06/U-WB-06-03.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then a single-change edit of the reload pose alone (hooded cloak replaced by his short coat), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150354_game_rc-U-WB-06-repaint_s1965743921.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1965743921,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:54"
+    },
+    {
+     "file": "20261207-152209_game_rc-U-WB-06-q2fix_s1150878956.png",
+     "prompt": "Take the hood off the man on the right: show his bare head with long loose black hair to his shoulders, and make his long hooded cloak a short black coat to mid-thigh with red trim and a woven sash. Keep his face, pose, legs and axe. Keep the bare-chested man on the left exactly the same. No shadow, no ground.",
+     "seed": 1150878956,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:09"
+    },
+    {
+     "file": "U-WB-06-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-06/U-WB-06-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then a single-change edit of the reload pose alone (hooded cloak replaced by his short coat), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150354_game_rc-U-WB-06-repaint_s1965743921.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1965743921,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:03:54"
+    },
+    {
+     "file": "20261207-152209_game_rc-U-WB-06-q2fix_s1150878956.png",
+     "prompt": "Take the hood off the man on the right: show his bare head with long loose black hair to his shoulders, and make his long hooded cloak a short black coat to mid-thigh with red trim and a woven sash. Keep his face, pose, legs and axe. Keep the bare-chested man on the left exactly the same. No shadow, no ground.",
+     "seed": 1150878956,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:09"
+    },
+    {
+     "file": "U-WB-06-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-07/U-WB-07-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ready pose; Qwen repaint pass, then a single-change edit of the ready pose alone (checked shirt and blanket replaced by the white shirt and red sash of the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150421_game_rc-U-WB-07-repaint_s1559854627.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1559854627,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:04:21"
+    },
+    {
+     "file": "20261207-152236_game_rc-U-WB-07-q0fix_s478768311.png",
+     "prompt": "Dress the man on the left in a plain white linen shirt with a red sash at the waist, like the man on the right, instead of his blue checked shirt and brown shoulder blanket. Keep his face, pose, legs and musket. Keep the other two men exactly the same. No shadow, no ground.",
+     "seed": 478768311,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:36"
+    },
+    {
+     "file": "U-WB-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-07/U-WB-07-02.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "attack pose; Qwen repaint pass, then a single-change edit of the ready pose alone (checked shirt and blanket replaced by the white shirt and red sash of the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150421_game_rc-U-WB-07-repaint_s1559854627.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1559854627,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:04:21"
+    },
+    {
+     "file": "20261207-152236_game_rc-U-WB-07-q0fix_s478768311.png",
+     "prompt": "Dress the man on the left in a plain white linen shirt with a red sash at the waist, like the man on the right, instead of his blue checked shirt and brown shoulder blanket. Keep his face, pose, legs and musket. Keep the other two men exactly the same. No shadow, no ground.",
+     "seed": 478768311,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:36"
+    },
+    {
+     "file": "U-WB-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-07/U-WB-07-04.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "reload pose; Qwen repaint pass, then a single-change edit of the ready pose alone (checked shirt and blanket replaced by the white shirt and red sash of the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150421_game_rc-U-WB-07-repaint_s1559854627.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1559854627,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:04:21"
+    },
+    {
+     "file": "20261207-152236_game_rc-U-WB-07-q0fix_s478768311.png",
+     "prompt": "Dress the man on the left in a plain white linen shirt with a red sash at the waist, like the man on the right, instead of his blue checked shirt and brown shoulder blanket. Keep his face, pose, legs and musket. Keep the other two men exactly the same. No shadow, no ground.",
+     "seed": 478768311,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:36"
+    },
+    {
+     "file": "U-WB-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/sprites/U-WB-07/U-WB-07-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "defeated pose; Qwen repaint pass, then a single-change edit of the ready pose alone (checked shirt and blanket replaced by the white shirt and red sash of the other poses), pasted back into the sheet",
+   "passes": [
+    {
+     "file": "20261207-150421_game_rc-U-WB-07-repaint_s1559854627.png",
+     "prompt": "Repaint this sprite sheet of one battle unit exactly as it is: the same figures, faces, clothes, colours, weapons, poses, positions and sizes, in crisp pixel-art with clean dark outlines and painterly shading. Remove the shadows under the figures: no shadow and no ground at all. Where the pale parchment background shows through between legs, under arms, inside the clothing or under bodies, paint what should be there instead (the clothing, or nothing).",
+     "seed": 1559854627,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:04:21"
+    },
+    {
+     "file": "20261207-152236_game_rc-U-WB-07-q0fix_s478768311.png",
+     "prompt": "Dress the man on the left in a plain white linen shirt with a red sash at the waist, like the man on the right, instead of his blue checked shirt and brown shoulder blanket. Keep his face, pose, legs and musket. Keep the other two men exactly the same. No shadow, no ground.",
+     "seed": 478768311,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:22:36"
+    },
+    {
+     "file": "U-WB-07-patched.png"
+    }
+   ]
+  },
+  "public/assets/portraits/H-EN-01/H-EN-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly)",
+   "passes": [
+    {
+     "file": "20261207-151144_game_rc-H-EN-01-repaint_s4872649.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same man, face, expression, wig, red coat with gold embroidery, lace, sash, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). No background: nothing outside the figure.",
+     "seed": 4872649,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:11:44"
+    }
+   ]
+  },
+  "public/assets/portraits/H-EN-02/H-EN-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly)",
+   "passes": [
+    {
+     "file": "20261207-151212_game_rc-H-EN-02-repaint_s510467200.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same man, face, expression, hair, broad black hat, dark coat, belts, sword, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). No background: nothing outside the figure.",
+     "seed": 510467200,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:12:12"
+    }
+   ]
+  },
+  "public/assets/portraits/H-EN-03/H-EN-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly)",
+   "passes": [
+    {
+     "file": "20261207-151306_game_rc-H-EN-03-repaint_s582033798.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same man, face, expression, beard, knitted cap, musket over his shoulder, powder horn, bag, fringed coat, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). No background: nothing outside the figure.",
+     "seed": 582033798,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:13:06"
+    }
+   ]
+  },
+  "public/assets/portraits/H-FR-01/H-FR-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "holes filled with spread neighbour colour in code (tools/fill_holes.py), then a Qwen repaint pass on grey; then a single-change edit repainting the tricorn under her arm",
+   "passes": [
+    {
+     "file": "20261207-150825_game_rc-H-FR-01-repaint2_s623606088.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same woman, face, expression, hair and blue ribbon, grey-blue coat with blue facings and gold trim, the black tricorn hat under her arm, belts, buttons, colours, pose, framing and painterly style. Where the paint is smeared or blurry, paint it crisply as the same clothing and hat. No background: nothing outside the figure.",
+     "seed": 623606088,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:08:25"
+    },
+    {
+     "file": "20261207-151048_game_rc-H-FR-01-hat_s581889929.png",
+     "prompt": "Repaint the black tricorn hat held under her arm as one solid hat of smooth black felt with its gold braid edge, clean and evenly painted, with no smudges or yellow stains. Keep everything else in the picture exactly the same, in the same smooth painterly style. No background.",
+     "seed": 581889929,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:10:48"
+    }
+   ]
+  },
+  "public/assets/portraits/H-FR-02/H-FR-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly)",
+   "passes": [
+    {
+     "file": "20261207-151334_game_rc-H-FR-02-repaint_s1717511251.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same man, face, expression, grey hair, spectacles on his head, brown coat, rolled map, dividers, satchel, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). No background: nothing outside the figure.",
+     "seed": 1717511251,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:13:34"
+    }
+   ]
+  },
+  "public/assets/portraits/H-FR-03/H-FR-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly); the pass painted the holes in the coat as cloth",
+   "passes": [
+    {
+     "file": "20261207-150610_game_rc-H-FR-03-repaint_s401204596.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same person, face, expression, hair, clothes, colours, props, pose, framing and painterly style. The flat grey patches that show through inside the figure (in the coat, sash, sleeves, hands or by the paddle) are holes: paint the missing clothing there so the figure is whole and solid. No background: nothing outside the figure.",
+     "seed": 401204596,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:06:10"
+    }
+   ]
+  },
+  "public/assets/portraits/H-HD-01/H-HD-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "holes filled with spread neighbour colour in code (tools/fill_holes.py), then a Qwen repaint pass on grey, with a single change: pixel art to painted, to match the other portraits",
+   "passes": [
+    {
+     "file": "20261207-150854_game_rc-H-HD-01-painted_s1910739501.png",
+     "prompt": "Turn this pixel-art portrait into a smooth hand-painted illustration with soft painterly brushwork, like a digital oil painting. Keep everything else exactly the same: the same elderly woman, face, expression, grey braid, earrings, silver brooches, blue dress, flowered blouse, red blanket, folded hands, colours, pose and framing. No background: nothing outside the figure.",
+     "seed": 1910739501,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:08:54"
+    }
+   ]
+  },
+  "public/assets/portraits/H-HD-02/H-HD-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly)",
+   "passes": [
+    {
+     "file": "20261207-151402_game_rc-H-HD-02-repaint_s758798505.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same man, face, expression, feathers and headband, silver gorget and armbands, shirt, red blanket, musket, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). No background: nothing outside the figure.",
+     "seed": 758798505,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:14:02"
+    }
+   ]
+  },
+  "public/assets/portraits/H-HD-03/H-HD-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly); the pass painted the holes in the blue coat as cloth",
+   "passes": [
+    {
+     "file": "20261207-150706_game_rc-H-HD-03-repaint_s991176617.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same person, face, expression, hair, feathers, clothes, colours, paddle, horn, pose, framing and painterly style. The flat grey patches that show through inside the figure (in the blue coat, shirt, sleeves or hands) are holes: paint the missing clothing there so the figure is whole and solid. No background: nothing outside the figure.",
+     "seed": 991176617,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:07:06"
+    }
+   ]
+  },
+  "public/assets/portraits/H-NE-01/H-NE-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "holes filled with spread neighbour colour in code (tools/fill_holes.py), then a Qwen repaint pass on grey",
+   "passes": [
+    {
+     "file": "20261207-150922_game_rc-H-NE-01-repaint_s1088549146.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same person, face, expression, hair, clothes, colours, jewellery, pose, framing and painterly style. Where the paint is smeared or blurry, paint it crisply as the same clothing. No background: nothing outside the figure.",
+     "seed": 1088549146,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:09:22"
+    }
+   ]
+  },
+  "public/assets/portraits/H-WB-01/H-WB-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "holes filled with spread neighbour colour in code (tools/fill_holes.py), then a Qwen repaint pass on grey",
+   "passes": [
+    {
+     "file": "20261207-151116_game_rc-H-WB-01-repaint2_s50067093.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same man, face, expression, hair, silver gorget, beads, blue coat, sash, clothes, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). Where the paint is smeared or blurry, paint it crisply as the same clothing. No background: nothing outside the figure.",
+     "seed": 50067093,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:11:16"
+    }
+   ]
+  },
+  "public/assets/portraits/H-WB-02/H-WB-02-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly)",
+   "passes": [
+    {
+     "file": "20261207-151430_game_rc-H-WB-02-repaint_s335967398.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same man, face, expression, hair, paddle, checked shirt, blanket, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). No background: nothing outside the figure.",
+     "seed": 335967398,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:14:30"
+    }
+   ]
+  },
+  "public/assets/portraits/H-WB-03/H-WB-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Qwen repaint pass on a grey background (keep the portrait exactly); pixel-grid texture smoothed to paint",
+   "passes": [
+    {
+     "file": "20261207-151506_game_rc-H-WB-03-repaint_s1911549351.png",
+     "prompt": "Keep this painted character portrait exactly as it is: the same woman, face, expression, braids, cap, silver brooches, brown blanket, skirt, colours, pose and framing, as a smooth hand-painted illustration with soft painterly brushwork (not pixel art). No background: nothing outside the figure.",
+     "seed": 1911549351,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T15:15:06"
+    }
+   ]
   }
  }
 }

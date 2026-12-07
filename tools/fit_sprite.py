@@ -65,6 +65,8 @@ def main() -> None:
     ap.add_argument("--size", help="canvas WxH for a new sprite (default: the existing sprite's size)")
     ap.add_argument("--chain", nargs="*", default=[], help="earlier passes, oldest first")
     ap.add_argument("--note", default="", help="what changed, for the provenance file")
+    ap.add_argument("--trim", action="store_true",
+                    help="crop to the figure and keep its proportions at the old height (for portraits, which are not placed on the map)")
     a = ap.parse_args()
 
     src = find(a.src)
@@ -79,6 +81,10 @@ def main() -> None:
     full = Image.open(src).convert("RGBA")
     if full.getextrema()[3][0] == 255:
         raise SystemExit(f"{src.name} has no transparency: generate it with transparent=true")
+    if a.trim:
+        ys, xs = np.nonzero(np.array(full)[..., 3] > 8)
+        full = full.crop((max(0, xs.min() - 4), max(0, ys.min() - 4), min(full.width, xs.max() + 5), min(full.height, ys.max() + 5)))
+        w = round(h * full.width / full.height)
     out.parent.mkdir(parents=True, exist_ok=True)
     fit(full, (w, h)).save(out, quality=90, method=4)
     (ROOT / "art" / "cutouts" / "full").mkdir(parents=True, exist_ok=True)
