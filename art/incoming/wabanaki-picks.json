@@ -1,0 +1,52 @@
+{
+ "H-WB-01": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-182402_moss_h-wb-01-moss-1_s11.png",
+  "seed": 11,
+  "notes": "moss direct, no edit pass; cut per pose with CUTS/TOL=82"
+ },
+ "H-WB-02": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-182955_moss_h-wb-02-moss-2_s23.png",
+  "seed": 23,
+  "notes": "moss direct, no edit pass; cut per pose with CUTS/TOL=82"
+ },
+ "H-WB-03": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-183230_moss_h-wb-03-moss-1_s33.png",
+  "seed": 33,
+  "notes": "moss direct, no edit pass; cut per pose with CUTS/TOL=82"
+ },
+ "U-WB-01": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-185329_edit_wb01-e3_s42.png",
+  "seed": 42,
+  "notes": "Studio edit of art/incoming/U-HD-03.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 5, 'defeated': 8}"
+ },
+ "U-WB-02": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-185131_edit_wb02-e3_s31.png",
+  "seed": 31,
+  "notes": "Studio edit of art/incoming/U-HD-02.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 3, 'defeated': 4}"
+ },
+ "U-WB-03": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-184848_edit_wb03-e2_s23.png",
+  "seed": 23,
+  "notes": "Studio edit of art/incoming/U-HD-04.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 3, 'defeated': 4}"
+ },
+ "U-WB-04": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-185608_edit_wb04-e5_s51.png",
+  "seed": 51,
+  "notes": "Studio edit of art/incoming/U-HD-01.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 3, 'reload': 5, 'defeated': 8}"
+ },
+ "U-WB-05": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-184502_edit_wb05-e1_s15.png",
+  "seed": 15,
+  "notes": "Studio edit of art/incoming/U-HD-06.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 3, 'defeated': 4}"
+ },
+ "U-WB-06": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-184548_edit_wb06-e1_s16.png",
+  "seed": 16,
+  "notes": "Studio edit of art/incoming/U-HD-04.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 3, 'defeated': 4}"
+ },
+ "U-WB-07": {
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-184634_edit_wb07-e1_s17.png",
+  "seed": 17,
+  "notes": "Studio edit of art/incoming/U-HD-05.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 4, 'defeated': 5}"
+ }
+}

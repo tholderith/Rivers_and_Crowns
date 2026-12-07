@@ -677,8 +677,8 @@
   "poses": {
    "ready": 1,
    "attack": 2,
-   "reload": 3,
-   "defeated": 4
+   "reload": 5,
+   "defeated": 8
   }
  },
  "U-WB-02": {
@@ -752,9 +752,9 @@
   ],
   "poses": {
    "ready": 1,
-   "attack": 2,
-   "reload": 3,
-   "defeated": 4
+   "attack": 3,
+   "reload": 5,
+   "defeated": 8
   }
  },
  "U-WB-05": {
@@ -831,8 +831,8 @@
   "poses": {
    "ready": 1,
    "attack": 2,
-   "reload": 3,
-   "defeated": 4
+   "reload": 4,
+   "defeated": 5
   }
  }
 }
