@@ -25,7 +25,7 @@ const TRAITS: Record<string, string> = {
   rapid: 'Bow: shoots every turn, never reloads',
   ambush: 'Ambush: +25% damage firing from woods',
   charge: 'Charge: +25% damage after moving 3+ hexes',
-  volley: 'Volley: +25% damage when firing without moving this turn',
+  platoon: 'Platoon fire: +25% damage when firing without moving this turn',
   grapeshot: 'Grapeshot: also hits enemies next to the target',
   colours: 'Colours: neighbours never falter, +1 morale',
   inspire: 'Inspire: neighbours get +1 attack and morale',

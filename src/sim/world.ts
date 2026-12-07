@@ -976,7 +976,7 @@ export const dayOfWeek = (day: number) => ((day - 1) % 7) + 1;
  * (drilled, inspire, ambush, heavy) came out near 1 or unstable between the halves. `musket` and `bayonet` count
  * only for shooters: a musket shooter fires every other turn, a bow every turn, and a shooter without a bayonet
  * fights at half strength in melee. */
-const TRAIT_WORTH: Partial<Record<Trait, number>> = { rapid: 1.25, skirmish: 1.15, charge: 1.15, volley: 1.1 /* a guess: refit in tests/power.test.ts once units carry it */, colours: 0.85, woodland: 1.1, grapeshot: 1.45 };
+const TRAIT_WORTH: Partial<Record<Trait, number>> = { rapid: 1.25, skirmish: 1.15, charge: 1.15, platoon: 1.1 /* a guess: refit in tests/power.test.ts once units carry it */, colours: 0.85, woodland: 1.1, grapeshot: 1.45 };
 const SHOOTER_TRAIT_WORTH: Partial<Record<Trait, number>> = { musket: 1.1, bayonet: 1.15 };
 /** Speed's worth: (speed / 5) to this power. */
 const SPEED_WORTH = 0.15;

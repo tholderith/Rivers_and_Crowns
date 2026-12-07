@@ -15,7 +15,7 @@ reloads), `woodland`, `rapid` (bows, never reload), `ambush` (+25% from woods), 
 Productive ports, organised infantry, expensive artillery. Strong where developed, but heavy armies move slowly.
 
 **New rules**
-- **Volley** (battle trait): +25% damage when the unit fires without having moved this turn. It mirrors
+- **Platoon fire** (battle trait, id `platoon`; not to be confused with the hero's Coordinated Volley): +25% damage when the unit fires without having moved this turn. It mirrors
   `charge`: the line hits hardest standing still.
 - **Slow on the march** (map): English heroes move 20 a day instead of 22, and forest costs them 30 like the French.
 - **Developed towns** (economy): the harbour and market give more coin than the other factions' trade buildings.
@@ -27,10 +27,10 @@ Productive ports, organised infantry, expensive artillery. Strong where develope
 |---|---|---|---|---|---|---|---|---|---|---|
 | U-EN-02 | Provincial Militia | 1 | 5 | 3 | 4 | 2–3 | 4 | 5 | musket | 12 |
 | U-EN-03 | Rangers | 2 | 6 | 5 | 3 | 3–4 | 6 | 6 | musket, woodland, skirmish | 6 |
-| U-EN-01 | Redcoat Regulars | 3 | 8 | 6 | 7 | 4–6 | 4 | 6 | musket, drilled, bayonet, volley | 5 |
+| U-EN-01 | Redcoat Regulars | 3 | 8 | 6 | 7 | 4–6 | 4 | 6 | musket, drilled, bayonet, platoon | 5 |
 | U-EN-04 | Pioneers | 3 | 11 | 5 | 7 | 3–5 | 4 | 0 | heavy | 4 |
 | U-EN-05 | Provincial Troopers | 4 | 12 | 8 | 5 | 5–8 | 7 | 0 | charge | 3 |
-| U-EN-06 | Marines | 4 | 11 | 7 | 7 | 4–6 | 4 | 6 | musket, bayonet, volley | 3 |
+| U-EN-06 | Marines | 4 | 11 | 7 | 7 | 4–6 | 4 | 6 | musket, bayonet, platoon | 3 |
 | U-EN-07 | Royal Artillery | 5 | 45 | 10 | 7 | 16–24 | 2 | 11 | musket, grapeshot, heavy | 1 |
 
 U-EN-01 (redcoat line) and U-EN-02 (New England militia) already have sprite sheets from the prototype. The setting

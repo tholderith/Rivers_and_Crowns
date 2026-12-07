@@ -10,7 +10,7 @@ import { nextRandom, randInt } from './rng';
 
 export type Trait =
   | 'musket' | 'skirmish' | 'drilled' | 'woodland' | 'rapid' | 'ambush'
-  | 'charge' | 'volley' | 'grapeshot' | 'colours' | 'inspire' | 'bayonet' | 'heavy';
+  | 'charge' | 'platoon' | 'grapeshot' | 'colours' | 'inspire' | 'bayonet' | 'heavy';
 
 export interface UnitDef {
   id: string;
@@ -393,7 +393,7 @@ export function damageRoll(st: BattleState, a: Stack, d: Stack, o: HitOpts): { d
     if (distance(o.from, d.hex) > ua.range) mult *= 0.5;
     if (has(a, 'ambush') && isWoods(st, o.from)) mult *= 1.25;
     if (a.volley) mult *= 1.3;
-    if (has(a, 'volley') && o.moved === 0) mult *= 1.25; // fired standing still
+    if (has(a, 'platoon') && o.moved === 0) mult *= 1.25; // platoon fire: fired standing still
   } else {
     if (isShooter(a) && !has(a, 'bayonet')) mult *= 0.5;
     if (has(a, 'charge') && o.moved >= 3) mult *= 1.25;
