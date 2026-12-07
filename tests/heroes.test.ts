@@ -714,7 +714,7 @@ describe('save and load', () => {
     expect(back).toEqual(st);
     play(st, 6); play(back, 6);
     expect(back).toEqual(st);
-  });
+  }, 30000); // plays 14 days: about 5 s on a quiet machine
 
   it('rejects unknown versions and junk with a clear error', () => {
     const st = createWorld();

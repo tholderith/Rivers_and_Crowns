@@ -577,7 +577,7 @@
    "ready": 1,
    "attack": 2,
    "reload": 3,
-   "defeated": 4
+   "defeated": 21
   }
  },
  "U-EN-05": {
@@ -599,9 +599,9 @@
   ],
   "poses": {
    "ready": 1,
-   "attack": 2,
-   "reload": 3,
-   "defeated": 4
+   "attack": 3,
+   "reload": 5,
+   "defeated": 6
   }
  },
  "U-EN-06": {

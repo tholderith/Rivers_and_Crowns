@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FACTIONS, FACTION_IDS } from '../src/data/factions';
 import { UNITS } from '../src/sim/battle';
@@ -25,6 +26,12 @@ describe('four factions', () => {
     expect(Object.values(BUILDINGS[f].buildings).some(b => b.walls === 1 && b.built)).toBe(true);
   });
 
+  it('every unit has a sprite file for each of its four poses', () => {
+    const missing = Object.values(UNITS).flatMap(u => Object.values(u.poses).map(n => `public/assets/sprites/${u.id}/${u.id}-${String(n).padStart(2, '0')}.webp`))
+      .filter(f => !existsSync(f));
+    expect(missing).toEqual([]);
+  });
+
   it('faction colours are distinct', () => {
     const colours = FACTION_IDS.map(f => FACTIONS[f].color);
     expect(new Set(colours).size).toBe(colours.length);
@@ -39,5 +46,5 @@ describe('four factions', () => {
       endTurn(w);
     }
     expect(w.day).toBeGreaterThan(1);
-  });
+  }, 30000); // 12 AI days: up to about 5 s each
 });

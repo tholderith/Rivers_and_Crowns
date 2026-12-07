@@ -20,9 +20,9 @@
   "notes": "Studio edit of art/incoming/U-HD-03.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 5, 'defeated': 8}"
  },
  "U-WB-02": {
-  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-185131_edit_wb02-e3_s31.png",
-  "seed": 31,
-  "notes": "Studio edit of art/incoming/U-HD-02.webp (clothing/hair/gear repaint); poses {'ready': 1, 'attack': 2, 'reload': 3, 'defeated': 4}"
+  "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-190427_edit_wb02-f3_s63.png",
+  "seed": 63,
+  "notes": "Studio edit of art/incoming/U-HD-04.webp (clubs -> short harpoons). Pieces 1,2 from this sheet; pieces 3,4,5 (reload, defeated kneeling, lying) from 20261206-190448_edit_wb02-f4_s64.png seed 64. Ready cropped to the man height, parchment pockets cleared. Poses ready1 attack2 reload3 defeated4"
  },
  "U-WB-03": {
   "file": "C:/Users/torey/Pictures/Osprey Studio/20261206-184848_edit_wb03-e2_s23.png",

@@ -1,0 +1,19 @@
+{
+ "_method": "Sprites: Studio 'edit' of an existing unit's art/incoming sheet (repaint clothing/gear only), cut with tools/cut_sprites.py --scale 1.0 --tolerance 55, then defringe/pocket cleanup. Studio files are in C:/Users/torey/Pictures/Osprey Studio/.",
+ "U-EN-03": {"file": "20261206-184740_edit_rc-en03-edit-from-fr02-b_s332326151.png", "seed": 332326151, "source": "art/incoming/U-FR-02.webp", "notes": "poses ready 1, attack 2, reload 3, defeated 4 (5-8 are the second row of alternates). Headgear varies between poses (knit cap vs slouch hat), coats consistent."},
+ "U-EN-04": {"file": "20261206-184954_edit_rc-en04-edit-from-fr06-c_s921999791.png", "seed": 921999791, "source": "art/incoming/U-FR-06.webp", "notes": "ready 1, attack 2, reload 3, defeated 21 (kneeling + lying composite; 4 and 5 not placed). One grenade-like flask left in the attack pose. No gabions (source layout)."},
+ "U-EN-05": {"file": "20261206-184910_edit_rc-en05-edit-from-fr07-b_s502943205.png", "seed": 502943205, "source": "art/incoming/U-FR-07.webp", "notes": "ready 1, attack 3, reload 5 (rearing), defeated 6 (kneeling men + fallen horse). Red sash on the defeated men."},
+ "U-EN-06": {"file": "20261206-184356_edit_rc-en06-edit-from-en01-a_s1116650159.png", "seed": 1116650159, "source": "art/incoming/U-EN-01.webp", "notes": "ready 1, attack 2, reload 3, defeated 4 (5-7 alternates)."},
+ "U-EN-07": {"file": "20261206-184655_edit_rc-en07-edit-from-fr05-a_s295236360.png", "seed": 295236360, "source": "art/incoming/U-FR-05.webp", "notes": "ready 1, attack 2, reload 3, defeated 4."},
+ "H-EN-01": {"file": "20261206-190234_moss_rc-hen01-moss-3_s1420580519.png", "seed": 1420580519, "notes": "MOSS, painterly (not pixel); cut --tolerance 30 --scale 0.78 -> 719x1119."},
+ "H-EN-02": {"file": "20261206-185806_moss_rc-hen02-moss-2_s1006830155.png", "seed": 1006830155, "notes": "MOSS, painterly; 646x1155."},
+ "H-EN-03": {"file": "20261206-190051_moss_rc-hen03-moss-2_s1348007239.png", "seed": 1348007239, "notes": "MOSS, painterly; 597x1037. Odd staff-like object held low left."},
+ "_superseded_moss_sheets": {
+  "U-EN-03": {"file": "20261206-181310_moss_rc-en03-moss-3_s1149300199.png", "seed": 1149300199},
+  "U-EN-04": {"file": "20261206-181617_moss_rc-en04-moss-3_s345055114.png", "seed": 345055114},
+  "U-EN-05": {"file": "20261206-183400_moss_rc-en05-moss-4_s153651435.png", "seed": 153651435},
+  "U-EN-06": {"file": "20261206-182232_moss_rc-en06-moss-2_s1563775719.png", "seed": 1563775719},
+  "U-EN-07": {"file": "20261206-182534_moss_rc-en07-moss-2_s375421290.png", "seed": 375421290}
+ },
+ "_superseded_portraits": {"H-EN-01": "..._rc-hen01-moss-1_s1328169779 and -moss-2_s294229614 (bearded)", "H-EN-02": "..._rc-hen02-moss-1_s1986540925", "H-EN-03": "..._rc-hen03-moss-1_s620781149 (white halo)"}
+}
