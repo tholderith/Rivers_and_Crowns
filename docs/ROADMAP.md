@@ -57,6 +57,12 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 ## Phase 4: Second map or scenario (about $0.50 of art)
 
 - [ ] A new painted basin with a different layout (lake crossing or contested island).
+- [ ] A larger map than today's 40×26 tiles (1920×1248 px at 48 px a tile). Check first:
+      - the painting: the Studio may not paint that size in one image at full detail, so it may need painting in
+        tiles or extending outward; check the joins at full size;
+      - AI turn time: an AI day already takes up to about 5 s, so time a few AI days on the bigger map.
+      Paint water where the water features sit (mills, weir, village), which also fixes that known issue in
+      STATUS.md.
 - [ ] Per-scenario setup and goals (e.g. the village starts allied to one side, a two-hero start).
 - [ ] Scenario picker on the title screen.
 
