@@ -35,7 +35,7 @@ Design draft: [factions.md](factions.md). The Wabanaki come without boats: fords
 
 - [ ] Factions from data: remove the two-faction hard-coding (start screen, colours, music, siege walls and
       backgrounds, town hero, garrison, growth, AI build order, forest cost); pick a faction for each side.
-- [ ] English colony: 7 units, 3 heroes, town with ~10 buildings, Volley trait, slow march, developed-town income.
+- [ ] English colony: 7 units, 3 heroes, town with ~10 buildings, Platoon fire trait, slow march, developed-town income.
 - [ ] Wabanaki: 7 units, 3 heroes, town with ~10 buildings, canoe country (fords and portages), seasonal-camp growth.
 - [ ] Art for both: unit poses, hero portraits and walk cycles, layered towns, siege backgrounds and walls, music.
 - [ ] Buildings, growth and AI build order for both.

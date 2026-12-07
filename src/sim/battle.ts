@@ -10,7 +10,7 @@ import { nextRandom, randInt } from './rng';
 
 export type Trait =
   | 'musket' | 'skirmish' | 'drilled' | 'woodland' | 'rapid' | 'ambush'
-  | 'charge' | 'grapeshot' | 'colours' | 'inspire' | 'bayonet' | 'heavy';
+  | 'charge' | 'platoon' | 'grapeshot' | 'colours' | 'inspire' | 'bayonet' | 'heavy';
 
 export interface UnitDef {
   id: string;
@@ -393,6 +393,7 @@ export function damageRoll(st: BattleState, a: Stack, d: Stack, o: HitOpts): { d
     if (distance(o.from, d.hex) > ua.range) mult *= 0.5;
     if (has(a, 'ambush') && isWoods(st, o.from)) mult *= 1.25;
     if (a.volley) mult *= 1.3;
+    if (has(a, 'platoon') && o.moved === 0) mult *= 1.25; // platoon fire: fired standing still
   } else {
     if (isShooter(a) && !has(a, 'bayonet')) mult *= 0.5;
     if (has(a, 'charge') && o.moved >= 3) mult *= 1.25;
@@ -428,6 +429,7 @@ function applyDamage(st: BattleState, d: Stack, damage: number, events: BattleEv
 
 /** Expected damage and kills, for previews and the AI. */
 export function preview(st: BattleState, a: Stack, d: Stack, ranged: boolean, from: Hex = a.hex, moved = 0) {
+  if (ranged && !same(from, a.hex)) moved = Math.max(moved, 1); // a shooter firing from another hex has moved
   const { damage, cover } = damageRoll(st, a, d, { ranged, from, moved, average: true });
   const hp = unitOf(d).hp;
   const total = (d.count - 1) * hp + d.topHp;
@@ -534,19 +536,20 @@ export function act(st: BattleState, action: Action): BattleEvent[] {
     case 'fire': {
       const t = byId(st, action.target);
       const from = action.from ?? s.hex;
+      let movedFire = 0;
       if (!same(from, s.hex)) {
         if (!has(s, 'skirmish')) throw new Error('only skirmishers move and fire');
-        walk(st, s, from, 2, events);
+        movedFire = walk(st, s, from, 2, events);
       }
       if (!canFire(st, s)) throw new Error('cannot fire');
-      const hit = damageRoll(st, s, t, { ranged: true, from, moved: 0 });
+      const hit = damageRoll(st, s, t, { ranged: true, from, moved: movedFire });
       const extra: { target: string; damage: number; killed: number }[] = [];
       const fireEv: BattleEvent = { type: 'fire', stack: s.id, target: t.id, damage: hit.damage, killed: 0, cover: hit.cover, extra };
       events.push(fireEv);
       const splash = has(s, 'grapeshot') ? neighbors(t.hex).map(h => stackAt(st, h)).filter((o): o is Stack => !!o && o.side !== s.side) : [];
       fireEv.killed = applyDamage(st, t, hit.damage, events);
       for (const o of splash) {
-        const h2 = damageRoll(st, s, o, { ranged: true, from, moved: 0 });
+        const h2 = damageRoll(st, s, o, { ranged: true, from, moved: movedFire });
         const dmg = Math.max(1, Math.round(h2.damage / 2));
         extra.push({ target: o.id, damage: dmg, killed: applyDamage(st, o, dmg, events) });
       }

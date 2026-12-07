@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionOf } from '../src/data/factions';
-import { BUILDINGS, ROSTER, createWorld, stepCost } from '../src/sim/world';
+import { BUILDINGS, ROSTER, createWorld, endTurn, stepCost } from '../src/sim/world';
 import { newWorld } from '../src/sim/mapAi';
 import { UNITS } from '../src/sim/battle';
 
@@ -40,5 +40,30 @@ describe('faction table', () => {
     const forest = (() => { for (let y = 0; y < w.terrain.length; y++) { const x = w.terrain[y].indexOf('f'); if (x >= 0) return [x, y] as [number, number]; } throw new Error('no forest'); })();
     expect(stepCost(w, 'french', forest, false)).toBe(30);
     expect(stepCost(w, 'haudenosaunee', forest, false)).toBe(20);
+  });
+});
+
+describe('seasonal camps', () => {
+  it('weekly growth gains per site held, capped, for a faction with campGrowth', () => {
+    const grown = (held: number) => {
+      const w = createWorld();
+      const town = w.objects.find(o => o.id === 'town-fr')!;
+      const mines = w.objects.filter(o => o.type === 'mine');
+      mines.forEach((m, i) => { m.owner = i < held ? 0 : null; });
+      const unit = Object.keys(FACTIONS.french.growth)[0];
+      town.stock![unit] = 0;
+      while (w.day % 7 !== 0) endTurn(w), endTurn(w); // stop on the day before a week begins
+      const before = town.stock![unit];
+      endTurn(w); endTurn(w);
+      return { gain: town.stock![unit] - before, base: FACTIONS.french.growth[unit], mines: mines.length };
+    };
+    FACTIONS.french.campGrowth = { per: 0.1, max: 0.5 };
+    try {
+      const zero = grown(0), two = grown(2), seven = grown(7);
+      expect(seven.mines).toBeGreaterThanOrEqual(7);
+      expect(two.gain).toBe(Math.round(two.base * 1.2));
+      expect(seven.gain).toBe(Math.round(seven.base * 1.5));
+      expect(zero.gain).toBe(zero.base);
+    } finally { delete FACTIONS.french.campGrowth; }
   });
 });

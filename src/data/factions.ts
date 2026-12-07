@@ -20,6 +20,8 @@ export interface FactionDef {
   townGun?: { building: string; unit: string };
   garrison: FactionStack[];
   growth: Record<string, number>;
+  /** Optional seasonal camps: weekly growth rises by `per` for each mine or route post the owner holds, up to `max`. */
+  campGrowth?: { per: number; max: number };
   /** Buildings the AI raises, in order. */
   aiBuild: string[];
   /** Map movement cost in tenths of a point per step. */
