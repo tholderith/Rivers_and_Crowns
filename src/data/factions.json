@@ -1,0 +1,37 @@
+{
+  "_note": "Everything that differs per faction. Add a faction here (plus its units, a buildings.json entry and heroes in world.json) and the game, the AI and the start screen pick it up. Missing art falls back: unknown music is skipped, walls and siege background use the first faction's.",
+  "default": ["french", "haudenosaunee"],
+  "factions": {
+    "french": {
+      "name": "New France",
+      "color": "#2f5aa8",
+      "music": { "map": "map-french", "town": "town-french" },
+      "walls": "fr",
+      "siegeBackground": "B-04",
+      "town": { "name": "Fort Saint-Laurent", "sprite": "L-01/L-01-01" },
+      "townHero": { "name": "Town Commandant", "portrait": "H-FR-02" },
+      "townGun": { "building": "artillery", "unit": "U-FR-05" },
+      "garrison": [{ "unit": "U-FR-01", "count": 30 }, { "unit": "U-FR-03", "count": 10 }, { "unit": "U-FR-04", "count": 4 }],
+      "growth": { "U-FR-01": 12, "U-FR-02": 6, "U-FR-03": 5, "U-FR-04": 2, "U-FR-05": 1, "U-FR-06": 3, "U-FR-07": 4 },
+      "aiBuild": ["barracks", "sawmill", "wharf", "artillery", "commercial_harbor", "warehouse", "stone_rampart", "watchtower"],
+      "move": { "grass": 20, "forest": 30, "ford": 40, "portage": 50 },
+      "startArmy": [{ "unit": "U-FR-01", "count": 20 }, { "unit": "U-FR-02", "count": 10 }, { "unit": "U-FR-03", "count": 8 }, { "unit": "U-FR-05", "count": 1 }],
+      "startResources": { "coin": 1500, "timber": 10, "iron": 4, "provisions": 10 }
+    },
+    "haudenosaunee": {
+      "name": "Haudenosaunee",
+      "color": "#7a3b8f",
+      "music": { "map": "map-haudenosaunee", "town": "town-haudenosaunee" },
+      "walls": "hd",
+      "siegeBackground": "B-05",
+      "town": { "name": "Kanyen Town", "sprite": "L-02/L-02-01" },
+      "townHero": { "name": "Town Elders", "portrait": "H-HD-01" },
+      "garrison": [{ "unit": "U-HD-01", "count": 16 }, { "unit": "U-HD-03", "count": 10 }, { "unit": "U-HD-02", "count": 16 }],
+      "growth": { "U-HD-01": 9, "U-HD-02": 8, "U-HD-03": 5, "U-HD-04": 4, "U-HD-05": 2, "U-HD-06": 3, "U-HD-07": 4 },
+      "aiBuild": ["three_sisters_fields", "family_longhouses", "trade_house", "gunsmith_forge", "storehouse", "canoe_landing", "fortified_palisade"],
+      "move": { "grass": 20, "forest": 20, "ford": 40, "portage": 50 },
+      "startArmy": [{ "unit": "U-HD-01", "count": 18 }, { "unit": "U-HD-02", "count": 22 }, { "unit": "U-HD-03", "count": 13 }, { "unit": "U-HD-04", "count": 9 }],
+      "startResources": { "coin": 1500, "timber": 10, "iron": 4, "provisions": 10 }
+    }
+  }
+}

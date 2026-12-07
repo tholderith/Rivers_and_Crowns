@@ -1,6 +1,6 @@
 :root {
   --navy: #13213d; --navy-2: #1a2c50; --deep: #0b1428; --line: #2c3d63; --gold: #d6b25a; --gold-hi: #f2d68c;
-  --ink: #ebe5d4; --muted: #a8b1c5; --good: #8fd07a; --bad: #e0705a; --french: #2f5aa8; --haud: #7a3b8f;
+  --ink: #ebe5d4; --muted: #a8b1c5; --good: #8fd07a; --bad: #e0705a;
   --display: "Cormorant Garamond", Georgia, serif; --ui: "Alegreya", Georgia, serif; --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
 }
@@ -85,6 +85,12 @@ button { font: inherit; color: inherit; }
 .diffpick .seg button:hover { background: #1d2f57; }
 .diffpick .seg button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: -2px; }
 .diffpick .seg button[aria-checked="true"] { background: var(--gold); color: var(--navy); }
+.sidepick { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+.sidepick .lbl { font: 700 14px/1 var(--ui); color: var(--ink); flex: 1 0 100%; }
+.sidepick label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.sidepick select { font: 700 13px/1 var(--ui); padding: 7px 8px; background: #0e1a33; color: var(--ink); border: 1px solid #6d5a2f; border-radius: 6px; }
+.sidepick select:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 1px; }
+.sidepick .choice { flex: 1 1 200px; }
 .diffpick .hint { flex: 1 1 200px; font-size: 13px; color: var(--muted); }
 #mapday .rival { display: block; font-size: 11px; color: var(--ink); }
 #mapday .rival.diff-easy { color: var(--good); }

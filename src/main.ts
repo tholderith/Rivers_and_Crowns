@@ -12,8 +12,10 @@ import { asset, loadBattleTextures, poseUrl } from './render/assets';
 import { startCampaign, savedCampaign, continueCampaign } from './ui/mapScreen';
 import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './sim/mapAi';
 import { music, mountMusicControl } from './audio/music';
+import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionColor, factionName } from './data/factions';
 
 type Controller = 'human' | 'ai';
+const [WEST, EAST] = DEFAULT_FACTIONS;
 const BATTLE = 'forest-edge';
 const TRAITS: Record<string, string> = {
   musket: 'Musket: must reload after firing',
@@ -69,8 +71,8 @@ function startScreen() {
     <p><b>The River Basin.</b> Explore, claim mines, cross the ford and the portage, and take the enemy town.</p>
     <div class="choices">
       ${saved ? `<button class="choice primary" id="contGame"><b>Continue</b><span>${saved}</span></button>` : ''}
-      <button class="choice${saved ? '' : ' primary'}" data-camp="french"><b>Campaign: New France</b><span>Against the Haudenosaunee AI · <i class="campdiff"></i></span></button>
-      <button class="choice" data-camp="haudenosaunee"><b>Campaign: Haudenosaunee</b><span>Against the New France AI · <i class="campdiff"></i></span></button>
+      <button class="choice${saved ? '' : ' primary'}" data-camp="west"><b>Campaign: ${factionName(WEST)}</b><span>Against the ${factionName(EAST)} AI · <i class="campdiff"></i></span></button>
+      <button class="choice" data-camp="east"><b>Campaign: ${factionName(EAST)}</b><span>Against the ${factionName(WEST)} AI · <i class="campdiff"></i></span></button>
       <button class="choice" data-camp="hotseat"><b>Campaign hotseat</b><span>Two players, one screen</span></button>
     </div>
     <div class="diffpick">
@@ -80,10 +82,18 @@ function startScreen() {
       </div>
       <span class="hint" id="diffHint"></span>
     </div>
+    <div class="sidepick">
+      <span class="lbl">Custom campaign</span>
+      ${(['West', 'East'] as const).map((side, i) => `<label>${side} start
+        <select id="fac${i}" aria-label="${side} faction">${FACTION_IDS.map(f => `<option value="${f}"${f === DEFAULT_FACTIONS[i] ? ' selected' : ''}>${FACTIONS[f].name}</option>`).join('')}</select>
+        <select id="ctl${i}" aria-label="${side} player"><option value="human"${i === 0 ? ' selected' : ''}>Human</option><option value="ai"${i === 1 ? ' selected' : ''}>AI</option></select>
+      </label>`).join('')}
+      <button class="choice" id="customGo"><b>Start custom campaign</b><span>Any AI side plays at <i class="campdiff"></i></span></button>
+    </div>
     <p><b>Quick battle.</b> ${battleInfo(BATTLE).name}.</p>
     <div class="choices">
-      <button class="choice" data-mode="french"><b>Play New France</b><span>Against the Haudenosaunee AI</span></button>
-      <button class="choice" data-mode="haudenosaunee"><b>Play Haudenosaunee</b><span>Against the New France AI</span></button>
+      <button class="choice" data-mode="west"><b>Play ${factionName(WEST)}</b><span>Against the ${factionName(EAST)} AI</span></button>
+      <button class="choice" data-mode="east"><b>Play ${factionName(EAST)}</b><span>Against the ${factionName(WEST)} AI</span></button>
       <button class="choice" data-mode="hotseat"><b>Battle hotseat</b><span>Two players, one screen</span></button>
       <button class="choice" data-mode="watch"><b>Watch AI vs AI</b><span>See how a battle plays out</span></button>
     </div>
@@ -126,13 +136,19 @@ function startScreen() {
   if (cont) cont.onclick = () => { el.hidden = true; void continueCampaign(playBattle, startScreen).then(ok => { if (!ok) startScreen(); }); };
   el.querySelectorAll<HTMLButtonElement>('[data-camp]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.camp!;
-    const ctrl: [Controller, Controller] = m === 'french' ? ['human', 'ai'] : m === 'haudenosaunee' ? ['ai', 'human'] : ['human', 'human'];
+    const ctrl: [Controller, Controller] = m === 'west' ? ['human', 'ai'] : m === 'east' ? ['ai', 'human'] : ['human', 'human'];
     el.hidden = true;
     void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty);
   }));
+  $('customGo').onclick = () => {
+    const pick = (id: string) => ($(id) as HTMLSelectElement).value;
+    const ctrl: [Controller, Controller] = [pick('ctl0') as Controller, pick('ctl1') as Controller];
+    el.hidden = true;
+    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, [pick('fac0'), pick('fac1')]);
+  };
   el.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.mode!;
-    control = m === 'french' ? ['human', 'ai'] : m === 'haudenosaunee' ? ['ai', 'human'] : m === 'hotseat' ? ['human', 'human'] : ['ai', 'ai'];
+    control = m === 'west' ? ['human', 'ai'] : m === 'east' ? ['ai', 'human'] : m === 'hotseat' ? ['human', 'human'] : ['ai', 'ai'];
     el.hidden = true;
     void newBattle();
   }));
@@ -336,7 +352,7 @@ function heroCard(i: SideIndex) {
   const s = activeStack(st);
   const el = $(`hero${i}`);
   el.className = `herocard${i === 1 ? ' right' : ''}${s && s.side === i ? ' turn' : ''}`;
-  el.style.setProperty('--fc', sd.faction === 'french' ? 'var(--french)' : sd.faction === 'haudenosaunee' ? 'var(--haud)' : '#7a6a4a');
+  el.style.setProperty('--fc', factionColor(sd.faction));
   const pips = Array.from({ length: sd.hero.commandMax }, (_, k) => `<i class="${k < sd.hero.command ? '' : 'off'}"></i>`).join('');
   const pic = sd.hero.portrait.startsWith('U-') ? poseUrl(sd.hero.portrait, 'ready') : asset(`portraits/${sd.hero.portrait}/${sd.hero.portrait}-01.webp`);
   el.innerHTML = `<img src="${pic}" alt="">
@@ -354,7 +370,7 @@ function render() {
   const ids = [s?.id, ...st.queue].filter(Boolean).slice(0, 11) as string[];
   $('queue').innerHTML = ids.map((id, i) => {
     const o = st.stacks.find(x => x.id === id)!;
-    const fc = st.sides[o.side].faction === 'french' ? 'var(--french)' : st.sides[o.side].faction === 'haudenosaunee' ? 'var(--haud)' : '#7a6a4a';
+    const fc = factionColor(st.sides[o.side].faction);
     return `<div class="q${i === 0 ? ' now' : ''}" style="--fc:${fc}" title="${unitOf(o).name}"><img src="${poseUrl(o.unit, 'ready')}" alt="${unitOf(o).name}"><b>${o.count}</b></div>`;
   }).join('') + (st.queue.length < 10 ? '<span class="sep">Next round</span>' : '');
   // actions

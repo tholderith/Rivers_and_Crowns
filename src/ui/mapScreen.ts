@@ -18,6 +18,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { type MapAction, cursorFor, ACTION_COLOR, ACTION_LABEL } from './cursors';
 import { townFootprint } from '../sim/world';
+import { factionOf } from '../data/factions';
 
 type Ctrl = 'human' | 'ai';
 type PlayBattle = (st: BattleState, ctrl: [Ctrl, Ctrl]) => Promise<BattleState>;
@@ -56,12 +57,12 @@ function aiRival(st: WorldState, ctrl: [Ctrl, Ctrl]): { p: number; difficulty: D
   return p >= 0 && ctrl.includes('human') ? { p, difficulty: difficultyOf(st, p) } : null;
 }
 
-/** Start a new campaign (the AI player at `aiDifficulty`, humans at normal), or resume a saved one. */
-export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState, aiDifficulty: Difficulty = 'normal') {
+/** Start a new campaign (AI players at `aiDifficulty`, humans at normal; `factions` for the west and east starts), or resume a saved one. */
+export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState, aiDifficulty: Difficulty = 'normal', factions?: readonly string[]) {
   control = ctrl;
   playBattle = play;
   exitToMenu = onExit;
-  world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')));
+  world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')), factions);
   busy = false;
   planned = null;
   $('map').hidden = false;
@@ -112,7 +113,8 @@ function save(quiet = false) {
 // ------------------------------------------------------------------ rendering
 
 /** The map theme of whichever faction's player is looking at the map. */
-const mapTrack = () => (world.players[viewer()].faction === 'french' ? 'map-french' : 'map-haudenosaunee');
+const mapTrack = () => factionOf(world.players[viewer()].faction).music.map;
+const playMap = () => music.play(mapTrack(), factionOf(null).music.map);
 
 function heroDetail(h: HeroState): string {
   const next = xpForLevel(h.level + 1);
@@ -129,7 +131,7 @@ function heroDetail(h: HeroState): string {
 
 function render() {
   const v = viewer();
-  if ($('recruit').hidden && $('dlg').hidden && !$('map').hidden) music.play(mapTrack());
+  if ($('recruit').hidden && $('dlg').hidden && !$('map').hidden) playMap();
   view.sync(world, v);
   const pl = world.players[world.turn], me = world.players[v];
   $('mapres').innerHTML = resBar(me.resources);
@@ -547,7 +549,7 @@ async function townPicture(o: WObject): Promise<string> {
 async function openTown(townId: string) {
   const town = world.objects.find(o => o.id === townId);
   if (!town || !town.stock || town.owner !== world.turn) return;
-  music.play(town.faction === 'french' ? 'town-french' : 'town-haudenosaunee');
+  music.play(factionOf(town.faction).music.town, factionOf(null).music.town);
   const pl = world.players[world.turn];
   // the hero at the gate: the selected one if it is there, else any of yours there
   const atGate = pl.heroes.filter(h => townHere(world, world.turn, h)?.id === townId);
@@ -607,7 +609,7 @@ async function openTown(townId: string) {
   $('rClose').onclick = closeRecruit;
 }
 
-function closeRecruit() { $('recruit').hidden = true; if (world && !$('map').hidden) music.play(mapTrack()); }
+function closeRecruit() { $('recruit').hidden = true; if (world && !$('map').hidden) playMap(); }
 
 // test hook for automated playtests
 (window as unknown as { __map: unknown }).__map = {

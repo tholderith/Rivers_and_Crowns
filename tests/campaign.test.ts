@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createWorld, encounterArmies, encounterBattle, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
 import { type AiProfile, type Difficulty, AI_PROFILES, DIFFICULTIES, aiTurn as playAiTurn, newWorld } from '../src/sim/mapAi';
 import { act, begin } from '../src/sim/battle';
+import { DEFAULT_FACTIONS, FACTION_IDS, factionName } from '../src/data/factions';
 import { chooseAbility, chooseAction } from '../src/sim/ai';
 
 function fightOut(world: WorldState, seed: number) {
@@ -21,7 +22,16 @@ export function aiTurn(w: WorldState, nextSeed: () => number) {
   return playAiTurn(w, { fight: () => fightOut(w, nextSeed()) });
 }
 
-/** A player's difficulty from the environment (DIFF0 for New France, DIFF for the Haudenosaunee), or undefined. */
+/** The factions of the west and east starts from the environment (FACTIONS=french,haudenosaunee), default the usual pair. */
+function envFactions(): [string, string] {
+  const v = process.env.FACTIONS;
+  if (!v) return [...DEFAULT_FACTIONS];
+  const f = v.split(',').map(s => s.trim());
+  if (f.length !== 2 || f.some(x => !FACTION_IDS.includes(x))) throw new Error(`FACTIONS must be two of ${FACTION_IDS.join(', ')}, comma separated`);
+  return [f[0], f[1]];
+}
+
+/** A player's difficulty from the environment (DIFF0 for the west start, DIFF for the east), or undefined. */
 function envDifficulty(name: string): Difficulty | undefined {
   const v = process.env[name];
   if (!v) return undefined;
@@ -36,7 +46,8 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     const tune = JSON.parse(process.env.TUNE ?? '{}') as Partial<Record<Difficulty, Partial<AiProfile>>>;
     for (const d of DIFFICULTIES) Object.assign(AI_PROFILES[d], tune[d]);
     // unset: the plain createWorld game, exactly as before difficulty existed
-    const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal']) : createWorld(seed));
+    const factions = envFactions();
+    const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal'], factions) : createWorld(seed, undefined, factions));
     const rows: { winner: number | null; how: string | null; day: number; xp: number; heroes: number }[] = [];
     for (let g = 0; g < Number(process.env.GAMES ?? 10); g++) {
       const w = make(g + 1);
@@ -50,9 +61,9 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     const done = rows.filter(r => r.winner !== null);
     const count = (f: (r: typeof rows[number]) => boolean) => rows.filter(f).length;
     console.log([
-      `difficulty: French ${d0 ?? 'normal'}, Haudenosaunee ${d1 ?? 'normal'}${process.env.TUNE ? ` (tuned: ${process.env.TUNE})` : ''}`,
-      ...rows.map((r, i) => `game ${i + 1}: ${r.winner === null ? 'none' : ['french', 'haudenosaunee'][r.winner]} (${r.how ?? '-'}) day ${r.day}, xp on the map ${r.xp}, heroes left ${r.heroes}`),
-      `finished ${done.length}/${rows.length}; French ${count(r => r.winner === 0)}, Haudenosaunee ${count(r => r.winner === 1)}, stalemates ${count(r => r.winner === null)}`,
+      `difficulty: ${factionName(factions[0])} ${d0 ?? 'normal'}, ${factionName(factions[1])} ${d1 ?? 'normal'}${process.env.TUNE ? ` (tuned: ${process.env.TUNE})` : ''}`,
+      ...rows.map((r, i) => `game ${i + 1}: ${r.winner === null ? 'none' : factions[r.winner]} (${r.how ?? '-'}) day ${r.day}, xp on the map ${r.xp}, heroes left ${r.heroes}`),
+      `finished ${done.length}/${rows.length}; ${factionName(factions[0])} ${count(r => r.winner === 0)}, ${factionName(factions[1])} ${count(r => r.winner === 1)}, stalemates ${count(r => r.winner === null)}`,
       `by town ${count(r => r.how === 'town')}, by routes ${count(r => r.how === 'routes')}, elimination ${count(r => r.how === 'elimination')}`,
       `average length of finished games: ${(done.reduce((n, r) => n + r.day, 0) / Math.max(1, done.length)).toFixed(1)} days`,
     ].join('\n'));

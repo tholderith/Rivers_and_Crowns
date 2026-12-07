@@ -4,6 +4,7 @@
 
 import unitsJson from '../data/units.json';
 import battlesJson from '../data/battles.json';
+import { DEFAULT_FACTIONS } from '../data/factions';
 import { type Hex, key, fromKey, same, distance, neighbors, inBounds } from './hex';
 import { nextRandom, randInt } from './rng';
 
@@ -125,7 +126,7 @@ export type BattleEvent =
 
 // ---------------------------------------------------------------- setup
 
-export function createBattle(battleId: string, seed: number, leftFaction = 'french', rightFaction = 'haudenosaunee'): BattleState {
+export function createBattle(battleId: string, seed: number, leftFaction: string = DEFAULT_FACTIONS[0], rightFaction: string = DEFAULT_FACTIONS[1]): BattleState {
   const def = (battlesJson as Record<string, BattleJson>)[battleId];
   const factions = [leftFaction, rightFaction];
   const stacks: Stack[] = [];

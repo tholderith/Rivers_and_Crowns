@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionOf } from '../src/data/factions';
+import { BUILDINGS, ROSTER, createWorld, stepCost } from '../src/sim/world';
+import { newWorld } from '../src/sim/mapAi';
+import { UNITS } from '../src/sim/battle';
+
+describe('faction table', () => {
+  it('every faction names real units, a hero roster and buildings', () => {
+    for (const id of FACTION_IDS) {
+      const f = FACTIONS[id];
+      for (const a of [...f.garrison, ...f.startArmy]) expect(UNITS[a.unit], `${id} ${a.unit}`).toBeDefined();
+      for (const u of Object.keys(f.growth)) expect(UNITS[u], `${id} ${u}`).toBeDefined();
+      expect(ROSTER[id]?.length, `${id} heroes`).toBeGreaterThan(0);
+    }
+  });
+
+  it('the default pair is New France in the west and the Haudenosaunee in the east', () => {
+    const w = createWorld();
+    expect(w.players.map(p => p.faction)).toEqual([...DEFAULT_FACTIONS]);
+    expect(w.players[0].heroes[0].army).toEqual(FACTIONS[DEFAULT_FACTIONS[0]].startArmy);
+    expect(w.objects.filter(o => o.type === 'town').map(o => [o.id, o.faction, o.owner])).toEqual([['town-fr', 'french', 0], ['town-hd', 'haudenosaunee', 1]]);
+  });
+
+  it('the faction of each start is chosen at the start of the game', () => {
+    const w = createWorld(1, undefined, ['haudenosaunee', 'french']);
+    expect(w.players.map(p => p.faction)).toEqual(['haudenosaunee', 'french']);
+    expect(w.players.map(p => p.heroes[0].id)).toEqual([ROSTER.haudenosaunee[0].id, ROSTER.french[0].id]);
+    expect(w.players[0].heroes[0].army).toEqual(factionOf('haudenosaunee').startArmy);
+    expect(w.players[1].resources).toEqual(factionOf('french').startResources);
+    const towns = w.objects.filter(o => o.type === 'town');
+    expect(towns.map(o => [o.faction, o.owner, o.name])).toEqual([['haudenosaunee', 0, 'Kanyen Town'], ['french', 1, 'Fort Saint-Laurent']]);
+    for (const t of towns) expect(t.built!.every(b => b in BUILDINGS[t.faction!].buildings)).toBe(true);
+    for (const t of towns) expect(Object.keys(t.stock!).every(u => u in factionOf(t.faction).growth)).toBe(true);
+    expect(newWorld(1, ['normal', 'hard'], ['french', 'french']).players.map(p => p.faction)).toEqual(['french', 'french']);
+    expect(() => createWorld(1, undefined, ['english', 'french'])).toThrow(/Unknown faction/);
+  });
+
+  it('movement costs come from the faction', () => {
+    const w = createWorld();
+    const forest = (() => { for (let y = 0; y < w.terrain.length; y++) { const x = w.terrain[y].indexOf('f'); if (x >= 0) return [x, y] as [number, number]; } throw new Error('no forest'); })();
+    expect(stepCost(w, 'french', forest, false)).toBe(30);
+    expect(stepCost(w, 'haudenosaunee', forest, false)).toBe(20);
+  });
+});

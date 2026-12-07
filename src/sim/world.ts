@@ -9,6 +9,7 @@
 import worldJson from '../data/world.json';
 import buildingsJson from '../data/buildings.json';
 import skillsJson from '../data/skills.json';
+import { DEFAULT_FACTIONS, factionOf } from '../data/factions';
 import { type ArmySetup, type BattleState, type Hero, type Trait, UNITS, battleInfo, createCustomBattle, fortify } from './battle';
 
 export interface BuildingDef {
@@ -158,10 +159,10 @@ const k = (t: Tile) => `${t[0]},${t[1]}`;
 const sameTile = (a: Tile, b: Tile) => a[0] === b[0] && a[1] === b[1];
 const cheb = (a: Tile, b: Tile) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
 
-export const GARRISON: Record<string, ArmyStack[]> = {
-  french: [{ unit: 'U-FR-01', count: 30 }, { unit: 'U-FR-03', count: 10 }, { unit: 'U-FR-04', count: 4 }],
-  haudenosaunee: [{ unit: 'U-HD-01', count: 16 }, { unit: 'U-HD-03', count: 10 }, { unit: 'U-HD-02', count: 16 }],
-};
+/** The garrison a faction's town starts with (from the faction table). */
+export const startGarrison = (faction: string): ArmyStack[] => factionOf(faction).garrison;
+/** Units a faction's town grows per week (from the faction table). */
+const growthOf = (faction: string): Record<string, number> => factionOf(faction).growth;
 const TOWN_INCOME: Partial<Record<Res, number>> = { coin: 500 };
 
 export const MAX_HEROES = 3;
@@ -201,25 +202,33 @@ function makeHero(def: HeroDef, tile: Tile, army: ArmyStack[]): HeroState {
   return h;
 }
 
-/** A new game. Use mapAi's newWorld to also apply the AI difficulty's starting bonus. */
-export function createWorld(seed = 1, difficulty?: Difficulty[]): WorldState {
-  const wj = worldJson as unknown as { terrain: string[]; objects: WObject[]; players: { faction: string; name: string; start: Tile; army: ArmyStack[]; resources: Record<Res, number> }[] };
+/** A new game. `factions` chooses the faction of each start (west, east; default DEFAULT_FACTIONS): the start
+ * town, hero, army and resources follow it. Use mapAi's newWorld to also apply the AI difficulty's starting bonus. */
+export function createWorld(seed = 1, difficulty?: Difficulty[], factions: readonly string[] = DEFAULT_FACTIONS): WorldState {
+  const wj = worldJson as unknown as { terrain: string[]; objects: WObject[]; players: { start: Tile }[] };
+  const fac = wj.players.map((_, i) => factions[i] ?? DEFAULT_FACTIONS[i]);
+  fac.forEach(f => { if (!ROSTER[f] || !BUILDINGS[f]) throw new Error(`Unknown faction: ${f}`); });
   const st: WorldState = {
     seed, day: 1, turn: 0, terrain: [...wj.terrain], encounter: null, winner: null, winReason: null, log: [],
     ...(difficulty ? { difficulty: [...difficulty] } : {}),
     objects: wj.objects.map(o => {
       const obj: WObject = { ...o, tile: [...o.tile] as Tile, owner: o.owner ?? null, army: o.army?.map(a => ({ ...a })), stock: o.stock ? { ...o.stock } : undefined };
       if (o.type === 'town') {
-        obj.built = Object.entries(BUILDINGS[o.faction!].buildings).filter(([, b]) => b.built).map(([id]) => id);
+        if (o.owner != null && fac[o.owner]) { // a start town takes the chosen faction's name and look
+          obj.faction = fac[o.owner];
+          obj.name = factionOf(obj.faction).town.name;
+          obj.sprite = factionOf(obj.faction).town.sprite;
+        }
+        obj.built = Object.entries(BUILDINGS[obj.faction!].buildings).filter(([, b]) => b.built).map(([id]) => id);
         obj.builtDay = 0;
         obj.hiredDay = 0;
-        obj.stock = Object.fromEntries(available(obj).map(u => [u, GROWTH[o.faction!][u]]));
+        obj.stock = Object.fromEntries(available(obj).map(u => [u, growthOf(obj.faction!)[u]]));
       }
       return obj;
     }),
-    players: wj.players.map(p => ({
-      faction: p.faction, name: p.name, resources: { ...p.resources }, explored: [],
-      heroes: [makeHero(ROSTER[p.faction][0], p.start, p.army)], active: 0,
+    players: wj.players.map((p, i) => ({
+      faction: fac[i], name: factionOf(fac[i]).name, resources: { ...factionOf(fac[i]).startResources } as Record<Res, number>, explored: [],
+      heroes: [makeHero(ROSTER[fac[i]][0], p.start, factionOf(fac[i]).startArmy)], active: 0,
       routeDays: 0, guidesUntil: 0, tradeWeek: 0,
     })),
   };
@@ -382,7 +391,7 @@ export function hireHero(st: WorldState, townId: string, heroId: string): boolea
   if (!def || pl.resources.coin < cost) return false;
   const tile = freeTileNear(st, town);
   if (!tile) return false;
-  const tiers = Object.keys(GROWTH[pl.faction]).filter(u => UNITS[u].tier <= 2).sort((a, b) => UNITS[a].tier - UNITS[b].tier);
+  const tiers = Object.keys(growthOf(pl.faction)).filter(u => UNITS[u].tier <= 2).sort((a, b) => UNITS[a].tier - UNITS[b].tier);
   const hero = makeHero(def, tile, [{ unit: tiers[0], count: 8 }, { unit: tiers[1], count: 4 }]);
   hero.mp = maxMove(st, p, hero);
   pl.resources.coin -= cost;
@@ -425,8 +434,9 @@ export function moveMods(st: WorldState, p: number, hero: HeroState): MoveMods {
 /** Movement cost (in tenths of a point) to step onto a tile. */
 export function stepCost(st: WorldState, faction: string, to: Tile, diagonal: boolean, mods?: MoveMods): number {
   const t = terrainAt(st, to);
-  let c = t === '.' ? 20 : t === 'f' ? (faction === 'haudenosaunee' || mods?.guides ? 20 : 30) : t === 'F' ? 40 : t === 'P' ? 50 : Infinity;
-  if (mods?.pathfinding && (t === 'f' || t === 'F')) c = Math.round(20 + (c - 20) * (1 - mods.pathfinding));
+  const m = factionOf(faction).move;
+  let c = t === '.' ? m.grass : t === 'f' ? (mods?.guides ? Math.min(m.forest, m.grass) : m.forest) : t === 'F' ? m.ford : t === 'P' ? m.portage : Infinity;
+  if (mods?.pathfinding && (t === 'f' || t === 'F')) c = Math.round(m.grass + (c - m.grass) * (1 - mods.pathfinding));
   if (diagonal) c = Math.round(c * 1.4);
   return c;
 }
@@ -606,7 +616,8 @@ export function encounterArmies(st: WorldState): { defenderName: string; defende
   const o = st.objects.find(x => x.id === e.object)!;
   if (e.kind === 'town') {
     const army = garrisonOf(o).map(a => ({ ...a }));
-    if (o.built?.includes('artillery') && !army.some(a => a.unit === 'U-FR-05')) army.push({ unit: 'U-FR-05', count: 1 });
+    const gun = factionOf(o.faction).townGun; // a building that puts a cannon on the walls
+    if (gun && o.built?.includes(gun.building) && !army.some(a => a.unit === gun.unit)) army.push({ unit: gun.unit, count: 1 });
     return { defenderName: o.name!, defenderFaction: o.faction!, army, attacker: hero.id, terrain: '.' };
   }
   return { defenderName: o.name!, defenderFaction: 'neutral', army: o.army!, attacker: hero.id, terrain: terrainAt(st, o.tile) || terrainAt(st, hero.tile) };
@@ -669,10 +680,6 @@ export function resolveBattle(st: WorldState, attackerWon: boolean, attackerSurv
 
 // ------------------------------------------------------------------ recruiting (until the full town screen)
 
-const GROWTH: Record<string, Record<string, number>> = {
-  french: { 'U-FR-01': 12, 'U-FR-02': 6, 'U-FR-03': 5, 'U-FR-04': 2, 'U-FR-05': 1, 'U-FR-06': 3, 'U-FR-07': 4 },
-  haudenosaunee: { 'U-HD-01': 9, 'U-HD-02': 8, 'U-HD-03': 5, 'U-HD-04': 4, 'U-HD-05': 2, 'U-HD-06': 3, 'U-HD-07': 4 },
-};
 const TIER_COST = [0, 30, 60, 110, 200, 500];
 export const unitCost = (unit: string) => TIER_COST[UNITS[unit].tier];
 
@@ -720,7 +727,7 @@ export function build(st: WorldState, townId: string, id: string): boolean {
   for (const r of RESOURCES) pl.resources[r] -= def.cost[r] ?? 0;
   o.built!.push(id);
   o.builtDay = st.day;
-  for (const u of def.dwelling ?? []) if (!(u in o.stock!)) o.stock![u] = GROWTH[o.faction!][u];
+  for (const u of def.dwelling ?? []) if (!(u in o.stock!)) o.stock![u] = growthOf(o.faction!)[u];
   if (def.reveal) revealAround(st, st.turn);
   st.log.push(`${pl.name} build the ${def.name} at ${o.name}.`);
   return true;
@@ -733,7 +740,7 @@ export function moveBonus(st: WorldState, p: number): number {
 
 /** The town garrison, initialised from the starting garrison the first time it is touched. */
 export function garrisonOf(o: WObject): ArmyStack[] {
-  if (!o.army) o.army = GARRISON[o.faction!].map(a => ({ ...a }));
+  if (!o.army) o.army = startGarrison(o.faction!).map(a => ({ ...a }));
   return o.army;
 }
 export const MAX_STACKS = 7;
@@ -935,7 +942,7 @@ export function endTurn(st: WorldState): WorldEvent[] {
     if (dayOfWeek(st.day) === 1) {
       for (const o of st.objects) if (o.type === 'town' && o.stock) {
         const bonus = 1 + townDefs(o).reduce((n, b) => n + (b.growth ?? 0), 0);
-        for (const u of available(o)) o.stock[u] = (o.stock[u] ?? 0) + Math.round(GROWTH[o.faction!][u] * bonus);
+        for (const u of available(o)) o.stock[u] = (o.stock[u] ?? 0) + Math.round(growthOf(o.faction!)[u] * bonus);
       } else if (o.type === 'village') o.stock = { ...VILLAGE_STOCK };
       st.log.push(`Week ${weekOf(st.day)} begins: new recruits gather in the towns.`);
     }
@@ -1026,10 +1033,7 @@ export const BATTLEFIELDS: Record<string, { woods: string[]; rocks: string[] }> 
   'B-05': { woods: ['0,0', '0,6', '10,0'], rocks: ['5,3'] },
 };
 /** Who commands a town's garrison when no hero is home. */
-export const TOWN_HERO: Record<string, { name: string; portrait: string }> = {
-  french: { name: 'Town Commandant', portrait: 'H-FR-02' },
-  haudenosaunee: { name: 'Town Elders', portrait: 'H-HD-01' },
-};
+export const townHeroOf = (faction: string): { name: string; portrait: string } => factionOf(faction).townHero;
 
 /**
  * The battle for the pending encounter, set up the same way for a human, the AI and the AI-vs-AI tests:
@@ -1044,8 +1048,8 @@ export function encounterBattle(st: WorldState, id: string, seed: number): Battl
   let rightHero: ArmySetup['hero'] = { name: d.defenderName, portrait: d.army[0]?.unit ?? '', attack: 0, defense: 0, command: 0 };
   const town = e.kind === 'town' ? st.objects.find(x => x.id === e.object)! : null;
   if (e.kind === 'hero' && d.defenderHero) rightHero = battleHero(st, d.defenderHero);
-  else if (town) rightHero = { ...TOWN_HERO[town.faction!], attack: 1, defense: 2, command: 3 };
-  const bg = town ? (d.defenderFaction === 'french' ? 'B-04' : 'B-05')
+  else if (town) rightHero = { ...townHeroOf(town.faction!), attack: 1, defense: 2, command: 3 };
+  const bg = town ? factionOf(d.defenderFaction).siegeBackground
     : d.terrain === 'f' ? 'B-03' : d.terrain === 'F' || d.terrain === 'P' ? 'B-02' : 'B-01';
   const right: ArmySetup = { faction: d.defenderFaction, name: d.defenderName, hero: rightHero, army: d.army };
   const bst = createCustomBattle(id, seed, left, right, bg, BATTLEFIELDS[bg].woods, BATTLEFIELDS[bg].rocks);

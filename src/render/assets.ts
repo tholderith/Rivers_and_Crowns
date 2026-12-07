@@ -1,6 +1,7 @@
 // Every texture the battle needs, loaded once up front.
 import { Assets, type Texture } from 'pixi.js';
 import { UNITS } from '../sim/battle';
+import { FACTIONS } from '../data/factions';
 
 export const asset = (p: string): string => `${import.meta.env.BASE_URL}assets/${p}`;
 const sprite = (card: string, n: number): string => asset(`sprites/${card}/${card}-${String(n).padStart(2, '0')}.webp`);
@@ -35,10 +36,10 @@ const wallSlice = (kind: string, row: number): string => asset(`sprites/B-10/${k
 const rowsOf = (kind: string, rows: number[]): Record<number, string> => Object.fromEntries(rows.map(r => [r, wallSlice(kind, r)]));
 const ALL_ROWS = [0, 1, 2, 3, 4, 5, 6];
 /** Faction -> wall level -> row -> slice url (walls 2 has a gate/entrance slice in row 3). */
-export const SIEGE_WALLS: Record<string, Record<number, Record<number, string>>> = {
-  french: { 1: rowsOf('fr1', [1, 3, 5]), 2: rowsOf('fr2', ALL_ROWS) },
-  haudenosaunee: { 1: rowsOf('hd1', [1, 3, 5]), 2: rowsOf('hd2', ALL_ROWS) },
-};
+export const SIEGE_WALLS: Record<string, Record<number, Record<number, string>>> = Object.fromEntries(
+  Object.entries(FACTIONS).filter(([, f]) => f.walls).map(([id, f]) => [id, { 1: rowsOf(`${f.walls}1`, [1, 3, 5]), 2: rowsOf(`${f.walls}2`, ALL_ROWS) }]));
+/** The wall art of a faction; one without its own (walls: "" in factions.json) uses the first faction's. */
+export const siegeWallsOf = (faction: string) => SIEGE_WALLS[faction] ?? SIEGE_WALLS[Object.keys(SIEGE_WALLS)[0]];
 
 export type Pose = 'ready' | 'attack' | 'reload' | 'defeated';
 export const poseUrl = (unit: string, pose: Pose): string => sprite(unit, UNITS[unit].poses[pose]);

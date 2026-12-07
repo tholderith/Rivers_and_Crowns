@@ -25,6 +25,7 @@ import { act, alive, battleInfo, begin, createBattle, createCustomBattle, UNITS,
 import { chooseAbility, chooseAction } from '../src/sim/ai';
 import { unitCost } from '../src/sim/world';
 import worldJson from '../src/data/world.json';
+import { DEFAULT_FACTIONS, FACTIONS } from '../src/data/factions';
 
 if (process.env.UNITS_PATCH) for (const [u, p] of Object.entries(JSON.parse(process.env.UNITS_PATCH))) Object.assign(UNITS[u], p);
 
@@ -196,10 +197,10 @@ describe.skipIf(!process.env.UNITS)('unit stats', () => {
   }, 600000);
 
   it('map guards against early armies', () => {
-    const wj = worldJson as unknown as { objects: { type: string; name: string; army?: { unit: string; count: number }[]; tile: number[] }[]; players: { faction: string; army: { unit: string; count: number }[] }[] };
+    const wj = worldJson as unknown as { objects: { type: string; name: string; army?: { unit: string; count: number }[]; tile: number[] }[]; };
     const guards = wj.objects.filter(o => o.type === 'guard');
     const attackers = [
-      ...wj.players.map(p => ({ label: `${p.faction} start`, faction: p.faction, army: p.army })),
+      ...DEFAULT_FACTIONS.map(f => ({ label: `${f} start`, faction: f, army: FACTIONS[f].startArmy })),
       { label: 'french hired', faction: 'french', army: [{ unit: 'U-FR-01', count: 8 }, { unit: 'U-FR-02', count: 4 }] },
       { label: 'haudenosaunee hired', faction: 'haudenosaunee', army: [{ unit: 'U-HD-01', count: 8 }, { unit: 'U-HD-02', count: 4 }] },
     ];

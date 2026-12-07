@@ -3,6 +3,7 @@
 // deterministic like the rest of src/sim: no DOM, no Math.random, no clock.
 
 import { UNITS } from './battle';
+import { factionOf } from '../data/factions';
 import {
   type ArmyStack, type Difficulty, type HeroState, type Res, type Tile, type WObject, type WorldEvent, type WorldState,
   ALLIANCE_COST, BUILDINGS, MAX_HEROES, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
@@ -56,8 +57,8 @@ export const aiProfile = (st: WorldState, p: number): AiProfile => AI_PROFILES[d
 
 /** A new game with a difficulty per player (only AI players' entries matter): createWorld plus
  * each AI's starting bonus (or penalty, never below zero). Pass 'normal' for human players. */
-export function newWorld(seed: number, difficulty: Difficulty[]): WorldState {
-  const st = createWorld(seed, difficulty);
+export function newWorld(seed: number, difficulty: Difficulty[], factions?: readonly string[]): WorldState {
+  const st = createWorld(seed, difficulty, factions);
   st.players.forEach((pl, p) => {
     const bonus = aiProfile(st, p).startBonus;
     for (const r of RESOURCES) pl.resources[r] = Math.max(0, pl.resources[r] + (bonus[r] ?? 0));
@@ -356,16 +357,11 @@ const garrisonSpare = (st: WorldState, p: number, town: WObject, heroPower: numb
 
 // ------------------------------------------------------------------ AI town management
 
-const AI_BUILD_ORDER: Record<string, string[]> = {
-  french: ['barracks', 'sawmill', 'wharf', 'artillery', 'commercial_harbor', 'warehouse', 'stone_rampart', 'watchtower'],
-  haudenosaunee: ['three_sisters_fields', 'family_longhouses', 'trade_house', 'gunsmith_forge', 'storehouse', 'canoe_landing', 'fortified_palisade'],
-};
-
-/** The resources the town's next planned building (from AI_BUILD_ORDER) is short of. */
+/** The resources the town's next planned building (the faction table's aiBuild) is short of. */
 function buildShortfall(st: WorldState, p: number, town: WObject): Res[] {
   const defs = BUILDINGS[town.faction!]?.buildings ?? {};
   const built = town.built ?? [];
-  const next = (AI_BUILD_ORDER[town.faction!] ?? []).find(id => !built.includes(id) && !(defs[id]?.branch && built.some(b => defs[b]?.branch === defs[id].branch)));
+  const next = factionOf(town.faction).aiBuild.find(id => !built.includes(id) && !(defs[id]?.branch && built.some(b => defs[b]?.branch === defs[id].branch)));
   const cost = next ? defs[next]?.cost ?? {} : {};
   return RESOURCES.filter(r => (cost[r] ?? 0) > st.players[p].resources[r]);
 }
@@ -420,7 +416,7 @@ export function aiManageTowns(st: WorldState) {
       const def = heroPool(st, p)[0];
       if (def) hireHero(st, o.id, def.id);
     }
-    const next = (AI_BUILD_ORDER[o.faction!] ?? []).find(id => !cannotBuild(st, o.id, id));
+    const next = factionOf(o.faction).aiBuild.find(id => !cannotBuild(st, o.id, id));
     if (next) build(st, o.id, next);
     if (o.stock) {
       const units = Object.keys(o.stock).sort((a, b) => UNITS[b].tier - UNITS[a].tier);

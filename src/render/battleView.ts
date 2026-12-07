@@ -5,7 +5,8 @@
 import { Application, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
 import { type BattleEvent, type BattleState, type Stack, alive, byId, has, unitOf } from '../sim/battle';
 import { type Hex, COLS, allHexes } from '../sim/hex';
-import { PROPS, SIEGE_WALLS, WALL_SLICE, asset, poseUrl, type Pose } from './assets';
+import { FACTIONS } from '../data/factions';
+import { PROPS, siegeWallsOf, WALL_SLICE, asset, poseUrl, type Pose } from './assets';
 import { sfx } from '../audio/sfx';
 
 export const W = 1600, H = 900;
@@ -15,7 +16,6 @@ const X0 = (W - (COLS * HW + HW / 2)) / 2 + HW / 2;
 const Y0 = 222;
 const RS = R * 1.5;
 const UNIT_H = 118;
-const FACTION_COLOR: Record<string, number> = { french: 0x2f5aa8, haudenosaunee: 0x7a3b8f };
 
 export function center(h: Hex): { x: number; y: number } {
   return { x: X0 + h.col * HW + (h.row & 1 ? HW / 2 : 0), y: Y0 + h.row * RS };
@@ -118,7 +118,7 @@ export class BattleView {
    * walls also get the gate slice in the gap. Each slice sits at the z of its row, so units on or beside the wall
    * layer correctly. Fieldworks dug later keep the fence prop (see sync). */
   private buildWalls(st: BattleState) {
-    const art = st.walls && SIEGE_WALLS[st.walls.faction];
+    const art = st.walls && siegeWallsOf(st.walls.faction);
     if (!art) return;
     const lvl = art[Math.min(st.walls!.level, 2)] ?? art[1];
     const rowsByCol = new Map<number, number[]>();
@@ -165,7 +165,7 @@ export class BattleView {
     body.anchor.set(0.5, 1);
     body.scale.set(scale * dir, scale);
     const badge = new Container();
-    const color = FACTION_COLOR[st.sides[s.side].faction] ?? 0x555555;
+    const color = parseInt((FACTIONS[st.sides[s.side].faction]?.color ?? '#555555').slice(1), 16);
     const g = new Graphics().roundRect(-24, -13, 48, 26, 6).fill({ color }).stroke({ width: 2, color: 0xf2d68c });
     const badgeText = new Text({ text: String(s.count), style: { fontFamily: 'Alegreya, Georgia, serif', fontSize: 18, fontWeight: '700', fill: 0xfff6e0 } });
     badgeText.anchor.set(0.5);

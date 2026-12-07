@@ -396,70 +396,8 @@
   }
  ],
  "players": [
-  {
-   "faction": "french",
-   "name": "New France",
-   "army": [
-    {
-     "unit": "U-FR-01",
-     "count": 20
-    },
-    {
-     "unit": "U-FR-02",
-     "count": 10
-    },
-    {
-     "unit": "U-FR-03",
-     "count": 8
-    },
-    {
-     "unit": "U-FR-05",
-     "count": 1
-    }
-   ],
-   "resources": {
-    "coin": 1500,
-    "timber": 10,
-    "iron": 4,
-    "provisions": 10
-   },
-   "start": [
-    5,
-    13
-   ]
-  },
-  {
-   "faction": "haudenosaunee",
-   "name": "Haudenosaunee",
-   "army": [
-    {
-     "unit": "U-HD-01",
-     "count": 18
-    },
-    {
-     "unit": "U-HD-02",
-     "count": 22
-    },
-    {
-     "unit": "U-HD-03",
-     "count": 13
-    },
-    {
-     "unit": "U-HD-04",
-     "count": 9
-    }
-   ],
-   "resources": {
-    "coin": 1500,
-    "timber": 10,
-    "iron": 4,
-    "provisions": 10
-   },
-   "start": [
-    36,
-    14
-   ]
-  }
+  { "start": [5, 13] },
+  { "start": [36, 14] }
  ],
  "heroes": {
   "french": [

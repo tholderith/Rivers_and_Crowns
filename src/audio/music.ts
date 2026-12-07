@@ -2,9 +2,8 @@
 // Browsers only start audio after the player interacts, so the first click or key
 // press unlocks it. Volume and mute are remembered in localStorage.
 
-export type Track =
-  | 'title' | 'map-french' | 'map-haudenosaunee' | 'battle'
-  | 'town-french' | 'town-haudenosaunee' | 'victory' | 'defeat';
+/** A file name in public/assets/music (without .mp3): 'title', 'battle', 'victory', 'defeat' and each faction's tracks (factions.json). */
+export type Track = string;
 
 const STINGS: Track[] = ['victory', 'defeat'];
 const FADE = 1.6; // seconds of crossfade between tracks
@@ -51,8 +50,9 @@ class Music {
     return this.buffers.get(t)!;
   }
 
-  /** Switch to a track (no-op if it is already playing). Stings play once, then the previous loop returns. */
-  play(t: Track) {
+  /** Switch to a track (no-op if it is already playing). Stings play once, then the previous loop returns.
+   * If the file is missing, `fallback` plays instead (else silence). */
+  play(t: Track, fallback?: Track) {
     if (!STINGS.includes(t)) this.wanted = t;
     if (!this.ctx || this.ctx.state !== 'running') { if (STINGS.includes(t)) return; this.wanted = t; return; }
     if (this.current?.track === t) return;
@@ -72,7 +72,10 @@ class Music {
       } else {
         this.loop(cur, buf, now);
       }
-    }).catch(() => { /* a missing track just means silence */ });
+    }).catch(() => { // a missing track: the fallback, or silence
+      this.buffers.delete(t);
+      if (fallback && fallback !== t && !STINGS.includes(t) && this.wanted === t) this.play(fallback);
+    });
   }
 
   private start(buf: AudioBuffer, gain: GainNode, at: number): AudioBufferSourceNode {
