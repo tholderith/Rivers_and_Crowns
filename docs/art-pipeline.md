@@ -210,6 +210,12 @@ contact sheet where only the style was judged. The rules:
   map's water; nothing may stand on tree crowns; no object may hide another; a town must suit the ground at
   its position. A sprite that carries its own patch of water or ground is a warning sign. Check every
   screenshot you take the same way, not only the thing you were testing.
+- **Map checks that run themselves:** after changing a map painting or any map sprite, run
+  `python tools/map_masks.py --overlay <file>` (look at the overlay: yellow ground, red treetops, blue water,
+  grey rock) and then `npm test`. `tests/mapPlacement.test.ts` fails when sprite water lands on dry ground, an
+  object stands in the river, one object hides another, a town site doesn't suit a faction's town, or a walkable
+  tile is painted as river. Objects on treetops get a clearing under them automatically
+  (`tools/make_clearing.py` makes the three clearing sprites). A test passing is not a review: still look.
 - **Agents report against this list,** one line per image, and the coordinator checks each line by
   opening the image, not by trusting the line.
 

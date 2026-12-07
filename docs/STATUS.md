@@ -157,7 +157,8 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   the en2 wall reads as an earthwork, the English Star Fort town layer is in pieces, the Wabanaki Fortified
   Palisade is crude and its council house includes a European-looking cottage, the empty town fields are flat, and
   the Trader's map figure looks older than her portrait.
-- **Map art that doesn't suit the ground under it** (tabled 2026-12-06; found with `tools/map_inplace.py`):
+- **Map art that doesn't suit the ground under it** (tabled 2026-12-06; found with `tools/map_inplace.py`;
+  `tests/mapPlacement.test.ts` lists each one as known and fails on anything new):
   - Town sprites bring water the map doesn't have; both town positions are inland. The English sprite has a
     sea-going ship at a wharf on a sliver of water (the worst), the Wabanaki one a canoe beach with a stream that
     ends in grass, the French one a pond with a jetty (milder). Options: take the water off the map sprites (the
@@ -166,9 +167,17 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   - The water mill (sawmill and lumber camp, `L-04-01`) turns in a small pool that ends in grass; the lumber
     camp is deep in the forest. The fishing weir (`L-04-05`) is two tiles from the river. The Riverside Village
     (`L-03`) sits on its own round blue disc beside the bank.
-  - Objects on forest tiles stand on the tree crowns: the wolves (9,7), the eastern catamount and the campfire
-    pickup (33,23 / 34,24), the corn pickup (35,6); the satchel (21,15) nearly.
+  - Fixed 2026-12-07: objects standing on tree crowns (the wolves, the eastern catamount and campfire, the corn,
+    satchel and crate pickups, the island post) now get a clearing drawn under them, chosen from the painting by
+    `src/render/placement.ts`. Weak spot: where a clearing covers tree crowns, their trunks can show below it, so
+    it reads a little like a platform (most visible at the wolves). The real fix is the canopy layer in Phase 4.
   - The iron pickup (31,17) is mostly hidden behind the lumber camp's mill (30,18).
+  - The terrain grid and the painting disagree in places (found 2026-12-07). Walkable tiles painted as deep river:
+    the ford's top row (14–17, 9) and (15–16, 10), its east edge (15,13), (17,15), (16–17, 16–17); the island's
+    south tip (19,18), (20–21, 19); the west bank further south (17,23), (16,24), (15,25). A hero there looks as if
+    it is swimming. The other way round, a few river tiles on the east bank are painted as dry rock (25, 6–9 and
+    18–20): harmless, nothing stands there. Fixing it means editing the terrain grid, which narrows the ford and
+    changes paths and balance, so it is left for now.
 - Art review: after a hero portrait shipped with a musket nobody was holding, every new image was rechecked at
   full size (see the sense check in [art-pipeline.md](art-pipeline.md)). Three portraits were redone, and 12 of the
   14 new units had sprite fixes: props (paddle, harpoons, a leftover grenade), the same men in the same clothes in

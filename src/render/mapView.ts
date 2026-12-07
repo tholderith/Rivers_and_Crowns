@@ -7,6 +7,7 @@ import { type Tile, type WorldState, type WObject, MAP_W, MAP_H, TILE, isExplore
 import { asset } from './assets';
 import { factionColor } from '../data/factions';
 import { sfx } from '../audio/sfx';
+import { SIZE, SPRITE_BOUNDS, placeObject, groundUnder, needsClearing, clearingFor } from './placement';
 
 const MW = MAP_W * TILE, MH = MAP_H * TILE;
 /** Seat colours, used when both players play the same faction. */
@@ -21,10 +22,10 @@ const lighten = (hex: string, k = 0.25): string => '#' + [1, 3, 5].map(i => {
   const v = parseInt(hex.slice(i, i + 2), 16);
   return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0');
 }).join('');
-/** Sprite width in tiles. Towns fill their 6×4 footprint. */
-const SIZE: Record<string, number> = { town: 6.6, mine: 2.2, tower: 2.0, pickup: 1.2, guard: 1.8, hero: 1.7, village: 2.6 };
 const VISIBLE_TILES = 20; // tiles across the view at the default zoom
 const BG = 'scenes/L-10-hd.webp';
+const MAP_IMAGE = 'L-10';
+const CLEARINGS = [1, 2, 3].map(i => `clearing-${i}`);
 
 export const tileCenter = (t: Tile) => ({ x: t[0] * TILE + TILE / 2, y: t[1] * TILE + TILE / 2 });
 const spriteUrl = (s: string) => asset(`sprites/${s}.webp`);
@@ -40,6 +41,7 @@ const allHeroIds = (world: WorldState) => {
 export async function loadMapTextures(world: WorldState): Promise<Record<string, Texture>> {
   const urls = new Set<string>([asset(BG)]);
   for (const o of world.objects) urls.add(spriteUrl(o.sprite));
+  for (const c of CLEARINGS) urls.add(spriteUrl(c));
   const heroIds = allHeroIds(world);
   for (const id of heroIds) urls.add(spriteUrl(`heroes/${id}`));
   // a hero without a map sprite yet borrows the first faction's heroes (by position in the roster)
@@ -68,6 +70,7 @@ export class MapView {
   private tex: Record<string, Texture> = {};
   private worldLayer = new Container();
   private objLayer = new Container();
+  private groundLayer = new Container(); // clearings under objects in the woods, under paths and objects
   private flags = new Graphics();
   private pathG = new Graphics();
   private markG = new Graphics();
@@ -96,24 +99,25 @@ export class MapView {
     const bg = new Sprite(this.tex[asset(BG)]);
     bg.scale.set(MW / bg.texture.width);
     this.objLayer.sortableChildren = true;
-    this.worldLayer.addChild(bg, this.pathG, this.objLayer, this.flags, this.markG, this.ring, this.fog, this.fx);
+    this.worldLayer.addChild(bg, this.groundLayer, this.pathG, this.objLayer, this.flags, this.markG, this.ring, this.fog, this.fx);
     this.app.stage.addChild(this.worldLayer);
 
     for (const o of world.objects) {
       const sp = new Sprite(this.tex[spriteUrl(o.sprite)]);
-      const w = TILE * (SIZE[o.type] ?? 1.5);
-      sp.scale.set(w / sp.texture.width);
-      if (o.type === 'town') {
-        sp.anchor.set(0.5, 0.95);
-        const p = townPos(o);
-        sp.position.set(p.x, p.y);
-        sp.zIndex = p.y - TILE; // heroes at the gate draw in front
-      } else {
-        sp.anchor.set(0.5, 0.82);
-        if (sp.height > TILE * 2.4) sp.scale.set((TILE * 2.4) / sp.texture.height);
-        const c = tileCenter(o.tile);
-        sp.position.set(c.x, c.y + TILE * 0.35);
-        sp.zIndex = c.y;
+      const { width: tw, height: th } = sp.texture;
+      const pl = placeObject(o, SPRITE_BOUNDS[o.sprite] ?? { w: tw, h: th, box: [0, 0, tw, th] });
+      sp.anchor.set(pl.anchorX, pl.anchorY);
+      sp.scale.set(pl.scale);
+      sp.position.set(pl.x, pl.y);
+      sp.zIndex = pl.z;
+      // standing in the woods: a clearing under it, so it stands in a gap in the trees, not on the treetops
+      if (needsClearing(o, groundUnder(MAP_IMAGE, pl))) {
+        const c = clearingFor(o, pl);
+        const cs = new Sprite(this.tex[spriteUrl(c.sprite)]);
+        cs.anchor.set(0.5);
+        cs.position.set(c.x, c.y);
+        cs.width = c.w; cs.height = c.h;
+        this.groundLayer.addChild(cs);
       }
       this.objLayer.addChild(sp);
       this.objSprites.set(o.id, sp);

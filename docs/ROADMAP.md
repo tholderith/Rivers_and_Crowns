@@ -63,6 +63,12 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
       - AI turn time: an AI day already takes up to about 5 s, so time a few AI days on the bigger map.
       Paint water where the water features sit (mills, weir, village), which also fixes that known issue in
       STATUS.md.
+- [ ] Treetops as their own layer, so things can stand partly behind trees. Paint the map in two layers from the
+      start: the ground (with the ground under the trees painted too) and the tree crowns, cut into separate trees
+      or rows of trees so each can be drawn in order with the objects and heroes. Fade the crowns near heroes and
+      anything you can click. Then the clearings under objects in the woods (`src/render/placement.ts`) can go,
+      and heroes stop walking over the treetops. Make the terrain grid from the painting's masks
+      (`tools/map_masks.py`) so walkable ground and painted ground match.
 - [ ] Per-scenario setup and goals (e.g. the village starts allied to one side, a two-hero start).
 - [ ] Scenario picker on the title screen.
 
