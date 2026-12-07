@@ -182,6 +182,32 @@ After every generation, check in this order:
 - **MOSS always adds environment and terrain.** That is expected, not a prompt failure.
 - **An edit fixes at most two issues.** With three or more wrong, re-roll.
 
+### Sense check: read every image at full size before it goes in
+
+Style checks are not enough. A painting can match the style and still show a man with a musket on his
+shoulder and no hand on it. That one shipped (H-EN-03, fixed 2026-12-06): it was approved from a 300 px
+contact sheet where only the style was judged. The rules:
+
+- **Open every image at full size, one at a time,** before it is committed: each portrait on its own, each
+  unit as a sheet of its four poses at about 340 px tall (one unit per image, so nothing is shrunk), plus a
+  copy at game size. A contact sheet of many images, or an agent's report, is not a review.
+- **Say what each hand is doing.** Write it down, hand by hand: "left hand grips the musket butt, right
+  hand holds the strap". If you can't say what a hand holds, or a held thing has no hand, it fails.
+- **Trace every prop end to end.** A musket, paddle, spear or sword is one whole object that is held,
+  slung or worn: no floating stocks, no blade on one side of the head and shaft on the other, no second
+  copy of a weapon, no bare blade hanging with no scabbard, no spearhead pointing into the ground.
+  Leftover objects from the source sheet (a grenade on a pioneer) fail.
+- **Count limbs and fingers;** check faces and feet.
+- **Unit sheets: the same men in all four poses.** Same clothes, hats, sashes and gear in ready, attack,
+  reload and defeated. A new man, a hat swap or a sash that appears in one pose fails.
+- **Cut-out:** look on a contrasting background (magenta) for holes, halos, cream fringes, pale patches
+  between legs or spokes, and background left in enclosed gaps (between an arm and a body, between wheel
+  spokes, between a gun and a neck).
+- **Fits the board and the set:** faces the direction of play, reads at game size, and matches the
+  faction's other art.
+- **Agents report against this list,** one line per image, and the coordinator checks each line by
+  opening the image, not by trusting the line.
+
 ## Seeds
 
 - **Keep the seed** when changing only the prompt wording, so you see the effect of the words.

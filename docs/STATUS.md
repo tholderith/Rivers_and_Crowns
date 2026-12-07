@@ -1,6 +1,6 @@
 # Rivers & Crowns: development status
 
-_Last updated 2026-12-06 · end of Phase 1 (AI and balance) · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
+_Last updated 2026-12-06 · Phase 2 (new factions) under way · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
 
 A HoMM II-style turn-based strategy game set in a fictional river basin inspired by northeastern
 North America around 1700. This is a personal project; none of it is meant as real history.
@@ -9,11 +9,11 @@ North America around 1700. This is a personal project; none of it is meant as re
 
 | | |
 |---|---|
-| Playable | Two factions (New France, Haudenosaunee) on one river map, vs AI or hotseat |
-| Code | ~4,700 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 118 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
-| Units | 19: 7 per faction + 5 neutral guards |
-| Heroes | 6 (3 per faction), each with a portrait, a map figure and a walk cycle |
+| Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing, on one river map, vs AI or hotseat |
+| Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
+| Tests | 147 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
+| Units | 33: 7 per faction + 5 neutral guards |
+| Heroes | 12 (3 per faction), each with a portrait and a map figure; walk cycles for the French and Haudenosaunee only |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
 
 ## What the game has now
@@ -58,6 +58,18 @@ North America around 1700. This is a personal project; none of it is meant as re
 - Dwellings, income, growth, sight, movement and wall buildings; either/or branches.
 - Weekly recruits, garrison management, hero hiring tab.
 
+### Factions (`src/data/factions.json`, design in [factions.md](factions.md))
+- Every faction is a row of data: name, colour, music, siege walls and battlefield, town and town hero, town gun,
+  garrison, growth, AI build order, movement costs, start army and resources. Nothing else in the code names a
+  faction. The title card's Custom campaign picks a faction and a controller (human or AI) for each side; when both
+  sides play the same faction, flags and the minimap use seat colours.
+- **English Colony:** Platoon fire (+25% fire damage when the unit hasn't moved this turn), slow on the march
+  (20 a day, forest 30), and the richest trade buildings (Harbour +200 coin, Market +300).
+- **Wabanaki:** canoe country (fords and portages cost the same as open ground), seasonal camps (+10% town growth
+  for each mine or route post held, up to +50%, on top of a lower base growth), light and quick troops.
+- Missing art falls back safely: a unit without sprites borrows a same-tier unit, a hero without a portrait or map
+  figure borrows one, a faction without music plays the existing tracks.
+
 ### AI (`src/sim/mapAi.ts`, `src/sim/ai.ts`)
 - One shared turn loop for every AI player. Moves every hero, strongest first; builds from a set order; recruits;
   hires up to three heroes; picks skills; uses the village.
@@ -85,15 +97,37 @@ North America around 1700. This is a personal project; none of it is meant as re
 |---|---|
 | New France | Habitant Militia, Voyageurs, Troupes de la Marine, Colour Party, Field Gun, **Grenadiers**, **Mounted Militia** |
 | Haudenosaunee | Scouts, Bowmen, Musket Warriors, Club Warriors, War Captain's Band, **Sharpshooters**, **Slat-Armour Guards** |
+| English Colony | Provincial Militia, Rangers, Redcoat Regulars, Pioneers, Provincial Troopers, Marines, Royal Artillery |
+| Wabanaki | River Hunters, Harpooners, Canoe Raiders, Coast Watchers, Musket Hunters, War Party, Sagamore's Band |
 | Neutral | Wolves, Black Bear, Deserters, **Catamount**, **River Brigands** |
 
 Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptiste Roy
-(Pathfinding); War Captain (Tactics), Clan Mother (Diplomacy), Pathfinder (Scouting).
+(Pathfinding); War Captain (Tactics), Clan Mother (Diplomacy), Pathfinder (Scouting); Edward Hartwell, Samuel
+Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trader (Wabanaki).
 
 ## Latest test results (2026-12-06)
 
-- 118 unit tests pass; browser playtest of the difficulty card, three AI turns and sieges (no way across a wall,
-  storming over it at half damage, the gate), no console errors.
+- 147 unit tests pass, including every pairing of the four factions playing 12 AI days, every unit recruitable,
+  and a sprite file for every unit pose.
+- Four-faction balance, first pass: 50 AI-vs-AI campaigns per pairing at Normal, 25 with each faction in the west
+  seat (about ±7 points of noise per row):
+
+  | Pairing | First named wins | West seat wins |
+  |---|---|---|
+  | French vs Haudenosaunee | 48% | |
+  | French vs English | 48% | 39 of 50 |
+  | French vs Wabanaki | 58% | |
+  | Haudenosaunee vs English | 52% | 41 of 50 |
+  | Haudenosaunee vs Wabanaki | 42% | |
+  | English vs Wabanaki | 44% | |
+
+  Start armies by `armyPower`: French 742, Haudenosaunee 756, English 692, Wabanaki 646 (the Haudenosaunee were
+  991 against the French 722 before). Wabanaki games are short, 14–22 days. Easy and Hard not yet run.
+
+Phase 1 results (French and Haudenosaunee only, before the faction pass):
+
+- Browser playtest of the difficulty card, three AI turns and sieges (no way across a wall, storming over it at
+  half damage, the gate), no console errors.
 - 30 AI-vs-AI campaigns per row, with sieges fought behind real walls (French–Haudenosaunee wins, about ±3 noise per
   row):
 
@@ -114,11 +148,18 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 
 ## Known issues
 
-- Normal vs Normal leans Haudenosaunee (2–28). Now that `armyPower` is fair, this is the factions themselves: their
-  start army is 991 against the French 722 (a ratio of 1.37, which wins almost every straight fight). The old
-  measure rated French armies too high, which made the French AI bolder and hid part of the gap (9–21 then).
-  Faction tuning waits for Phase 2 (four factions); the start armies are the first thing to look at.
-- Hard is stronger for the Haudenosaunee than for the French (28–2 against 20–10).
+- **Seat lean in English pairings:** the west seat wins about 80% of English games (39 and 41 of 50), whichever
+  faction sits there. Other pairings lean less. Not yet understood; probably the slow English march against the
+  map's distances.
+- Balance is only checked at Normal; Easy and Hard (which leaned Haudenosaunee in Phase 1) still need a run with
+  four factions. The Haudenosaunee result swings a lot on about 20 points of start army.
+- Art gaps: no music of their own for the English and Wabanaki, no walk cycles for their six heroes. Weak spots:
+  the en2 wall reads as an earthwork, the English Star Fort town layer is in pieces, the Wabanaki Fortified
+  Palisade is crude and its council house includes a European-looking cottage, the empty town fields are flat, and
+  the Trader's map figure looks older than her portrait.
+- Art review: after a hero portrait shipped with a musket nobody was holding, every new image was rechecked at
+  full size (see the sense check in [art-pipeline.md](art-pipeline.md)); three portraits were redone and the unit
+  sprite faults found are being fixed.
 - The palisade (walls 1) does little for a French garrison against Haudenosaunee attackers (91% to 88% at a ratio
   of 1.1–1.5); the full wall does a lot. The map AI counts the palisade as worth nothing and a full wall as 20%
   (`WALL_WORTH`); higher values made it leave its town too thin.
@@ -132,13 +173,15 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 npm install
 npm run dev                 # http://localhost:5173
 npm run check               # typecheck + tests
-CAMPAIGN=1 GAMES=10 npx vitest run tests/campaign.test.ts --reporter=verbose
+CAMPAIGN=1 GAMES=10 FACTIONS=english,wabanaki npx vitest run tests/campaign.test.ts --reporter=verbose
 BALANCE=1 npx vitest run tests/balance.test.ts --reporter=verbose
 ```
 
 - Art: the Mac Studio pipeline in [art-pipeline.md](art-pipeline.md) (explore, generate, clean up, `tools/cutout.py`,
   post-process). Walk cycles: `tools/walk_README.md`. Siege walls are modelled in code:
-  `art/incoming/siege-walls/v5/tools/make_walls_v5.py`.
+  `art/incoming/siege-walls/v5/tools/make_walls_v5.py`
+  (English and Wabanaki walls: `art/incoming/siege-walls/v6/tools/make_walls_v6.py`). Town layers:
+  `tools/town_layers.py`, `tools/town_fill.py`, `tools/town_upgrade.py`.
 - Legacy: `tools/gen_art.py`, `tools/cut_all.py` and `tools/gen_music.py` (OpenRouter; need `OPENROUTER_API_KEY`).
 - More reports: `UNITS=1` (unit stat harness), `POWER=1` (army-strength calibration), `SIEGE=1` (attackers' win
   rate at walls 0, 1 and 2); the campaign report takes

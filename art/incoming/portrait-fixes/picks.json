@@ -1,0 +1,15 @@
+{
+ "_note": "Portrait fixes 2026-12-06 after a full-size review: Studio 'edit' on the old portrait composited on flat navy (28,40,72), cut with tools/cutout.py --bg 1C2848 (WB-02 at --tol 18), then enclosed navy pockets cleared.",
+ "H-EN-03": {
+  "fault": "musket on shoulder held by no hand; a second wooden shaft in his hand",
+  "studio": "20261206-210033_edit_H-EN-03-fix2_s1633828472.png"
+ },
+ "H-WB-02": {
+  "fault": "paddle blade behind his head not joined to the shaft he holds",
+  "studio": "20261206-210115_edit_H-WB-02-fix_s1895381109.png"
+ },
+ "H-EN-02": {
+  "fault": "hole in the hat crown; bare sword blade with no scabbard",
+  "studio": "20261206-210252_edit_H-EN-02-fix3_s7.png (from 20261206-210154_edit_H-EN-02-fix_s1944552797.png)"
+ }
+}

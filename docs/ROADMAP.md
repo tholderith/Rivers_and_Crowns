@@ -31,18 +31,20 @@ OpenRouter costs below are only a guide to how much art a phase needs.
 
 ## Phase 2: New factions, English colony and Wabanaki (art made on the Mac Studio)
 
-Design draft: [factions.md](factions.md). The Wabanaki come without boats: fords and portages carry their river reach.
+Design: [factions.md](factions.md). The Wabanaki come without boats: fords and portages carry their river reach.
 
-- [ ] Factions from data: remove the two-faction hard-coding (start screen, colours, music, siege walls and
+- [x] Factions from data: remove the two-faction hard-coding (start screen, colours, music, siege walls and
       backgrounds, town hero, garrison, growth, AI build order, forest cost); pick a faction for each side.
-- [ ] English colony: 7 units, 3 heroes, town with ~10 buildings, Platoon fire trait, slow march, developed-town income.
-- [ ] Wabanaki: 7 units, 3 heroes, town with ~10 buildings, canoe country (fords and portages), seasonal-camp growth.
-- [ ] Art for both: unit poses, hero portraits and walk cycles, layered towns, siege backgrounds and walls, music.
-- [ ] Buildings, growth and AI build order for both.
-- [ ] Faction balance across all four (moved here from Phase 1): unit stats, start armies and income tuned so
-      every pairing comes out roughly even in 30 AI-vs-AI campaigns, at every difficulty, with Easy and Hard
-      mirrored between factions. Start with the start armies (Haudenosaunee 991 against French 722). Includes the
-      right-hand-seat lean in battles and the French palisade.
+- [x] English colony: 7 units, 3 heroes, town with 10 buildings, Platoon fire trait, slow march, developed-town income.
+- [x] Wabanaki: 7 units, 3 heroes, town with 10 buildings, canoe country (fords and portages), seasonal-camp growth.
+- [ ] Art for both: done for unit poses (Studio edits of existing sheets), hero portraits and map figures, layered
+      towns, siege backgrounds and walls, map town sprites. Still to do: hero walk cycles, music (2 tracks each),
+      and the weak spots listed in [STATUS.md](STATUS.md).
+- [x] Buildings, growth and AI build order for both.
+- [ ] Faction balance across all four (moved here from Phase 1). First pass done at Normal, 50 campaigns per
+      pairing: every pairing within 42–58%, start armies trimmed (Haudenosaunee 756, French 742, English 692,
+      Wabanaki 646). Still to do: the west seat wins about 80% of English pairings; Easy and Hard with four
+      factions (mirrored between factions); the right-hand-seat lean in battles; the French palisade.
 
 ## Phase 3: Onboarding and feedback (no art cost)
 
