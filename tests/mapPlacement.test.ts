@@ -17,8 +17,7 @@ const placed = objects.map(o => ({ o, p: placeObject(o, SPRITE_BOUNDS[o.sprite])
 /** Logged in docs/STATUS.md under "Map art that doesn't suit the ground under it" (tabled 2026-12-06).
  *  Take an entry out when it is fixed; never add one without logging it there. */
 const KNOWN = {
-  dryWater: new Set(['mine-saw', 'mine-lumber', 'mine-weir', 'village', 'town-fr:L-01/L-01-01', 'town-fr:L-11/L-11-01',
-    'town-fr:L-12/L-12-01', 'town-hd:L-01/L-01-01', 'town-hd:L-11/L-11-01', 'town-hd:L-12/L-12-01']),
+  dryWater: new Set<string>(), // all fixed 2026-12-07: the water was edited out of the sprites (art/model-provenance.json)
   hidden: new Set(['mine-lumber>pk-iron']),
   // walkable tiles the painting shows as deep river: the ford's top row and east edge, the island's south tip,
   // the west bank further south. Heroes there look as if they are swimming.

@@ -52,18 +52,23 @@ keys and no per-image cost. It must match the game's existing painterly look (th
 anchor, the references in `art/reference/` and the style text in `art/prompts.json`), seen from
 the game's 3/4 overhead view. Full guide: [docs/art-pipeline.md](docs/art-pipeline.md).
 
-1. **Standard explore** (~8 s a roll): check the subject and composition.
-2. **MOSS generate** (~60–80 s): the keeper. Prompts have four blocks: subject, camera and
-   framing, style, and a flat parchment (#F0E2C0) background.
-3. **Edit cleanup** (~20–35 s): edit away the terrain MOSS always adds, leaving the subject on
-   parchment. Then the quality gate: accept, edit (at most two fixes) or re-roll (at most three
-   MOSS tries); record the seed of every accepted image.
-4. **Cut out.** `python tools/cutout.py "<studio png>" --tiles 2 --name sawmill` flood-fills the
-   background away (`--tol` 44 for moss/edit, about 28 for standard) and writes a full-size and a
-   game-size (128 px per tile) transparent image; `--picks` runs a whole batch.
-5. **Post-process** into `public/assets/`. Sprite sheets still go through
-   `tools/cut_sprites.py`, textures through `tools/make_seamless.py`, and town screens (built,
-   empty and upgrade edits) through `python tools/town_layers.py art/towns/french.json`.
+The main model is **Qwen-Image 2.1** (the Studio's `game` style), under a research licence:
+personal, non-commercial use only. Every asset made with it is listed in
+`art/model-provenance.json` and must be redone before any commercial release.
+
+1. **Fix existing art with an edit** (~30 s): the sprite on parchment as the reference,
+   `transparent: true`, and a prompt that says what to remove, what goes in its place and what must
+   stay. Check for what the removal left behind, and do a second pass if needed.
+2. **New assets in the style of one tight crop** of the closest existing asset (~50 s), then an
+   edit pass to fix one or two details. Text-only drafts (~15 s) are for trying out subjects.
+3. **Into the game:** `python tools/fit_sprite.py <studio png> public/assets/sprites/<ID>/<ID>-NN.webp`
+   keeps the old sprite's canvas, writes the WebP and a full-size copy, and records the passes in
+   the provenance file. Then `python tools/map_masks.py`, `npm test`, and look in place with
+   `tools/map_inplace.py`.
+4. **Fallback: MOSS** (~60–80 s) with an edit to clear the scene it paints and
+   `tools/cutout.py` to remove the parchment. Sprite sheets still go through
+   `tools/cut_sprites.py`, textures through `tools/make_seamless.py`, and town screens through
+   `python tools/town_layers.py art/towns/french.json`.
 
 **Legacy.** The first 84 cards came from Google's Nano Banana 2.1 through OpenRouter (about
 $0.06 an image, $5.50 in all). `tools/gen_art.py <IDs> --budget <usd>` (needs

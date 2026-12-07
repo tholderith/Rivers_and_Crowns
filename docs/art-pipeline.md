@@ -1,9 +1,17 @@
 # Art pipeline (Mac Studio)
 
-New art for Rivers & Crowns is generated locally on the Mac Studio through the Osprey Studio
-MCP tool `studio_image`. Nothing needs an API key, and nothing costs money per image. The
-earlier OpenRouter workflow (`tools/gen_art.py`, `tools/cut_all.py`, spend logged in
-`art/incoming/_spend.json`) still works and is kept as the legacy path; see the end of this page.
+New art for Rivers & Crowns is made locally on the Mac Studio through the Osprey Studio MCP tool
+`studio_image`. Nothing needs an API key, and nothing costs money per image. Since 2026-12-07 the main
+model is **Qwen-Image 2.1** (the `game` style): it edits existing pictures, draws in the style of
+reference pictures, and gives sprites a real transparent background. The MOSS route below is the
+fallback, and the earlier OpenRouter route (`tools/gen_art.py`) is kept as the legacy path at the end.
+
+## Licence: personal and non-commercial only
+
+Qwen-Image 2.1 is under a research licence: it may be used for this game only while the game is
+personal and non-commercial, and never for Data Osprey or client work. **Every asset made with it is
+listed in `art/model-provenance.json`** (written by `tools/fit_sprite.py`, with each pass's prompt and
+seed). Before any commercial release, every asset listed there must be redone with another model.
 
 ## Style decision: match the painterly look the game already has
 
@@ -18,31 +26,101 @@ standing out, so:
 - The camera is the game's **3/4 overhead view at about 45 degrees**, the same for every asset,
   not an isometric 2:1 diamond. Use the isometric framing only for something that really is an
   isometric tile.
-- `studio_image` cannot attach the reference images the OpenRouter prompts used ("matches the
-  attached references"), so the style block has to say everything in words. Take it from the
-  matching card in `art/prompts.json` and adapt it per asset type (below).
+- The `game` style can attach reference pictures, as the OpenRouter prompts did; prefer one tight
+  crop of the closest existing asset (see below). Prompts without references (`moss`, a `game`
+  draft) must say everything in words: take the style block from the matching card in
+  `art/prompts.json` and adapt it per asset type (below).
 
 ## Studio basics
 
 | Style | Use for | Time |
 |---|---|---|
-| `standard` | Quick composition and subject checks before MOSS | ~8 s |
-| `moss` | The real generation: closest to the R&C painterly look | ~60–80 s |
-| `edit` | Targeted removal or fix on a generated image (`image_path` = the source) | ~18–35 s |
-| `design` | Assets that need precise lettering (untested for R&C; not every Studio build offers it) | ~20 s |
+| `game`, `reference_mode: "edit"` | **Changing an existing picture** (the first choice): take things out, add or swap one thing | ~30 s |
+| `game`, `reference_mode: "style"` | **A new asset** in the style of one existing asset | ~50 s |
+| `game`, no references | Trying out a subject or a composition | ~15 s |
+| `moss` | Fallback for new assets when `game` cannot get the look | ~60–80 s |
+| `edit` | Qwen-Image-Edit (older): fallback edits | ~18–35 s |
 
-The Studio also has `pixel` and `brand` styles. Don't use them for R&C: `pixel` gives a harder
-pixel-art look than the game's painterly one, and `brand` is the Data Osprey house style.
+Pass `transparent: true` with `game` for anything that goes on the map or in a battle: the result has a
+real alpha channel, so there is no parchment to strip and no flood-fill cutout. The preview the tool
+shows puts a purple wash behind transparent images; it is not in the file.
+
+The Studio also has `standard`, `design`, `pixel` and `brand` styles. Don't use `pixel` (a harder
+pixel-art look than the game's painterly one) or `brand` (the Data Osprey house style).
 
 Every image is saved in `~/Pictures/Osprey Studio/` (on this PC
 `C:\Users\torey\Pictures\Osprey Studio\`) as
 `<yyyymmdd-hhmmss>_<style>_<name>_s<seed>.png`, with a `.json` sidecar holding the prompt,
-style, seed, size, steps, time taken and, for edits, `edited_from` (the source image). Pass a
-short `name` (for example `rc-sawmill-moss-1`) so the cutout picks can find the file later.
-Width and height go from 512 to 2048 px in steps of 64 (1024×1024 by default); `edit` keeps
-the proportions of its input.
+style, seed, size, steps, time taken and, for edits, the source pictures. Pass a short `name` (for
+example `rc-L-04-01-dry`) so the tools can find the file later.
+Width and height go from 512 to 2048 px in steps of 64 (1024×1024 by default); edits keep
+the proportions of their input at about 1 megapixel.
 
-## The five stages
+## Qwen-Image 2.1: what works (tested 2026-12-07)
+
+**Fixing art we already have** is what it does best: it keeps everything it was not asked to change,
+pixel for pixel in style, outlines and camera.
+
+1. Put the sprite on flat parchment (`#F0E2C0`) as an RGB PNG and pass it as `image_paths[0]` with
+   `reference_mode: "edit"` and `transparent: true`.
+2. Say what to remove, what to paint in its place ("autumn grass, continuing the grassy edge"), and
+   **name everything that must stay**. Example (the sawmill, second pass):
+   ```
+   Replace the saw trestle, the log on it and the saw blade with a neat stack of round logs, about as
+   high as the bottom of the mill's windows. Remove the small wooden bench behind it. Keep the mill
+   building, its roof and chimney, the stacked planks, the logs in front, the loose boards and the
+   autumn trees exactly as they are, in the same pixel-art style and camera angle.
+   ```
+3. Look for what the removal left behind and fix it with a second pass on the result (put it on
+   parchment again first). Seen so far: a palisade left open where a wharf had been; canoes hanging off
+   the edge of the ground; a bare dirt patch where a stream was (add something: a lean-to, a fire ring);
+   an earth bank where a pond was.
+4. A second pass may also take away things it was told to keep (the Wabanaki town lost all its canoes
+   when asked to remove two). Compare with the original before accepting.
+5. Put it in the game with `tools/fit_sprite.py` (below): it keeps the old sprite's canvas, so the
+   object keeps its place and size on the map.
+
+**New assets:** `reference_mode: "style"` with **one tight crop of the closest existing asset** as the
+only reference (for a building, crop one building out of its source sheet in `art/incoming/`). Say
+"Image 1 is the style guide", what to copy (crisp pixel-art, clean dark outlines, painterly shading,
+the 3/4 camera) and what not to copy (its subject, its ground, its water). Expect to fix one or two
+things with an edit pass: in the test, a canoe came out as a white blob and a grass patch appeared
+that the prompt had ruled out.
+- Don't pass whole sheets of many objects as references: with three sheets the result came out small,
+  fuzzy and unreadable, and took twice as long.
+- Text alone (no references) drifts from the look: gritty texture, no clean outlines, odd patches of
+  colour. Use it only to try out a subject.
+
+**Map paintings:** an edit can take every tree off a piece of the map and keep the rivers, paths and
+rocks exactly where they were. That is the way into the Phase 4 canopy layer (a ground-only painting,
+plus the crowns as the difference). It works at about 1 megapixel, so the 2528×1696 painting needs
+about four overlapping pieces with invisible joins, and dense woods came back as a flat dark square
+that needs a better prompt or a touch-up.
+
+**Units and portraits:** not yet tried with `game`. New unit sheets should keep the method in
+[New units](#new-units-edit-an-existing-sheet-dont-generate-from-scratch), with `game` edits in place
+of `edit`. Check the first one carefully against the sense check.
+
+### `tools/fit_sprite.py`: into the game, with provenance
+
+```bash
+# an edited sprite, keeping the old sprite's canvas; --chain lists earlier passes, oldest first
+python tools/fit_sprite.py rc-L-04-01-dry2 public/assets/sprites/L-04/L-04-01.webp \
+    --chain rc-L-04-01-dry --note "stream and waterwheel replaced by a log stack"
+# a new sprite: give its canvas size
+python tools/fit_sprite.py rc-trading-post public/assets/sprites/L-13/L-13-01.webp --size 512x420
+```
+It takes a Studio file name fragment or a path, resizes with premultiplied alpha (no dark fringes),
+writes the game WebP and a full-size copy in `art/cutouts/full/`, and records the passes in
+`art/model-provenance.json`. Then run `python tools/map_masks.py` and `npm test`, and look at the
+result in place with `tools/map_inplace.py`.
+
+## Fallback: the MOSS route
+
+Use this when `game` cannot get a new asset's look. MOSS paints the subject in a scene, so it needs an
+edit to clear the scene and a cutout afterwards.
+
+### The five stages
 
 1. **Standard explore** (~8 s): check that the subject is understood and the composition
    works. Cheap, so try phrasings here.

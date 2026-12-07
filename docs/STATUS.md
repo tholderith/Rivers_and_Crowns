@@ -159,14 +159,12 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   the Trader's map figure looks older than her portrait.
 - **Map art that doesn't suit the ground under it** (tabled 2026-12-06; found with `tools/map_inplace.py`;
   `tests/mapPlacement.test.ts` lists each one as known and fails on anything new):
-  - Town sprites bring water the map doesn't have; both town positions are inland. The English sprite has a
-    sea-going ship at a wharf on a sliver of water (the worst), the Wabanaki one a canoe beach with a stream that
-    ends in grass, the French one a pond with a jetty (milder). Options: take the water off the map sprites (the
-    harbours stay on the town screens), shrink it to a pond, or paint creeks into the map (best done with the
-    Phase 4 map).
-  - The water mill (sawmill and lumber camp, `L-04-01`) turns in a small pool that ends in grass; the lumber
-    camp is deep in the forest. The fishing weir (`L-04-05`) is two tiles from the river. The Riverside Village
-    (`L-03`) sits on its own round blue disc beside the bank.
+  - Fixed 2026-12-07: sprites that brought their own water. Qwen-Image 2.1 edits took it out, keeping the rest of
+    each picture: the French town's pond and jetty, the English town's ship and wharf (its palisade closed), the
+    Wabanaki town's river and canoe beach, the Riverside Village's shore, the sawmill's stream and waterwheel (now a
+    log stack; the lumber camp shares the sprite), and the fishing weir, now a Fishing Camp on dry land. The
+    harbours stay on the town screens. Left: "Pentagoet Landing" no longer shows a landing on the map; a creek
+    painted into the larger map (Phase 4) could bring the water back where it belongs.
   - Fixed 2026-12-07: objects standing on tree crowns (the wolves, the eastern catamount and campfire, the corn,
     satchel and crate pickups, the island post) now get a clearing drawn under them, chosen from the painting by
     `src/render/placement.ts`. Weak spot: where a clearing covers tree crowns, their trunks can show below it, so

@@ -1,0 +1,134 @@
+{
+ "_about": {
+  "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+  "licence": "research licence: personal, non-commercial use only; redo before any commercial release"
+ },
+ "assets": {
+  "public/assets/sprites/L-01/L-01-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "pond, dock, boat and dock workers removed",
+   "passes": [
+    {
+     "file": "20261207-140257_game_rc-L-01-01-dry_s714614651.png",
+     "prompt": "Remove the blue pond at the lower right, the wooden dock, the rowing boat and the three people on and beside the dock. Paint grass and a little bare earth there instead, continuing the grassy ground and its edge. Keep the palisade, towers, every building, the stone hall, the trees, the rocks and all other people exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 714614651,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:02:57"
+    }
+   ]
+  },
+  "public/assets/sprites/L-11/L-11-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "ship, wharf and harbour water removed; palisade closed",
+   "passes": [
+    {
+     "file": "20261207-140325_game_rc-L-11-01-dry_s520091166.png",
+     "prompt": "Remove the sailing ship, the water, the wooden wharf and the barrels, crates and men standing on the wharf, on the right outside the palisade. Leave nothing there. Keep the palisade, the towers, every building, the church, the trees and all the soldiers inside the walls exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 520091166,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:03:25"
+    },
+    {
+     "file": "20261207-140645_game_rc-L-11-01-dry2_s1993995616.png",
+     "prompt": "Close the gap in the right-hand palisade wall: continue the wall of tall pointed log stakes in a straight line from the top-right corner down to the lower-right section, exactly like the rest of the wall. Remove the soldiers standing in the gap and outside the wall, and the small stone pile there. Keep everything inside the walls, the other walls and the towers exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 1993995616,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:06:45"
+    }
+   ]
+  },
+  "public/assets/sprites/L-12/L-12-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "river, beach and canoes removed",
+   "passes": [
+    {
+     "file": "20261207-140354_game_rc-L-12-01-dry_s1177605402.png",
+     "prompt": "Remove the blue river and the stony beach on the right. Paint autumn grass and a few bushes there instead, continuing the ground around the palisade. Keep the canoes, now lying upturned on the grass, and keep the people beside them. Keep the round palisade, every wigwam, the smoke, the fish rack, the trees and all the people inside exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 1177605402,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:03:54"
+    },
+    {
+     "file": "20261207-140713_game_rc-L-12-01-dry2_s387049814.png",
+     "prompt": "Remove the two canoes at the far lower right that stick out past the edge of the grass. Make the inside of the two remaining canoes brown wood, with no blue in them. Keep everything else exactly as it is, in the same pixel-art style and camera angle.",
+     "seed": 387049814,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:07:13"
+    }
+   ]
+  },
+  "public/assets/sprites/L-03/L-03-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "river and shore removed; canoes now on the grass",
+   "passes": [
+    {
+     "file": "20261207-140423_game_rc-L-03-01-dry_s1204124796.png",
+     "prompt": "Remove the blue river and the pebble shore at the lower left. Paint autumn grass and bare earth there instead, continuing the village ground and its grassy edge. Keep the three birchbark canoes, now lying on the grass, and the people beside them. Keep every longhouse, the fences, the fish racks, the fires, the garden, the trees, the rocks and all people exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 1204124796,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:04:23"
+    }
+   ]
+  },
+  "public/assets/sprites/L-04/L-04-05.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "weir and stream replaced by a fishing camp on dry land",
+   "passes": [
+    {
+     "file": "20261207-140450_game_rc-L-04-05-dry_s626503259.png",
+     "prompt": "Turn this into a fishing camp on dry land: remove the blue stream, its stones, the woven weir fence across it and the small wooden jetty. Paint autumn grass and bare earth there instead, continuing the grassy patch. Add one birchbark canoe lying on the grass in the middle. Keep the fish-drying rack with its fish, the woven baskets and the bushes exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 626503259,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:04:50"
+    },
+    {
+     "file": "20261207-140741_game_rc-L-04-05-dry2_s754755786.png",
+     "prompt": "Cover the wide bare dirt path with autumn grass, leaving only a small trodden patch of earth by the canoe. Remove the beige stepping stones at the right edge. Add a small lean-to shelter of bark sheets on wooden poles behind the canoe, and a small campfire ring of stones beside it. Keep the canoe, the fish-drying rack with its fish, the baskets and the bushes exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 754755786,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:07:41"
+    }
+   ]
+  },
+  "public/assets/sprites/L-04/L-04-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "stream and waterwheel replaced by a log stack",
+   "passes": [
+    {
+     "file": "20261207-140519_game_rc-L-04-01-dry_s518650011.png",
+     "prompt": "Remove the blue stream, its splash and stones, the waterwheel and the small wooden platform beside it. Paint grass and bare earth there instead, continuing the grassy patch. In the place of the waterwheel, put a wooden saw trestle holding a long log with a two-man pit saw stuck in it. Keep the mill building, its roof and chimney, the stacked planks, the logs, the loose boards and the autumn trees exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 518650011,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:05:19"
+    },
+    {
+     "file": "20261207-140809_game_rc-L-04-01-dry2_s1386035266.png",
+     "prompt": "Replace the saw trestle, the log on it and the saw blade with a neat stack of round logs, about as high as the bottom of the mill's windows. Remove the small wooden bench behind it. Keep the mill building, its roof and chimney, the stacked planks, the logs in front, the loose boards and the autumn trees exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 1386035266,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T14:08:09"
+    }
+   ]
+  }
+ }
+}

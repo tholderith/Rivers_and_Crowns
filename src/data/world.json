@@ -115,7 +115,7 @@
    "id": "mine-weir",
    "type": "mine",
    "kind": "provisions",
-   "name": "Fishing Weir",
+   "name": "Fishing Camp",
    "income": {
     "provisions": 2
    },
