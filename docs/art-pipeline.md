@@ -205,6 +205,11 @@ contact sheet where only the style was judged. The rules:
   spokes, between a gun and a neck).
 - **Fits the board and the set:** faces the direction of play, reads at game size, and matches the
   faction's other art.
+- **Map art in place:** run `python tools/map_inplace.py --out <folder>` (add `--factions west,east` for
+  other towns) and open every sheet. Anything with water in it (boats, wheels, weirs, docks) must sit on the
+  map's water; nothing may stand on tree crowns; no object may hide another; a town must suit the ground at
+  its position. A sprite that carries its own patch of water or ground is a warning sign. Check every
+  screenshot you take the same way, not only the thing you were testing.
 - **Agents report against this list,** one line per image, and the coordinator checks each line by
   opening the image, not by trusting the line.
 

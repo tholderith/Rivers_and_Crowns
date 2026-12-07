@@ -157,6 +157,18 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   the en2 wall reads as an earthwork, the English Star Fort town layer is in pieces, the Wabanaki Fortified
   Palisade is crude and its council house includes a European-looking cottage, the empty town fields are flat, and
   the Trader's map figure looks older than her portrait.
+- **Map art that doesn't suit the ground under it** (tabled 2026-12-06; found with `tools/map_inplace.py`):
+  - Town sprites bring water the map doesn't have; both town positions are inland. The English sprite has a
+    sea-going ship at a wharf on a sliver of water (the worst), the Wabanaki one a canoe beach with a stream that
+    ends in grass, the French one a pond with a jetty (milder). Options: take the water off the map sprites (the
+    harbours stay on the town screens), shrink it to a pond, or paint creeks into the map (best done with the
+    Phase 4 map).
+  - The water mill (sawmill and lumber camp, `L-04-01`) turns in a small pool that ends in grass; the lumber
+    camp is deep in the forest. The fishing weir (`L-04-05`) is two tiles from the river. The Riverside Village
+    (`L-03`) sits on its own round blue disc beside the bank.
+  - Objects on forest tiles stand on the tree crowns: the wolves (9,7), the eastern catamount and the campfire
+    pickup (33,23 / 34,24), the corn pickup (35,6); the satchel (21,15) nearly.
+  - The iron pickup (31,17) is mostly hidden behind the lumber camp's mill (30,18).
 - Art review: after a hero portrait shipped with a musket nobody was holding, every new image was rechecked at
   full size (see the sense check in [art-pipeline.md](art-pipeline.md)). Three portraits were redone, and 12 of the
   14 new units had sprite fixes: props (paddle, harpoons, a leftover grenade), the same men in the same clothes in
