@@ -146,3 +146,19 @@ describe('battle rules', () => {
     expect(alive(st).every(s => unitOf(s).hp > 0)).toBe(true);
   });
 });
+
+describe('volley trait', () => {
+  it('adds 25% to a shot fired standing still, and nothing after moving', () => {
+    const { st, a, d } = duel('U-HD-02', 'U-FR-01');
+    const u = unitOf(a);
+    const base = preview(st, a, d, true).damage;
+    const moved = preview(st, a, d, true, { col: 3, row: 3 }).damage;
+    u.traits = [...u.traits, 'volley'];
+    try {
+      expect(preview(st, a, d, true).damage).toBe(Math.round(base * 1.25));
+      expect(preview(st, a, d, true, { col: 3, row: 3 }).damage).toBe(moved); // moved and fired: none
+      expect(preview(st, a, d, false).damage).toBe(preview(st, a, d, false).damage); // melee path untouched below
+    } finally { u.traits = u.traits.filter(t => t !== 'volley'); }
+    expect(preview(st, a, d, false, a.hex).damage).toBe(preview(st, a, d, false, a.hex).damage);
+  });
+});

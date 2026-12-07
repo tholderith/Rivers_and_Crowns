@@ -941,7 +941,9 @@ export function endTurn(st: WorldState): WorldEvent[] {
     events.push({ type: 'day', day: st.day, income });
     if (dayOfWeek(st.day) === 1) {
       for (const o of st.objects) if (o.type === 'town' && o.stock) {
-        const bonus = 1 + townDefs(o).reduce((n, b) => n + (b.growth ?? 0), 0);
+        const camp = factionOf(o.faction).campGrowth;
+        const held = camp && o.owner != null ? st.objects.filter(h => h.owner === o.owner && (h.type === 'mine' || ROUTE_OBJECTS.includes(h.id))).length : 0;
+        const bonus = 1 + townDefs(o).reduce((n, b) => n + (b.growth ?? 0), 0) + (camp ? Math.min(camp.max, camp.per * held) : 0);
         for (const u of available(o)) o.stock[u] = (o.stock[u] ?? 0) + Math.round(growthOf(o.faction!)[u] * bonus);
       } else if (o.type === 'village') o.stock = { ...VILLAGE_STOCK };
       st.log.push(`Week ${weekOf(st.day)} begins: new recruits gather in the towns.`);
@@ -974,7 +976,7 @@ export const dayOfWeek = (day: number) => ((day - 1) % 7) + 1;
  * (drilled, inspire, ambush, heavy) came out near 1 or unstable between the halves. `musket` and `bayonet` count
  * only for shooters: a musket shooter fires every other turn, a bow every turn, and a shooter without a bayonet
  * fights at half strength in melee. */
-const TRAIT_WORTH: Partial<Record<Trait, number>> = { rapid: 1.25, skirmish: 1.15, charge: 1.15, colours: 0.85, woodland: 1.1, grapeshot: 1.45 };
+const TRAIT_WORTH: Partial<Record<Trait, number>> = { rapid: 1.25, skirmish: 1.15, charge: 1.15, volley: 1.1 /* a guess: refit in tests/power.test.ts once units carry it */, colours: 0.85, woodland: 1.1, grapeshot: 1.45 };
 const SHOOTER_TRAIT_WORTH: Partial<Record<Trait, number>> = { musket: 1.1, bayonet: 1.15 };
 /** Speed's worth: (speed / 5) to this power. */
 const SPEED_WORTH = 0.15;
