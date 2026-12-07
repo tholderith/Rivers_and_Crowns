@@ -117,7 +117,7 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 - Normal vs Normal leans Haudenosaunee (2–28). Now that `armyPower` is fair, this is the factions themselves: their
   start army is 991 against the French 722 (a ratio of 1.37, which wins almost every straight fight). The old
   measure rated French armies too high, which made the French AI bolder and hid part of the gap (9–21 then).
-  Faction tuning waits for Phase 5 (three factions); the start armies are the first thing to look at.
+  Faction tuning waits for Phase 2 (four factions); the start armies are the first thing to look at.
 - Hard is stronger for the Haudenosaunee than for the French (28–2 against 20–10).
 - The palisade (walls 1) does little for a French garrison against Haudenosaunee attackers (91% to 88% at a ratio
   of 1.1–1.5); the full wall does a lot. The map AI counts the palisade as worth nothing and a full wall as 20%

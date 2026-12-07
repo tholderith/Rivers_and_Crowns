@@ -24,12 +24,27 @@ OpenRouter costs below are only a guide to how much art a phase needs.
 - [x] Playable build republished (walls, ford fix, `armyPower`, favicon).
 - Check passed: a given strength ratio wins about as often for either faction (`POWER=1` bias 0.002; siege report with
   no walls at a ratio of 1.1–1.5: 91% / 82%, was 95% / 66%); campaigns finish with routes wins and no stalemates.
-  Faction balance itself waits for Phase 5 (see below). Starting point on 2026-12-06, 30 campaigns a row: Normal vs
+  Faction balance itself waits for Phase 2 (see below). Starting point on 2026-12-06, 30 campaigns a row: Normal vs
   Normal 2–28, Hard 2–28 for the Haudenosaunee against 20–10 for the French. With a fair measure the Haudenosaunee
   start army is 991 against 722 (the old measure said 862 against 694); the old measure's lean towards the French
   had hidden part of this.
 
-## Phase 2: Onboarding and feedback (no art cost)
+## Phase 2: New factions, English colony and Wabanaki (art made on the Mac Studio)
+
+Design draft: [factions.md](factions.md). The Wabanaki come without boats: fords and portages carry their river reach.
+
+- [ ] Factions from data: remove the two-faction hard-coding (start screen, colours, music, siege walls and
+      backgrounds, town hero, garrison, growth, AI build order, forest cost); pick a faction for each side.
+- [ ] English colony: 7 units, 3 heroes, town with ~10 buildings, Volley trait, slow march, developed-town income.
+- [ ] Wabanaki: 7 units, 3 heroes, town with ~10 buildings, canoe country (fords and portages), seasonal-camp growth.
+- [ ] Art for both: unit poses, hero portraits and walk cycles, layered towns, siege backgrounds and walls, music.
+- [ ] Buildings, growth and AI build order for both.
+- [ ] Faction balance across all four (moved here from Phase 1): unit stats, start armies and income tuned so
+      every pairing comes out roughly even in 30 AI-vs-AI campaigns, at every difficulty, with Easy and Hard
+      mirrored between factions. Start with the start armies (Haudenosaunee 991 against French 722). Includes the
+      right-hand-seat lean in battles and the French palisade.
+
+## Phase 3: Onboarding and feedback (no art cost)
 
 - [ ] Short guided first turn: move, claim a mine, recruit, build.
 - [ ] End-of-day summary: income, new recruits, enemy moves you saw.
@@ -37,34 +52,18 @@ OpenRouter costs below are only a guide to how much art a phase needs.
 - [x] Siege walls drawn as wall art instead of cover hexes, and blocking movement (moved up into Phase 1).
 - [ ] Confirm the melee sword cursor and the sound effects in real play.
 
-## Phase 3: Desktop build (no art cost, about a day)
-
-- [ ] Electron wrapper; saves to files in the user's documents folder; fullscreen and Quit.
-- [ ] GitHub Actions builds for Windows, macOS and Linux on each release (unsigned to start).
-- Option: an installable web app (PWA) first, about an hour, for a desktop window right away.
-- Later, if wanted: Steam (needs a $100 fee, achievements and cloud saves).
-
 ## Phase 4: Second map or scenario (about $0.50 of art)
 
 - [ ] A new painted basin with a different layout (lake crossing or contested island).
 - [ ] Per-scenario setup and goals (e.g. the village starts allied to one side, a two-hero start).
 - [ ] Scenario picker on the title screen.
 
-## Phase 5: English colony (about $3–5 of art; top up credit first)
-
-- [ ] About 7 units (4 poses each), 3 heroes with walk cycles, a layered town with ~10 buildings,
-      map and town music.
-- [ ] Buildings, growth and AI build order.
-- [ ] Faction balance across all three (moved here from Phase 1): unit stats, start armies and income tuned so
-      every pairing comes out roughly even in 30 AI-vs-AI campaigns, at every difficulty, with Easy and Hard
-      mirrored between factions. Start with the start armies (Haudenosaunee 991 against French 722). Includes the
-      right-hand-seat lean in battles and the French palisade.
-- Theme from the design docs: productive ports, organised infantry, expensive artillery.
-
 ## Later
 
-- Wabanaki: coastal and river mobility, spread-out settlements.
-- Boats on the adventure map.
+- Desktop build (moved from Phase 3, about a day): Electron wrapper with saves in the documents folder, fullscreen
+  and Quit; GitHub Actions builds for Windows, macOS and Linux (unsigned to start). Quicker option: an installable
+  web app (PWA), about an hour. Steam if wanted ($100 fee, achievements and cloud saves).
+- Boats on the adventure map (would add to the Wabanaki river play).
 - More independent communities and agreement types.
 - A short campaign linking scenarios.
 
