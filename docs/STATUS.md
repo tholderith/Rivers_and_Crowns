@@ -158,8 +158,10 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   Palisade is crude and its council house includes a European-looking cottage, the empty town fields are flat, and
   the Trader's map figure looks older than her portrait.
 - Art review: after a hero portrait shipped with a musket nobody was holding, every new image was rechecked at
-  full size (see the sense check in [art-pipeline.md](art-pipeline.md)); three portraits were redone and the unit
-  sprite faults found are being fixed.
+  full size (see the sense check in [art-pipeline.md](art-pipeline.md)). Three portraits were redone, and 12 of the
+  14 new units had sprite fixes: props (paddle, harpoons, a leftover grenade), the same men in the same clothes in
+  every pose, and cut-out holes and halos. Left as is: a few specks too small to see at game size, and the
+  Harpooners' tall harpoons draw the men about 20% smaller than other units.
 - The palisade (walls 1) does little for a French garrison against Haudenosaunee attackers (91% to 88% at a ratio
   of 1.1–1.5); the full wall does a lot. The map AI counts the palisade as worth nothing and a full wall as 20%
   (`WALL_WORTH`); higher values made it leave its town too thin.

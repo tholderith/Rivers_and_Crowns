@@ -1,0 +1,150 @@
+{
+  "_method": "Studio 'edit' of the unit's existing full sheet (instruction changes only the faulty thing), then re-cut with tools/cut_sprites.py logic at scale 1.0, tolerance 55, group 8, resized by the existing sprite/old-piece height ratio and padded with the old sprite's transparent margins. Residue cleanup (per pose, parameters vary): enclosed flat background holes, pale-fringe peel, bg-hue painted shadows below the figure converted to soft shadow, soften_shadows disabled for cream-clothed units. Studio files are in C:/Users/torey/Pictures/Osprey Studio/. Pose file numbers in src/data/units.json are unchanged.",
+  "U-WB-03": {
+    "fix": "feather-like paddle -> plain wooden canoe paddle (ready 1, reload 3)",
+    "source": "20261206-184848_edit_wb03-e2_s23.png",
+    "edit": "20261206-210134_edit_fix-wb03-b_s102.png",
+    "seed": 102,
+    "tries": "seed 101 (long paddle crossing second man) rejected",
+    "pieces": {
+      "1": 1,
+      "3": 3
+    },
+    "tolerance": 55,
+    "ratio": "0.907"
+  },
+  "U-WB-02": {
+    "fix": "ready+reload: single upright harpoon per man with iron head up; second man red tunic and red knit cap in all poses",
+    "ready": {
+      "source": "20261206-190448_edit_wb02-f4_s64.png",
+      "chain": [
+        "20261206-210644_edit_fix-wb02-ready-b_s311.png (seed 311, blue man gets harpoon)",
+        "20261206-210826_edit_fix-wb02-ready-c_s312.png (seed 312, red man gets harpoon)",
+        "20261206-211044_edit_fix-wb02-ready-e_s314.png (seed 314, blue man harpoon too)",
+        "20261206-211221_edit_fix-wb02-ready-f_s315.png (seed 315, red cap) <- cut piece 1"
+      ],
+      "ratio": 0.946
+    },
+    "attack": {
+      "source": "20261206-190427_edit_wb02-f3_s63.png",
+      "edit": "20261206-210723_edit_fix-wb02-attack-a_s331.png",
+      "seed": 331,
+      "pieces": {
+        "2": 2
+      },
+      "notes": "second man repainted red tunic + red cap. Seeds 332 (lost first man) and the no-cap retry at 331 (second man bald) rejected."
+    },
+    "reload": {
+      "source": "20261206-190448_edit_wb02-f4_s64.png",
+      "chain": [
+        "20261206-210905_edit_fix-wb02-reload-c_s323.png (seed 323, blue man spear up)",
+        "20261206-211104_edit_fix-wb02-reload-d_s324.png (seed 324, red man harpoon)",
+        "20261206-211239_edit_fix-wb02-reload-e_s325.png (seed 325, red cap) <- cut piece 3"
+      ]
+    },
+    "defeated": {
+      "source": "20261206-190448_edit_wb02-f4_s64.png",
+      "edit": "20261206-211840_edit_fix-wb02-defeated-a_s341.png",
+      "seed": 341,
+      "pieces": {
+        "4": 4
+      },
+      "notes": "red cap added to kneeling man; lying man (piece 5, unchanged file) blanked from the sheet before the cut so piece 4 stays kneeling man + spear"
+    }
+  },
+  "U-EN-04": {
+    "fix": "grenade removed from second man's raised hand (attack 2)",
+    "source": "20261206-184954_edit_rc-en04-edit-from-fr06-c_s921999791.png",
+    "edit": "20261206-210312_edit_fix-en04-a_s201.png",
+    "seed": 201,
+    "pieces": {
+      "2": 2
+    },
+    "tolerance": 55
+  },
+  "U-EN-03": {
+    "fix": "ready (1): slouch hats; reload (3): residue",
+    "source": "20261206-184740_edit_rc-en03-edit-from-fr02-b_s332326151.png",
+    "edit": "20261206-210331_edit_fix-en03-a_s202.png",
+    "seed": 202,
+    "pieces": {
+      "1": 1
+    },
+    "reload": "re-cut of the source sheet piece 3 with flood + shadow cleanup"
+  },
+  "U-WB-06": {
+    "fix": "reload (3): second man dark hooded coat + red shirt; ready 1 / attack 2 residue re-cut",
+    "source": "20261206-184548_edit_wb06-e1_s16.png",
+    "edit": "20261206-210944_edit_fix-wb06-e_s225.png",
+    "seed": 225,
+    "pieces": {
+      "3": 3
+    },
+    "tries": "seeds 203, 213, 223, 224 rejected (first man changed, or white shirt/red headband kept, or the wrong pose edited)"
+  },
+  "U-WB-05": {
+    "fix": "ready (1): first man blue coat; attack 2 / defeated 4 residue",
+    "source": "20261206-184502_edit_wb05-e1_s15.png",
+    "edit": "20261206-210411_edit_fix-wb05-a_s204.png",
+    "seed": 204,
+    "pieces": {
+      "1": 1
+    }
+  },
+  "U-WB-04": {
+    "fix": "attack (3) and defeated (8): plain orange sleeves, no check; residue",
+    "source": "20261206-185608_edit_wb04-e5_s51.png",
+    "edit": "20261206-210458_edit_fix-wb04-a_s205.png",
+    "seed": 205,
+    "pieces": {
+      "3": 3,
+      "8": 8
+    }
+  },
+  "U-EN-05": {
+    "fix": "defeated (6): red sashes removed; pale patch under musket",
+    "source": "20261206-184910_edit_rc-en05-edit-from-fr07-b_s502943205.png",
+    "edit": "20261206-210517_edit_fix-en05-a_s206.png",
+    "seed": 206,
+    "pieces": {
+      "6": 6
+    }
+  },
+  "U-WB-01": {
+    "fix": "ready 1 and defeated 8 residue only (no new edit)",
+    "source": "20261206-185329_edit_wb01-e3_s42.png",
+    "cleanup": "no hole fill/flood (cream clothes match the parchment); bg-hue shadow below the figure + 1 px peel + pale fill in the leg zone"
+  },
+  "U-WB-07": {
+    "fix": "defeated 5: kneeling man's skirt had been cut away by soften_shadows (the 'green patch'); re-cut with soften_shadows off, enclosed parchment patch between the sitting man's back and legs removed",
+    "source": "20261206-184634_edit_wb07-e1_s17.png"
+  },
+  "U-EN-06": {
+    "fix": "ready 1: specks between feet; soften_shadows off (it made the white stockings transparent)",
+    "source": "20261206-184356_edit_rc-en06-edit-from-en01-a_s1116650159.png"
+  },
+  "U-EN-07": {
+    "fix": "ready 1, reload 3, defeated 4: spoke gaps made transparent (enclosed bg-hue regions ringed by dark wood)",
+    "source": "20261206-184655_edit_rc-en07-edit-from-fr05-a_s295236360.png"
+  },
+  "round2": {
+    "note": "Reviewed on magenta (250,60,200). Cleanup is boxed/hue-tested only; soften_shadows disabled for cream-clothed units.",
+    "WB-01-01": "Regression: hole fill ate cream check shirt. Re-cut with hole_d=0, box-targeted removal of between-legs patch.",
+    "WB-01-08": "tan halo around hip/hand removed (sh_box, below-figure shadow conversion).",
+    "EN-06-02/03": "re-cut from source sheet, soften=False, keeps white stockings.",
+    "EN-07-02": "cream patch under barrel removed (hole_hue 0.10 + dark-neighbour ring test, peel_n=0 to keep smoke).",
+    "WB-05-04, WB-04-01, EN-05-06": "pale patches removed with boxed cleanups.",
+    "WB-04-05": "studio edit 213721 fix-wb04-reload-a seed 403 (orange coat).",
+    "WB-02-04": "studio edit 213741 defeated-b seed 404 (grey trousers, no quiver).",
+    "WB-03-02": "cropped attack group edit 214010 attack-crop-c seed 423, ratio 0.338 (blue front man with paddle).",
+    "WB-03-04": "studio edit 213851 defeated-b seed 413 (no sash).",
+    "rejected_seeds": [
+      401,
+      402,
+      411,
+      412,
+      421,
+      422
+    ]
+  }
+}
