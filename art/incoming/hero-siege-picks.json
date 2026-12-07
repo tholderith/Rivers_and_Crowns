@@ -1,0 +1,16 @@
+{
+ "_method": "Hero map sprites: Studio 'edit' of the existing hero sprite (3x nearest-neighbour upscale on parchment, canvases in art/incoming/hero-siege/canvas) repainting clothing/horse only, cut with art/incoming/hero-siege/tools/cut_hero.py (scaled so the solid figure height equals the source sprite's). Backgrounds: Studio 'edit' of B-04 / B-05 (replace buildings and water only), upscaled 1376x768 -> 1920x1072 Lanczos + light unsharp. Walls: art/incoming/siege-walls/v6/tools/make_walls_v6.py (imports the v5 renderer and geometry unchanged). Studio files are in C:/Users/torey/Pictures/Osprey Studio/.",
+ "heroes": {
+  "en-colonel": {"file": "20261206-191848_edit_rc-hero-en-colonel-a_s1739255906.png", "seed": 1739255906, "source": "public/assets/sprites/heroes/fr-elise.webp", "notes": "mounted, scarlet coat, white wig, grey horse. Flatter/cleaner than the original painting."},
+  "en-captain": {"file": "20261206-192845_edit_rc-hero-en-captain-b_s1766220680.png", "seed": 1766220680, "source": "fr-elise.webp", "notes": "mounted, wide black hat, dark brown coat, bay horse (attempt a: tricorne, black horse, seed 810530234, rejected)"},
+  "en-ranger": {"file": "20261206-193211_edit_rc-hero-en-ranger-b_s1414509986.png", "seed": 1414509986, "source": "fr-jb.webp", "notes": "on foot, two men, tan knit cap, russet frock, musket (attempt a: red coat/cap, seed 1842746172, rejected)"},
+  "wb-sagamore": {"file": "20261206-193536_edit_rc-hero-wb-sagamore-a_s1685856374.png", "seed": 1685856374, "source": "hd-captain.webp", "notes": "navy matchcoat, gorget, wampum; sash a little loud"},
+  "wb-guide": {"file": "20261206-193704_edit_rc-hero-wb-guide-b_s1925334457.png", "seed": 1925334457, "source": "hd-pathfinder.webp", "notes": "checked shirt, red headband, paddle (attempt a: rainbow apron sash, rejected; same seed re-used)"},
+  "wb-trader": {"file": "20261206-193726_edit_rc-hero-wb-trader-a_s1261754952.png", "seed": 1261754952, "source": "hd-clanmother.webp", "notes": "brown shawl, braids, patterned skirt, two men with packs; face reads older than the portrait"}
+ },
+ "scenes": {
+  "B-11": {"file": "20261206-193913_edit_rc-b11-en-a_s8795883.png", "seed": 8795883, "source": "public/assets/scenes/B-04.webp", "notes": "English: clapboard houses and meetinghouse, grey sea inlet with a ship in place of the river"},
+  "B-12": {"file": "20261206-193934_edit_rc-b12-wb-a_s855518868.png", "seed": 855518868, "source": "public/assets/scenes/B-05.webp", "notes": "Wabanaki: birchbark wigwams and a canoe in place of longhouses, sea and sandy shore at the top"}
+ },
+ "walls": {"script": "art/incoming/siege-walls/v6/tools/make_walls_v6.py", "output": "public/assets/sprites/B-10/{en1,en2,wb1,wb2}-r*.webp", "seed": "none (deterministic)"}
+}

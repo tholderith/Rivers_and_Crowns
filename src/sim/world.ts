@@ -1033,6 +1033,8 @@ export const BATTLEFIELDS: Record<string, { woods: string[]; rocks: string[] }> 
   'B-03': { woods: ['2,1', '3,4', '7,2', '8,5', '5,0', '5,6', '1,5', '9,1', '6,3'], rocks: ['4,2', '6,5'] },
   'B-04': { woods: ['0,0', '0,6'], rocks: ['5,3'] },
   'B-05': { woods: ['0,0', '0,6', '10,0'], rocks: ['5,3'] },
+  'B-11': { woods: ['0,0', '0,6'], rocks: ['5,3'] },
+  'B-12': { woods: ['0,0', '0,6'], rocks: ['5,3'] },
 };
 /** Who commands a town's garrison when no hero is home. */
 export const townHeroOf = (faction: string): { name: string; portrait: string } => factionOf(faction).townHero;
