@@ -489,7 +489,7 @@
   "english": [
    {
     "id": "en-colonel",
-    "name": "Colonel Hartwell",
+    "name": "Edward Hartwell",
     "portrait": "H-EN-01",
     "title": "Colonel of Foot",
     "skill": "leadership",
@@ -501,7 +501,7 @@
    },
    {
     "id": "en-captain",
-    "name": "Captain Pemberton",
+    "name": "Samuel Pemberton",
     "portrait": "H-EN-02",
     "title": "Provincial Captain",
     "skill": "logistics",
@@ -513,7 +513,7 @@
    },
    {
     "id": "en-ranger",
-    "name": "Captain Church",
+    "name": "Josiah Whitcomb",
     "portrait": "H-EN-03",
     "title": "Ranger Captain",
     "skill": "pathfinding",
