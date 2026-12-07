@@ -32,7 +32,7 @@ describe('faction table', () => {
     for (const t of towns) expect(t.built!.every(b => b in BUILDINGS[t.faction!].buildings)).toBe(true);
     for (const t of towns) expect(Object.keys(t.stock!).every(u => u in factionOf(t.faction).growth)).toBe(true);
     expect(newWorld(1, ['normal', 'hard'], ['french', 'french']).players.map(p => p.faction)).toEqual(['french', 'french']);
-    expect(() => createWorld(1, undefined, ['english', 'french'])).toThrow(/Unknown faction/);
+    expect(() => createWorld(1, undefined, ['norse', 'french'])).toThrow(/Unknown faction/);
   });
 
   it('movement costs come from the faction', () => {

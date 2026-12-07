@@ -13,12 +13,12 @@ import { type BattleState, UNITS, act, begin } from '../sim/battle';
 import { chooseAbility, chooseAction } from '../sim/ai';
 import { type Difficulty, DIFFICULTY_NAME, aiTurn as playAiTurn, difficultyOf, newWorld } from '../sim/mapAi';
 import { MapView, loadMapTextures } from '../render/mapView';
-import { asset, poseUrl } from '../render/assets';
+import { asset, poseUrl, portraitUrl as portraitSrc } from '../render/assets';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { type MapAction, cursorFor, ACTION_COLOR, ACTION_LABEL } from './cursors';
 import { townFootprint } from '../sim/world';
-import { factionOf } from '../data/factions';
+import { FACTION_IDS, factionName, factionOf } from '../data/factions';
 
 type Ctrl = 'human' | 'ai';
 type PlayBattle = (st: BattleState, ctrl: [Ctrl, Ctrl]) => Promise<BattleState>;
@@ -43,7 +43,7 @@ const viewer = (): number => {
 };
 const humanTurn = () => control[world.turn] === 'human' && world.winner === null;
 const hero = (): HeroState | undefined => activeHero(world);
-const portraitUrl = (h: { portrait: string }) => asset(`portraits/${h.portrait}/${h.portrait}-01.webp`);
+const portraitUrl = (h: { portrait: string }) => portraitSrc(h.portrait);
 const skillIcon = (s: string) => asset(`sprites/skills/${s}.webp`);
 const costHtml = (c: Partial<Record<string, number>>) => Object.entries(c).filter(([, n]) => n).map(([r, n]) => `<span class="cost"><img src="${asset(`sprites/${RES_ICON[r]}.webp`)}" alt="${r}">${n}</span>`).join('');
 const resBar = (r: Record<Res, number>) => RESOURCES.map(k => `<span title="${k}"><img src="${asset(`sprites/${RES_ICON[k]}.webp`)}" alt="${k}">${r[k].toLocaleString('en-US')}</span>`).join('');
@@ -511,10 +511,17 @@ function openExchange(aId: string, bId: string) {
 // ------------------------------------------------------------------ town screen
 
 let townTab: 'build' | 'recruit' | 'army' | 'heroes' = 'build';
-const layerCache: Record<string, { size: [number, number]; draw_order: string[]; layers: Record<string, { left: number; top: number; width: number; replaces?: string; adds_to?: string }> }> = {};
+const layerCache: Record<string, null | { size: [number, number]; draw_order: string[]; layers: Record<string, { left: number; top: number; width: number; replaces?: string; adds_to?: string }> }> = {};
 
+/** The town layers of a faction, or null while its town painting does not exist yet. */
 async function townLayers(faction: string) {
-  if (!layerCache[faction]) layerCache[faction] = await (await fetch(asset(`towns/${faction}/layers.json`))).json();
+  if (!(faction in layerCache)) {
+    try {
+      const r = await fetch(asset(`towns/${faction}/layers.json`));
+      const j = r.ok ? await r.json() : null;
+      layerCache[faction] = j && j.layers ? j : null;
+    } catch { layerCache[faction] = null; }
+  }
   return layerCache[faction];
 }
 
@@ -522,6 +529,12 @@ async function townLayers(faction: string) {
 async function townPicture(o: WObject): Promise<string> {
   const L = await townLayers(o.faction!);
   const defs = BUILDINGS[o.faction!].buildings;
+  if (!L) { // no painting for this faction yet: the first faction's empty town with the buildings listed on it
+    const home = (await townLayers(FACTION_IDS[0]))!;
+    const names = (o.built ?? []).map(id => defs[id]?.name).filter(Boolean).map(n => `<span class="muted" style="background:#0b1428c0;padding:2px 8px;border-radius:4px;margin:2px">${n}</span>`).join('');
+    return `<div class="townpic" style="aspect-ratio:${home.size[0]}/${home.size[1]}"><img class="base" src="${asset(`towns/${FACTION_IDS[0]}/base.webp`)}" alt="${o.name}">
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:8px;text-align:center"><p class="muted" style="margin:0 0 4px">The town painting for ${factionName(o.faction!)} is still being made. Standing: ${names || 'nothing yet'}</p></div></div>`;
+  }
   const built = new Set(o.built ?? []);
   const show = new Set<string>();
   for (const id of built) {

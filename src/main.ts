@@ -8,7 +8,7 @@ import {
 import { chooseAbility, chooseAction } from './sim/ai';
 import { type Hex, distance, fromKey, key, neighbors, same } from './sim/hex';
 import { BattleView, center } from './render/battleView';
-import { asset, loadBattleTextures, poseUrl } from './render/assets';
+import { asset, loadBattleTextures, poseUrl, portraitUrl } from './render/assets';
 import { startCampaign, savedCampaign, continueCampaign } from './ui/mapScreen';
 import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './sim/mapAi';
 import { music, mountMusicControl } from './audio/music';
@@ -180,7 +180,7 @@ async function setupBattle(state: BattleState, ctrl: [Controller, Controller]) {
   $('game').hidden = false;
   $('stage').innerHTML = '';
   view = new BattleView();
-  const tex = await loadBattleTextures(st.background);
+  const tex = await loadBattleTextures(st.background, [...new Set(st.stacks.map(s => s.unit))]);
   await view.init($('stage'), tex, st.background);
   view.build(st);
   view.onHover = onHover;
@@ -354,7 +354,7 @@ function heroCard(i: SideIndex) {
   el.className = `herocard${i === 1 ? ' right' : ''}${s && s.side === i ? ' turn' : ''}`;
   el.style.setProperty('--fc', factionColor(sd.faction));
   const pips = Array.from({ length: sd.hero.commandMax }, (_, k) => `<i class="${k < sd.hero.command ? '' : 'off'}"></i>`).join('');
-  const pic = sd.hero.portrait.startsWith('U-') ? poseUrl(sd.hero.portrait, 'ready') : asset(`portraits/${sd.hero.portrait}/${sd.hero.portrait}-01.webp`);
+  const pic = sd.hero.portrait.startsWith('U-') ? poseUrl(sd.hero.portrait, 'ready') : portraitUrl(sd.hero.portrait);
   el.innerHTML = `<img src="${pic}" alt="">
     <div><div class="nm">${sd.hero.name}</div><div class="fx">${sd.name} · ${control[i] === 'human' ? 'You' : 'AI'}</div>
     <div class="fx">Command<span class="pips">${pips}</span></div></div>`;

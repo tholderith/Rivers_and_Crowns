@@ -304,5 +304,299 @@
     ]
    }
   }
+ },
+ "english": {
+  "town": "english",
+  "base": [
+   "U-EN-02"
+  ],
+  "buildings": {
+   "palisade": {
+    "name": "Palisade",
+    "layer": "palisade",
+    "cost": {
+     "coin": 500,
+     "timber": 10
+    },
+    "text": "Log walls. In a siege, three palisaded strongpoints face the attackers: no one crosses them, and the defenders behind them take half damage from fire and from blows struck over the wall.",
+    "walls": 1,
+    "built": true
+   },
+   "star_fort": {
+    "name": "Star Fort",
+    "layer": "star_fort",
+    "cost": {
+     "coin": 1500,
+     "timber": 5,
+     "iron": 6
+    },
+    "text": "Earth-and-stone bastions with gun platforms. In a siege, one wall closes the whole line: attackers must come through the gate or storm the wall, and the defenders on it take half damage from fire and from blows struck over it.",
+    "replaces": "palisade",
+    "needs": [
+     "palisade"
+    ],
+    "walls": 2
+   },
+   "barracks": {
+    "name": "Barracks",
+    "layer": "barracks",
+    "cost": {
+     "coin": 500,
+     "timber": 8
+    },
+    "text": "Recruit Pioneers.",
+    "dwelling": [
+     "U-EN-04"
+    ],
+    "built": true
+   },
+   "ranger_camp": {
+    "name": "Ranger Camp",
+    "layer": "ranger_camp",
+    "cost": {
+     "coin": 600,
+     "timber": 8
+    },
+    "text": "Recruit Rangers.",
+    "dwelling": [
+     "U-EN-03"
+    ]
+   },
+   "regimental_depot": {
+    "name": "Regimental Depot",
+    "layer": "regimental_depot",
+    "cost": {
+     "coin": 1000,
+     "timber": 10,
+     "iron": 4
+    },
+    "text": "Recruit Redcoat Regulars and Provincial Troopers. +50% recruits each week.",
+    "dwelling": [
+     "U-EN-01",
+     "U-EN-05"
+    ],
+    "growth": 0.5,
+    "needs": [
+     "barracks"
+    ]
+   },
+   "harbour": {
+    "name": "Harbour",
+    "layer": "harbour",
+    "cost": {
+     "coin": 700,
+     "timber": 8
+    },
+    "text": "+200 coin a day. Recruit Marines.",
+    "income": {
+     "coin": 200
+    },
+    "dwelling": [
+     "U-EN-06"
+    ]
+   },
+   "market": {
+    "name": "Market",
+    "layer": "market",
+    "cost": {
+     "coin": 900,
+     "timber": 8
+    },
+    "text": "+350 coin a day from the town trade.",
+    "income": {
+     "coin": 350
+    },
+    "needs": [
+     "harbour"
+    ]
+   },
+   "farms": {
+    "name": "Farms",
+    "layer": "farms",
+    "cost": {
+     "coin": 300,
+     "timber": 3
+    },
+    "text": "+3 provisions a day.",
+    "income": {
+     "provisions": 3
+    }
+   },
+   "foundry": {
+    "name": "Foundry",
+    "layer": "foundry",
+    "cost": {
+     "coin": 2000,
+     "timber": 5,
+     "iron": 8
+    },
+    "text": "Recruit Royal Artillery. +1 iron a day. A gun joins the town's defence.",
+    "dwelling": [
+     "U-EN-07"
+    ],
+    "income": {
+     "iron": 1
+    },
+    "needs": [
+     "regimental_depot"
+    ]
+   },
+   "watchtower": {
+    "name": "Watchtower",
+    "layer": "watchtower",
+    "cost": {
+     "coin": 300,
+     "timber": 5
+    },
+    "text": "See far around the town.",
+    "reveal": 15
+   }
+  }
+ },
+ "wabanaki": {
+  "town": "wabanaki",
+  "base": [
+   "U-WB-01"
+  ],
+  "buildings": {
+   "palisade": {
+    "name": "Palisade",
+    "layer": "palisade",
+    "cost": {
+     "coin": 500,
+     "timber": 10
+    },
+    "text": "A ring of sharpened logs. In a siege, three palisaded strongpoints face the attackers: no one crosses them, and the defenders behind them take half damage from fire and from blows struck over the palisade.",
+    "walls": 1,
+    "built": true
+   },
+   "fortified_palisade": {
+    "name": "Fortified Palisade",
+    "layer": "fortified_palisade",
+    "cost": {
+     "coin": 1200,
+     "timber": 15
+    },
+    "text": "Fighting platforms and a watch post. In a siege, one palisade closes the whole line: attackers must come through the entrance or storm the palisade, and the defenders on it take half damage from fire and from blows struck over it.",
+    "replaces": "palisade",
+    "needs": [
+     "palisade"
+    ],
+    "walls": 2
+   },
+   "canoe_landing": {
+    "name": "Canoe Landing",
+    "layer": "canoe_landing",
+    "cost": {
+     "coin": 500,
+     "timber": 6
+    },
+    "text": "Recruit Harpooners. Canoes carry the army: +5 hero movement a day.",
+    "dwelling": [
+     "U-WB-02"
+    ],
+    "move": 50,
+    "built": true
+   },
+   "fishing_weirs": {
+    "name": "Fishing Weirs",
+    "layer": "fishing_weirs",
+    "cost": {
+     "coin": 300,
+     "timber": 3
+    },
+    "text": "+3 provisions a day.",
+    "income": {
+     "provisions": 3
+    }
+   },
+   "wigwam_village": {
+    "name": "Wigwam Village",
+    "layer": "wigwam_village",
+    "cost": {
+     "coin": 900,
+     "timber": 12,
+     "provisions": 4
+    },
+    "text": "Recruit Canoe Raiders and Coast Watchers. +50% recruits each week.",
+    "dwelling": [
+     "U-WB-03",
+     "U-WB-04"
+    ],
+    "growth": 0.5
+   },
+   "trade_landing": {
+    "name": "Trade Landing",
+    "layer": "trade_landing",
+    "cost": {
+     "coin": 700,
+     "timber": 8
+    },
+    "text": "+1 iron a day through trade.",
+    "income": {
+     "iron": 1
+    }
+   },
+   "coastal_trade": {
+    "name": "Coastal Trade",
+    "layer": "coastal_trade",
+    "cost": {
+     "coin": 1200,
+     "timber": 12
+    },
+    "text": "+300 coin a day.",
+    "replaces": "trade_landing",
+    "needs": [
+     "trade_landing"
+    ],
+    "branch": "trade",
+    "income": {
+     "coin": 300
+    }
+   },
+   "council_house": {
+    "name": "Council House",
+    "layer": "council_house",
+    "cost": {
+     "coin": 1000,
+     "timber": 10,
+     "iron": 4
+    },
+    "text": "Recruit Musket Hunters and War Party.",
+    "dwelling": [
+     "U-WB-05",
+     "U-WB-06"
+    ],
+    "needs": [
+     "wigwam_village"
+    ]
+   },
+   "sagamores_lodge": {
+    "name": "Sagamore's Lodge",
+    "layer": "sagamores_lodge",
+    "cost": {
+     "coin": 2000,
+     "timber": 8,
+     "iron": 6
+    },
+    "text": "Recruit the Sagamore's Band.",
+    "dwelling": [
+     "U-WB-07"
+    ],
+    "needs": [
+     "council_house"
+    ]
+   },
+   "lookout": {
+    "name": "Lookout",
+    "layer": "lookout",
+    "cost": {
+     "coin": 300,
+     "timber": 5
+    },
+    "text": "See far around the town.",
+    "reveal": 15
+   }
+  }
  }
 }

@@ -1,7 +1,8 @@
 // Every texture the battle needs, loaded once up front.
 import { Assets, type Texture } from 'pixi.js';
 import { UNITS } from '../sim/battle';
-import { FACTIONS } from '../data/factions';
+import { FACTIONS, FACTION_IDS } from '../data/factions';
+import { ROSTER } from '../sim/world';
 
 export const asset = (p: string): string => `${import.meta.env.BASE_URL}assets/${p}`;
 const sprite = (card: string, n: number): string => asset(`sprites/${card}/${card}-${String(n).padStart(2, '0')}.webp`);
@@ -42,12 +43,62 @@ export const SIEGE_WALLS: Record<string, Record<number, Record<number, string>>>
 export const siegeWallsOf = (faction: string) => SIEGE_WALLS[faction] ?? SIEGE_WALLS[Object.keys(SIEGE_WALLS)[0]];
 
 export type Pose = 'ready' | 'attack' | 'reload' | 'defeated';
-export const poseUrl = (unit: string, pose: Pose): string => sprite(unit, UNITS[unit].poses[pose]);
+const POSES: Pose[] = ['ready', 'attack', 'reload', 'defeated'];
 
-export async function loadBattleTextures(background: string): Promise<Record<string, Texture>> {
+// ------------------------------------------------------------------ missing art
+// A faction can ship before its art does. Units and portraits whose files are not there use a stand-in from the first
+// faction (a unit of the nearest tier), so every screen still works. `probeArt` finds what is missing.
+
+const unitStandIn = new Map<string, string>();
+const missingPortraits = new Set<string>();
+const loads = (url: string) => new Promise<boolean>(res => {
+  if (typeof Image === 'undefined') { res(true); return; }
+  const img = new Image();
+  img.onload = () => res(true);
+  img.onerror = () => res(false);
+  img.src = url;
+});
+const rawPose = (unit: string, pose: Pose): string => sprite(unit, UNITS[unit].poses[pose]);
+const portraitPath = (id: string): string => asset(`portraits/${id}/${id}-01.webp`);
+
+/** The same-tier (else nearest-tier) unit of the first faction, which always has art. */
+function standInFor(unit: string): string {
+  const first = FACTION_IDS[0], tier = UNITS[unit].tier;
+  const pool = Object.keys(UNITS).filter(id => UNITS[id].faction === first && !unitStandIn.has(id));
+  return pool.sort((a, b) => Math.abs(UNITS[a].tier - tier) - Math.abs(UNITS[b].tier - tier))[0] ?? unit;
+}
+
+const probed = new Map<string, Promise<void>>();
+/** Check the art of these units (and the hero portraits) once; those with files missing get a stand-in. */
+export function probeArt(units: string[] = Object.keys(UNITS)): Promise<void> {
+  const jobs = units.filter(u => UNITS[u]).map(u => {
+    if (!probed.has(u)) probed.set(u, (async () => {
+      const ok = await Promise.all(POSES.map(p => loads(rawPose(u, p))));
+      if (ok.includes(false)) unitStandIn.set(u, standInFor(u));
+    })());
+    return probed.get(u)!;
+  });
+  const ids = new Set<string>(FACTION_IDS.map(f => FACTIONS[f].townHero.portrait));
+  for (const list of Object.values(ROSTER)) for (const h of list) ids.add(h.portrait);
+  for (const id of ids) if (id.startsWith('H-') && !probed.has(id)) probed.set(id, loads(portraitPath(id)).then(ok => { if (!ok) missingPortraits.add(id); }));
+  return Promise.all([...jobs, ...[...ids].map(i => probed.get(i)).filter(Boolean)]).then(() => undefined);
+}
+void probeArt();
+
+export const poseUrl = (unit: string, pose: Pose): string => {
+  const art = unitStandIn.get(unit) ?? unit;
+  return rawPose(art, pose);
+};
+/** A hero portrait; a hero without one yet shows the first faction's portrait of the same number. */
+export const portraitUrl = (id: string): string =>
+  missingPortraits.has(id) ? portraitPath(`${FACTIONS[FACTION_IDS[0]].townHero.portrait.slice(0, 4)}-0${Number(id.slice(-1)) || 1}`) : portraitPath(id);
+
+/** Load the textures of one battle: only the units in it, so a faction with missing art cannot break other battles. */
+export async function loadBattleTextures(background: string, units: string[] = Object.keys(UNITS)): Promise<Record<string, Texture>> {
+  await probeArt(units);
   const urls: string[] = [asset(`scenes/${background}.webp`), ...Object.values(PROPS)];
   for (const w of Object.values(SIEGE_WALLS)) for (const lvl of Object.values(w)) urls.push(...Object.values(lvl));
-  for (const id of Object.keys(UNITS)) for (const p of ['ready', 'attack', 'reload', 'defeated'] as Pose[]) urls.push(poseUrl(id, p));
-  const loaded = await Assets.load(urls);
+  for (const id of new Set(units)) for (const p of POSES) urls.push(poseUrl(id, p));
+  const loaded = await Assets.load([...new Set(urls)]);
   return loaded as Record<string, Texture>;
 }

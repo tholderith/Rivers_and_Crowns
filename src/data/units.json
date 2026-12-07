@@ -478,5 +478,359 @@
    "reload": 5,
    "defeated": 23
   }
+ },
+ "U-EN-02": {
+  "name": "Provincial Militia",
+  "faction": "english",
+  "tier": 1,
+  "job": "Cheap musket line",
+  "hp": 5,
+  "attack": 3,
+  "defense": 4,
+  "dmg": [
+   2,
+   3
+  ],
+  "speed": 4,
+  "range": 5,
+  "traits": [
+   "musket"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 4,
+   "defeated": 7
+  }
+ },
+ "U-EN-03": {
+  "name": "Rangers",
+  "faction": "english",
+  "tier": 2,
+  "job": "Woodland skirmishers",
+  "hp": 6,
+  "attack": 5,
+  "defense": 3,
+  "dmg": [
+   3,
+   4
+  ],
+  "speed": 6,
+  "range": 6,
+  "traits": [
+   "musket",
+   "woodland",
+   "skirmish"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-EN-01": {
+  "name": "Redcoat Regulars",
+  "faction": "english",
+  "tier": 3,
+  "job": "Drilled line that hits hardest standing still",
+  "hp": 8,
+  "attack": 6,
+  "defense": 7,
+  "dmg": [
+   4,
+   6
+  ],
+  "speed": 4,
+  "range": 6,
+  "traits": [
+   "musket",
+   "drilled",
+   "bayonet"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-EN-04": {
+  "name": "Pioneers",
+  "faction": "english",
+  "tier": 3,
+  "job": "Tough axemen who breach and hold",
+  "hp": 11,
+  "attack": 5,
+  "defense": 7,
+  "dmg": [
+   3,
+   5
+  ],
+  "speed": 4,
+  "range": 0,
+  "traits": [
+   "heavy"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-EN-05": {
+  "name": "Provincial Troopers",
+  "faction": "english",
+  "tier": 4,
+  "job": "Mounted shock troops",
+  "hp": 12,
+  "attack": 8,
+  "defense": 5,
+  "dmg": [
+   5,
+   8
+  ],
+  "speed": 7,
+  "range": 0,
+  "traits": [
+   "charge"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-EN-06": {
+  "name": "Marines",
+  "faction": "english",
+  "tier": 4,
+  "job": "Sea soldiers with the bayonet",
+  "hp": 11,
+  "attack": 7,
+  "defense": 7,
+  "dmg": [
+   4,
+   6
+  ],
+  "speed": 4,
+  "range": 6,
+  "traits": [
+   "musket",
+   "bayonet"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-EN-07": {
+  "name": "Royal Artillery",
+  "faction": "english",
+  "tier": 5,
+  "job": "Heavy guns that break lines and walls",
+  "hp": 45,
+  "attack": 10,
+  "defense": 7,
+  "dmg": [
+   16,
+   24
+  ],
+  "speed": 2,
+  "range": 11,
+  "traits": [
+   "musket",
+   "grapeshot",
+   "heavy"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-WB-01": {
+  "name": "River Hunters",
+  "faction": "wabanaki",
+  "tier": 1,
+  "job": "Quick shots from the woods",
+  "hp": 4,
+  "attack": 4,
+  "defense": 2,
+  "dmg": [
+   2,
+   3
+  ],
+  "speed": 6,
+  "range": 5,
+  "traits": [
+   "musket",
+   "woodland"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-WB-02": {
+  "name": "Harpooners",
+  "faction": "wabanaki",
+  "tier": 2,
+  "job": "Short-range throwers that never reload",
+  "hp": 6,
+  "attack": 5,
+  "defense": 3,
+  "dmg": [
+   2,
+   4
+  ],
+  "speed": 6,
+  "range": 3,
+  "traits": [
+   "rapid",
+   "woodland"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-WB-03": {
+  "name": "Canoe Raiders",
+  "faction": "wabanaki",
+  "tier": 3,
+  "job": "Fast strikers from the water",
+  "hp": 8,
+  "attack": 6,
+  "defense": 4,
+  "dmg": [
+   3,
+   5
+  ],
+  "speed": 7,
+  "range": 0,
+  "traits": [
+   "charge",
+   "woodland"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-WB-04": {
+  "name": "Coast Watchers",
+  "faction": "wabanaki",
+  "tier": 3,
+  "job": "Skirmishers who move and fire",
+  "hp": 7,
+  "attack": 6,
+  "defense": 4,
+  "dmg": [
+   3,
+   5
+  ],
+  "speed": 6,
+  "range": 6,
+  "traits": [
+   "musket",
+   "woodland",
+   "skirmish"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-WB-05": {
+  "name": "Musket Hunters",
+  "faction": "wabanaki",
+  "tier": 4,
+  "job": "Ambush marksmen",
+  "hp": 9,
+  "attack": 7,
+  "defense": 5,
+  "dmg": [
+   5,
+   8
+  ],
+  "speed": 5,
+  "range": 8,
+  "traits": [
+   "musket",
+   "woodland",
+   "ambush"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-WB-06": {
+  "name": "War Party",
+  "faction": "wabanaki",
+  "tier": 4,
+  "job": "Fast shock warriors",
+  "hp": 11,
+  "attack": 8,
+  "defense": 4,
+  "dmg": [
+   4,
+   7
+  ],
+  "speed": 6,
+  "range": 0,
+  "traits": [
+   "charge",
+   "woodland"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
+ },
+ "U-WB-07": {
+  "name": "Sagamore's Band",
+  "faction": "wabanaki",
+  "tier": 5,
+  "job": "Elite band that inspires its neighbours",
+  "hp": 20,
+  "attack": 9,
+  "defense": 6,
+  "dmg": [
+   6,
+   10
+  ],
+  "speed": 6,
+  "range": 6,
+  "traits": [
+   "musket",
+   "woodland",
+   "inspire",
+   "skirmish"
+  ],
+  "poses": {
+   "ready": 1,
+   "attack": 2,
+   "reload": 3,
+   "defeated": 4
+  }
  }
 }

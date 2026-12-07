@@ -322,10 +322,10 @@ export class BattleView {
           this.faceToward(e.stack, e.target);
           this.setPose(a, 'attack');
           const sx = v.root.x + 60 * Math.sign(v.body.scale.x), sy = v.root.y - 70;
-          if (unitOf(a).id === 'U-FR-05') sfx.cannon();
+          if (unitOf(a).traits.includes('grapeshot')) sfx.cannon();
           else if (unitOf(a).traits.includes('rapid')) sfx.bow();
           else sfx.musket(Math.min(6, 2 + Math.floor(a.count / 6)));
-          if (unitOf(a).id === 'U-FR-05') this.puff(PROPS.cannonBlast, sx + 20 * Math.sign(v.body.scale.x), sy + 30, 150, 900, Math.sign(v.body.scale.x));
+          if (unitOf(a).traits.includes('grapeshot')) this.puff(PROPS.cannonBlast, sx + 20 * Math.sign(v.body.scale.x), sy + 30, 150, 900, Math.sign(v.body.scale.x));
           else { this.puff(PROPS.flash, sx, sy, 60, 300, Math.sign(v.body.scale.x)); this.puff(PROPS.puff, sx + 10, sy - 6, 70, 900); }
           await this.wait(330);
           const tv = this.units.get(e.target)!;

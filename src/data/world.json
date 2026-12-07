@@ -396,8 +396,18 @@
   }
  ],
  "players": [
-  { "start": [5, 13] },
-  { "start": [36, 14] }
+  {
+   "start": [
+    5,
+    13
+   ]
+  },
+  {
+   "start": [
+    36,
+    14
+   ]
+  }
  ],
  "heroes": {
   "french": [
@@ -473,6 +483,82 @@
     "attack": 2,
     "defense": 1,
     "command": 4,
+    "move": 22
+   }
+  ],
+  "english": [
+   {
+    "id": "en-colonel",
+    "name": "Colonel Hartwell",
+    "portrait": "H-EN-01",
+    "title": "Colonel of Foot",
+    "skill": "leadership",
+    "lean": "command",
+    "attack": 1,
+    "defense": 1,
+    "command": 5,
+    "move": 20
+   },
+   {
+    "id": "en-captain",
+    "name": "Captain Pemberton",
+    "portrait": "H-EN-02",
+    "title": "Provincial Captain",
+    "skill": "logistics",
+    "lean": "defense",
+    "attack": 1,
+    "defense": 2,
+    "command": 4,
+    "move": 20
+   },
+   {
+    "id": "en-ranger",
+    "name": "Captain Church",
+    "portrait": "H-EN-03",
+    "title": "Ranger Captain",
+    "skill": "pathfinding",
+    "lean": "attack",
+    "attack": 2,
+    "defense": 1,
+    "command": 4,
+    "move": 20
+   }
+  ],
+  "wabanaki": [
+   {
+    "id": "wb-sagamore",
+    "name": "Sagamore",
+    "portrait": "H-WB-01",
+    "title": "Sagamore",
+    "skill": "leadership",
+    "lean": "command",
+    "attack": 1,
+    "defense": 1,
+    "command": 5,
+    "move": 22
+   },
+   {
+    "id": "wb-guide",
+    "name": "River Guide",
+    "portrait": "H-WB-02",
+    "title": "River Guide",
+    "skill": "pathfinding",
+    "lean": "attack",
+    "attack": 2,
+    "defense": 1,
+    "command": 4,
+    "move": 22
+   },
+   {
+    "id": "wb-trader",
+    "name": "Trader",
+    "portrait": "H-WB-03",
+    "title": "Trader",
+    "skill": "diplomacy",
+    "lean": "defense",
+    "attack": 0,
+    "defense": 2,
+    "command": 5,
     "move": 22
    }
   ]

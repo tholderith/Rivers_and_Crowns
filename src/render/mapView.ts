@@ -30,7 +30,13 @@ export async function loadMapTextures(world: WorldState): Promise<Record<string,
   for (const o of world.objects) urls.add(spriteUrl(o.sprite));
   const heroIds = allHeroIds(world);
   for (const id of heroIds) urls.add(spriteUrl(`heroes/${id}`));
+  // a hero without a map sprite yet borrows the first faction's heroes (by position in the roster)
+  const first = ROSTER[Object.keys(ROSTER)[0]];
+  const standIn = (id: string) => `heroes/${first[Math.max(0, Object.values(ROSTER).map(l => l.findIndex(d => d.id === id)).find(i => i >= 0) ?? 0) % first.length].id}`;
+  const own = await Promise.all(heroIds.map(async id => { try { await Assets.load(spriteUrl(`heroes/${id}`)); return true; } catch { return false; } }));
+  heroIds.forEach((id, i) => { if (!own[i]) { urls.delete(spriteUrl(`heroes/${id}`)); urls.add(spriteUrl(standIn(id))); } });
   const tex = (await Assets.load([...urls])) as Record<string, Texture>;
+  heroIds.forEach((id, i) => { if (!own[i]) tex[spriteUrl(`heroes/${id}`)] = tex[spriteUrl(standIn(id))]; });
   // walk frames are optional: any that are missing are skipped, and with none the hero just bobs
   await Promise.all(heroIds.flatMap(id => walkFrameUrls(id).map(async u => {
     try { tex[u] = await Assets.load(u); } catch { /* frame not present */ }
