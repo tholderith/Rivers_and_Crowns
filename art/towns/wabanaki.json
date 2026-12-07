@@ -1,0 +1,55 @@
+{
+ "name": "wabanaki",
+ "built": "TW-01",
+ "empty": "TW-02",
+ "buildings": {
+  "fishing_weirs": {
+   "mask": "art/towns/masks/wabanaki/fishing_weirs.png"
+  },
+  "wigwam_village": {
+   "mask": "art/towns/masks/wabanaki/wigwam_village.png"
+  },
+  "sagamores_lodge": {
+   "mask": "art/towns/masks/wabanaki/sagamores_lodge.png"
+  },
+  "council_house": {
+   "mask": "art/towns/masks/wabanaki/council_house.png"
+  },
+  "trade_landing": {
+   "mask": "art/towns/masks/wabanaki/trade_landing.png"
+  },
+  "canoe_landing": {
+   "mask": "art/towns/masks/wabanaki/canoe_landing.png"
+  },
+  "lookout": {
+   "mask": "art/towns/masks/wabanaki/lookout.png"
+  },
+  "palisade": {
+   "mask": "art/towns/masks/wabanaki/palisade.png",
+   "source": "TW-04",
+   "overlap": true
+  }
+ },
+ "draw_order": [
+  "palisade",
+  "lookout",
+  "fishing_weirs",
+  "wigwam_village",
+  "council_house",
+  "sagamores_lodge",
+  "canoe_landing",
+  "trade_landing"
+ ],
+ "upgrades": {
+  "fortified_palisade": {
+   "image": "TW-03",
+   "replaces": "palisade",
+   "mask": "art/towns/masks/wabanaki/fortified_palisade.png"
+  },
+  "coastal_trade": {
+   "image": "TW-05",
+   "replaces": "trade_landing",
+   "mask": "art/towns/masks/wabanaki/coastal_trade.png"
+  }
+ }
+}

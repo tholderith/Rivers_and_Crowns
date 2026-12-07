@@ -49,6 +49,11 @@ def changed(a, b):
     return nd.binary_dilation(m, iterations=3)
 
 
+def load_mask(path):
+    """A hand-made mask (white = the building) the size of the built painting."""
+    return np.asarray(Image.open(ROOT / path).convert("L")) > 127
+
+
 def box_mask(shape, boxes):
     h, w = shape
     m = np.zeros((h, w), bool)
@@ -83,16 +88,23 @@ def main(cfg_path):
     layers, masks = {}, {}
     print(cfg["name"])
     for name, spec in cfg["buildings"].items():  # first listed claims shared pixels
-        m = diff & box_mask(diff.shape, spec["boxes"]) & ~taken
+        m = load_mask(spec["mask"]) if "mask" in spec else diff & box_mask(diff.shape, spec["boxes"])
+        if not spec.get("overlap"):  # "overlap": a wall that runs behind other buildings keeps its hidden stretches
+            m &= ~taken
         if "exclude" in spec:
             m &= ~box_mask(diff.shape, spec["exclude"])
-        taken |= m
+        if not spec.get("overlap"): taken |= m
         masks[name] = m
-        save_layer(out, name, built, m, layers, scale)
+        save_layer(out, name, load(spec["source"]) if "source" in spec else built, m, layers, scale)
     if cfg.get("leftovers"):
         save_layer(out, cfg["leftovers"], built, diff & ~taken, layers, scale)
     for name, spec in cfg.get("upgrades", {}).items():
         up = load(spec["image"])
+        if "mask" in spec:  # hand-made: the image holds the upgraded structure, the mask says where
+            save_layer(out, name, up, load_mask(spec["mask"]), layers, scale)
+            if name in layers:
+                layers[name]["replaces" if spec.get("replaces") else "adds_to"] = spec.get("replaces") or spec.get("adds_to")
+            continue
         new = changed(up, built)
         if spec.get("replaces"):
             # the whole upgraded structure: everything that isn't empty ground, minus other

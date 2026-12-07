@@ -1,0 +1,18 @@
+{
+ "built": "TW-01",
+ "image": "TW-05",
+ "mask": "art/towns/masks/wabanaki/coastal_trade.png",
+ "pieces": [
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-200246_edit_rc-tw04-trade_s616161.png",
+   "box": [
+    1250,
+    297,
+    1823,
+    728
+   ],
+   "dewater": true,
+   "tol": 60
+  }
+ ]
+}

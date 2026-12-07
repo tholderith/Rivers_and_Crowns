@@ -1,0 +1,54 @@
+{
+ "built": "TC-01",
+ "image": "TC-03",
+ "mask": "art/towns/masks/english/star_fort.png",
+ "pieces": [
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-202120_edit_rc-tc03-bl-4_s777001.png",
+   "box": [
+    0,
+    853,
+    429,
+    1088
+   ],
+   "anchor": "left"
+  },
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-202140_edit_rc-tc03-tl-4_s777001.png",
+   "box": [
+    0,
+    262,
+    189,
+    453
+   ],
+   "anchor": "left"
+  },
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-202159_edit_rc-tc03-top-4_s777001.png",
+   "box": [
+    805,
+    40,
+    1006,
+    121
+   ]
+  },
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-202140_edit_rc-tc03-tl-4_s777001.png",
+   "box": [
+    1130,
+    95,
+    1216,
+    161
+   ]
+  },
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-195045_edit_rc-te03-right-3_s904887863.png",
+   "box": [
+    1502,
+    409,
+    1656,
+    583
+   ]
+  }
+ ]
+}

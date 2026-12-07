@@ -1,0 +1,49 @@
+{
+ "built": "TW-04",
+ "image": "TW-03",
+ "mask": "art/towns/masks/wabanaki/fortified_palisade.png",
+ "pieces": [
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-200130_edit_rc-tw03-a_s515151.png",
+   "box": [
+    0,
+    61,
+    790,
+    455
+   ],
+   "anchor": "left",
+   "tol": 60
+  },
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-200148_edit_rc-tw03-b_s515151.png",
+   "box": [
+    0,
+    440,
+    218,
+    791
+   ],
+   "anchor": "left",
+   "tol": 60
+  },
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-200207_edit_rc-tw03-c_s515151.png",
+   "box": [
+    790,
+    61,
+    1118,
+    218
+   ],
+   "tol": 70
+  },
+  {
+   "src": "C:/Users/torey/Pictures/Osprey Studio\\20261206-200226_edit_rc-tw03-d_s515151.png",
+   "box": [
+    1118,
+    61,
+    1544,
+    360
+   ],
+   "tol": 60
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "base": "base.webp",
+ "size": [
+  1920,
+  1088
+ ],
+ "draw_order": [
+  "palisade",
+  "lookout",
+  "fishing_weirs",
+  "wigwam_village",
+  "council_house",
+  "sagamores_lodge",
+  "canoe_landing",
+  "trade_landing"
+ ],
+ "layers": {
+  "fishing_weirs": {
+   "left": 0.0224,
+   "top": 0.66912,
+   "width": 0.47917,
+   "height": 0.33088
+  },
+  "wigwam_village": {
+   "left": 0.06146,
+   "top": 0.23713,
+   "width": 0.55208,
+   "height": 0.61673
+  },
+  "sagamores_lodge": {
+   "left": 0.37656,
+   "top": 0.00276,
+   "width": 0.23698,
+   "height": 0.3171
+  },
+  "council_house": {
+   "left": 0.26979,
+   "top": 0.12684,
+   "width": 0.5026,
+   "height": 0.18382
+  },
+  "trade_landing": {
+   "left": 0.65104,
+   "top": 0.27298,
+   "width": 0.29844,
+   "height": 0.39614
+  },
+  "canoe_landing": {
+   "left": 0.47031,
+   "top": 0.56801,
+   "width": 0.52604,
+   "height": 0.42004
+  },
+  "lookout": {
+   "left": 0.78802,
+   "top": 0.0625,
+   "width": 0.08958,
+   "height": 0.25643
+  },
+  "palisade": {
+   "left": 0.0,
+   "top": 0.05607,
+   "width": 0.80417,
+   "height": 0.67096
+  },
+  "fortified_palisade": {
+   "left": 0.0,
+   "top": 0.05607,
+   "width": 0.80417,
+   "height": 0.67096,
+   "replaces": "palisade"
+  },
+  "coastal_trade": {
+   "left": 0.65104,
+   "top": 0.3125,
+   "width": 0.29844,
+   "height": 0.35662,
+   "replaces": "trade_landing"
+  }
+ }
+}

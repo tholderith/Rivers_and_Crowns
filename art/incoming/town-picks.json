@@ -1,0 +1,16 @@
+{
+ "_method": "Towns: MOSS 1920x1088 built painting; the empty base is NOT an image-model edit (Qwen edit regenerates the scene and shifts it). tools/town_fill.py fills hand-drawn outlines with quilted grass/water/gravel from the same painting, tools/town_layers.py cuts layers from those masks. Upgrades: Studio 'edit' of crops of the old structure on parchment, cut out and fitted with tools/town_upgrade.py. Files in C:/Users/torey/Pictures/Osprey Studio/.",
+ "english": {
+  "TC-01": {"file": "20261206-192804_moss_rc-te01-moss-2_s1612963265.png", "seed": 1612963265, "notes": "moss-1 (same seed) had cone tents that read as tipis; moss-2 prompt asks for ridge tents"},
+  "TC-03 star_fort": {"seed": 904887863, "files": "rc-te03-{bl,tl,top,right}-3 (edit of palisade crops on parchment)"}
+ },
+ "wabanaki": {
+  "TW-01": {"file": "20261206-193455_moss_rc-tw01-moss-3_s1757526885.png", "seed": 1757526885, "notes": "moss-1 had wooden-looking canoes; moss-2 had tipi-like cone wigwams and banana canoes; moss-3 domes + slim canoes"},
+  "TW-03 fortified_palisade": {"seed": 515151, "files": "rc-tw03-{a,b,c,d} (edit)"},
+  "TW-05 coastal_trade": {"file": "rc-tw04-trade", "seed": 616161}
+ },
+ "map_sprites": {
+  "L-11-01 (English)": {"file": "20261206-200751_moss_rc-l11-moss-1_s1011244596.png", "seed": 1011244596, "notes": "cutout.py --tol 100 --width 986; the edit-to-parchment pass was skipped: it blurred the pixel look"},
+  "L-12-01 (Wabanaki)": {"file": "20261206-200926_moss_rc-l12-moss-1_s15446101.png", "seed": 15446101, "notes": "same cut"}
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "name": "english",
+ "built": "TC-01",
+ "empty": "TC-02",
+ "buildings": {
+  "watchtower": {
+   "mask": "art/towns/masks/english/watchtower.png"
+  },
+  "barracks": {
+   "mask": "art/towns/masks/english/barracks.png"
+  },
+  "regimental_depot": {
+   "mask": "art/towns/masks/english/regimental_depot.png"
+  },
+  "ranger_camp": {
+   "mask": "art/towns/masks/english/ranger_camp.png"
+  },
+  "foundry": {
+   "mask": "art/towns/masks/english/foundry.png"
+  },
+  "market": {
+   "mask": "art/towns/masks/english/market.png"
+  },
+  "farms": {
+   "mask": "art/towns/masks/english/farms.png"
+  },
+  "harbour": {
+   "mask": "art/towns/masks/english/harbour.png"
+  },
+  "palisade": {
+   "mask": "art/towns/masks/english/palisade.png"
+  }
+ },
+ "draw_order": [
+  "palisade",
+  "watchtower",
+  "barracks",
+  "farms",
+  "ranger_camp",
+  "regimental_depot",
+  "foundry",
+  "market",
+  "harbour"
+ ],
+ "upgrades": {
+  "star_fort": {
+   "image": "TC-03",
+   "replaces": "palisade",
+   "mask": "art/towns/masks/english/star_fort.png"
+  }
+ }
+}
