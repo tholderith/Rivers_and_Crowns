@@ -143,6 +143,28 @@ structure exactly as it is.
 Name what must survive (waterwheel, stacked lumber, tools): the edit model removes anything
 not mentioned.
 
+## New units: edit an existing sheet, don't generate from scratch
+
+For a new unit's battle sprites, generating the sheet with MOSS gives the wrong look at game size (tried for the
+Wabanaki on 2026-12-06): soft and painterly with no dark outlines, everything one brown, figures facing the
+viewer, parchment patches under the feet. What works is `edit` with `image_path` set to the closest existing unit's
+full source sheet (`art/incoming/<ID>.webp`), repainting only clothing, hair and gear:
+
+```
+Repaint only the clothing and hair of the figures as {people, date}. The man in front wears {outfit A}.
+The man behind wears {outfit B}. Keep the faces, every pose, position, gun, the facing direction, the painterly
+pixel-art shading, the level of detail, the dark outlines, the scale and the plain background exactly the same.
+```
+
+- Name two different outfits, in muted colours, or both men come out identical.
+- The layout matches the source, so cut it like the source and reuse the source unit's pose numbers. The edit
+  output is about 1248x832 (half the source), so `cut_sprites.py --scale 1.0` gives the source's pixel size.
+- Re-roll when a figure's clothing changes between the poses used. Weapons that change shape (bows into spears)
+  may keep the old stance: pick a source whose motion fits (an overhand club swing for a spear throw).
+- The battle scales each unit by its ready sprite to 118 px tall, so a tall weapon in the ready pose shrinks the
+  men. Check every unit at that size beside U-HD-03 and U-FR-03 before accepting it.
+- Portraits are still made with MOSS ("soft painterly, gouache texture, not pixel art"), matching H-FR-01.
+
 ## Quality gate: accept, edit or re-roll
 
 After every generation, check in this order:
