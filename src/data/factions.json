@@ -15,7 +15,7 @@
       "growth": { "U-FR-01": 12, "U-FR-02": 6, "U-FR-03": 5, "U-FR-04": 2, "U-FR-05": 1, "U-FR-06": 3, "U-FR-07": 4 },
       "aiBuild": ["barracks", "sawmill", "wharf", "artillery", "commercial_harbor", "warehouse", "stone_rampart", "watchtower"],
       "move": { "grass": 20, "forest": 30, "ford": 40, "portage": 50 },
-      "startArmy": [{ "unit": "U-FR-01", "count": 20 }, { "unit": "U-FR-02", "count": 10 }, { "unit": "U-FR-03", "count": 8 }, { "unit": "U-FR-05", "count": 1 }],
+      "startArmy": [{ "unit": "U-FR-01", "count": 22 }, { "unit": "U-FR-02", "count": 10 }, { "unit": "U-FR-03", "count": 8 }, { "unit": "U-FR-05", "count": 1 }],
       "startResources": { "coin": 1500, "timber": 10, "iron": 4, "provisions": 10 }
     },
     "haudenosaunee": {
@@ -30,7 +30,7 @@
       "growth": { "U-HD-01": 9, "U-HD-02": 8, "U-HD-03": 5, "U-HD-04": 4, "U-HD-05": 2, "U-HD-06": 3, "U-HD-07": 4 },
       "aiBuild": ["three_sisters_fields", "family_longhouses", "trade_house", "gunsmith_forge", "storehouse", "canoe_landing", "fortified_palisade"],
       "move": { "grass": 20, "forest": 20, "ford": 40, "portage": 50 },
-      "startArmy": [{ "unit": "U-HD-01", "count": 18 }, { "unit": "U-HD-02", "count": 22 }, { "unit": "U-HD-03", "count": 13 }, { "unit": "U-HD-04", "count": 9 }],
+      "startArmy": [{ "unit": "U-HD-01", "count": 14 }, { "unit": "U-HD-02", "count": 16 }, { "unit": "U-HD-03", "count": 10 }, { "unit": "U-HD-04", "count": 7 }],
       "startResources": { "coin": 1500, "timber": 10, "iron": 4, "provisions": 10 }
     },
     "english": {
@@ -46,7 +46,7 @@
       "growth": { "U-EN-02": 12, "U-EN-03": 6, "U-EN-01": 5, "U-EN-04": 4, "U-EN-05": 3, "U-EN-06": 3, "U-EN-07": 1 },
       "aiBuild": ["harbour", "farms", "market", "barracks", "regimental_depot", "ranger_camp", "foundry", "star_fort", "watchtower"],
       "move": { "grass": 20, "forest": 30, "ford": 40, "portage": 50 },
-      "startArmy": [{ "unit": "U-EN-02", "count": 20 }, { "unit": "U-EN-03", "count": 10 }, { "unit": "U-EN-01", "count": 8 }, { "unit": "U-EN-07", "count": 1 }],
+      "startArmy": [{ "unit": "U-EN-02", "count": 16 }, { "unit": "U-EN-03", "count": 10 }, { "unit": "U-EN-01", "count": 7 }, { "unit": "U-EN-07", "count": 1 }],
       "startResources": { "coin": 1500, "timber": 10, "iron": 4, "provisions": 10 }
     },
     "wabanaki": {
@@ -59,10 +59,10 @@
       "townHero": { "name": "Town Elders", "portrait": "H-WB-03" },
       "campGrowth": { "per": 0.1, "max": 0.5 },
       "garrison": [{ "unit": "U-WB-01", "count": 16 }, { "unit": "U-WB-02", "count": 14 }, { "unit": "U-WB-03", "count": 6 }],
-      "growth": { "U-WB-01": 11, "U-WB-02": 7, "U-WB-03": 5, "U-WB-04": 5, "U-WB-05": 3, "U-WB-06": 3, "U-WB-07": 2 },
+      "growth": { "U-WB-01": 9, "U-WB-02": 6, "U-WB-03": 4, "U-WB-04": 4, "U-WB-05": 2, "U-WB-06": 2, "U-WB-07": 1 },
       "aiBuild": ["fishing_weirs", "trade_landing", "wigwam_village", "coastal_trade", "council_house", "sagamores_lodge", "fortified_palisade", "lookout"],
       "move": { "grass": 20, "forest": 20, "ford": 20, "portage": 20 },
-      "startArmy": [{ "unit": "U-WB-01", "count": 18 }, { "unit": "U-WB-02", "count": 14 }, { "unit": "U-WB-03", "count": 8 }, { "unit": "U-WB-04", "count": 6 }],
+      "startArmy": [{ "unit": "U-WB-01", "count": 16 }, { "unit": "U-WB-02", "count": 12 }, { "unit": "U-WB-03", "count": 7 }, { "unit": "U-WB-04", "count": 5 }],
       "startResources": { "coin": 1500, "timber": 10, "iron": 4, "provisions": 10 }
     }
   }

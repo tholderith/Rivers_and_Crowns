@@ -402,9 +402,9 @@
      "coin": 900,
      "timber": 8
     },
-    "text": "+350 coin a day from the town trade.",
+    "text": "+300 coin a day from the town trade.",
     "income": {
-     "coin": 350
+     "coin": 300
     },
     "needs": [
      "harbour"
