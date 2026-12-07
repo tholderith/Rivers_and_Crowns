@@ -546,7 +546,8 @@
   "traits": [
    "musket",
    "drilled",
-   "bayonet"
+   "bayonet",
+   "platoon"
   ],
   "poses": {
    "ready": 1,
@@ -619,7 +620,8 @@
   "range": 6,
   "traits": [
    "musket",
-   "bayonet"
+   "bayonet",
+   "platoon"
   ],
   "poses": {
    "ready": 1,
