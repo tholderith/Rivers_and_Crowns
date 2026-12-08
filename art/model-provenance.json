@@ -6865,6 +6865,45 @@
    "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
    "note": "L-20-hd.webp at half size",
    "passes": []
+  },
+  "public/assets/towns/wabanaki/council_house.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Replaced 2026-12-07: the old layer was two European-style thatched cottages and a timber shed. A long bark council lodge added to the town by an edit, cut out by difference against the town without it.",
+   "passes": [
+    {
+     "file": "20261207-230352_game_wb-council-edit_s4242.png",
+     "seed": 4242,
+     "mode": "edit, quality full",
+     "input": "crop 420,60 800x400 of the town composite without the council house",
+     "prompt": "In the empty patch of grass and bare earth at the left, between the log wall and the round bark wigwams, add a Wabanaki council lodge: a long low lodge about three times as long as it is wide, lying diagonally, with a rounded arched roof of overlapping pale birch-bark sheets held down by thin poles, two smoke holes along the ridge with a little smoke, a doorway at its near end with a hanging hide flap, a carved post by the door and a stack of firewood. The same bark, colours, outlines and lighting as the wigwams. Keep everything else in the picture exactly as it is."
+    }
+   ]
+  },
+  "public/assets/towns/wabanaki/fortified_palisade.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Replaced 2026-12-07: the old layer was a European log fort with square blockhouses. Now the plain stockade made stronger in the same style, cut out from an edit of the whole town (the wall, its bank and the watch platforms only).",
+   "passes": [
+    {
+     "file": "20261207-230532_game_wb-fortified-edit_s5150.png",
+     "seed": 5150,
+     "mode": "edit, quality full",
+     "input": "the town composite with the plain palisade",
+     "prompt": "Make the stockade of sharpened upright stakes around the back of the village much stronger, in the same style: make it taller, a double row of thick sharpened logs lashed together, with a raised bank of earth and stones along its foot, and add three tall lashed-pole watch platforms with ladders standing just inside the stockade. Keep the stockade following exactly the same line. Keep everything else exactly as it is: every wigwam, the big painted lodge, the long lodge, the people, the canoes, the trading post, the water and the trees."
+    }
+   ]
+  },
+  "public/assets/towns/english/star_fort.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Replaced 2026-12-07: the old layer came out in pieces. Now one stone-faced rampart with bastions and cannons, cut out from an edit of the whole town (its run behind the wharf sheds is hidden by them).",
+   "passes": [
+    {
+     "file": "20261207-230738_game_en-starfort-edit_s6060.png",
+     "seed": 6060,
+     "mode": "edit, quality full",
+     "input": "the town composite with the plain palisade",
+     "prompt": "Replace the wooden palisade fence around the edges of the town with the walls of an 18th-century star fort along the same line: low thick earthen ramparts faced with grey stone, a grassy top with a walkway, and sharp pointed arrow-shaped bastions jutting outward at the corners, each bastion with one black cannon on it. Keep everything inside the walls exactly as it is: the white church, the brick buildings, the market, the foundry, the tents, the farm, the wharf, the ship, the soldiers, the river and the trees."
+    }
+   ]
   }
  }
 }

@@ -159,9 +159,9 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   map's distances.
 - Balance is only checked at Normal; Easy and Hard (which leaned Haudenosaunee in Phase 1) still need a run with
   four factions. The Haudenosaunee result swings a lot on about 20 points of start army.
-- Art weak spots: the en2 wall reads as an earthwork, the English Star Fort town layer is in pieces, the Wabanaki
-  Fortified Palisade is crude and its council house includes a European-looking cottage, and the empty town fields
-  are flat. The two English riders' walk frames show the horse more side-on than the idle figure (a small turn when
+- Art weak spots: the en2 siege wall reads as an earthwork, and the empty town fields are flat. (Fixed 2026-12-07:
+  the English Star Fort is one stone rampart with bastions, the Wabanaki Fortified Palisade is the stockade made
+  stronger in its own style, and the council house is a long bark lodge, not cottages.) The two English riders' walk frames show the horse more side-on than the idle figure (a small turn when
   they start walking); the Sagamore's group walks a little more spread out than it stands.
 - **Map art that doesn't suit the ground under it** (tabled 2026-12-06; found with `tools/map_inplace.py`;
   `tests/mapPlacement.test.ts` lists each one as known and fails on anything new):

@@ -34,10 +34,10 @@
    "height": 0.3171
   },
   "council_house": {
-   "left": 0.26979,
-   "top": 0.12684,
-   "width": 0.5026,
-   "height": 0.18382
+   "left": 0.25521,
+   "top": 0.19393,
+   "width": 0.14531,
+   "height": 0.14246
   },
   "trade_landing": {
    "left": 0.65104,
@@ -65,9 +65,9 @@
   },
   "fortified_palisade": {
    "left": 0.0,
-   "top": 0.05607,
+   "top": 0.00368,
    "width": 0.80417,
-   "height": 0.67096,
+   "height": 0.72335,
    "replaces": "palisade"
   },
   "coastal_trade": {

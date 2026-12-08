@@ -71,10 +71,10 @@
    "height": 0.96324
   },
   "star_fort": {
-   "left": 0.0,
-   "top": 0.03676,
-   "width": 0.8625,
-   "height": 0.96324,
+   "left": 0.0026,
+   "top": 0.0046,
+   "width": 0.95104,
+   "height": 0.99081,
    "replaces": "palisade"
   }
  }
