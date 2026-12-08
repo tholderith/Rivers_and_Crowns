@@ -54,9 +54,9 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 
 ## Phase 3: Onboarding and feedback (no art cost)
 
-- [ ] Short guided first turn: move, claim a mine, recruit, build.
-- [ ] End-of-day summary: income, new recruits, enemy moves you saw.
-- [ ] Hotkeys: next hero, end turn, open town; clearer reasons when a tile can't be reached.
+- [x] Short guided first turn: move, claim a mine, recruit, build (a checklist coach, once per browser).
+- [x] End-of-day summary: income, new recruits, enemy moves you saw (a morning report).
+- [x] Hotkeys: next hero, end turn, open town; clearer reasons when a tile can't be reached.
 - [x] Siege walls drawn as wall art instead of cover hexes, and blocking movement (moved up into Phase 1).
 - [ ] Confirm the melee sword cursor and the sound effects in real play.
 

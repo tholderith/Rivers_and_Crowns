@@ -241,3 +241,20 @@ button { font: inherit; color: inherit; }
 #maptip .act { display: block; font-style: normal; font: 700 12px/1.3 var(--ui); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; color: #6cc25a; }
 #maptip .act-far { color: #d6b25a; } #maptip .act-attack { color: #ff7a5c; } #maptip .act-capture { color: #7fb0ff; }
 #maptip .act-enter, #maptip .act-pickup, #maptip .act-exchange { color: var(--gold-hi); } #maptip .act-none { color: #999; }
+
+/* morning report and first-turn coach: cards over the map */
+.morning, .coach { position: absolute; z-index: 6; background: rgba(11,20,40,.94); border: 1px solid var(--gold); border-radius: 8px; padding: 10px 14px; font: 500 14px/1.4 var(--body); box-shadow: 0 6px 24px #0008; }
+.morning { top: 12px; left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); }
+.morning h3, .coach b { font: 700 15px/1.3 var(--ui); color: var(--gold); margin: 0 0 6px; }
+.morning ul { list-style: none; margin: 0 0 10px; padding: 0; }
+.morning li { padding: 3px 0; border-bottom: 1px solid #ffffff14; }
+.morning li.bad b { color: #f0a06a; }
+.morning .cost { margin-right: 8px; }
+.coach { left: 10px; bottom: 58px; width: min(380px, calc(100% - 20px)); }
+.coachhead { display: flex; justify-content: space-between; align-items: center; }
+.coach ol { margin: 4px 0 0; padding-left: 20px; }
+.coach li { margin: 4px 0; color: var(--muted); }
+.coach li.cur { color: #fff; }
+.coach li.done { text-decoration: line-through; opacity: .6; }
+.btn.link { background: none; border: 0; padding: 0 2px; color: #9cc0ff; text-decoration: underline; min-height: 0; font-size: 13px; cursor: pointer; }
+.tip small.why { color: #f0a06a; }

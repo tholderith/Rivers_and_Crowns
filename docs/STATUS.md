@@ -50,7 +50,13 @@ North America around 1700. This is a personal project; none of it is meant as re
 - Two victories: capture the enemy town, or hold the ford blockhouse, portage camp and Island
   Trading Post at the start of 4 of your turns in a row. Elimination also ends the game.
 - Cursor and target ring show what a click does (move, enter, attack, claim, pick up, talk,
-  visit, exchange); the tooltip starts with the same action for touch screens.
+  visit, exchange); the tooltip starts with the same action for touch screens, and says why a tile can't be
+  reached (deep water, rock, guards in the way, your own hero blocking).
+- Keys: H (or Tab) next hero, T town, Space march the planned route, E end turn, Esc close; arrows/WASD scroll.
+- A morning report at the start of each human turn: overnight income, a new week's recruits, posts and mines
+  lost, heroes beaten, and the enemy heroes in sight (with a Show button).
+- A first-day coach for a new one-player campaign (move, claim a mine, recruit, build, end the day), shown once
+  per browser, with Show me buttons and Skip.
 - Save button, autosave at the start of each human turn, Continue on the title screen.
 
 ### Towns

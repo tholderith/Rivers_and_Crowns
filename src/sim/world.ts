@@ -516,6 +516,33 @@ export function findPath(st: WorldState, p: number, goal: Tile, throughOwn = fal
   return { path, cost: path.map(t => dist.get(k(t))!) };
 }
 
+/** Why player p's active hero can't reach tile t (when findPath finds no way), in a few words for the map tooltip.
+ * Returns '' when it can. */
+export function whyUnreachable(st: WorldState, p: number, t: Tile): string {
+  const hero = activeHero(st, p);
+  if (!hero) return 'No hero selected';
+  if (!inMap(t)) return '';
+  if (sameTile(t, hero.tile)) return '';
+  if (findPath(st, p, t)) return '';
+  const ter = terrainAt(st, t);
+  if (ter === '~') return 'Deep water: cross at a ford or a portage';
+  if (ter === '^') return 'Bare rock: no way over it';
+  if (!isFinite(stepCost(st, st.players[p].faction, t, false))) return 'Impassable ground';
+  if (findPath(st, p, t, true)) return 'One of your own heroes blocks the way: move it aside first';
+  // would the way be open without the neutral guards? (a guard's zone can only be entered to attack it)
+  const objects = st.objects;
+  st.objects = objects.filter(o => o.type !== 'guard');
+  const pastGuards = findPath(st, p, t);
+  st.objects = objects;
+  if (pastGuards) {
+    const g = objects.find(o => o.type === 'guard' && !o.gone && pastGuards.path.some(s => cheb(s, o.tile) <= 1));
+    return `${g ? `The ${g.name}` : 'Guards'} bar the way: defeat them first`;
+  }
+  const foe = st.players.some((pl, q) => q !== p && pl.heroes.some(h => sameTile(h.tile, t)));
+  if (foe) return 'An enemy hero stands there';
+  return 'No way there from here';
+}
+
 // ------------------------------------------------------------------ fog
 
 function revealAround(st: WorldState, p: number, radius = 8, center?: Tile) {

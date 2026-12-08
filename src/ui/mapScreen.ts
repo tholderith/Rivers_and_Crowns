@@ -7,11 +7,11 @@ import {
   garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, type WObject, encounterBattle,
   activeHero, selectHero, heroById, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
-  routeHold, ROUTE_OBJECTS, ROUTE_DAYS, serializeWorld, deserializeWorld,
+  routeHold, ROUTE_OBJECTS, ROUTE_DAYS, serializeWorld, deserializeWorld, whyUnreachable,
 } from '../sim/world';
 import { type BattleState, UNITS, act, begin } from '../sim/battle';
 import { chooseAbility, chooseAction } from '../sim/ai';
-import { type Difficulty, DIFFICULTY_NAME, aiTurn as playAiTurn, difficultyOf, newWorld } from '../sim/mapAi';
+import { type Difficulty, DIFFICULTY_NAME, aiTurn as playAiTurn, difficultyOf, homeTown, newWorld, seenEnemies } from '../sim/mapAi';
 import { MapView, loadMapTextures } from '../render/mapView';
 import { asset, poseUrl, portraitUrl as portraitSrc } from '../render/assets';
 import { music } from '../audio/music';
@@ -36,6 +36,13 @@ let exitToMenu: () => void;
 let busy = false;
 let planned: { to: Tile; path: Tile[]; cost: number[] } | null = null;
 let battleSeed = 1;
+
+/** What happened to each player since the end of their last turn: shown as a morning report when their turn starts. */
+interface Report { income: Partial<Record<Res, number>>; week: boolean; owned: Map<string, number | null>; heroes: string[] }
+let reports: (Report | null)[] = [];
+/** The first-turn coach (a new one-human campaign, until finished or skipped once in this browser). */
+let coach: null | { built: number; mines: number; moved: boolean; recruited: boolean } = null;
+const COACH_KEY = 'rc-coach-done';
 
 const viewer = (): number => {
   const humans = control.map((c, i) => (c === 'human' ? i : -1)).filter(i => i >= 0);
@@ -65,6 +72,10 @@ export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit
   world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')), factions);
   busy = false;
   planned = null;
+  reports = world.players.map(() => null);
+  coach = null;
+  try { if (!saved && ctrl.filter(c => c === 'human').length === 1 && !localStorage.getItem(COACH_KEY)) coach = coachStart(); } catch { /* storage blocked: no coach */ }
+  installHotkeys();
   $('map').hidden = false;
   $('mapstage').innerHTML = '';
   view = new MapView();
@@ -160,10 +171,11 @@ function render() {
       </div>`;
     }).join('') || '<p class="muted">You hold no towns.</p>'}</div>
     <div class="sidebtns">
-      <button class="btn cmd" id="btnEnd" ${ok ? '' : 'disabled'}>End turn</button>
+      <button class="btn cmd" id="btnEnd" ${ok ? '' : 'disabled'} title="End the day (E)">End turn</button>
       <div class="row2"><button class="btn" id="btnSave" ${ok ? '' : 'disabled'}>Save</button><button class="btn" id="btnMenu">Main menu</button></div>
     </div>
     <ol class="log">${world.log.slice(-7).reverse().map(l => `<li>${l}</li>`).join('')}</ol>`;
+  renderCoach();
   $('btnEnd').onclick = () => void nextTurn();
   $('btnSave').onclick = () => save();
   const lv = document.getElementById('btnLevel');
@@ -243,6 +255,7 @@ function onHover(t: Tile | null) {
     const r = action.path;
     lines.unshift(`<em class="act act-${action.act}">${ACTION_LABEL[action.act]}</em>`);
     if (r) lines.push(`<small>${Math.ceil(r.cost[r.cost.length - 1] / 10)} movement · ${r.cost[r.cost.length - 1] <= (hero()?.mp ?? 0) ? 'reachable today' : 'more than one day'}</small>`);
+    else if (action.act === 'none' && hero()) { const why = whyUnreachable(world, world.turn, t); if (why) lines.push(`<small class="why">${why}</small>`); }
   }
   tip.innerHTML = lines.join('');
   const sp = view.tileToScreen(t);
@@ -384,7 +397,11 @@ async function nextTurn() {
   view.showPath(null, null, 0);
   closeRecruit();
   closeDlg();
-  endTurn(world);
+  hideMorning();
+  const ending = world.turn;
+  if (control[ending] === 'human') reports[ending] = { income: {}, week: false, owned: new Map(world.objects.map(o => [o.id, o.owner ?? null])), heroes: world.players[ending].heroes.map(h => h.id) };
+  if (coach && control[ending] === 'human') coachFinish();
+  noteEvents(endTurn(world));
   const hot = control[0] === 'human' && control[1] === 'human';
   render();
   if (world.winner !== null) return finish();
@@ -392,6 +409,7 @@ async function nextTurn() {
   if (humanTurn()) {
     save(true); // autosave at the start of each human turn
     view.centerOn(homeTile());
+    showMorning(world.turn);
     await levelUps();
   }
   if (!humanTurn()) await aiTurn();
@@ -613,7 +631,7 @@ async function openTown(townId: string) {
     <div class="tabbody">${townTab === 'build' ? `<div class="bgrid">${buildList}</div>` : townTab === 'recruit' ? recruitList : townTab === 'army' ? armyTab : heroesTab}</div></div>`;
   el.hidden = false;
   const again = () => { render(); void openTown(townId); };
-  el.querySelectorAll<HTMLButtonElement>('[data-u]').forEach(b => b.onclick = () => { if (recruit(world, townId, b.dataset.u!, Number(b.dataset.n))) sfx.coins(); again(); });
+  el.querySelectorAll<HTMLButtonElement>('[data-u]').forEach(b => b.onclick = () => { if (recruit(world, townId, b.dataset.u!, Number(b.dataset.n))) { sfx.coins(); if (coach) coach.recruited = true; } again(); });
   el.querySelectorAll<HTMLButtonElement>('[data-b]').forEach(b => b.onclick = () => { if (build(world, townId, b.dataset.b!)) sfx.build(); again(); });
   el.querySelectorAll<HTMLButtonElement>('[data-x]').forEach(b => b.onclick = () => { transfer(world, townId, b.dataset.x as 'garrison' | 'hero', Number(b.dataset.i), Number(b.dataset.c), gateHero?.id); again(); });
   el.querySelectorAll<HTMLButtonElement>('[data-gh]').forEach(b => b.onclick = () => { selectHero(world, b.dataset.gh!); again(); });
@@ -623,6 +641,150 @@ async function openTown(townId: string) {
 }
 
 function closeRecruit() { $('recruit').hidden = true; if (world && !$('map').hidden) playMap(); }
+
+// ------------------------------------------------------------------ morning report
+
+/** Add a day's income and a new week's recruits to the reports waiting for each human player. */
+function noteEvents(events: WorldEvent[]) {
+  for (const e of events) {
+    if (e.type !== 'day') continue;
+    reports.forEach((r, p) => {
+      if (!r) return;
+      for (const [k, n] of Object.entries(e.income[p] ?? {})) r.income[k as Res] = (r.income[k as Res] ?? 0) + (n ?? 0);
+      if (dayOfWeek(world.day) === 1) r.week = true;
+    });
+  }
+}
+
+function hideMorning() { document.getElementById('morning')?.remove(); }
+
+/** The start of a human turn: what came in, what changed hands, which enemies are in sight. */
+function showMorning(p: number) {
+  const r = reports[p];
+  reports[p] = null;
+  if (!r) return;
+  const lines: string[] = [];
+  const inc = RESOURCES.filter(k => r.income[k]).map(k => `<span class="cost"><img src="${asset(`sprites/${RES_ICON[k]}.webp`)}" alt="${k}">+${r.income[k]}</span>`).join('');
+  if (inc) lines.push(`<li><b>Income</b> ${inc}</li>`);
+  if (r.week) lines.push('<li><b>A new week:</b> fresh recruits gather in your towns.</li>');
+  for (const o of world.objects) {
+    const before = r.owned.get(o.id);
+    if (before === p && o.owner !== p && o.owner != null) lines.push(`<li class="bad"><b>Lost:</b> ${world.players[o.owner].name} took the ${o.name}.</li>`);
+  }
+  const fallen = r.heroes.filter(id => !world.players[p].heroes.some(h => h.id === id));
+  for (const id of fallen) lines.push(`<li class="bad"><b>Defeated:</b> ${heroName(id)} was beaten in the field.</li>`);
+  const home = homeTown(world, p);
+  const ours = armyPower(world.players[p].heroes.reduce<{ unit: string; count: number }[]>((a, h) => a.concat(h.army), []));
+  for (const e of seenEnemies(world, p).sort((a, b) => b.power - a.power).slice(0, 3)) {
+    const d = home ? Math.max(Math.abs(e.hero.tile[0] - home.tile[0]), Math.abs(e.hero.tile[1] - home.tile[1])) : 99;
+    const size = e.power > ours * 1.2 ? 'a strong army' : e.power < ours * 0.6 ? 'a small band' : 'an army like yours';
+    lines.push(`<li${d <= 8 ? ' class="bad"' : ''}><b>In sight:</b> ${e.hero.name} (${world.players[e.player].name}), ${size}${d <= 8 && home ? `, ${d} tiles from ${home.name}` : ''}. <button class="btn link" data-look="${e.hero.tile[0]},${e.hero.tile[1]}">Show</button></li>`);
+  }
+  if (!lines.length) lines.push('<li class="muted">A quiet night. Nothing to report.</li>');
+  hideMorning();
+  const el = document.createElement('div');
+  el.id = 'morning';
+  el.className = 'morning';
+  el.innerHTML = `<h3>Week ${weekOf(world.day)} · Day ${dayOfWeek(world.day)}: the morning's news</h3><ul>${lines.join('')}</ul><button class="btn cmd" id="mOk">To work</button>`;
+  $('mapstage').parentElement!.appendChild(el);
+  el.querySelectorAll<HTMLButtonElement>('[data-look]').forEach(b => b.onclick = () => { const [x, y] = b.dataset.look!.split(',').map(Number); view.centerOn([x, y]); });
+  $('mOk').onclick = hideMorning;
+}
+
+const heroName = (id: string) => world.players.flatMap(pl => pl.heroes).find(h => h.id === id)?.name ?? id;
+
+// ------------------------------------------------------------------ hotkeys
+
+let hotkeys = false;
+/** H (or Tab) next hero, T town, Space march the planned route, E end turn, Esc close a dialog. Arrow keys and WASD scroll (MapView). */
+function installHotkeys() {
+  if (hotkeys) return;
+  hotkeys = true;
+  addEventListener('keydown', ev => {
+    if (!world || $('map').hidden || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if ((ev.target as HTMLElement)?.closest('input, textarea, select')) return;
+    const k = ev.key.toLowerCase();
+    if (k === 'escape') {
+      if (!$('recruit').hidden) { ev.preventDefault(); closeRecruit(); render(); }
+      else if (!$('dlg').hidden && !$('dlg').querySelector('[data-skill]')) { ev.preventDefault(); closeDlg(); render(); }
+      else hideMorning();
+      return;
+    }
+    if (!$('recruit').hidden || !$('dlg').hidden || !$('pass').hidden || !humanTurn() || busy) return;
+    if (k === 'h' || k === 'tab') { ev.preventDefault(); nextHero(); }
+    else if (k === 't') { ev.preventDefault(); const t = townForKey(); if (t) { sfx.click(); void openTown(t.id); } }
+    else if (k === 'e') { ev.preventDefault(); void nextTurn(); }
+    else if (k === ' ' && planned) { ev.preventDefault(); const path = planned.path; planned = null; view.showPath(null, null, 0); view.markTarget(null); void walk(path); }
+  });
+}
+
+/** The next hero after the selected one, those with movement left first. */
+function nextHero() {
+  const pl = world.players[world.turn];
+  if (!pl.heroes.length) return;
+  const order = pl.heroes.map((_, i) => pl.heroes[(pl.active + 1 + i) % pl.heroes.length]);
+  pickHero((order.find(h => h.mp >= 20) ?? order[0]).id);
+}
+
+/** The town the T key opens: the one the selected hero stands at, else your first town. */
+function townForKey(): WObject | undefined {
+  const h = hero();
+  return (h && townHere(world, world.turn, h)) || world.objects.find(o => o.type === 'town' && o.owner === world.turn && !o.gone);
+}
+
+// ------------------------------------------------------------------ first-turn coach
+
+const builtOf = (p: number) => world.objects.filter(o => o.type === 'town' && o.owner === p).reduce((n, o) => n + (o.built?.length ?? 0), 0);
+const minesOf = (p: number) => world.objects.filter(o => o.type === 'mine' && o.owner === p).length;
+const humanSeat = () => control.indexOf('human');
+
+function coachStart() {
+  const p = humanSeat();
+  return { built: builtOf(p), mines: minesOf(p), moved: false, recruited: false };
+}
+
+/** The nearest unclaimed mine (not a river post) the human's selected hero can reach, for the coach to point at. */
+function coachMine(): WObject | undefined {
+  const p = humanSeat();
+  if (world.turn !== p || !hero()) return undefined;
+  const cands = world.objects.filter(o => o.type === 'mine' && o.owner == null && !o.gone && !ROUTE_OBJECTS.includes(o.id));
+  const dist = (o: WObject) => { const r = findPath(world, p, o.tile); return r ? r.cost[r.cost.length - 1] : Infinity; };
+  return cands.map(o => ({ o, d: dist(o) })).filter(x => isFinite(x.d)).sort((a, b) => a.d - b.d)[0]?.o;
+}
+
+function renderCoach() {
+  const old = document.getElementById('coach');
+  if (!coach || world.winner !== null) { old?.remove(); return; }
+  const p = humanSeat();
+  if (world.players[p].heroes.some(h => h.mp < maxMove(world, p, h))) coach.moved = true;
+  const steps = [
+    { done: coach.moved, text: 'Move a hero: click a tile to see the route, click it again (or press Space) to march. H picks the next hero.' },
+    { done: minesOf(p) > coach.mines, text: 'Claim a mine: march onto one to fly your flag. It pays every morning.', look: 'mine' },
+    { done: coach.recruited, text: 'Recruit: open your town (T), Recruit tab. Your hero collects the troops at the gate.', look: 'town' },
+    { done: builtOf(p) > coach.built, text: 'Build: in the town, Build tab. One building a day.', look: 'town' },
+    { done: false, text: 'End the day (E). In the morning you hear what came in overnight.' },
+  ];
+  const cur = steps.findIndex(s => !s.done);
+  const html = `<div class="coachhead"><b>Your first day</b><button class="btn link" id="coachSkip">Skip</button></div><ol>${steps.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'cur' : ''}">${s.text}${i === cur && s.look ? ` <button class="btn link" data-coach="${s.look}">Show me</button>` : ''}</li>`).join('')}</ol>`;
+  const el = old ?? document.createElement('div');
+  el.id = 'coach';
+  el.className = 'coach';
+  if (el.innerHTML !== html) el.innerHTML = html;
+  if (!old) $('mapstage').parentElement!.appendChild(el);
+  el.querySelector<HTMLButtonElement>('#coachSkip')!.onclick = () => { coachFinish(); render(); };
+  el.querySelectorAll<HTMLButtonElement>('[data-coach]').forEach(b => b.onclick = () => {
+    const o = b.dataset.coach === 'mine' ? coachMine() : homeTown(world, p);
+    if (!o) return;
+    view.centerOn(o.tile);
+    view.markTarget(o.type === 'town' ? townFootprint(o) : [o.tile], ACTION_COLOR.capture, o.tile);
+  });
+}
+
+function coachFinish() {
+  coach = null;
+  document.getElementById('coach')?.remove();
+  try { localStorage.setItem(COACH_KEY, '1'); } catch { /* ignore */ }
+}
 
 // test hook for automated playtests
 (window as unknown as { __map: unknown }).__map = {
@@ -635,4 +797,5 @@ function closeRecruit() { $('recruit').hidden = true; if (world && !$('map').hid
   save: () => save(true),
   screenOf: (t: Tile) => { const r = $('mapstage').getBoundingClientRect(), p = view.tileToScreen(t); return { x: r.left + p.x, y: r.top + p.y + 24 }; },
   nextTurn: () => nextTurn(),
+  coach: () => coach,
 };

@@ -1,12 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
-  heroPool, build, cannotBuild, createWorld, endTurn, findPath, guardsNear, moveHero, objectAt, recruit, resolveBattle, terrainAt, townFootprint, townHere, transfer, type Tile, type WorldState,
+  heroPool, build, cannotBuild, createWorld, endTurn, findPath, guardsNear, moveHero, objectAt, recruit, resolveBattle, terrainAt, townFootprint, townHere, transfer, whyUnreachable, type Tile, type WorldState,
 } from '../src/sim/world';
 import { aiTarget } from '../src/sim/mapAi';
 
 const teleport = (st: WorldState, p: number, t: Tile) => { st.players[p].heroes[0].tile = t; };
 
 describe('adventure map', () => {
+  it('says why a tile cannot be reached', () => {
+    const st = createWorld();
+    expect(terrainAt(st, [20, 4])).toBe('~');
+    expect(whyUnreachable(st, 0, [20, 4])).toMatch(/water/);
+    expect(terrainAt(st, [38, 0])).toBe('^');
+    expect(whyUnreachable(st, 0, [38, 0])).toMatch(/rock/);
+    expect(whyUnreachable(st, 0, [8, 13])).toBe('');
+  });
   it('the only ways across the river are the ford and the portage', () => {
     const st = createWorld();
     st.objects = st.objects.filter(o => o.type !== 'guard');
