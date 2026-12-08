@@ -1,0 +1,32 @@
+[
+  {
+    "id": "basin",
+    "name": "The River Basin",
+    "blurb": "Explore, claim mines, cross the ford and the portage, and take the enemy town, or hold all three river posts for four days.",
+    "map": "basin"
+  },
+  {
+    "id": "lake",
+    "name": "The Lake Crossing",
+    "blurb": "A wide lake between the two towns. Go round by the north ford or the south portage, or wade the sandbars to the island post. Take the enemy town, or hold the ford, the portage and the island for four days.",
+    "map": "lake"
+  },
+  {
+    "id": "treaty",
+    "name": "The Village Treaty",
+    "blurb": "The river basin again, but each side starts with two heroes, the Riverside Village has already sided with the east, and the west starts with more coin. Only taking the enemy town wins.",
+    "map": "basin",
+    "heroes": 2,
+    "held": { "village": 1 },
+    "routes": false,
+    "bonus": [{ "coin": 1000 }, {}]
+  },
+  {
+    "id": "lake-race",
+    "name": "Race for the Island",
+    "blurb": "The lake, two heroes a side, and the routes win after only three days. Move fast.",
+    "map": "lake",
+    "heroes": 2,
+    "routeDays": 3
+  }
+]

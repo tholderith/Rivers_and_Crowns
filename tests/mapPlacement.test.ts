@@ -4,28 +4,31 @@
 
 import { statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import world from '../src/data/world.json';
 import { FACTIONS, FACTION_IDS } from '../src/data/factions';
 import MASKS from '../src/data/mapMask.json';
-import { TILE } from '../src/sim/world';
+import { MAPS, TILE } from '../src/sim/world';
 import { SPRITE_BOUNDS, placeObject, groundUnder, needsClearing, clearingFor, groundAt, waterOnWater, type Placement } from '../src/render/placement';
-
-const IMG = world.image;
-const objects = world.objects.map(o => ({ ...o, tile: o.tile as [number, number] }));
-const placed = objects.map(o => ({ o, p: placeObject(o, SPRITE_BOUNDS[o.sprite]) }));
 
 /** Logged in docs/STATUS.md under "Map art that doesn't suit the ground under it" (tabled 2026-12-06).
  *  Take an entry out when it is fixed; never add one without logging it there. */
-const KNOWN = {
-  dryWater: new Set<string>(), // all fixed 2026-12-07: the water was edited out of the sprites (art/model-provenance.json)
-  hidden: new Set(['mine-lumber>pk-iron']),
-  // walkable tiles the painting shows as deep river: the ford's top row and east edge, the island's south tip,
-  // the west bank further south. Heroes there look as if they are swimming.
-  wetTiles: new Set(['14,9', '15,9', '16,9', '17,9', '15,10', '16,10', '15,13', '17,15', '16,16', '17,16', '16,17',
-    '17,17', '19,18', '20,19', '21,19', '17,23', '16,24', '15,25']),
+const KNOWN_BY_MAP: Record<string, { dryWater: Set<string>; hidden: Set<string>; wetTiles: Set<string> }> = {
+  basin: {
+    dryWater: new Set<string>(), // all fixed 2026-12-07: the water was edited out of the sprites (art/model-provenance.json)
+    hidden: new Set(['mine-lumber>pk-iron']),
+    // walkable tiles the painting shows as deep river: the ford's top row and east edge, the island's south tip,
+    // the west bank further south. Heroes there look as if they are swimming.
+    wetTiles: new Set(['14,9', '15,9', '16,9', '17,9', '15,10', '16,10', '15,13', '17,15', '16,16', '17,16', '16,17',
+      '17,17', '19,18', '20,19', '21,19', '17,23', '16,24', '15,25']),
+  },
 };
 
-describe('map art in place', () => {
+describe.each(Object.keys(MAPS))('map art in place: %s', mapId => {
+  const world = MAPS[mapId];
+  const IMG = world.image;
+  const objects = world.objects.map(o => ({ ...o, tile: o.tile as [number, number] }));
+  const placed = objects.map(o => ({ o, p: placeObject(o, SPRITE_BOUNDS[o.sprite]) }));
+  const KNOWN = KNOWN_BY_MAP[mapId] ?? { dryWater: new Set<string>(), hidden: new Set<string>(), wetTiles: new Set<string>() };
+
   it('the masks are up to date', () => {
     const sprites = new Set([...objects.map(o => o.sprite), ...FACTION_IDS.map(f => FACTIONS[f].town.sprite)]);
     for (const s of sprites) {
@@ -49,7 +52,7 @@ describe('map art in place', () => {
 
   it('nothing stands in the river except at fords and portages', () => {
     for (const { o, p } of placed) {
-      const t = world.terrain[o.tile[1]][o.tile[0]];
+      const t = world.terrain[o.tile[1]][o.tile[0]] as string;
       if (t === 'F' || t === 'P') continue;
       expect(groundUnder(IMG, p)['~'] ?? 0, o.id).toBeLessThan(0.3);
     }
@@ -66,7 +69,7 @@ describe('map art in place', () => {
         for (let x = c.x - c.w / 2; x <= c.x + c.w / 2; x += 6) { all++; if (groundAt(IMG, x, y) === '~') water++; }
       expect(water / all, `${o.id}'s clearing covers water`).toBeLessThan(0.1);
     }
-    expect(n).toBeGreaterThan(0); // the wolves, the eastern catamount and most pickups stand in the woods
+    expect(n).toBeGreaterThan(0); // on the basin: the wolves, the eastern catamount and most pickups stand in the woods
   });
 
   it('water painted in a sprite lands on the map\'s water', () => {

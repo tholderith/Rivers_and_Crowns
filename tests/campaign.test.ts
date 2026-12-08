@@ -40,6 +40,8 @@ function envDifficulty(name: string): Difficulty | undefined {
   return v as Difficulty;
 }
 
+const median = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] ?? 0;
+
 describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
   it('AI vs AI campaigns finish', async () => {
     const d0 = envDifficulty('DIFF0'), d1 = envDifficulty('DIFF');
@@ -48,13 +50,17 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     for (const d of DIFFICULTIES) Object.assign(AI_PROFILES[d], tune[d]);
     // unset: the plain createWorld game, exactly as before difficulty existed
     const factions = envFactions();
-    const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal'], factions) : createWorld(seed, undefined, factions));
+    const scen = process.env.SCENARIO; // a scenario id (scenarios.json), default the basin
+    const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal'], factions, scen) : createWorld(seed, undefined, factions, scen));
+    const turnMs: number[] = [];
     const rows: { winner: number | null; how: string | null; day: number; xp: number; heroes: number }[] = [];
     for (let g = 0; g < Number(process.env.GAMES ?? 10); g++) {
       const w = make(g + 1);
       let seed = g * 100;
       for (let turn = 0; turn < 400 && w.winner === null; turn++) {
+        const t0 = performance.now();
         await aiTurn(w, () => seed++);
+        turnMs.push(performance.now() - t0);
         endTurn(w);
       }
       rows.push({ winner: w.winner, how: w.winReason, day: w.day, xp: w.players.reduce((n, p) => n + p.heroes.reduce((m, h) => m + h.xp, 0), 0), heroes: w.players.reduce((n, p) => n + p.heroes.length, 0) });
@@ -62,6 +68,7 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     const done = rows.filter(r => r.winner !== null);
     const count = (f: (r: typeof rows[number]) => boolean) => rows.filter(f).length;
     const report = [
+      `scenario: ${scen ?? 'basin'}; AI turn time: median ${median(turnMs).toFixed(0)} ms, slowest ${Math.max(...turnMs).toFixed(0)} ms`,
       `difficulty: ${factionName(factions[0])} ${d0 ?? 'normal'}, ${factionName(factions[1])} ${d1 ?? 'normal'}${process.env.TUNE ? ` (tuned: ${process.env.TUNE})` : ''}`,
       ...rows.map((r, i) => `game ${i + 1}: ${r.winner === null ? 'none' : factions[r.winner]} (${r.how ?? '-'}) day ${r.day}, xp on the map ${r.xp}, heroes left ${r.heroes}`),
       `finished ${done.length}/${rows.length}; ${factionName(factions[0])} ${count(r => r.winner === 0)}, ${factionName(factions[1])} ${count(r => r.winner === 1)}, stalemates ${count(r => r.winner === null)}`,

@@ -57,8 +57,8 @@ export const aiProfile = (st: WorldState, p: number): AiProfile => AI_PROFILES[d
 
 /** A new game with a difficulty per player (only AI players' entries matter): createWorld plus
  * each AI's starting bonus (or penalty, never below zero). Pass 'normal' for human players. */
-export function newWorld(seed: number, difficulty: Difficulty[], factions?: readonly string[]): WorldState {
-  const st = createWorld(seed, difficulty, factions);
+export function newWorld(seed: number, difficulty: Difficulty[], factions?: readonly string[], scenario?: string): WorldState {
+  const st = createWorld(seed, difficulty, factions, scenario);
   st.players.forEach((pl, p) => {
     const bonus = aiProfile(st, p).startBonus;
     for (const r of RESOURCES) pl.resources[r] = Math.max(0, pl.resources[r] + (bonus[r] ?? 0));

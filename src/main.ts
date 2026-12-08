@@ -11,6 +11,7 @@ import { BattleView, center } from './render/battleView';
 import { asset, loadBattleTextures, poseUrl, portraitUrl } from './render/assets';
 import { startCampaign, savedCampaign, continueCampaign } from './ui/mapScreen';
 import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './sim/mapAi';
+import { SCENARIOS, scenarioOf } from './sim/world';
 import { music, mountMusicControl } from './audio/music';
 import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionColor, factionName } from './data/factions';
 
@@ -59,6 +60,11 @@ function storedDifficulty(): Difficulty {
 }
 let difficulty: Difficulty = storedDifficulty();
 
+// ------------------------------------------------------------------ the scenario a new game plays, remembered in this browser
+
+const SCEN_KEY = 'rivers-and-crowns-scenario';
+let scenario = (() => { try { return scenarioOf(localStorage.getItem(SCEN_KEY) ?? undefined).id; } catch { return 'basin'; } })();
+
 // ------------------------------------------------------------------ start
 
 function startScreen() {
@@ -69,7 +75,13 @@ function startScreen() {
   const saved = savedCampaign();
   el.innerHTML = `<div class="card">
     <h1>Rivers &amp; Crowns</h1>
-    <p><b>The River Basin.</b> Explore, claim mines, cross the ford and the portage, and take the enemy town.</p>
+    <div class="diffpick scenpick">
+      <span class="lbl" id="scenLbl">Scenario</span>
+      <div class="seg" role="radiogroup" aria-labelledby="scenLbl">
+        ${SCENARIOS.map(x => `<button type="button" role="radio" data-scen="${x.id}">${x.name}</button>`).join('')}
+      </div>
+    </div>
+    <p id="scenText"></p>
     <div class="choices">
       ${saved ? `<button class="choice primary" id="contGame"><b>Continue</b><span>${saved}</span></button>` : ''}
       <button class="choice${saved ? '' : ' primary'}" data-camp="west"><b>Campaign: ${factionName(WEST)}</b><span>Against the ${factionName(EAST)} AI · <i class="campdiff"></i></span></button>
@@ -133,19 +145,46 @@ function startScreen() {
     };
   });
   showDifficulty();
+  const showScenario = () => {
+    el.querySelectorAll<HTMLButtonElement>('[data-scen]').forEach(b => {
+      const on = b.dataset.scen === scenario;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    const sc = scenarioOf(scenario);
+    $('scenText').innerHTML = `<b>${sc.name}.</b> ${sc.blurb}`;
+  };
+  const pickScenario = (id: string) => {
+    scenario = id;
+    try { localStorage.setItem(SCEN_KEY, id); } catch { /* best-effort */ }
+    showScenario();
+  };
+  el.querySelectorAll<HTMLButtonElement>('[data-scen]').forEach(b => {
+    b.onclick = () => pickScenario(b.dataset.scen!);
+    b.onkeydown = e => {
+      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const i = SCENARIOS.findIndex(x => x.id === scenario);
+      const next = SCENARIOS[(i + step + SCENARIOS.length) % SCENARIOS.length].id;
+      pickScenario(next);
+      el.querySelector<HTMLButtonElement>(`[data-scen="${next}"]`)?.focus();
+    };
+  });
+  showScenario();
   const cont = document.getElementById('contGame');
   if (cont) cont.onclick = () => { el.hidden = true; void continueCampaign(playBattle, startScreen).then(ok => { if (!ok) startScreen(); }); };
   el.querySelectorAll<HTMLButtonElement>('[data-camp]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.camp!;
     const ctrl: [Controller, Controller] = m === 'west' ? ['human', 'ai'] : m === 'east' ? ['ai', 'human'] : ['human', 'human'];
     el.hidden = true;
-    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty);
+    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, undefined, scenario);
   }));
   $('customGo').onclick = () => {
     const pick = (id: string) => ($(id) as HTMLSelectElement).value;
     const ctrl: [Controller, Controller] = [pick('ctl0') as Controller, pick('ctl1') as Controller];
     el.hidden = true;
-    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, [pick('fac0'), pick('fac1')]);
+    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, [pick('fac0'), pick('fac1')], scenario);
   };
   el.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.mode!;

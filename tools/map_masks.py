@@ -80,15 +80,19 @@ def main():
     ap.add_argument('--overlay', type=Path, help='also write the map with the mask tinted over it')
     a = ap.parse_args()
 
-    world = json.loads((ROOT / 'src/data/world.json').read_text(encoding='utf8'))
+    # every map: the basin (world.json) and the others in src/data/maps/
+    maps = [json.loads(f.read_text(encoding='utf8')) for f in [ROOT / 'src/data/world.json', *sorted((ROOT / 'src/data/maps').glob('*.json'))]]
     factions = json.loads((ROOT / 'src/data/factions.json').read_text(encoding='utf8'))['factions']
-    cols, rows = len(world['terrain'][0]), len(world['terrain'])
-    paint = Image.open(ROOT / f"public/assets/scenes/{world['image']}-hd.webp")
-    cls = classify(paint, cols, rows)
-    mask = {world['image']: {'cell': CELL, 'rows': [''.join(LETTERS[v] for v in row) for row in cls]}}
+    mask, painted = {}, []
+    for world in maps:
+        cols, rows = len(world['terrain'][0]), len(world['terrain'])
+        paint = Image.open(ROOT / f"public/assets/scenes/{world['image']}-hd.webp")
+        cls = classify(paint, cols, rows)
+        mask[world['image']] = {'cell': CELL, 'rows': [''.join(LETTERS[v] for v in row) for row in cls]}
+        painted.append((world, paint, cls, cols, rows))
     (ROOT / 'src/data/mapMask.json').write_text(json.dumps(mask, indent=1) + '\n', encoding='utf8')
 
-    sprites = {o['sprite'] for o in world['objects']} | {f['town']['sprite'] for f in factions.values()}
+    sprites = {o['sprite'] for w in maps for o in w['objects']} | {f['town']['sprite'] for f in factions.values()}
     bounds = {}
     for s in sorted(sprites):
         f = ROOT / f'public/assets/sprites/{s}.webp'
@@ -100,13 +104,14 @@ def main():
         if water:
             bounds[s]['water'] = water
     (ROOT / 'src/data/spriteBounds.json').write_text(json.dumps(bounds, indent=1) + '\n', encoding='utf8')
-    print(f'mask {cls.shape[1]}x{cls.shape[0]} cells, {len(bounds)} sprites')
+    print(f"masks for {', '.join(w['image'] for w in maps)}; {len(bounds)} sprites")
 
-    if a.overlay:
+    if a.overlay:  # one file per map: <name>-<image>.png
         tint = np.array([[255, 255, 0], [255, 0, 0], [0, 0, 255], [128, 128, 128]], np.uint8)
-        base = paint.convert('RGB').resize((cols * T, rows * T), Image.LANCZOS)
-        ov = Image.fromarray(tint[cls]).resize(base.size, Image.NEAREST)
-        Image.blend(base, ov, 0.35).save(a.overlay)
+        for world, paint, cls, cols, rows in painted:
+            base = paint.convert('RGB').resize((cols * T, rows * T), Image.LANCZOS)
+            ov = Image.fromarray(tint[cls]).resize(base.size, Image.NEAREST)
+            Image.blend(base, ov, 0.35).save(a.overlay.with_name(f"{a.overlay.stem}-{world['image']}{a.overlay.suffix}"))
 
 
 if __name__ == '__main__':

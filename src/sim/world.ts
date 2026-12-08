@@ -7,6 +7,8 @@
 // village, a second victory condition (hold the river routes) and save/load.
 
 import worldJson from '../data/world.json';
+import lakeJson from '../data/maps/lake.json';
+import scenariosJson from '../data/scenarios.json';
 import buildingsJson from '../data/buildings.json';
 import skillsJson from '../data/skills.json';
 import { DEFAULT_FACTIONS, factionOf } from '../data/factions';
@@ -136,6 +138,8 @@ export interface WorldState {
   winReason: WinReason | null;
   log: string[];
   difficulty?: Difficulty[]; // per player; missing in older saves (= normal)
+  map?: string; // which map (MAPS); missing in older saves (= basin)
+  scenario?: string; // which scenario (SCENARIOS): its goals; missing in older saves (= basin)
 }
 
 export type WorldEvent =
@@ -152,9 +156,41 @@ export type WorldEvent =
   | { type: 'turn'; player: number }
   | { type: 'win'; player: number; how: WinReason };
 
-const W = (worldJson as { terrain: string[] }).terrain[0].length;
-const H = (worldJson as { terrain: string[] }).terrain.length;
-export const MAP_W = W, MAP_H = H, TILE = 48;
+export const TILE = 48;
+
+// ------------------------------------------------------------------ maps and scenarios
+
+/** A map: its painting, terrain grid, objects and the two start tiles. */
+export interface MapDef { name: string; image: string; terrain: string[]; objects: WObject[]; players: { start: Tile }[] }
+export const MAPS: Record<string, MapDef> = {
+  basin: { ...(worldJson as unknown as MapDef), name: 'The River Basin' },
+  lake: { ...(lakeJson as unknown as MapDef), name: 'The Lake Crossing' },
+};
+/** A scenario: a map, how the sides start and how a game is won. */
+export interface Scenario {
+  id: string;
+  name: string;
+  blurb: string;
+  map: string;
+  /** Heroes each side starts with (default 1): the next ones from the faction's hire pool, at the start tile's side. */
+  heroes?: number;
+  /** Objects (by id) that start in a side's hands: a village allied, a post held. */
+  held?: Record<string, number>;
+  /** Holding the route posts wins (default true), and for how many days (default ROUTE_DAYS). */
+  routes?: boolean;
+  routeDays?: number;
+  /** Extra starting resources for each side, by seat. */
+  bonus?: Partial<Record<Res, number>>[];
+}
+export const SCENARIOS = scenariosJson as unknown as Scenario[];
+export const scenarioOf = (id = 'basin'): Scenario => SCENARIOS.find(s => s.id === id) ?? SCENARIOS[0];
+export const mapOf = (st: WorldState): MapDef => MAPS[st.map ?? 'basin'] ?? MAPS.basin;
+/** The painting under this world's map (a scenes/ image id; mapMask.json is keyed by it). */
+export const mapImage = (st: WorldState): string => mapOf(st).image;
+export const mapWidth = (st: WorldState): number => st.terrain[0].length;
+export const mapHeight = (st: WorldState): number => st.terrain.length;
+/** Days of holding every route post that win this game (0: the routes don't win here). */
+export const routeDaysToWin = (st: WorldState): number => { const sc = scenarioOf(st.scenario); return sc.routes === false ? 0 : sc.routeDays ?? ROUTE_DAYS; };
 const k = (t: Tile) => `${t[0]},${t[1]}`;
 const sameTile = (a: Tile, b: Tile) => a[0] === b[0] && a[1] === b[1];
 const cheb = (a: Tile, b: Tile) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
@@ -204,12 +240,15 @@ function makeHero(def: HeroDef, tile: Tile, army: ArmyStack[]): HeroState {
 
 /** A new game. `factions` chooses the faction of each start (west, east; default DEFAULT_FACTIONS): the start
  * town, hero, army and resources follow it. Use mapAi's newWorld to also apply the AI difficulty's starting bonus. */
-export function createWorld(seed = 1, difficulty?: Difficulty[], factions: readonly string[] = DEFAULT_FACTIONS): WorldState {
-  const wj = worldJson as unknown as { terrain: string[]; objects: WObject[]; players: { start: Tile }[] };
+export function createWorld(seed = 1, difficulty?: Difficulty[], factions: readonly string[] = DEFAULT_FACTIONS, scenario = 'basin'): WorldState {
+  const sc = scenarioOf(scenario);
+  const wj = MAPS[sc.map];
+  if (!wj) throw new Error(`Unknown map: ${sc.map}`);
   const fac = wj.players.map((_, i) => factions[i] ?? DEFAULT_FACTIONS[i]);
   fac.forEach(f => { if (!ROSTER[f] || !BUILDINGS[f]) throw new Error(`Unknown faction: ${f}`); });
   const st: WorldState = {
     seed, day: 1, turn: 0, terrain: [...wj.terrain], encounter: null, winner: null, winReason: null, log: [],
+    map: sc.map, scenario: sc.id,
     ...(difficulty ? { difficulty: [...difficulty] } : {}),
     objects: wj.objects.map(o => {
       const obj: WObject = { ...o, tile: [...o.tile] as Tile, owner: o.owner ?? null, army: o.army?.map(a => ({ ...a })), stock: o.stock ? { ...o.stock } : undefined };
@@ -232,6 +271,17 @@ export function createWorld(seed = 1, difficulty?: Difficulty[], factions: reado
       routeDays: 0, guidesUntil: 0, tradeWeek: 0,
     })),
   };
+  // the scenario's setup: more heroes, objects already held, extra resources
+  st.players.forEach((pl, i) => {
+    for (let n = 1; n < Math.min(MAX_HEROES, sc.heroes ?? 1); n++) {
+      const def = ROSTER[pl.faction][n];
+      const town = st.objects.find(o => o.type === 'town' && o.owner === i);
+      const tile = def && town && freeTileNear(st, town);
+      if (tile) pl.heroes.push(makeHero(def, tile, []));
+    }
+    if (sc.bonus?.[i]) addRes(pl, sc.bonus[i]);
+  });
+  for (const [id, p] of Object.entries(sc.held ?? {})) { const o = st.objects.find(x => x.id === id); if (o && p < st.players.length) o.owner = p; }
   st.players.forEach((_, i) => revealAround(st, i));
   return st;
 }
@@ -369,7 +419,7 @@ function freeTileNear(st: WorldState, town: WObject): Tile | null {
   for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
     const t: Tile = [town.tile[0] + dx, town.tile[1] + dy];
     if (!dx && !dy) continue;
-    if (!inMap(t) || !'.f'.includes(terrainAt(st, t)) || inFootprint(town, t) || footprintTown(st, t)) continue;
+    if (!inMap(st, t) || !'.f'.includes(terrainAt(st, t)) || inFootprint(town, t) || footprintTown(st, t)) continue;
     if (objectOn(st, t) || heroAt(st, t) || guardsNear(st, t).length) continue;
     cands.push(t);
   }
@@ -423,7 +473,7 @@ function removeHero(st: WorldState, p: number, heroId: string, events: WorldEven
 // ------------------------------------------------------------------ terrain and movement
 
 export const terrainAt = (st: WorldState, t: Tile): string => st.terrain[t[1]]?.[t[0]] ?? '~';
-export const inMap = (t: Tile) => t[0] >= 0 && t[1] >= 0 && t[0] < W && t[1] < H;
+export const inMap = (st: WorldState, t: Tile) => t[0] >= 0 && t[1] >= 0 && t[0] < mapWidth(st) && t[1] < mapHeight(st);
 
 export interface MoveMods { pathfinding: number; guides: boolean }
 /** The movement modifiers of a hero: its Pathfinding skill and the village guides. */
@@ -472,7 +522,7 @@ export const guardsNear = (st: WorldState, t: Tile) => st.objects.filter(o => o.
  * With `throughOwn` your own heroes are ignored (the map AI uses it to find which of them blocks a crossing; moveHero still stops before one). */
 export function findPath(st: WorldState, p: number, goal: Tile, throughOwn = false): { path: Tile[]; cost: number[] } | null {
   const hero = activeHero(st, p);
-  if (!hero || !inMap(goal)) return null;
+  if (!hero || !inMap(st, goal)) return null;
   const mods = moveMods(st, p, hero);
   const fpTown = footprintTown(st, goal);
   if (fpTown) goal = fpTown.tile; // aiming at the body of a town means heading for its gate
@@ -502,7 +552,7 @@ export function findPath(st: WorldState, p: number, goal: Tile, throughOwn = fal
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
       if (!dx && !dy) continue;
       const n: Tile = [cur[0] + dx, cur[1] + dy];
-      if (!inMap(n) || body.has(k(n))) continue;
+      if (!inMap(st, n) || body.has(k(n))) continue;
       if (zone && !(sameTile(n, goal) && objAt.get(k(n))?.type === 'guard')) continue;
       const c = stepCost(st, faction, n, !!(dx && dy), mods);
       if (!isFinite(c)) continue;
@@ -521,7 +571,7 @@ export function findPath(st: WorldState, p: number, goal: Tile, throughOwn = fal
 export function whyUnreachable(st: WorldState, p: number, t: Tile): string {
   const hero = activeHero(st, p);
   if (!hero) return 'No hero selected';
-  if (!inMap(t)) return '';
+  if (!inMap(st, t)) return '';
   if (sameTile(t, hero.tile)) return '';
   if (findPath(st, p, t)) return '';
   const ter = terrainAt(st, t);
@@ -554,7 +604,7 @@ function revealAround(st: WorldState, p: number, radius = 8, center?: Tile) {
   ];
   for (const { c, r } of points) {
     for (let y = c[1] - r; y <= c[1] + r; y++) for (let x = c[0] - r; x <= c[0] + r; x++) {
-      if (inMap([x, y]) && (x - c[0]) ** 2 + (y - c[1]) ** 2 <= r * r + r) set.add(`${x},${y}`);
+      if (inMap(st, [x, y]) && (x - c[0]) ** 2 + (y - c[1]) ** 2 <= r * r + r) set.add(`${x},${y}`);
     }
   }
   pl.explored = [...set];
@@ -608,7 +658,7 @@ function visit(st: WorldState, p: number, hero: HeroState, o: WObject, events: W
     if (o.give) addRes(pl, o.give);
     let text = o.give ? `Found ${resText(o.give)}.` : '';
     if (o.bonus === 'command') { hero.command += 1; text += ' The dispatches carry new orders: +1 Command.'; }
-    if (o.bonus === 'reveal') { revealAround(st, p, 60, [Math.floor(W / 2), Math.floor(H / 2)]); text += ' The chart reveals the whole basin.'; events.push({ type: 'reveal', player: p }); }
+    if (o.bonus === 'reveal') { revealAround(st, p, 60, [Math.floor(mapWidth(st) / 2), Math.floor(mapHeight(st) / 2)]); text += ' The chart reveals the whole map.'; events.push({ type: 'reveal', player: p }); }
     st.log.push(`${hero.name}: ${text.trim()}`);
     events.push({ type: 'collect', player: p, hero: hero.id, object: o.id, text: text.trim() });
   } else if (o.type === 'mine') {
@@ -981,11 +1031,12 @@ export function endTurn(st: WorldState): WorldEvent[] {
   revealAround(st, st.turn);
   events.push({ type: 'turn', player: st.turn });
   // the river routes: count this turn if all three posts are held, else start again
-  pl.routeDays = holdsRoutes(st, st.turn) ? pl.routeDays + 1 : 0;
-  if (pl.routeDays >= ROUTE_DAYS) {
+  const toWin = routeDaysToWin(st);
+  pl.routeDays = toWin && holdsRoutes(st, st.turn) ? pl.routeDays + 1 : 0;
+  if (toWin && pl.routeDays >= toWin) {
     st.winner = st.turn;
     st.winReason = 'routes';
-    st.log.push(`${pl.name} have held the river routes for ${ROUTE_DAYS} days and win!`);
+    st.log.push(`${pl.name} have held the river routes for ${toWin} days and win!`);
     events.push({ type: 'win', player: st.turn, how: 'routes' });
   } else if (!pl.heroes.length && !st.objects.some(o => o.type === 'town' && !o.gone && o.owner === st.turn)) {
     st.winner = (st.turn + 1) % st.players.length;

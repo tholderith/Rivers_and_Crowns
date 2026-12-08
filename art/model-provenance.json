@@ -6791,6 +6791,80 @@
      "made": "2026-12-07T22:02:42"
     }
    ]
+  },
+  "public/assets/scenes/L-20-hd.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Lake Crossing map painting: painted from a colour plan, redrawn in six overlapping pieces and stitched along least-difference seams (tools/map_detail.py), sandbars patched. Personal, non-commercial use only.",
+   "passes": [
+    {
+     "file": "20261207-224537_game_lake-map-edit-v4_s1842716463.png",
+     "seed": 1842716463,
+     "mode": "edit, quality full",
+     "input": "art/incoming/lake/sketch.png (tools/lake_layout.py)",
+     "prompt": "Turn this colour plan into a detailed painted top-down adventure map for a strategy game, keeping every shape exactly where it is and the same size. The blue areas become a lake and rivers of clear blue water with sandy shores, reeds and a few rocks. The dark green areas dotted with coloured circles become dense autumn forest seen from above: every circle becomes a separate tree crown, dark pines, red and gold maples, orange oaks, birches, packed tightly with shadows between them. The olive green areas become open meadow with grass tufts, wildflowers, a few bushes and faint dirt trails. The grey areas become rocky ridges of grey boulders. The two pale blue strips become shallow fords: sandy bars in shallow water with stepping stones. The tan strip becomes a dirt portage trail. Crisp pixel-art game look, clean dark outlines, painterly shading, warm autumn palette. No buildings, people, boats, text or grid."
+    },
+    {
+     "file": "20261207-224812_game_lake-piece-0-0_s777.png",
+     "seed": 777,
+     "mode": "edit, quality full",
+     "input": "piece 0-0 of the 3072x2048 upscale (tools/map_detail.py)",
+     "prompt": "Keep this picture exactly as it is: the same shorelines, water, island, sand bars, trees, rocks and meadow in the same places, same colours and the same lighting. Only redraw it sharper and more detailed as crisp pixel-art: clean dark outlines on every tree crown, rock and reed clump, crisp sandy shore edges, fine grass texture. Do not add or remove anything."
+    },
+    {
+     "file": "20261207-224859_game_lake-piece-0-1_s777.png",
+     "seed": 777,
+     "mode": "edit, quality full",
+     "input": "piece 0-1 of the 3072x2048 upscale (tools/map_detail.py)",
+     "prompt": "Keep this picture exactly as it is: the same shorelines, water, island, sand bars, trees, rocks and meadow in the same places, same colours and the same lighting. Only redraw it sharper and more detailed as crisp pixel-art: clean dark outlines on every tree crown, rock and reed clump, crisp sandy shore edges, fine grass texture. Do not add or remove anything."
+    },
+    {
+     "file": "20261207-224947_game_lake-piece-0-2_s777.png",
+     "seed": 777,
+     "mode": "edit, quality full",
+     "input": "piece 0-2 of the 3072x2048 upscale (tools/map_detail.py)",
+     "prompt": "Keep this picture exactly as it is: the same shorelines, water, island, sand bars, trees, rocks and meadow in the same places, same colours and the same lighting. Only redraw it sharper and more detailed as crisp pixel-art: clean dark outlines on every tree crown, rock and reed clump, crisp sandy shore edges, fine grass texture. Do not add or remove anything."
+    },
+    {
+     "file": "20261207-225045_game_lake-piece-1-0_s777.png",
+     "seed": 777,
+     "mode": "edit, quality full",
+     "input": "piece 1-0 of the 3072x2048 upscale (tools/map_detail.py)",
+     "prompt": "Keep this picture exactly as it is: the same shorelines, water, island, sand bars, trees, rocks and meadow in the same places, same colours and the same lighting. Only redraw it sharper and more detailed as crisp pixel-art: clean dark outlines on every tree crown, rock and reed clump, crisp sandy shore edges, fine grass texture. Do not add or remove anything."
+    },
+    {
+     "file": "20261207-225132_game_lake-piece-1-1_s777.png",
+     "seed": 777,
+     "mode": "edit, quality full",
+     "input": "piece 1-1 of the 3072x2048 upscale (tools/map_detail.py)",
+     "prompt": "Keep this picture exactly as it is: the same shorelines, water, island, sand bars, trees, rocks and meadow in the same places, same colours and the same lighting. Only redraw it sharper and more detailed as crisp pixel-art: clean dark outlines on every tree crown, rock and reed clump, crisp sandy shore edges, fine grass texture. Do not add or remove anything."
+    },
+    {
+     "file": "20261207-225220_game_lake-piece-1-2_s777.png",
+     "seed": 777,
+     "mode": "edit, quality full",
+     "input": "piece 1-2 of the 3072x2048 upscale (tools/map_detail.py)",
+     "prompt": "Keep this picture exactly as it is: the same shorelines, water, island, sand bars, trees, rocks and meadow in the same places, same colours and the same lighting. Only redraw it sharper and more detailed as crisp pixel-art: clean dark outlines on every tree crown, rock and reed clump, crisp sandy shore edges, fine grass texture. Do not add or remove anything."
+    },
+    {
+     "file": "20261207-225659_game_lake-bar-north_s778.png",
+     "seed": 778,
+     "mode": "edit, quality full",
+     "input": "crop 1152,384 640x640 (tools/map_patch.py)",
+     "prompt": "Fill the narrow strip of blue water that runs between the two parallel sandbars with sand, so they become one single wide sandbar crossing the lake from the forest shore down to the island: pale wet sand with a few flat stepping stones, small puddles and tufts of reeds along its edges. Keep everything else exactly the same: the lake water on both sides, the island, the trees, the reeds and the rocks, same colours, same crisp pixel-art style."
+    },
+    {
+     "file": "20261207-225745_game_lake-bar-south_s778.png",
+     "seed": 778,
+     "mode": "edit, quality full",
+     "input": "crop 1280,1024 640x640 (tools/map_patch.py)",
+     "prompt": "Fill the narrow strip of blue water that runs between the two parallel sandbars with sand, so they become one single wide sandbar crossing the lake from the island down to the forest shore: pale wet sand with a few flat stepping stones, small puddles and tufts of reeds along its edges. Keep everything else exactly the same: the lake water on both sides, the island, the trees, the reeds and the rocks, same colours, same crisp pixel-art style."
+    }
+   ]
+  },
+  "public/assets/scenes/L-20.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "L-20-hd.webp at half size",
+   "passes": []
   }
  }
 }

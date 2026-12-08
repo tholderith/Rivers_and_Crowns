@@ -1,0 +1,530 @@
+{
+ "_note": "Lake Crossing map (Phase 4), laid out by tools/lake_layout.py: point-symmetric, so neither seat starts closer to anything. Terrain letters as in world.json.",
+ "image": "L-20",
+ "tile": 48,
+ "terrain": [
+  "ffffffffffffffffffffffffffff~~ffffffffffffffffff",
+  "ffffffffff^^^^^^ffffffffffff~~ffffffffffffffffff",
+  "fffffffff^^^^^^^^ffffffffffff~~fffffffffffffffff",
+  "ffffffffff^^^^^^fffffffffffffFFffff...ffffffffff",
+  "ffff....ffffffffff...ffffffffFFff.....ffffffffff",
+  "fff......ffffffffffffffffffff~~ff......fffffffff",
+  "fff......ffffffffffffffffffff~~ff.......ffffffff",
+  "fff........fffffffffffff~~fff~~f.........fffffff",
+  "fff.........ffffffffffFF~~~f~~.f........ffffffff",
+  "ffff..........ffff~ff~FF~~~~~~~f......ffffffffff",
+  "ffff..........ff~~~~~~FF~~~~~~~~...........fffff",
+  "ffff...........~~ff~~~FF~~~~~~~~f...........ffff",
+  "fff........fff.~~~~~~~FF~~~~~~~~~ff.........ffff",
+  "ffff......f.fff~~~~~~~FF~~~~~~~~~~ff........ffff",
+  "fff..........f~~~~~~~~f..f~~~~~~~~ff........ffff",
+  "ffff..........~~~~~~~ff.fff~~~~~~~f.........ffff",
+  "ffff..........~~~~~~~fff.ff~~~~~~~f.........ffff",
+  "ffff.........f~~~~~~~~ffff~~~~~~~~fff........fff",
+  "ffff........ff~~~~~~~~~~FF~~~~~~~ffff.......ffff",
+  "ffff...........~~~~~~~~~FF~~~~~~~ffff.......ffff",
+  "ffffff...f......~~~~~~~~FF~~~ff~~ff.f........fff",
+  "ffffff.........f~~~~~~~~FF~~~~~~ff.f.........fff",
+  "ffffffffff......f~~~~~~~FF~ff~ffff..........ffff",
+  "fffffffff.f......f~~f~~~FFfffffffff.........ffff",
+  "ffffffff.........~~fff~~.fffffffffff.f.......fff",
+  "fffffff..........~~ffffffffffffffffffff......fff",
+  "fffffffff.......f~~ffffffffffffffffffff......fff",
+  "fffff.ffff.......PP.fffffffff..ffffffff...f.ffff",
+  "ffff.fffff..f.ff.PPffffffff.....^^^^^^ff....ffff",
+  "fffffffffffffffff~~ffffffffffff^^^^^^^^fffffffff",
+  "ffffffffffffffffff~~ffffffffffff^^^^^^ffffffffff",
+  "ffffffffffffffffff~~ffffffffffffffffffffffffffff"
+ ],
+ "objects": [
+  {
+   "id": "town-w",
+   "type": "town",
+   "faction": "french",
+   "name": "Fort Saint-Laurent",
+   "tile": [
+    7,
+    16
+   ],
+   "sprite": "L-01/L-01-01",
+   "owner": 0
+  },
+  {
+   "id": "town-e",
+   "type": "town",
+   "faction": "haudenosaunee",
+   "name": "Kanyen Town",
+   "tile": [
+    40,
+    13
+   ],
+   "sprite": "L-02/L-02-01",
+   "owner": 1
+  },
+  {
+   "id": "mine-saw",
+   "type": "mine",
+   "kind": "timber",
+   "name": "Sawmill",
+   "income": {
+    "timber": 2
+   },
+   "tile": [
+    12,
+    8
+   ],
+   "sprite": "L-04/L-04-01"
+  },
+  {
+   "id": "mine-lumber",
+   "type": "mine",
+   "kind": "timber",
+   "name": "Lumber Camp",
+   "income": {
+    "timber": 2
+   },
+   "tile": [
+    35,
+    23
+   ],
+   "sprite": "L-04/L-04-01"
+  },
+  {
+   "id": "mine-farm",
+   "type": "mine",
+   "kind": "provisions",
+   "name": "Farmstead",
+   "income": {
+    "provisions": 2
+   },
+   "tile": [
+    13,
+    21
+   ],
+   "sprite": "L-04/L-04-04"
+  },
+  {
+   "id": "mine-farm-e",
+   "type": "mine",
+   "kind": "provisions",
+   "name": "Homestead",
+   "income": {
+    "provisions": 2
+   },
+   "tile": [
+    34,
+    10
+   ],
+   "sprite": "L-04/L-04-04"
+  },
+  {
+   "id": "mine-weir",
+   "type": "mine",
+   "kind": "provisions",
+   "name": "Fishing Camp",
+   "income": {
+    "provisions": 2
+   },
+   "tile": [
+    13,
+    11
+   ],
+   "sprite": "L-04/L-04-05"
+  },
+  {
+   "id": "mine-weir-e",
+   "type": "mine",
+   "kind": "provisions",
+   "name": "Eel Weir",
+   "income": {
+    "provisions": 2
+   },
+   "tile": [
+    34,
+    20
+   ],
+   "sprite": "L-04/L-04-05"
+  },
+  {
+   "id": "mine-iron",
+   "type": "mine",
+   "kind": "iron",
+   "name": "Iron Mine",
+   "income": {
+    "iron": 1
+   },
+   "tile": [
+    11,
+    4
+   ],
+   "sprite": "L-04/L-04-02"
+  },
+  {
+   "id": "mine-iron-e",
+   "type": "mine",
+   "kind": "iron",
+   "name": "Bog Iron Pits",
+   "income": {
+    "iron": 1
+   },
+   "tile": [
+    36,
+    27
+   ],
+   "sprite": "L-04/L-04-02"
+  },
+  {
+   "id": "ford-blockhouse",
+   "type": "mine",
+   "kind": "route",
+   "name": "Ford Blockhouse",
+   "income": {
+    "coin": 100
+   },
+   "tile": [
+    28,
+    4
+   ],
+   "sprite": "L-05/L-05-04"
+  },
+  {
+   "id": "portage-camp",
+   "type": "mine",
+   "kind": "route",
+   "name": "Portage Camp",
+   "income": {
+    "coin": 100
+   },
+   "tile": [
+    19,
+    27
+   ],
+   "sprite": "L-06/L-06-01"
+  },
+  {
+   "id": "pk-satchel",
+   "type": "pickup",
+   "give": {
+    "coin": 300
+   },
+   "bonus": "command",
+   "tile": [
+    23,
+    15
+   ],
+   "sprite": "L-07/L-07-06"
+  },
+  {
+   "id": "post-island",
+   "type": "mine",
+   "tile": [
+    24,
+    16
+   ],
+   "sprite": "L-05/L-05-02",
+   "kind": "coin",
+   "name": "Island Trading Post",
+   "income": {
+    "coin": 250
+   }
+  },
+  {
+   "id": "village",
+   "type": "village",
+   "name": "Riverside Village",
+   "tile": [
+    15,
+    24
+   ],
+   "sprite": "L-03/L-03-01",
+   "owner": null,
+   "stock": {
+    "U-HD-01": 8,
+    "U-HD-02": 10
+   }
+  },
+  {
+   "id": "village-e",
+   "type": "village",
+   "name": "Lakeshore Village",
+   "tile": [
+    32,
+    7
+   ],
+   "sprite": "L-03/L-03-01",
+   "owner": null,
+   "stock": {
+    "U-HD-01": 8,
+    "U-HD-02": 10
+   }
+  },
+  {
+   "id": "tower-west",
+   "type": "tower",
+   "name": "Lookout Tower",
+   "radius": 12,
+   "tile": [
+    4,
+    4
+   ],
+   "sprite": "L-05/L-05-03"
+  },
+  {
+   "id": "tower-east",
+   "type": "tower",
+   "name": "Lookout Tower",
+   "radius": 12,
+   "tile": [
+    43,
+    27
+   ],
+   "sprite": "L-05/L-05-03"
+  },
+  {
+   "id": "pk-chest",
+   "type": "pickup",
+   "give": {
+    "coin": 500
+   },
+   "tile": [
+    5,
+    9
+   ],
+   "sprite": "L-07/L-07-05"
+  },
+  {
+   "id": "pk-chest-e",
+   "type": "pickup",
+   "give": {
+    "coin": 500
+   },
+   "tile": [
+    42,
+    22
+   ],
+   "sprite": "L-07/L-07-05"
+  },
+  {
+   "id": "pk-logs",
+   "type": "pickup",
+   "give": {
+    "timber": 5
+   },
+   "tile": [
+    9,
+    12
+   ],
+   "sprite": "L-07/L-07-02"
+  },
+  {
+   "id": "pk-logs-e",
+   "type": "pickup",
+   "give": {
+    "timber": 5
+   },
+   "tile": [
+    38,
+    19
+   ],
+   "sprite": "L-07/L-07-02"
+  },
+  {
+   "id": "pk-iron",
+   "type": "pickup",
+   "give": {
+    "iron": 3
+   },
+   "tile": [
+    17,
+    5
+   ],
+   "sprite": "L-07/L-07-03"
+  },
+  {
+   "id": "pk-iron-e",
+   "type": "pickup",
+   "give": {
+    "iron": 3
+   },
+   "tile": [
+    30,
+    26
+   ],
+   "sprite": "L-07/L-07-03"
+  },
+  {
+   "id": "pk-corn",
+   "type": "pickup",
+   "give": {
+    "provisions": 5
+   },
+   "tile": [
+    5,
+    27
+   ],
+   "sprite": "L-07/L-07-04"
+  },
+  {
+   "id": "pk-corn-e",
+   "type": "pickup",
+   "give": {
+    "provisions": 5
+   },
+   "tile": [
+    42,
+    4
+   ],
+   "sprite": "L-07/L-07-04"
+  },
+  {
+   "id": "g-wolves",
+   "type": "guard",
+   "name": "Wolf pack",
+   "army": [
+    {
+     "unit": "U-NE-01",
+     "count": 10
+    }
+   ],
+   "tile": [
+    9,
+    6
+   ],
+   "sprite": "L-08/L-08-01"
+  },
+  {
+   "id": "g-wolves-e",
+   "type": "guard",
+   "name": "Wolf pack",
+   "army": [
+    {
+     "unit": "U-NE-01",
+     "count": 10
+    }
+   ],
+   "tile": [
+    38,
+    25
+   ],
+   "sprite": "L-08/L-08-01"
+  },
+  {
+   "id": "g-deserters",
+   "type": "guard",
+   "name": "Deserters at the ford",
+   "army": [
+    {
+     "unit": "U-NE-03",
+     "count": 12
+    },
+    {
+     "unit": "U-NE-05",
+     "count": 6
+    }
+   ],
+   "tile": [
+    31,
+    3
+   ],
+   "sprite": "L-08/L-08-03"
+  },
+  {
+   "id": "g-toughs",
+   "type": "guard",
+   "name": "River brigands at the portage",
+   "army": [
+    {
+     "unit": "U-NE-03",
+     "count": 12
+    },
+    {
+     "unit": "U-NE-05",
+     "count": 6
+    }
+   ],
+   "tile": [
+    16,
+    28
+   ],
+   "sprite": "L-08/L-08-04"
+  },
+  {
+   "id": "g-bear",
+   "type": "guard",
+   "name": "Black bear",
+   "army": [
+    {
+     "unit": "U-NE-02",
+     "count": 3
+    }
+   ],
+   "tile": [
+    21,
+    7
+   ],
+   "sprite": "L-08/L-08-02"
+  },
+  {
+   "id": "g-bear-e",
+   "type": "guard",
+   "name": "Black bear",
+   "army": [
+    {
+     "unit": "U-NE-02",
+     "count": 3
+    }
+   ],
+   "tile": [
+    26,
+    24
+   ],
+   "sprite": "L-08/L-08-02"
+  },
+  {
+   "id": "g-cat-west",
+   "type": "guard",
+   "name": "Catamounts",
+   "army": [
+    {
+     "unit": "U-NE-04",
+     "count": 4
+    }
+   ],
+   "tile": [
+    3,
+    20
+   ],
+   "sprite": "U-NE-04/U-NE-04-01"
+  },
+  {
+   "id": "g-cat-east",
+   "type": "guard",
+   "name": "Catamounts",
+   "army": [
+    {
+     "unit": "U-NE-04",
+     "count": 4
+    }
+   ],
+   "tile": [
+    44,
+    11
+   ],
+   "sprite": "U-NE-04/U-NE-04-01"
+  }
+ ],
+ "players": [
+  {
+   "start": [
+    7,
+    17
+   ]
+  },
+  {
+   "start": [
+    40,
+    14
+   ]
+  }
+ ]
+}

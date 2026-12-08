@@ -3,13 +3,21 @@
 // Reads the world state; never changes it.
 
 import { Application, Assets, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
-import { type Tile, type WorldState, type WObject, MAP_W, MAP_H, TILE, isExplored, ROSTER, activeHero } from '../sim/world';
+import { type Tile, type WorldState, type WObject, TILE, isExplored, ROSTER, activeHero, mapImage, mapWidth, mapHeight } from '../sim/world';
 import { asset } from './assets';
 import { factionColor } from '../data/factions';
 import { sfx } from '../audio/sfx';
 import { SIZE, SPRITE_BOUNDS, placeObject, groundUnder, needsClearing, clearingFor } from './placement';
 
-const MW = MAP_W * TILE, MH = MAP_H * TILE;
+// The map on show: its size in tiles and pixels, and its painting. Set from the world by useMap.
+let MAP_W = 40, MAP_H = 26, MW = MAP_W * TILE, MH = MAP_H * TILE;
+let MAP_IMAGE = 'L-10';
+let BG = 'scenes/L-10-hd.webp';
+function useMap(world: WorldState) {
+  MAP_W = mapWidth(world); MAP_H = mapHeight(world); MW = MAP_W * TILE; MH = MAP_H * TILE;
+  MAP_IMAGE = mapImage(world);
+  BG = `scenes/${MAP_IMAGE}-hd.webp`;
+}
 /** Seat colours, used when both players play the same faction. */
 const SEAT_COLOUR = ['#2f5aa8', '#7a3b8f'];
 /** A player's colour: their faction's, or their seat's when both sides play the same faction. */
@@ -23,8 +31,6 @@ const lighten = (hex: string, k = 0.25): string => '#' + [1, 3, 5].map(i => {
   return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0');
 }).join('');
 const VISIBLE_TILES = 20; // tiles across the view at the default zoom
-const BG = 'scenes/L-10-hd.webp';
-const MAP_IMAGE = 'L-10';
 const CLEARINGS = [1, 2, 3].map(i => `clearing-${i}`);
 
 export const tileCenter = (t: Tile) => ({ x: t[0] * TILE + TILE / 2, y: t[1] * TILE + TILE / 2 });
@@ -39,6 +45,7 @@ const allHeroIds = (world: WorldState) => {
 };
 
 export async function loadMapTextures(world: WorldState): Promise<Record<string, Texture>> {
+  useMap(world);
   const urls = new Set<string>([asset(BG)]);
   for (const o of world.objects) urls.add(spriteUrl(o.sprite));
   for (const c of CLEARINGS) urls.add(spriteUrl(c));
@@ -94,6 +101,8 @@ export class MapView {
   async init(host: HTMLElement, world: WorldState, textures: Record<string, Texture>) {
     this.tex = textures;
     this.host = host;
+    useMap(world);
+    this.cam = { x: MW / 2, y: MH / 2 };
     await this.app.init({ resizeTo: host, background: '#0b1428', antialias: true, resolution: Math.min(window.devicePixelRatio || 1, 2), autoDensity: true });
     host.appendChild(this.app.canvas);
     const bg = new Sprite(this.tex[asset(BG)]);

@@ -7,7 +7,7 @@ import {
   garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, type WObject, encounterBattle,
   activeHero, selectHero, heroById, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
-  routeHold, ROUTE_OBJECTS, ROUTE_DAYS, serializeWorld, deserializeWorld, whyUnreachable,
+  routeHold, ROUTE_OBJECTS, routeDaysToWin, scenarioOf, serializeWorld, deserializeWorld, whyUnreachable,
 } from '../sim/world';
 import { type BattleState, UNITS, act, begin } from '../sim/battle';
 import { chooseAbility, chooseAction } from '../sim/ai';
@@ -65,11 +65,11 @@ function aiRival(st: WorldState, ctrl: [Ctrl, Ctrl]): { p: number; difficulty: D
 }
 
 /** Start a new campaign (AI players at `aiDifficulty`, humans at normal; `factions` for the west and east starts), or resume a saved one. */
-export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState, aiDifficulty: Difficulty = 'normal', factions?: readonly string[]) {
+export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState, aiDifficulty: Difficulty = 'normal', factions?: readonly string[], scenario = 'basin') {
   control = ctrl;
   playBattle = play;
   exitToMenu = onExit;
-  world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')), factions);
+  world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')), factions, scenario);
   busy = false;
   planned = null;
   reports = world.players.map(() => null);
@@ -101,7 +101,7 @@ export function savedCampaign(): string | null {
     const st = deserializeWorld(w);
     const who = ctrl[0] === 'human' && ctrl[1] === 'human' ? 'Hotseat' : st.players[ctrl.indexOf('human')].name;
     const rival = aiRival(st, ctrl);
-    return `${who}${rival ? ` vs ${DIFFICULTY_NAME[rival.difficulty]} AI` : ''} · week ${weekOf(st.day)}, day ${dayOfWeek(st.day)}`;
+    return `${scenarioOf(st.scenario).name} · ${who}${rival ? ` vs ${DIFFICULTY_NAME[rival.difficulty]} AI` : ''} · week ${weekOf(st.day)}, day ${dayOfWeek(st.day)}`;
   } catch { return null; }
 }
 
@@ -150,7 +150,7 @@ function render() {
   const rival = aiRival(world, control);
   $('mapday').innerHTML = `<b>Week ${weekOf(world.day)} · Day ${dayOfWeek(world.day)}</b>${pl.name} to move
     ${rival ? `<span class="rival diff-${rival.difficulty}" title="The AI rival's difficulty, chosen at the start of the campaign">Rival: ${world.players[rival.p].name} AI · ${DIFFICULTY_NAME[rival.difficulty]}</span>` : ''}
-    <span class="routes" title="Hold the ford blockhouse, the portage camp and the Island Trading Post at the start of ${ROUTE_DAYS} of your turns in a row to win">River routes ${held}/3${held === 3 ? ` · ${routeHold(world, v)}/${ROUTE_DAYS} days` : ''}</span>`;
+    ${routeDaysToWin(world) ? `<span class="routes" title="Hold the ford blockhouse, the portage camp and the Island Trading Post at the start of ${routeDaysToWin(world)} of your turns in a row to win">River routes ${held}/3${held === 3 ? ` · ${routeHold(world, v)}/${routeDaysToWin(world)} days` : ''}</span>` : `<span class="routes" title="${scenarioOf(world.scenario).name}: only taking the enemy town wins">Take the town</span>`}`;
   const h = hero();
   const ok = humanTurn() && !busy;
   const heroes = pl.heroes.map((x, i) => `<button class="herochip${i === pl.active ? ' on' : ''}" data-hero="${x.id}" ${ok ? '' : 'disabled'} title="${x.name}, level ${x.level}">
@@ -432,7 +432,7 @@ function finish() {
   const humans = control.map((c, i) => (c === 'human' ? i : -1)).filter(i => i >= 0);
   const title = humans.length === 1 ? (humans[0] === w ? 'Victory' : 'Defeat') : `${world.players[w].name} Win`;
   const when = `week ${weekOf(world.day)}, day ${dayOfWeek(world.day)}`;
-  const how = world.winReason === 'routes' ? `${world.players[w].name} held the river routes for ${ROUTE_DAYS} days and control the basin's trade (${when}).`
+  const how = world.winReason === 'routes' ? `${world.players[w].name} held the river routes for ${routeDaysToWin(world)} days and control the trade (${when}).`
     : world.winReason === 'elimination' ? `${world.players[(w + 1) % 2].name} have no heroes and no towns left (${when}).`
     : `${world.players[w].name} took the enemy town in ${when}.`;
   el.style.backgroundImage = `url(${asset(`scenes/${humans.length !== 1 || humans[0] === w ? 'K-06' : 'K-07'}.webp`)})`;
