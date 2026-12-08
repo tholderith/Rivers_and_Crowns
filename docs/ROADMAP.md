@@ -72,14 +72,17 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [ ] Per-scenario setup and goals (e.g. the village starts allied to one side, a two-hero start).
 - [ ] Scenario picker on the title screen.
 
+## Phase 5: Rivers, neighbours and a campaign
+
+- [ ] Boats on the adventure map (would add to the Wabanaki river play).
+- [ ] More independent communities, and more kinds of agreement with them.
+- [ ] A short campaign linking the scenarios (needs Phase 4's scenarios and scenario picker).
+
 ## Later
 
 - Desktop build (moved from Phase 3, about a day): Electron wrapper with saves in the documents folder, fullscreen
   and Quit; GitHub Actions builds for Windows, macOS and Linux (unsigned to start). Quicker option: an installable
   web app (PWA), about an hour. Steam if wanted ($100 fee, achievements and cloud saves).
-- Boats on the adventure map (would add to the Wabanaki river play).
-- More independent communities and agreement types.
-- A short campaign linking scenarios.
 
 ## Tooling debt
 
