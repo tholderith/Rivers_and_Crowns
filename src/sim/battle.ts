@@ -85,6 +85,9 @@ export interface BattleState {
   barriers?: string[]; // walled hex edges (edgeKey): no one crosses them; a blow struck over one into a wall hex does half damage
   walls?: { faction: string; level: number }; // town siege only: whose walls, which level (drawing; rules use works and barriers)
   queue: string[]; // stacks still to act this round, in order
+  /** Which side wins speed ties in round 1 (they alternate after that): a seeded coin flip at the first round.
+   * A fixed side decided almost every even fight (mirror battles: the right side won 80-100%). */
+  tieFirst?: SideIndex;
   active: string | null;
   inspired: boolean; // the active stack rolled good morale this turn
   winner: SideIndex | 'draw' | null;
@@ -441,6 +444,8 @@ export function preview(st: BattleState, a: Stack, d: Stack, ranged: boolean, fr
 
 function startRound(st: BattleState, events: BattleEvent[]) {
   st.round += 1;
+  if (st.tieFirst === undefined) st.tieFirst = nextRandom(st) < 0.5 ? 0 : 1;
+  const first = (st.tieFirst + st.round - 1) % 2;
   for (const s of st.stacks) {
     s.retaliated = false;
     s.waited = false;
@@ -450,7 +455,7 @@ function startRound(st: BattleState, events: BattleEvent[]) {
   const order = alive(st).slice().sort((a, b) => {
     const sp = unitOf(b).speed - unitOf(a).speed;
     if (sp) return sp;
-    if (a.side !== b.side) return ((a.side + st.round) % 2) - ((b.side + st.round) % 2);
+    if (a.side !== b.side) return (a.side === first ? 0 : 1) - (b.side === first ? 0 : 1);
     return a.id < b.id ? -1 : 1;
   });
   st.queue = order.map(s => s.id);
