@@ -179,7 +179,9 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
 - **Units and portraits regenerated 2026-12-07** with Qwen-Image 2.1 (personal, non-commercial licence; every
   asset is in `art/model-provenance.json`): one repaint pass for all 33 unit sheets and 13 portraits, with real
   transparency and code-drawn shadows, then single-change edits for 16 units whose men changed from pose to pose
-  (missing men, swapped clothes, a canoe on dry land, metal-bossed shields). What was fixed and the small things
+  (missing men, swapped clothes, a canoe on dry land, metal-bossed shields). A second sweep the same day compared
+  every man across his four poses (face, facial hair, headgear, clothes, weapon, size) and fixed 22 units,
+  including faces hidden behind a gun or an arm. What was fixed and the small things
   left (the English units' smoother look, a few reload poses that hold rather than load, one-man defeated poses)
   are in [the review](../art/review-2026-12-07-units-portraits.md); the method is in
   [art-pipeline.md](art-pipeline.md).

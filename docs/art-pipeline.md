@@ -126,6 +126,10 @@ between legs, under arms, inside the clothing or under bodies, paint what should
   (U-HD-07's attack pose). Check every face in the game-size row of the preview; if one reads as blank,
   edit that cell alone: "Give the left warrior a clearly painted face: strong dark eyebrows, a visible
   dark eye, a defined nose and a set mouth … Keep everything else exactly as it is."
+  A face hidden behind a musket or a raised arm also reads as blank: turn or lower the head so the face shows.
+- **Four-pose check, man by man.** For each man, compare ready, attack, reload and defeated: face and facial
+  hair, headgear and feathers, shirt, trousers and leggings, sash, weapon, and his height beside his comrade.
+  Count the men in each pose. Look at a strip of the faces at full size and a row of the poses at game size.
 
 **Single changes.** An instruction aimed at one figure in a whole sheet often does nothing, or changes the
 wrong pose. Edit the one cell alone instead and paste it back:
@@ -138,7 +142,19 @@ python tools/unit_sheet.py cut U-FR-03 <folder>/U-FR-03-patched.png --chain rc-U
 - Cells are 0 ready, 1 attack, 2 reload, 3 defeated.
 - **Adding a figure** works with a second picture: "In picture 1, add the drummer from picture 2 standing to
   the right of the flag-bearer, the same size … Keep the flag-bearer exactly as he is." Say what the new man
-  is doing, or he copies picture 2's pose (a raised sword in a reload pose).
+  is doing, or he copies picture 2's pose (a raised sword in a reload pose). The best picture 2 is a cell
+  where he stands alone in a calm pose ("put the two men side by side … copy both men faithfully"); a man
+  described only in words comes out younger and cleaner than in his other poses.
+- **One change per edit, and name the man by place and dress** ("the kneeling man on the right in the red
+  cap"). Two changes in one edit spread: feathers came off both archers, red leggings went on both.
+- **Taking off facial hair often blanks the face.** Spell the features out: "dark eye and eyebrow, clearly
+  drawn nose, closed mouth as a short dark line; no moustache, smooth skin".
+- **Chaining edits:** never give a transparent output as picture 1 of the next edit. Put it on parchment
+  first (alpha-composite onto `#F0E2C0`); `crop` output already is.
+- `paste` resizes the edit to the cell and clears any small piece touching the cell's edge
+  (`drop_edge_specks`): Qwen sometimes leaves a speck in a corner.
+- **Sizes between poses:** if one man stands a head taller in one pose than in the others, scale him in
+  the Studio image in code (about his feet), save it as a new file and paste that. Record the scale in the note.
 - **Changes that apply to every figure** (plain wooden shields everywhere, tan leggings on everyone) can go
   to the whole sheet, but expect it to catch only some of them; finish the rest cell by cell.
 - Qwen keeps what it was not asked to change, so a chain of single changes is fine: the usual two-pass
@@ -343,7 +359,8 @@ contact sheet where only the style was judged. The rules:
   Leftover objects from the source sheet (a grenade on a pioneer) fail.
 - **Count limbs and fingers;** check faces and feet.
 - **Unit sheets: the same men in all four poses.** Same clothes, hats, sashes and gear in ready, attack,
-  reload and defeated. A new man, a hat swap or a sash that appears in one pose fails.
+  reload and defeated. A new man, a hat swap or a sash that appears in one pose fails, and so do a
+  moustache that comes and goes, a shirt that turns white, and a face hidden behind a gun.
 - **Cut-out:** look on a contrasting background (magenta) for holes, halos, cream fringes, pale patches
   between legs or spokes, and background left in enclosed gaps (between an arm and a body, between wheel
   spokes, between a gun and a neck).

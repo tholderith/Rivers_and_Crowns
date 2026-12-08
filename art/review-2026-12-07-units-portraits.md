@@ -104,15 +104,12 @@ painted like the others, and the tricorn under H-FR-01's arm was repainted.
 
 - The English units keep their smoother look; the repaint sharpened their outlines but did not make them
   pixel-art like the French.
-- A defeated pose with one man where the others show two (U-HD-03, U-WB-03), and U-HD-01 Scouts, one man in
-  every pose: read as the last man falling.
+- A defeated pose with one man where the others show two (U-HD-03, U-HD-04, U-FR-02, U-EN-03, U-WB-01,
+  U-WB-02, U-WB-03, U-WB-06), and U-HD-01 Scouts, one man in every pose: read as the last man falling.
 - Reload poses that hold the gun rather than load it: U-HD-03 (right man has no musket in reload), U-HD-05
   (the added men hold their muskets), U-NE-05 (left man stands at ready). U-HD-01 and U-WB-04 reload on the
   run. U-FR-05 and U-EN-07 now ram the muzzle.
 - The mossy log behind U-HD-06 and U-WB-05 when they reload: cover, kept.
-- U-HD-01: grey trousers in attack, red elsewhere.
-- U-HD-04: the young man's sash is plaid in ready, and his shirt is brighter white there; U-WB-07's shirt
-  likewise.
 - U-HD-07: the headband man is bare-armed in ready only; both fallen men wear the blue headband.
 - U-EN-04: the left man's axe head shows behind the right man in attack.
 - U-EN-05: the second horse in reload is a little smaller. U-NE-01's attack and reload are nearly the same
@@ -121,3 +118,40 @@ painted like the others, and the tricorn under H-FR-01's arm was repainted.
   trousers (U-HD-07): invisible at game size.
 - H-FR-01: a small gap between the coat tails at the bottom; H-HD-01: a tiny hole beside the left earring.
   Both are under the circle's crop or too small to see.
+
+## Face and four-pose sweep (same day)
+
+U-HD-07's attack pose shipped with a face that read as blank, and his facial hair changed between poses.
+Every unit was then checked man by man across his four poses: face and facial hair, headgear and feathers,
+shirt, trousers and leggings, weapon, size, and the number of men. Faces were checked again in a strip at
+full size and in a row at game size (118 px). A face hidden behind a gun or an arm counted as missing.
+
+| Unit | Fixed |
+|---|---|
+| U-EN-02 | Attack: a clear face, matching ready |
+| U-EN-03 | Attack face matched to ready; defeated man has his moustache |
+| U-EN-04 | Reload: a hand axe instead of a shovel; defeated: one felling axe instead of a fused shovel-axe |
+| U-EN-06 | Ready: no feather in the right man's hat (none in the other poses) |
+| U-EN-07 | Ready face matched; reload: two gunners, not three; defeated: the moustached gunner keeps his moustache, the other gunner has a face |
+| U-FR-01 | Defeated: the same two men as ready (grey-haired man with moustache kneeling, young clean-shaven man lying) |
+| U-FR-02 | Reload face matched; attack: the blue-cap man clean-shaven as elsewhere; defeated: the red-cap man has his moustache |
+| U-FR-05 | Same as U-EN-07 |
+| U-FR-06 | Ready and attack faces matched; defeated: the kneeling man has his moustache |
+| U-FR-07 | Reload rider's breeches tan like the others; defeated men in red caps with moustaches |
+| U-HD-01 | Attack: a clear face and red leggings; defeated: his feathered cap |
+| U-HD-02 | Feathers and red leggings on the same archer in every pose (attack and reload had them on the wrong man) |
+| U-HD-04 | Headband man's sash, boots and leggings match across poses; defeated man has the feathered cap, red leggings and his club; ready: the young man's shirt is cream with long sleeves, as elsewhere |
+| U-HD-05 | Ready face matched; defeated captain has his headdress and scalp lock |
+| U-HD-07 | Both men young and clean-shaven in every pose, with clear features at game size; linen sleeves and a plain wooden shield in ready; olive cap on the fallen man |
+| U-NE-03 | Two men in ready and reload, not one; reload: the red-coat man primes the pan; attack: the head-cloth man's breeches blue-grey as elsewhere; reload: head-cloth man scaled to 0.89 in code (he stood a head taller than in the other poses) |
+| U-NE-05 | Attack face, reload legs and defeated men matched to ready; defeated: his hand axe instead of a second musket, and his moustache |
+| U-WB-01 | Attack: the standing man in his checked shirt and belt, not a red sash; the kneeling man's face shows below the other man's musket |
+| U-WB-02 | Ready face matched; steel spearheads throughout; attack: the checked-shirt man's face shows in front of his arm; reload: the red-cap man's trousers grey as elsewhere |
+| U-WB-03 | Faces matched; ready and attack: axes, not knives, in both men's hands; the red blanket on the tan-shirt man in every pose; a stray handle removed in reload |
+| U-WB-06 | Warrior's face and chest paint and the coat man's moustache in every pose; defeated: his club, not an axe |
+| U-WB-07 | Defeated captain matched to ready; reload: three men, as elsewhere; every shirt cream (two were bright white) |
+
+What went wrong in the edits, and how each was handled (now in [art-pipeline.md](../docs/art-pipeline.md)):
+taking off facial hair often blanked the face; two changes in one edit spread to the other man; an added man
+copied the reference's action pose; a man added by description came out younger and in a cleaner style than
+in his other poses; an edit left a speck in a cell corner.

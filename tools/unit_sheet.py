@@ -186,6 +186,21 @@ def crop(unit: str, src_arg: str, q: int, out: Path) -> Path:
     return f
 
 
+def drop_edge_specks(im: Image.Image) -> Image.Image:
+    """Qwen edits sometimes leave a small opaque speck in a corner of the picture. A figure never touches the
+    edge of its cell, so a small piece that does is clutter: clear it before it joins a pose."""
+    a = np.array(im)
+    lab, n = ndimage.label(a[..., 3] > 20)
+    if n < 2:
+        return im
+    sizes = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    for i in edge:
+        if sizes[i - 1] < 0.02 * sizes.sum():
+            a[ndimage.binary_dilation(lab == i, iterations=3)] = 0
+    return Image.fromarray(a, "RGBA")
+
+
 def paste(unit: str, src_arg: str, edits: list[str], out: Path) -> Path:
     sheet = Image.open(find(src_arg)).convert("RGBA")
     if len(edits) % 2:
@@ -193,6 +208,7 @@ def paste(unit: str, src_arg: str, edits: list[str], out: Path) -> Path:
     for q, n in zip(edits[::2], edits[1::2]):
         bx = cell_box(sheet, int(q))
         e = Image.open(find(n)).convert("RGBa").resize((bx[2] - bx[0], bx[3] - bx[1]), Image.LANCZOS).convert("RGBA")
+        e = drop_edge_specks(e)
         sheet.paste(Image.new("RGBA", e.size, (0, 0, 0, 0)), bx[:2])
         sheet.paste(e, bx[:2])
     out.mkdir(parents=True, exist_ok=True)
