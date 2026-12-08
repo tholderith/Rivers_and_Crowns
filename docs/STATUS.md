@@ -60,6 +60,11 @@ North America around 1700. This is a personal project; none of it is meant as re
   whaleboat, Wabanaki birchbark canoe; each faction's fee, boarding cost and water speed are in `factions.json`).
   Going ashore, or reaching an object or a hero from the water, ends the day. Wabanaki canoes are cheaper, faster
   and carried over portages.
+- Landing watch (Lake Crossing): each town keeps a watch at its own landing (`watch` on the landing in the map
+  file). Whoever holds the town sees every boat out on the lake, through the fog; the boat is drawn above the fog
+  and has a tooltip.
+- A hero standing at its own town's gate stands with the town: attacking it means storming the town, and the
+  garrison fights behind the walls. The tooltip on such a hero says so.
 - Two victories: capture the enemy town, or hold the ford blockhouse, portage camp and Island
   Trading Post at the start of 4 of your turns in a row. Elimination also ends the game.
 - Cursor and target ring show what a click does (move, enter, attack, claim, pick up, talk,
@@ -94,6 +99,11 @@ North America around 1700. This is a personal project; none of it is meant as re
   hires up to three heroes; picks skills; uses the village.
 - Keeps a home garrison and runs home when it sees a threat; guards and retakes the river-route posts and plays for
   the routes win when the enemy town is too strong; a friendly hero on a one-tile crossing steps aside.
+- Sense of danger (2026-12-08): a hero afloat counts as a threat at its boat's speed, not walking speed; a target
+  is judged by where the hero stops for the night on the way, not only where it ends up (it won't walk out of
+  safety into a stronger army's reach); a hero at home stays behind the walls while an army that would beat it is
+  within a day; the main army races home when an army that would take the town will get there first, even one it
+  could beat in the field (chasing a quicker army only leaves the town open).
 - Judges fights with `armyPower`: a per-figure strength from health, damage, attack and defence, times what the
   unit's traits and speed are worth, fitted on 1,400 simulated battles. It predicts 98% of outcomes on fresh battles
   with no lean between the factions (bias 0.002).
@@ -126,8 +136,16 @@ Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trad
 
 ## Latest test results (2026-12-08)
 
-- 193 unit tests pass (10 gated reports skipped), including boats (`tests/boats.test.ts`), the communities
-  (`tests/communities.test.ts`) and the campaign (`tests/chapters.test.ts`).
+- 200 unit tests pass (10 gated reports skipped), including boats (`tests/boats.test.ts`), the communities
+  (`tests/communities.test.ts`), the campaign (`tests/chapters.test.ts`) and the landing watch, the gate and the
+  AI's sense of danger (`tests/landingWatch.test.ts`).
+- Lake Crossing after the landing watch, the gate rule and the AI's sense of danger (12 ordered pairings, 12
+  campaigns each, Normal): Wabanaki 88% (94% before), Haudenosaunee 44%, English 43%, French 25%; west seat 50%.
+  The Wabanaki no longer take a town on day 4 (they did in about a fifth of games); games run 10–25 days.
+- River basin with the same AI (12 campaigns per ordered pairing): Wabanaki 64%, Haudenosaunee 58%, French 44%,
+  English 33%; west seat 51%. A 96-game check of the Wabanaki pairings with the new AI behaviour switched on and
+  off gave 65% and 60%: within noise, so the change isn't the cause. The Wabanaki basin share above the 53% below
+  needs a bigger rerun.
 - The AI played The Three Crossings three times as each faction (`CHAPTERS=1 GAMES=3`), retrying lost chapters up
   to six times: 10 of 12 campaigns won, the carried hero at level 1–3. The French lost chapter 1 to the
   Haudenosaunee most often (one French run never got past it).
@@ -146,8 +164,8 @@ Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trad
 
   Overall: French 45%, Haudenosaunee 56%, English 45%, Wabanaki 53%. The west seat wins 52% (190 of 360); it won
   about 80% of English games before. No stalemates.
-- Lake Crossing with boats (12 ordered pairings): Wabanaki 94%, English 48%, Haudenosaunee 41%, French 15%, west
-  seat 48%. See Known issues.
+- Lake Crossing with boats (12 ordered pairings), before the landing watch: Wabanaki 94%, English 48%,
+  Haudenosaunee 41%, French 15%, west seat 48%. See Known issues.
 
 Earlier results (2026-12-06):
 
@@ -192,13 +210,15 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
 
 ## Known issues
 
-- **The Wabanaki win almost every Lake Crossing game (94%).** Their canoes cost 40 coin to the others' 100–150
-  and are carried over portages, and the AI uses them to land an army beside the enemy town by day 3. The trace
-  shows the defending hero, weakened after handing troops to the garrison, beaten in the field. Before boats the
-  Wabanaki already won 23 of 24 lake games against the French. Tried without effect: slower Wabanaki fords (30, or
-  40 with portages at 30), and moving every troop behind the walls when an enemy hero is at the gate. Next ideas:
-  give the lake towns a landing watch (sight and a free garrison unit), or make the lake map's crossing longer for
-  canoes.
+- **The Wabanaki still win most Lake Crossing games (88%).** The landing watch, the gate rule and the AI's sense of
+  danger stopped the day-4 canoe rush and the defender's hero being caught in the field (94% before). What is left
+  is speed: on this map, twice as much forest as open ground, the Wabanaki move through forest at 20 (French and
+  English 30) and over fords and portages at 20 (others 40–50). Tests with the harness's tuning switches: with no
+  boats at all they still won 45 of 48 games against the French and English; with no boats and French movement
+  costs, 15 of 24. Slower canoes, smaller seasonal-camp growth, a 6-day route hold, slower forest alone or a
+  moderate slowdown (forest 25, fords 30) each left them at 88–100%. The opposing AI plays badly against a quicker
+  rival: it can't catch the Wabanaki army, and the route posts fall to it. The campaign never puts the player
+  against a Wabanaki AI on the lake (that chapter's rival is the English or the Haudenosaunee).
 - **No boats on the river basin.** With a landing on the basin the Wabanaki won 22–23 of 24 games, even with slow
   canoes or boats equal to the others', by raiding behind the French lines by canoe. The basin keeps its ford and
   portage only; boats are a Lake Crossing feature.

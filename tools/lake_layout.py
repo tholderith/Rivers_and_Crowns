@@ -204,9 +204,10 @@ PAIRS = [
     ({'id': 'g-bear', 'type': 'guard', 'name': 'Black bear', 'army': NE(('U-NE-02', 3)), 'tile': [21, 7], 'sprite': 'L-08/L-08-02'},
      {'id': 'g-bear-e', 'name': 'Black bear'}),
     ({'id': 'g-cat-west', 'type': 'guard', 'name': 'Catamounts', 'army': NE(('U-NE-04', 4)), 'tile': [3, 20], 'sprite': 'U-NE-04/U-NE-04-01'}, {'id': 'g-cat-east'}),
-    # landing (Phase 5): boats are hired here, on the shore below each town; the jetty faces the lake
-    ({'id': 'landing-w', 'type': 'landing', 'name': 'Town Landing', 'tile': [13, 15], 'sprite': 'L-13/L-13-01', 'flip': True},
-     {'id': 'landing-e', 'flip': None}),
+    # landing (Phase 5): boats are hired here, on the shore below each town; the jetty faces the lake. Each town
+    # keeps a watch at its landing: whoever holds the town sees every boat out on the lake
+    ({'id': 'landing-w', 'type': 'landing', 'name': 'Town Landing', 'tile': [13, 15], 'sprite': 'L-13/L-13-01', 'flip': True, 'watch': 'town-w'},
+     {'id': 'landing-e', 'flip': None, 'watch': 'town-e'}),
 ]
 # The starts are exact twins; each town's gate is the tile above its start (the town sprite has its gate at the
 # bottom, so the towns themselves can't be twins).

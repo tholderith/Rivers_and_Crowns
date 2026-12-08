@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createWorld, encounterArmies, encounterBattle, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
+import { createWorld, scenarioOf, encounterArmies, encounterBattle, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
 import { type AiProfile, type Difficulty, AI_PROFILES, DIFFICULTIES, aiTurn as playAiTurn, newWorld } from '../src/sim/mapAi';
 import { act, begin } from '../src/sim/battle';
 import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionName } from '../src/data/factions';
@@ -52,9 +52,13 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     for (const [f, b] of Object.entries(JSON.parse(process.env.BOATS ?? '{}') as Record<string, object>)) Object.assign(FACTIONS[f].boat, b);
     // movement tuning aid: MOVE='{"wabanaki":{"ford":30}}' overrides faction move costs for this run only
     for (const [f, m] of Object.entries(JSON.parse(process.env.MOVE ?? '{}') as Record<string, object>)) Object.assign(FACTIONS[f].move, m);
+    // faction tuning aid: FAC='{"wabanaki":{"campGrowth":{"per":0.05,"max":0.25}}}' overrides top-level faction fields for this run only
+    for (const [f, v] of Object.entries(JSON.parse(process.env.FAC ?? '{}') as Record<string, object>)) Object.assign(FACTIONS[f], v);
     // unset: the plain createWorld game, exactly as before difficulty existed
     const factions = envFactions();
     const scen = process.env.SCENARIO; // a scenario id (scenarios.json), default the basin
+    // scenario tuning aid: SCEN='{"routeDays":6}' overrides the scenario's fields for this run only
+    Object.assign(scenarioOf(scen), JSON.parse(process.env.SCEN ?? '{}'));
     const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal'], factions, scen) : createWorld(seed, undefined, factions, scen));
     const turnMs: number[] = [];
     const rows: { winner: number | null; how: string | null; day: number; xp: number; heroes: number }[] = [];

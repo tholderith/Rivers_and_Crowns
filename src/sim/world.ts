@@ -69,6 +69,7 @@ export interface WObject {
   hiredDay?: number; // towns: the day a hero was last hired here (one per day)
   gone?: boolean;
   flip?: boolean; // draw the sprite mirrored (landings: the jetty faces the water)
+  watch?: string; // landings: the town (by id) that keeps a watch here; its owner sees every boat on the water
   community?: string; // villages: which kind of community (communities.json); none = a plain village
 }
 
@@ -714,6 +715,13 @@ function revealAround(st: WorldState, p: number, radius = 8, center?: Tile) {
 }
 
 export const isExplored = (st: WorldState, p: number, t: Tile) => st.players[p].explored.includes(k(t));
+/** Whether player p holds a town that keeps a landing watch (a landing whose `watch` names the town): a watch
+ * sees every boat out on the water, so a canoe crossing the lake can't reach the far shore unseen. */
+export const keepsLandingWatch = (st: WorldState, p: number) =>
+  st.objects.some(o => o.type === 'landing' && !o.gone && o.watch && st.objects.some(t => t.id === o.watch && !t.gone && t.owner === p));
+/** Whether player p's map shows this hero: its own, on explored ground, or afloat in sight of p's landing watch. */
+export const showsHero = (st: WorldState, p: number, owner: number, h: HeroState) =>
+  owner === p || isExplored(st, p, h.tile) || (!!h.afloat && keepsLandingWatch(st, p));
 
 // ------------------------------------------------------------------ actions
 
@@ -742,7 +750,9 @@ export function moveHero(st: WorldState, path: Tile[]): WorldEvent[] {
     if (other) {
       if (other.player === p) break; // your own hero: stop before it
       hero.mp -= c;
-      st.encounter = { kind: 'hero', attacker: hero.id, player: other.player, hero: other.hero.id };
+      // a hero at its own town's gate stands with the town: attacking it is storming the town (shelteringTown)
+      const shelter = shelteringTown(st, other.player, other.hero);
+      st.encounter = shelter ? { kind: 'town', attacker: hero.id, object: shelter.id } : { kind: 'hero', attacker: hero.id, player: other.player, hero: other.hero.id };
       events.push({ type: 'encounter', player: p, encounter: st.encounter });
       break;
     }
@@ -943,6 +953,11 @@ export function townHere(st: WorldState, p: number, hero: HeroState | undefined 
   if (!hero) return undefined;
   return st.objects.find(o => o.type === 'town' && o.owner === p && cheb(o.tile, hero.tile) <= 1);
 }
+
+/** The town a hero shelters in: its own player's town, when it stands at the gate. An enemy can't fight such a hero
+ * on its own; it has to storm the town, and the garrison fights behind the walls. (Without this the AI, handing its
+ * troops to a threatened garrison, was then beaten at the gate in the field and lost its only army.) */
+export const shelteringTown = (st: WorldState, p: number, hero: HeroState): WObject | undefined => townHere(st, p, hero);
 
 /** A hero of the player standing next to a tile: the one asked for, else the active one, else the first. */
 export function heroNear(st: WorldState, p: number, t: Tile, heroId?: string): HeroState | undefined {

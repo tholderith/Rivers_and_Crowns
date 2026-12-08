@@ -3,7 +3,7 @@
 
 import {
   type Tile, type WorldEvent, type WorldState, type HeroState, type Res, RESOURCES, dayOfWeek, encounterArmies, endTurn,
-  findPath, guardsNear, isExplored, moveHero, objectAt, recruit, resolveBattle, terrainAt, townHere, unitCost, weekOf, armyPower,
+  findPath, guardsNear, isExplored, shelteringTown, showsHero, moveHero, objectAt, recruit, resolveBattle, terrainAt, townHere, unitCost, weekOf, armyPower,
   garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, type WObject, encounterBattle,
   activeHero, selectHero, heroById, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
@@ -241,7 +241,9 @@ function actionAt(t: Tile): { act: MapAction; mark: Tile[]; focus?: Tile; path: 
 function onHover(t: Tile | null) {
   const tip = $('maptip');
   const stage = $('mapstage');
-  if (!t || busy || !isExplored(world, viewer(), t)) { tip.hidden = true; view.markTarget(null); stage.style.cursor = busy ? 'wait' : ''; return; }
+  // fogged ground has no tooltip, except for an enemy boat the landing watch sees out there
+  const spotted = !!t && world.players.some((pl, i) => pl.heroes.some(h => h.tile[0] === t[0] && h.tile[1] === t[1] && showsHero(world, viewer(), i, h)));
+  if (!t || busy || (!isExplored(world, viewer(), t) && !spotted)) { tip.hidden = true; view.markTarget(null); stage.style.cursor = busy ? 'wait' : ''; return; }
   const action = actionAt(t);
   stage.style.cursor = humanTurn() ? cursorFor(action.act) : '';
   view.markTarget(action.mark, ACTION_COLOR[action.act], action.focus);
@@ -251,7 +253,10 @@ function onHover(t: Tile | null) {
   const other = world.players.flatMap((pl, i) => pl.heroes.map(h => ({ h, i }))).find(x => x.h.tile[0] === t[0] && x.h.tile[1] === t[1]);
   if (other) {
     const mine = other.i === world.turn;
-    lines.push(`<b>${other.h.name}</b>${world.players[other.i].name} · level ${other.h.level}${other.h.afloat ? ` · in a ${factionOf(world.players[other.i].faction).boat.name}` : ''}<small>${mine ? (other.h === hero() ? 'Selected' : 'Click to select; next to your selected hero, click to exchange troops') : strength(other.h.army)}</small>`);
+    const shelter = mine ? undefined : shelteringTown(world, other.i, other.h);
+    const about = mine ? (other.h === hero() ? 'Selected' : 'Click to select; next to your selected hero, click to exchange troops')
+      : shelter ? `At the gate of ${shelter.name}: attacking it storms the town · ${strength(garrisonOf(shelter))}` : strength(other.h.army);
+    lines.push(`<b>${other.h.name}</b>${world.players[other.i].name} · level ${other.h.level}${other.h.afloat ? ` · in a ${factionOf(world.players[other.i].faction).boat.name}` : ''}<small>${about}</small>`);
   } else if (o) {
     if (o.type === 'guard') lines.push(`<b>${o.name}</b>${o.army!.map(a => `${a.count} ${UNITS[a.unit].name}`).join(', ')}<small>${strength(o.army!)}</small>`);
     else if (o.type === 'mine') lines.push(`<b>${o.name}</b>+${Object.entries(o.income ?? {}).map(([r, n]) => `${n} ${r}`).join(', ')} a day${ROUTE_OBJECTS.includes(o.id) ? '<small>A river-route post</small>' : ''}${o.owner != null ? `<small>Held by ${world.players[o.owner].name}</small>` : '<small>Unclaimed</small>'}`);

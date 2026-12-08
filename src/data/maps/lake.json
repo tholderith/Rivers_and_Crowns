@@ -523,7 +523,8 @@
     15
    ],
    "sprite": "L-13/L-13-01",
-   "flip": true
+   "flip": true,
+   "watch": "town-w"
   },
   {
    "id": "landing-e",
@@ -533,7 +534,8 @@
     34,
     16
    ],
-   "sprite": "L-13/L-13-01"
+   "sprite": "L-13/L-13-01",
+   "watch": "town-e"
   }
  ],
  "players": [

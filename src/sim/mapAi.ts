@@ -8,7 +8,7 @@ import {
   type ArmyStack, type Difficulty, type HeroState, type Res, type Tile, type WObject, type WorldEvent, type WorldState,
   ALLIANCE_COST, BUILDINGS, MAX_HEROES, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
   RESOURCES, agreementDiscount, armyPower, createWorld, build, canPay, canTake, cannotBuild, chooseSkill, findPath, garrisonOf, heroById, heroNear, wallsOf,
-  heroPool, hireCost, objectAt, guardsNear, hireHero, isExplored, maxMove, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
+  heroPool, hireCost, objectAt, guardsNear, hireHero, isExplored, keepsLandingWatch, maxMove, shelteringTown, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
   skillValue, townDefs, townHere, transfer, unitCost, villageOffer, communityOf,
 } from './world';
 
@@ -168,11 +168,19 @@ export function aiTarget(st: WorldState): Tile | null {
   // seen enemy heroes that would happily attack this one; going near them throws the army away
   const hunters = seen.filter(e => e.power > power * prof.attackRatio);
   const risk = (t: Tile) => (home && cheb(t, home.tile) <= 1) || !hunters.some(e => cheb(e.hero.tile, t) <= Math.ceil(dayMarch(st, e.player, e.hero)) + 1) ? 1 : DANGER;
+  // where the hero stops tonight: dangerous when it walks out of safety into a hunter's reach, or, already in
+  // reach, closer to the hunter than it stands now (moving away, even past it toward a far target, is fine)
+  const hunterGap = (t: Tile) => Math.min(99, ...hunters.map(e => cheb(e.hero.tile, t)));
+  const nightRisk = (t: Tile) => (risk(t) === 1 || (risk(hero.tile) < 1 && hunterGap(t) >= hunterGap(hero.tile)) ? 1 : DANGER);
   const consider = (t: Tile, value: number) => {
-    value *= risk(t);
     // a route through a friendly hero counts: aiTurn asks that hero to step aside (stepAsideBlocker)
     const r = findPath(st, p, t) ?? findPath(st, p, t, true);
     if (!r) return;
+    // the danger at the target, and where the hero stops for the night on the way (a far, safe target
+    // can still leave it camped beside an enemy army tonight: on the lake, by boat, in reach of a canoe)
+    let night = hero.tile;
+    for (let i = 0; i < r.path.length && r.cost[i] <= hero.mp; i++) night = r.path[i];
+    value *= Math.min(risk(t), nightRisk(night));
     // a stable per-game, per-target nudge so AI games don't all play out the same way
     let h = Math.imul(st.seed ^ (t[0] * 73856093) ^ (t[1] * 19349663) ^ (p * 83492791), 2654435761) >>> 0;
     h = (h ^ (h >>> 15)) >>> 0;
@@ -236,16 +244,28 @@ export function aiTarget(st: WorldState): Tile | null {
   // a hero camped by a post, re-flagging it every turn, stops the hold from counting: fight it at a lower edge
   const contesting = (e: SeenHero) => routesHeld >= 2 && routes.some(o => cheb(o.tile, e.hero.tile) <= 2);
   for (const e of seen) {
+    if (shelteringTown(st, e.player, e.hero)) continue; // at its gate it fights with the town: the town target weighs that
     if (beatable(e)) consider(e.hero.tile, nearHome.includes(e) || nearPosts.includes(e) ? 300 : 120);
     else if (contesting(e) && power > e.power * prof.contestRatio) consider(e.hero.tile, 300);
   }
 
   if (home) {
+    // at home with an army that would beat this hero within a day's reach: stay behind the walls rather
+    // than wander out to be caught (a hero that has just handed its troops to the garrison, above all)
+    if (cheb(home.tile, hero.tile) <= 1 && hunters.some(e => cheb(e.hero.tile, home.tile) <= Math.ceil(dayMarch(st, e.player, e.hero)) + 1)) hold(SHELTER_VALUE);
     // defend: a seen enemy would beat the garrison, and this hero can't simply beat it in the field
     const deficit = homeNeed(st, p, seen) - townDefence(home);
     if (deficit > 0 && !nearHome.some(beatable)) {
       const worth = DEFEND_VALUE * Math.min(1, (power * wallWorth(home)) / deficit);
       if (cheb(home.tile, hero.tile) <= 1) hold(worth); else consider(home.tile, worth);
+    }
+    // race home: an army that would take the town reaches it no later than the main army does. This hero could
+    // beat it, but chasing a quicker army (by canoe, or through the woods) only leaves the town to it
+    if (main && deficit > 0) {
+      const myDays = cheb(home.tile, hero.tile) / dayMarch(st, p, hero);
+      if (nearHome.some(e => beatable(e) && e.power > townDefence(home) && cheb(e.hero.tile, home.tile) / dayMarch(st, e.player, e.hero) <= myDays + 0.5)) {
+        if (cheb(home.tile, hero.tile) <= 1) hold(DEFEND_VALUE); else consider(home.tile, DEFEND_VALUE);
+      }
     }
     // go home to collect troops when the garrison holds a meaningful army (the main army only)
     if (main && cheb(home.tile, hero.tile) > 1) {
@@ -306,13 +326,13 @@ export function aiSees(st: WorldState, p: number, t: Tile): boolean {
 export function seenEnemies(st: WorldState, p: number): SeenHero[] {
   const out: SeenHero[] = [];
   st.players.forEach((pl, q) => {
-    if (q !== p) for (const hero of pl.heroes) if (aiSees(st, p, hero.tile)) out.push({ player: q, hero, power: armyPower(hero.army) });
+    if (q !== p) for (const hero of pl.heroes) if (aiSees(st, p, hero.tile) || (hero.afloat && keepsLandingWatch(st, p))) out.push({ player: q, hero, power: armyPower(hero.army) });
   });
   return out;
 }
 
-/** Roughly how many tiles a hero marches in a day over open ground. */
-const dayMarch = (st: WorldState, q: number, h: HeroState) => maxMove(st, q, h) / 20;
+/** Roughly how many tiles a hero covers in a day: over open ground, or over water at its boat's rate when afloat. */
+const dayMarch = (st: WorldState, q: number, h: HeroState) => maxMove(st, q, h) / (h.afloat ? factionOf(st.players[q].faction).boat.water : 20);
 /** The seen enemy heroes within `days` days' march of a tile. */
 const enemiesNear = (st: WorldState, seen: SeenHero[], t: Tile, days: number) =>
   seen.filter(e => cheb(e.hero.tile, t) <= Math.ceil(days * dayMarch(st, e.player, e.hero)) + 1);
@@ -322,6 +342,8 @@ const THREAT_DAYS = 2;
 const DANGER = 0.25;
 /** The worth of going home to save the town (a captured town loses the game). */
 const DEFEND_VALUE = 500;
+/** The worth of staying home while an army that outclasses the hero is within a day of the town. */
+const SHELTER_VALUE = 150;
 
 /** The player's town (each side has one; losing it loses the game). */
 export const homeTown = (st: WorldState, p: number) => st.objects.find(o => o.type === 'town' && !o.gone && o.owner === p);

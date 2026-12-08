@@ -50,7 +50,8 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [ ] Faction balance across all four (moved here from Phase 1). Second pass done 2026-12-08 on the basin at
       Normal, 60 campaigns per pairing: every faction wins 45–56%, the west seat 52% (it won about 80% of English
       games before). Still to do: French vs Haudenosaunee (35%); Easy and Hard with four factions; the
-      right-hand-seat lean in battles; the French palisade; the Wabanaki on the Lake Crossing (94%).
+      right-hand-seat lean in battles; the French palisade; the Wabanaki on the Lake Crossing (88% after the landing
+      watch, 94% before).
 
 ## Phase 3: Onboarding and feedback (no art cost)
 
@@ -85,7 +86,8 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 
 - [x] Boats on the adventure map: any hero boards at a landing and pays their faction's fee; Wabanaki canoes cost
       less, move further and are carried over portages. Landings on the Lake Crossing only: on the basin, canoe raids
-      made the Wabanaki win 22 of 24 games. Known issue: the Wabanaki win 94% of lake games.
+      made the Wabanaki win 22 of 24 games. Known issue: the Wabanaki win 88% of lake games (94% before the landing
+      watch, the gate rule and the AI's sense of danger, 2026-12-08).
 - [x] More independent communities, and more kinds of agreement with them: fishing villages (boatmen) on the lake,
       the Fur Traders' Post (fur contract, scouts, iron and timber) on the basin; all data in
       `src/data/communities.json`, all used by the AI.

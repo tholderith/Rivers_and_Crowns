@@ -3,7 +3,7 @@
 // Reads the world state; never changes it.
 
 import { Application, Assets, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
-import { type Tile, type WorldState, type WObject, TILE, isExplored, ROSTER, activeHero, mapImage, mapWidth, mapHeight } from '../sim/world';
+import { type Tile, type WorldState, type WObject, TILE, isExplored, showsHero, ROSTER, activeHero, mapImage, mapWidth, mapHeight } from '../sim/world';
 import { asset } from './assets';
 import { factionColor, factionOf } from '../data/factions';
 import { sfx } from '../audio/sfx';
@@ -86,6 +86,7 @@ export class MapView {
   private markG = new Graphics();
   private fog = new Graphics();
   private fx = new Container();
+  private spotted = new Container(); // enemy boats the landing watch sees out in the fog, drawn above it
   private ring = new Graphics();
   private heroes = new Map<string, HeroView>();
   private objSprites = new Map<string, Sprite>();
@@ -111,7 +112,7 @@ export class MapView {
     const bg = new Sprite(this.tex[asset(BG)]);
     bg.scale.set(MW / bg.texture.width);
     this.objLayer.sortableChildren = true;
-    this.worldLayer.addChild(bg, this.groundLayer, this.pathG, this.objLayer, this.flags, this.markG, this.ring, this.fog, this.fx);
+    this.worldLayer.addChild(bg, this.groundLayer, this.pathG, this.objLayer, this.flags, this.markG, this.ring, this.fog, this.spotted, this.fx);
     this.app.stage.addChild(this.worldLayer);
 
     for (const o of world.objects) {
@@ -323,7 +324,7 @@ export class MapView {
       g.fillRect((o.tile[0] - (big ? 3 : 0.4)) * sx, (o.tile[1] - (big ? 3 : 0.4)) * sy, (big ? 6 : 1.2) * sx, (big ? 4 : 1.2) * sy);
     }
     world.players.forEach((p, i) => p.heroes.forEach(h => {
-      if (i !== this.lastViewer && !isExplored(world, this.lastViewer, h.tile)) return;
+      if (!showsHero(world, this.lastViewer, i, h)) return;
       g.fillStyle = i === 0 ? '#9cc0ff' : '#e0a8ff';
       g.strokeStyle = '#0b1428';
       g.beginPath(); g.arc((h.tile[0] + 0.5) * sx, (h.tile[1] + 0.5) * sy, Math.max(2.5, sx * 0.8), 0, 7); g.fill(); g.stroke();
@@ -351,7 +352,10 @@ export class MapView {
     world.players.forEach((p, i) => p.heroes.forEach(h => {
       alive.add(h.id);
       const hv = this.heroView(h.id, i);
-      hv.sprite.visible = i === viewer || isExplored(world, viewer, h.tile);
+      hv.sprite.visible = showsHero(world, viewer, i, h);
+      // a boat seen by the watch on fogged water sits above the fog; everything else sorts with the objects
+      const layer = hv.sprite.visible && i !== viewer && !isExplored(world, viewer, h.tile) ? this.spotted : this.objLayer;
+      if (hv.sprite.parent !== layer) layer.addChild(hv.sprite);
       const c = tileCenter(h.tile);
       hv.sprite.position.set(c.x, c.y + TILE * 0.42);
       hv.sprite.zIndex = c.y + 1;
