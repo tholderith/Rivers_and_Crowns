@@ -218,7 +218,9 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   costs, 15 of 24. Slower canoes, smaller seasonal-camp growth, a 6-day route hold, slower forest alone or a
   moderate slowdown (forest 25, fords 30) each left them at 88–100%. The opposing AI plays badly against a quicker
   rival: it can't catch the Wabanaki army, and the route posts fall to it. The campaign never puts the player
-  against a Wabanaki AI on the lake (that chapter's rival is the English or the Haudenosaunee).
+  against a Wabanaki AI on the lake (that chapter's rival is the English or the Haudenosaunee). Accepted for now
+  (2026-12-08): the lake is Wabanaki home ground. Levers if it is revisited: an AI that guards home and the route
+  posts against a faster rival, or a real cut to Wabanaki forest and ford movement (which also changes the basin).
 - **No boats on the river basin.** With a landing on the basin the Wabanaki won 22–23 of 24 games, even with slow
   canoes or boats equal to the others', by raiding behind the French lines by canoe. The basin keeps its ford and
   portage only; boats are a Lake Crossing feature.

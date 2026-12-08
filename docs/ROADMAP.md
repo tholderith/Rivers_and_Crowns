@@ -50,8 +50,8 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [ ] Faction balance across all four (moved here from Phase 1). Second pass done 2026-12-08 on the basin at
       Normal, 60 campaigns per pairing: every faction wins 45–56%, the west seat 52% (it won about 80% of English
       games before). Still to do: French vs Haudenosaunee (35%); Easy and Hard with four factions; the
-      right-hand-seat lean in battles; the French palisade; the Wabanaki on the Lake Crossing (88% after the landing
-      watch, 94% before).
+      right-hand-seat lean in battles; the French palisade. The Wabanaki on the Lake Crossing (88% after the landing
+      watch, 94% before) are accepted for now as home ground; see STATUS known issues.
 
 ## Phase 3: Onboarding and feedback (no art cost)
 
