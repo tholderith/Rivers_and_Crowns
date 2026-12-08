@@ -44,8 +44,8 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [x] English colony: 7 units, 3 heroes, town with 10 buildings, Platoon fire trait, slow march, developed-town income.
 - [x] Wabanaki: 7 units, 3 heroes, town with 10 buildings, canoe country (fords and portages), seasonal-camp growth.
 - [ ] Art for both: done for unit poses (Studio edits of existing sheets), hero portraits and map figures, layered
-      towns, siege backgrounds and walls, map town sprites. Music done (2 tracks each). Still to do: hero walk cycles
-      and the weak spots listed in [STATUS.md](STATUS.md).
+      towns, siege backgrounds and walls, map town sprites. Music (2 tracks each) and hero walk cycles done. Still to do:
+      the weak spots listed in [STATUS.md](STATUS.md).
 - [x] Buildings, growth and AI build order for both.
 - [ ] Faction balance across all four (moved here from Phase 1). First pass done at Normal, 50 campaigns per
       pairing: every pairing within 42–58%, start armies trimmed (Haudenosaunee 756, French 742, English 692,

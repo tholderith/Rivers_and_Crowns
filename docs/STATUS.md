@@ -13,7 +13,7 @@ North America around 1700. This is a personal project; none of it is meant as re
 | Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
 | Tests | 154 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
-| Heroes | 12 (3 per faction), each with a portrait and a map figure; walk cycles for the French and Haudenosaunee only |
+| Heroes | 12 (3 per faction), each with a portrait, a map figure and a walk cycle |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
 
 ## What the game has now
@@ -153,10 +153,10 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   map's distances.
 - Balance is only checked at Normal; Easy and Hard (which leaned Haudenosaunee in Phase 1) still need a run with
   four factions. The Haudenosaunee result swings a lot on about 20 points of start army.
-- Art gaps: no walk cycles for the six English and Wabanaki heroes. Weak spots:
-  the en2 wall reads as an earthwork, the English Star Fort town layer is in pieces, the Wabanaki Fortified
-  Palisade is crude and its council house includes a European-looking cottage, the empty town fields are flat, and
-  the Trader's map figure looks older than her portrait.
+- Art weak spots: the en2 wall reads as an earthwork, the English Star Fort town layer is in pieces, the Wabanaki
+  Fortified Palisade is crude and its council house includes a European-looking cottage, and the empty town fields
+  are flat. The two English riders' walk frames show the horse more side-on than the idle figure (a small turn when
+  they start walking); the Sagamore's group walks a little more spread out than it stands.
 - **Map art that doesn't suit the ground under it** (tabled 2026-12-06; found with `tools/map_inplace.py`;
   `tests/mapPlacement.test.ts` lists each one as known and fails on anything new):
   - Fixed 2026-12-07: sprites that brought their own water. Qwen-Image 2.1 edits took it out, keeping the rest of

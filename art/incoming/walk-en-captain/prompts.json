@@ -1,0 +1,52 @@
+{
+ "hero": "en-captain",
+ "style": "game (reference_mode edit, draft)",
+ "image_path": "art/incoming/walk-en-captain/canvas.png",
+ "canvas_size": [
+  1152,
+  1280
+ ],
+ "idle_size": [
+  251,
+  329
+ ],
+ "upscale": 3,
+ "frames": [
+  {
+   "frame": 1,
+   "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 217994816,
+   "output": "20261207-214926_game_walk-en-captain-f1_s217994816.png"
+  },
+  {
+   "frame": 2,
+   "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 1414661698,
+   "output": "20261207-214959_game_walk-en-captain-f2_s1414661698.png"
+  },
+  {
+   "frame": 3,
+   "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 450171907,
+   "output": "20261207-215031_game_walk-en-captain-f3_s450171907.png"
+  },
+  {
+   "frame": 4,
+   "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 1996644149,
+   "output": "20261207-215103_game_walk-en-captain-f4_s1996644149.png"
+  },
+  {
+   "frame": 5,
+   "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 775797121,
+   "output": "20261207-215134_game_walk-en-captain-f5_s775797121.png"
+  },
+  {
+   "frame": 6,
+   "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 1690615768,
+   "output": "20261207-215206_game_walk-en-captain-f6_s1690615768.png"
+  }
+ ]
+}

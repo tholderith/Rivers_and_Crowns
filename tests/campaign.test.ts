@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createWorld, encounterArmies, encounterBattle, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
 import { type AiProfile, type Difficulty, AI_PROFILES, DIFFICULTIES, aiTurn as playAiTurn, newWorld } from '../src/sim/mapAi';
@@ -60,13 +61,15 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     }
     const done = rows.filter(r => r.winner !== null);
     const count = (f: (r: typeof rows[number]) => boolean) => rows.filter(f).length;
-    console.log([
+    const report = [
       `difficulty: ${factionName(factions[0])} ${d0 ?? 'normal'}, ${factionName(factions[1])} ${d1 ?? 'normal'}${process.env.TUNE ? ` (tuned: ${process.env.TUNE})` : ''}`,
       ...rows.map((r, i) => `game ${i + 1}: ${r.winner === null ? 'none' : factions[r.winner]} (${r.how ?? '-'}) day ${r.day}, xp on the map ${r.xp}, heroes left ${r.heroes}`),
       `finished ${done.length}/${rows.length}; ${factionName(factions[0])} ${count(r => r.winner === 0)}, ${factionName(factions[1])} ${count(r => r.winner === 1)}, stalemates ${count(r => r.winner === null)}`,
       `by town ${count(r => r.how === 'town')}, by routes ${count(r => r.how === 'routes')}, elimination ${count(r => r.how === 'elimination')}`,
       `average length of finished games: ${(done.reduce((n, r) => n + r.day, 0) / Math.max(1, done.length)).toFixed(1)} days`,
-    ].join('\n'));
+    ].join('\n');
+    console.log(report);
+    if (process.env.OUT) writeFileSync(process.env.OUT, report + '\n'); // vitest may swallow console output when piped
     expect(done.length).toBeGreaterThan(0);
     expect(rows.some(r => r.xp > 0)).toBe(true);
   }, 3600000);

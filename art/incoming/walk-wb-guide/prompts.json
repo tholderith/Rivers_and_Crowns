@@ -1,0 +1,52 @@
+{
+ "hero": "wb-guide",
+ "style": "game (reference_mode edit, draft)",
+ "image_path": "art/incoming/walk-wb-guide/canvas.png",
+ "canvas_size": [
+  832,
+  1024
+ ],
+ "idle_size": [
+  175,
+  270
+ ],
+ "upscale": 3,
+ "frames": [
+  {
+   "frame": 1,
+   "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1198241155,
+   "output": "20261207-215744_game_walk-wb-guide-f1_s1198241155.png"
+  },
+  {
+   "frame": 2,
+   "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 266826289,
+   "output": "20261207-215819_game_walk-wb-guide-f2_s266826289.png"
+  },
+  {
+   "frame": 3,
+   "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 2028444612,
+   "output": "20261207-215853_game_walk-wb-guide-f3_s2028444612.png"
+  },
+  {
+   "frame": 4,
+   "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 2043001141,
+   "output": "20261207-215925_game_walk-wb-guide-f4_s2043001141.png"
+  },
+  {
+   "frame": 5,
+   "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 612310910,
+   "output": "20261207-215957_game_walk-wb-guide-f5_s612310910.png"
+  },
+  {
+   "frame": 6,
+   "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1666837842,
+   "output": "20261207-220031_game_walk-wb-guide-f6_s1666837842.png"
+  }
+ ]
+}

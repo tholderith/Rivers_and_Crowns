@@ -1,0 +1,52 @@
+{
+ "hero": "wb-trader",
+ "style": "game (reference_mode edit, draft)",
+ "image_path": "art/incoming/walk-wb-trader/canvas.png",
+ "canvas_size": [
+  1088,
+  1024
+ ],
+ "idle_size": [
+  236,
+  268
+ ],
+ "upscale": 3,
+ "frames": [
+  {
+   "frame": 1,
+   "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1953747516,
+   "output": "20261207-220355_game_walk-wb-trader-f1_s1953747516.png"
+  },
+  {
+   "frame": 2,
+   "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 436148165,
+   "output": "20261207-220427_game_walk-wb-trader-f2_s436148165.png"
+  },
+  {
+   "frame": 3,
+   "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1193914064,
+   "output": "20261207-220501_game_walk-wb-trader-f3_s1193914064.png"
+  },
+  {
+   "frame": 4,
+   "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 227289172,
+   "output": "20261207-220535_game_walk-wb-trader-f4_s227289172.png"
+  },
+  {
+   "frame": 5,
+   "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 934004191,
+   "output": "20261207-220607_game_walk-wb-trader-f5_s934004191.png"
+  },
+  {
+   "frame": 6,
+   "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+   "seed": 1864115355,
+   "output": "20261207-220640_game_walk-wb-trader-f6_s1864115355.png"
+  }
+ ]
+}

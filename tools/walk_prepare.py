@@ -64,6 +64,28 @@ HEROES = {
         lead="the man in front (the young pathfinder in the blue coat with the paddle)",
         others="the man behind him", pron="his", feet="leggings and moccasins",
         props="paddle, musket", kind="foot"),
+    "en-colonel": dict(
+        lead="the white horse", others=None, pron="its", feet="hooves",
+        props="the rider, his red coat, tricorne and red saddle cloth", kind="horse"),
+    "en-captain": dict(
+        lead="the brown horse", others=None, pron="its", feet="hooves",
+        props="the rider, his brown coat and black hat", kind="horse"),
+    "en-ranger": dict(
+        lead="the man in front (the bearded ranger in the knitted cap and red-brown coat)",
+        others="the man in the green coat behind him", pron="his", feet="breeches, leggings and boots",
+        props="muskets, powder horn and packs", kind="foot"),
+    "wb-sagamore": dict(
+        lead="the man in the middle (the sagamore in the long dark blue coat with the wampum collar)",
+        others="the two men beside him", pron="his", feet="leggings and moccasins",
+        props="muskets, packs and the red and white sash", kind="foot"),
+    "wb-guide": dict(
+        lead="the man in front (the guide in the blue checked shirt with the red headband and the paddle)",
+        others="the man behind him", pron="his", feet="leggings and moccasins",
+        props="paddle and sash", kind="foot"),
+    "wb-trader": dict(
+        lead="the woman in front (the trader in the brown shawl and long patterned skirt)",
+        others="the two men behind her", pron="her", feet="skirt hem and moccasins",
+        props="brown shawl, muskets and packs", kind="foot"),
 }
 
 # Three poses, each used twice (frames 1-3 and 4-6, with different seeds): in the map's 3/4

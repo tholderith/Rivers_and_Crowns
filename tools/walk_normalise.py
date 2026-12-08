@@ -46,7 +46,7 @@ PAD = 4           # transparent margin left, right and top
 FOOT_PAD = 5      # rows between the planted foot and the bottom edge (existing frames: 4-5)
 
 
-def cut_figures(im: np.ndarray, tolerance: float, expect: int) -> list[np.ndarray]:
+def cut_figures(im: np.ndarray, tolerance: float, expect: int, join: int = 10) -> list[np.ndarray]:
     """Cut the figures out of one image: returns `expect` RGBA crops, left to right."""
     bg = background_mask(im, tolerance)
     base = np.median(im[..., :3][bg].astype(np.float32), axis=0) if bg.any() else np.zeros(3, np.float32)
@@ -54,7 +54,7 @@ def cut_figures(im: np.ndarray, tolerance: float, expect: int) -> list[np.ndarra
     im[bg, 3] = 0
     fg = ~bg
     # pieces close together are one figure (a musket barrel crossing a gap, a lifted foot)
-    labels, n = ndimage.label(ndimage.binary_dilation(fg, iterations=10))
+    labels, n = ndimage.label(ndimage.binary_dilation(fg, iterations=join))
     objs = []
     for i, sl in enumerate(ndimage.find_objects(labels)):
         mine = (labels[sl] == i + 1) & fg[sl]
@@ -85,7 +85,7 @@ def solid_box(a: np.ndarray) -> tuple[int, int, float]:
     return top, bottom, float(xs[upper].mean())
 
 
-def normalise(hero: str, inputs: list[Path], out_dir: Path, tolerance: float = 38, size: float = 1.045) -> list[Path]:
+def normalise(hero: str, inputs: list[Path], out_dir: Path, tolerance: float = 38, size: float = 1.045, join: int = 10) -> list[Path]:
     idle = np.array(Image.open(ROOT / "public/assets/sprites/heroes" / f"{hero}.webp").convert("RGBA"))
     i_top, i_bot, i_cx = solid_box(idle[..., 3])
     idle_h = i_bot - i_top
@@ -94,7 +94,7 @@ def normalise(hero: str, inputs: list[Path], out_dir: Path, tolerance: float = 3
     if len(inputs) == 1:
         figs = cut_figures(np.array(Image.open(inputs[0]).convert("RGBA")), tolerance, 6)
     else:
-        figs = [cut_figures(np.array(Image.open(p).convert("RGBA")), tolerance, 1)[0] for p in inputs]
+        figs = [cut_figures(np.array(Image.open(p).convert("RGBA")), tolerance, 1, join)[0] for p in inputs]
 
     heights = [solid_box(f[..., 3])[1] - solid_box(f[..., 3])[0] for f in figs]
     k = size * idle_h / float(np.median(heights))
@@ -139,8 +139,9 @@ if __name__ == "__main__":
     ap.add_argument("inputs", type=Path, nargs="+", help="six pose images in cycle order, or one sheet of six")
     ap.add_argument("--out", type=Path, required=True, help="folder for frame-1..6.webp")
     ap.add_argument("--tolerance", type=float, default=38, help="colour distance counted as background (default 38)")
+    ap.add_argument("--join", type=int, default=10, help="pixels of gap still counted as one figure (default 10; raise it for a group the edit spread apart)")
     ap.add_argument("--size", type=float, default=1.045, help="figure height relative to the idle sprite's (default 1.045, as the existing frames)")
     a = ap.parse_args()
     if len(a.inputs) not in (1, 6):
         ap.error("give six pose images, or one sheet")
-    normalise(a.hero, a.inputs, a.out, a.tolerance, a.size)
+    normalise(a.hero, a.inputs, a.out, a.tolerance, a.size, a.join)

@@ -6273,6 +6273,524 @@
      "made": "2026-12-07T15:15:06"
     }
    ]
+  },
+  "public/assets/sprites/hero-walk-en-colonel/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-214441_game_walk-en-colonel-f1_s927153533.png",
+     "prompt": "Change the pose of the legs of the white horse: its legs are now in a long walking stride: the front legs spread wide, one reaching forward and one pushing back, and the hind legs likewise. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 927153533,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:44:41"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-colonel/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-214514_game_walk-en-colonel-f2_s457710437.png",
+     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 457710437,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:45:14"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-colonel/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-214546_game_walk-en-colonel-f3_s1479722565.png",
+     "prompt": "Change the pose of the legs of the white horse: its legs are now gathered under the body instead of spread: one foreleg is raised high with the knee bent and the other three hooves are on the ground. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1479722565,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:45:46"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-colonel/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-214650_game_walk-en-colonel-f4_s1098935262.png",
+     "prompt": "Change the pose of the legs of the white horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1098935262,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:46:50"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-colonel/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-214723_game_walk-en-colonel-f5_s167448833.png",
+     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 167448833,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:47:23"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-colonel/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-214827_game_walk-en-colonel-f6_s1389541123.png",
+     "prompt": "Change the pose of the legs of the white horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1389541123,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:48:27"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-captain/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-214926_game_walk-en-captain-f1_s217994816.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 217994816,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:49:26"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-captain/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-214959_game_walk-en-captain-f2_s1414661698.png",
+     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1414661698,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:49:59"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-captain/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-215031_game_walk-en-captain-f3_s450171907.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 450171907,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:50:31"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-captain/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-215103_game_walk-en-captain-f4_s1996644149.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1996644149,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:51:03"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-captain/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-215134_game_walk-en-captain-f5_s775797121.png",
+     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 775797121,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:51:34"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-captain/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-215206_game_walk-en-captain-f6_s1690615768.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1690615768,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:52:06"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-ranger/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-214031_game_walk-en-ranger-f1_s702051839.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 702051839,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:40:31"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-ranger/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-214105_game_walk-en-ranger-f2_s1581785031.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1581785031,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:41:05"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-ranger/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-214138_game_walk-en-ranger-f3_s365264110.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 365264110,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:41:38"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-ranger/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-214213_game_walk-en-ranger-f4_s453960577.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 453960577,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:42:13"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-ranger/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-214246_game_walk-en-ranger-f5_s643055934.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 643055934,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:42:46"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-en-ranger/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-214318_game_walk-en-ranger-f6_s998485713.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 998485713,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:43:18"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-sagamore/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-215328_game_walk-wb-sagamore-f1_s933133862.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 933133862,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:53:28"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-sagamore/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-215427_game_walk-wb-sagamore-f2_s1532563967.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1532563967,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:54:27"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-sagamore/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-215459_game_walk-wb-sagamore-f3_s125253454.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 125253454,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:54:59"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-sagamore/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-215533_game_walk-wb-sagamore-f4_s1887110503.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1887110503,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:55:33"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-sagamore/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-215605_game_walk-wb-sagamore-f5_s408491847.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 408491847,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:56:05"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-sagamore/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-215638_game_walk-wb-sagamore-f6_s1200326798.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1200326798,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:56:38"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-guide/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-215744_game_walk-wb-guide-f1_s1198241155.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1198241155,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:57:44"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-guide/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-215819_game_walk-wb-guide-f2_s266826289.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 266826289,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:58:19"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-guide/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-215853_game_walk-wb-guide-f3_s2028444612.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 2028444612,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:58:53"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-guide/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-215925_game_walk-wb-guide-f4_s2043001141.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 2043001141,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:59:25"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-guide/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-215957_game_walk-wb-guide-f5_s612310910.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 612310910,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:59:57"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-guide/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-220031_game_walk-wb-guide-f6_s1666837842.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1666837842,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:00:31"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-trader/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-220355_game_walk-wb-trader-f1_s1953747516.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1953747516,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:03:55"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-trader/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-220427_game_walk-wb-trader-f2_s436148165.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 436148165,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:04:27"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-trader/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-220501_game_walk-wb-trader-f3_s1193914064.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1193914064,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:05:01"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-trader/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-220535_game_walk-wb-trader-f4_s227289172.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 227289172,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:05:35"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-trader/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-220607_game_walk-wb-trader-f5_s934004191.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 934004191,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:06:07"
+    }
+   ]
+  },
+  "public/assets/sprites/hero-walk-wb-trader/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-220640_game_walk-wb-trader-f6_s1864115355.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1864115355,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:06:40"
+    }
+   ]
+  },
+  "public/assets/sprites/heroes/wb-trader.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Map figure: the trader's face made younger to match her portrait (art/incoming/fix-wb-trader)",
+   "passes": [
+    {
+     "file": "20261207-220242_game_fix-wb-trader-young_s1438120957.png",
+     "prompt": "Make the woman in front (the trader in the brown shawl) younger: she is now a woman of about thirty with a smooth, full face, no wrinkles, dark eyes and full dark eyebrows, calm expression. Keep her long black braids, her earrings, the silver brooches on her blouse, her brown shawl, folded hands, patterned skirt and moccasins. Keep the two men behind her, their faces, packs and muskets exactly the same. Keep everything else exactly the same: colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, the soft dark shadows and the plain flat parchment background (#F0E2C0).",
+     "seed": 1438120957,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:02:42"
+    }
+   ]
   }
  }
 }

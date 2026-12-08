@@ -29,6 +29,14 @@ All need Python 3.12 with Pillow, numpy and scipy. `walk_normalise.py` reuses
 
 ## Procedure (Osprey Studio)
 
+The English and Wabanaki cycles (2026-12-07) were made with the `game` style instead
+(Qwen-Image 2.1, `reference_mode: "edit"`, `image_paths: [canvas.png]`, draft quality, about 28 s
+a frame), which keeps faces and clothes closer than `edit` did and moved the lead's legs on the
+first try for every foot hero. Horses sometimes lose a leg: count four hooves and re-roll, naming
+"all four legs are visible" and each leg's place. Groups the edit spreads apart are cut as one with
+`walk_normalise.py --join 60` (the default 10 keeps only the biggest figure). For a figure in a long
+skirt, ask for the feet and the hem ("her feet are now ... under her skirt") instead of the legs.
+
 The Studio's `edit` style (Qwen-Image-Edit) takes one input picture, not several references,
 so the hero's own idle map figure is the input and each frame is one edit that changes only the
 legs. Everything above the legs stays the game's own painting, so faces, clothes and palette

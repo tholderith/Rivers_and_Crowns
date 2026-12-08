@@ -1,0 +1,52 @@
+{
+ "hero": "en-colonel",
+ "style": "game (reference_mode edit, draft)",
+ "image_path": "art/incoming/walk-en-colonel/canvas.png",
+ "canvas_size": [
+  1152,
+  1280
+ ],
+ "idle_size": [
+  252,
+  329
+ ],
+ "upscale": 3,
+ "frames": [
+  {
+   "frame": 1,
+   "prompt": "Change the pose of the legs of the white horse: its legs are now in a long walking stride: the front legs spread wide, one reaching forward and one pushing back, and the hind legs likewise. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 927153533,
+   "output": "20261207-214441_game_walk-en-colonel-f1_s927153533.png"
+  },
+  {
+   "frame": 2,
+   "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 457710437,
+   "output": "20261207-214514_game_walk-en-colonel-f2_s457710437.png"
+  },
+  {
+   "frame": 3,
+   "prompt": "Change the pose of the legs of the white horse: its legs are now gathered under the body instead of spread: one foreleg is raised high with the knee bent and the other three hooves are on the ground. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 1479722565,
+   "output": "20261207-214546_game_walk-en-colonel-f3_s1479722565.png"
+  },
+  {
+   "frame": 4,
+   "prompt": "Change the pose of the legs of the white horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 1098935262,
+   "output": "20261207-214650_game_walk-en-colonel-f4_s1098935262.png"
+  },
+  {
+   "frame": 5,
+   "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 167448833,
+   "output": "20261207-214723_game_walk-en-colonel-f5_s167448833.png"
+  },
+  {
+   "frame": 6,
+   "prompt": "Change the pose of the legs of the white horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+   "seed": 1389541123,
+   "output": "20261207-214827_game_walk-en-colonel-f6_s1389541123.png"
+  }
+ ]
+}
