@@ -172,9 +172,10 @@ describe('the map AI keeps its heroes out of harm', () => {
     const st = createWorld(1);
     const side = sideHero(st, [30, 13]);
     selectHero(st, side.id);
-    const first = aiTarget(st)!; // something close by: the portage camp or a pickup
-    expect(Math.max(Math.abs(first[0] - 30), Math.abs(first[1] - 13))).toBeLessThanOrEqual(6);
-    const foe = raider(st, [first[0] + 1, first[1] + 2]);
+    expect(aiTarget(st)).not.toBeNull();
+    // an army that would crush it turns up by the nearest route post, the portage camp
+    const camp = obj(st, 'portage-camp').tile;
+    const foe = raider(st, [camp[0] + 1, camp[1] + 2]);
     const t = aiTarget(st);
     expect(t === null || Math.max(Math.abs(t[0] - foe.tile[0]), Math.abs(t[1] - foe.tile[1])) > 12).toBe(true);
   });

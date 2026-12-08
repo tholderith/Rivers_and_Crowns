@@ -6,3 +6,8 @@ __pycache__/
 artifact/
 .claude/worktrees/
 .impeccable/hook.cache.json
+# large lake painting intermediates (kept locally)
+art/incoming/lake/detail/
+art/incoming/lake/bars/
+art/incoming/lake/final.png
+art/incoming/lake/mask*.png

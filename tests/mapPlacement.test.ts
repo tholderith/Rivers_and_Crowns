@@ -50,11 +50,11 @@ describe.each(Object.keys(MAPS))('map art in place: %s', mapId => {
       }
   });
 
-  it('nothing stands in the river except at fords and portages', () => {
+  it('nothing stands in the river except at fords and portages (landings reach out over it a little)', () => {
     for (const { o, p } of placed) {
       const t = world.terrain[o.tile[1]][o.tile[0]] as string;
       if (t === 'F' || t === 'P') continue;
-      expect(groundUnder(IMG, p)['~'] ?? 0, o.id).toBeLessThan(0.3);
+      expect(groundUnder(IMG, p)['~'] ?? 0, o.id).toBeLessThan(o.type === 'landing' ? 0.6 : 0.3);
     }
   });
 

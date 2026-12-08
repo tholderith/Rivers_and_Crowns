@@ -6904,6 +6904,75 @@
      "prompt": "Replace the wooden palisade fence around the edges of the town with the walls of an 18th-century star fort along the same line: low thick earthen ramparts faced with grey stone, a grassy top with a walkway, and sharp pointed arrow-shaped bastions jutting outward at the corners, each bastion with one black cannon on it. Keep everything inside the walls exactly as it is: the white church, the brick buildings, the market, the foundry, the tents, the farm, the wharf, the ship, the soldiers, the river and the trees."
     }
    ]
+  },
+  "public/assets/sprites/L-13/L-13-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "boat landing; the grass patch removed by an edit, then the sand stain under the jetty cut away and the canoe rack moved closer to the post by hand (scratchpad script)",
+   "passes": [
+    {
+     "file": "20261207-232157_game_rc-L-13-landing-px_s1592025424.png",
+     "prompt": "Images 1 and 2 are the style guide (sprites L-05-02 and L-04-05) ... a small boat landing: a short plank jetty on log posts, a tall mooring post with a coil of rope, a wooden rack holding one upturned birchbark canoe, two paddles, a small barrel. No water, no people.",
+     "seed": 1592025424,
+     "reference_mode": "style",
+     "quality": "full",
+     "transparent": true,
+     "made": "2026-12-07T23:21:57"
+    },
+    {
+     "file": "20261207-232451_game_rc-L-13-landing-px1-tight_s542859054.png",
+     "prompt": "Make the grass patch much smaller ... Keep the jetty, the post with its rope, the canoe on its rack, the paddles, the barrel and the bushes exactly as they are, in the same pixel-art style and camera angle.",
+     "seed": 542859054,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T23:24:51"
+    }
+   ]
+  },
+  "public/assets/sprites/boats/birchbark.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "stray alpha noise removed (largest component kept), scaled to 420 px",
+   "passes": [
+    {
+     "file": "20261207-233405_game_rc-L-14-canoe3_s227598515.png",
+     "prompt": "Images: wb-guide hero sprite (people), L-04-05 (canoe, camera angle). One birchbark canoe from a steep three-quarter angle, pointing to the lower right, two Wabanaki paddlers far apart (bow and stern) facing the bow, each with his own paddle in both hands; ripples and a short wake.",
+     "seed": 227598515,
+     "reference_mode": "style",
+     "quality": "full",
+     "transparent": true,
+     "made": "2026-12-07T23:34:05"
+    }
+   ]
+  },
+  "public/assets/sprites/boats/elm-bark.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "asked for a bateau with the canoe as the angle guide; it came out as a brown bark canoe, used for the Haudenosaunee elm-bark canoe. Alpha noise removed, scaled to 420 px",
+   "passes": [
+    {
+     "file": "20261207-233515_game_rc-L-14-bateau_s614575367.png",
+     "prompt": "Image 1 (the birchbark canoe) for angle, size and style; image 2 (fr-elise) for colonial people. An 18th-century bateau of brown planks ... two boatmen ... casks in the middle.",
+     "seed": 614575367,
+     "reference_mode": "style",
+     "quality": "full",
+     "transparent": true,
+     "made": "2026-12-07T23:35:15"
+    }
+   ]
+  },
+  "public/assets/sprites/boats/bateau.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "edit of the birchbark canoe; alpha noise removed, scaled to 420 px",
+   "passes": [
+    {
+     "file": "20261207-233700_game_rc-L-14-bateau3_s64438230.png",
+     "prompt": "Turn the birchbark canoe into a wooden bateau of overlapping brown planks; replace the paddlers with two colonial boatmen in brown wool coats, white shirts and red knitted caps, same poses; two small casks in the middle. Keep ripples, wake, style and angle.",
+     "seed": 64438230,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T23:37:00"
+    }
+   ]
   }
  }
 }

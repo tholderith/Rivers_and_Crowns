@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionOf } from '../src/data/factions';
-import { BUILDINGS, ROSTER, createWorld, endTurn, stepCost } from '../src/sim/world';
+import { BUILDINGS, ROSTER, createWorld, endTurn, scenarioOf, stepCost } from '../src/sim/world';
 import { newWorld } from '../src/sim/mapAi';
 import { UNITS } from '../src/sim/battle';
 
@@ -26,7 +26,9 @@ describe('faction table', () => {
     expect(w.players.map(p => p.faction)).toEqual(['haudenosaunee', 'french']);
     expect(w.players.map(p => p.heroes[0].id)).toEqual([ROSTER.haudenosaunee[0].id, ROSTER.french[0].id]);
     expect(w.players[0].heroes[0].army).toEqual(factionOf('haudenosaunee').startArmy);
-    expect(w.players[1].resources).toEqual(factionOf('french').startResources);
+    // the basin gives the east seat a little extra (scenarios.json), to even out the map
+    const start = factionOf('french').startResources, bonus = scenarioOf('basin').bonus?.[1] ?? {};
+    expect(w.players[1].resources).toEqual(Object.fromEntries(Object.entries(start).map(([r, n]) => [r, n + ((bonus as Record<string, number>)[r] ?? 0)])));
     const towns = w.objects.filter(o => o.type === 'town');
     expect(towns.map(o => [o.faction, o.owner, o.name])).toEqual([['haudenosaunee', 0, 'Kanyen Town'], ['french', 1, 'Fort Saint-Laurent']]);
     for (const t of towns) expect(t.built!.every(b => b in BUILDINGS[t.faction!].buildings)).toBe(true);

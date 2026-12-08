@@ -12,6 +12,7 @@ import scenariosJson from '../data/scenarios.json';
 import buildingsJson from '../data/buildings.json';
 import skillsJson from '../data/skills.json';
 import { DEFAULT_FACTIONS, factionOf } from '../data/factions';
+import communitiesJson from '../data/communities.json';
 import { type ArmySetup, type BattleState, type Hero, type Trait, UNITS, battleInfo, createCustomBattle, fortify } from './battle';
 
 export interface BuildingDef {
@@ -50,7 +51,7 @@ export const MAX_SKILL_LEVEL = 3;
 
 export interface WObject {
   id: string;
-  type: 'town' | 'mine' | 'tower' | 'pickup' | 'guard' | 'village';
+  type: 'town' | 'mine' | 'tower' | 'pickup' | 'guard' | 'village' | 'landing';
   name?: string;
   faction?: string;
   kind?: string;
@@ -67,6 +68,8 @@ export interface WObject {
   builtDay?: number; // towns: the day something was last built (one per day)
   hiredDay?: number; // towns: the day a hero was last hired here (one per day)
   gone?: boolean;
+  flip?: boolean; // draw the sprite mirrored (landings: the jetty faces the water)
+  community?: string; // villages: which kind of community (communities.json); none = a plain village
 }
 
 /** A hero as defined in world.json (the hire pool). */
@@ -103,6 +106,7 @@ export interface HeroState {
   level: number;
   skills: Record<string, number>; // skill id -> level 1..3
   pendingSkills: [string, string][]; // one pair of choices per level gained; the first is applied next
+  afloat?: boolean; // in a boat hired at a landing: moves over water, and steps ashore anywhere
 }
 
 export interface PlayerState {
@@ -114,7 +118,11 @@ export interface PlayerState {
   explored: string[]; // "c,r" of tiles this player has seen
   routeDays: number; // consecutive own turns that began holding all the route posts
   guidesUntil: number; // the village guides serve this player up to and including this day (0 = none)
-  tradeWeek: number; // the week the player last traded with the village (0 = never)
+  tradeWeek: number; // old saves: the week the player last traded with the village (now per community: traded)
+  traded?: Record<string, number>; // community id -> the week the player last traded there
+  boatmenUntil?: number; // hired boatmen serve this player up to and including this day
+  contracts?: { from: string; until: number; income: Partial<Record<Res, number>> }[]; // fur contracts paying each day
+  scouted?: string[]; // communities whose scouts have mapped the land for this player
 }
 
 export type Encounter =
@@ -143,12 +151,12 @@ export interface WorldState {
 }
 
 export type WorldEvent =
-  | { type: 'step'; player: number; hero: string; tile: Tile }
+  | { type: 'step'; player: number; hero: string; tile: Tile; afloat?: boolean }
   | { type: 'collect'; player: number; hero: string; object: string; text: string }
   | { type: 'flag'; player: number; hero: string; object: string }
   | { type: 'reveal'; player: number }
   | { type: 'town'; player: number; hero: string; object: string }
-  | { type: 'village'; player: number; hero: string; object: string }
+  | { type: 'village'; player: number; hero: string; object: string } // any community (a village, fishers, traders)
   | { type: 'encounter'; player: number; encounter: Encounter }
   | { type: 'level'; player: number; hero: string; level: number }
   | { type: 'defeat'; player: number; hero: string }
@@ -211,9 +219,25 @@ export const GUIDES_COST: Partial<Record<Res, number>> = { coin: 300 };
 export const TRADE_DEALS = {
   provisions: { give: { provisions: 10 }, get: { coin: 400 } },
   iron: { give: { coin: 300 }, get: { iron: 4 } },
+  timber: { give: { coin: 300 }, get: { timber: 6 } },
 } as const satisfies Record<string, { give: Partial<Record<Res, number>>; get: Partial<Record<Res, number>> }>;
 export type TradeDeal = keyof typeof TRADE_DEALS;
-export type AgreementKind = 'alliance' | 'trade' | 'guides';
+export type AgreementKind = 'alliance' | 'trade' | 'guides' | 'boatmen' | 'contract' | 'scouts';
+export const BOATMEN_COST: Partial<Record<Res, number>> = { coin: 200 };
+/** Boatmen: boats are free and each water tile costs this much less, until the week ends. */
+export const BOATMEN_SPEED = 3;
+export const CONTRACT_COST: Partial<Record<Res, number>> = { coin: 600 };
+/** A fur contract pays this every day for CONTRACT_DAYS days. */
+export const CONTRACT_INCOME: Partial<Record<Res, number>> = { coin: 150 };
+export const CONTRACT_DAYS = 7;
+export const SCOUTS_COST: Partial<Record<Res, number>> = { coin: 250 };
+/** How far around a community its scouts map the land. */
+export const SCOUTS_RADIUS = 16;
+/** A kind of independent community (src/data/communities.json): what it offers. */
+export interface CommunityDef { name: string; about: string; agreements: AgreementKind[]; trade: TradeDeal[]; stock: Record<string, number> }
+export const COMMUNITIES = Object.fromEntries(Object.entries(communitiesJson).filter(([id]) => !id.startsWith('_'))) as unknown as Record<string, CommunityDef>;
+/** The kind of a community object (its `community` field; plain villages have none). */
+export const communityOf = (o: WObject): CommunityDef => COMMUNITIES[o.community ?? 'village'] ?? COMMUNITIES.village;
 
 export const ROSTER = (worldJson as unknown as { heroes: Record<string, HeroDef[]> }).heroes;
 
@@ -268,7 +292,7 @@ export function createWorld(seed = 1, difficulty?: Difficulty[], factions: reado
     players: wj.players.map((p, i) => ({
       faction: fac[i], name: factionOf(fac[i]).name, resources: { ...factionOf(fac[i]).startResources } as Record<Res, number>, explored: [],
       heroes: [makeHero(ROSTER[fac[i]][0], p.start, factionOf(fac[i]).startArmy)], active: 0,
-      routeDays: 0, guidesUntil: 0, tradeWeek: 0,
+      routeDays: 0, guidesUntil: 0, tradeWeek: 0, traded: {}, boatmenUntil: 0, contracts: [], scouted: [],
     })),
   };
   // the scenario's setup: more heroes, objects already held, extra resources
@@ -475,11 +499,13 @@ function removeHero(st: WorldState, p: number, heroId: string, events: WorldEven
 export const terrainAt = (st: WorldState, t: Tile): string => st.terrain[t[1]]?.[t[0]] ?? '~';
 export const inMap = (st: WorldState, t: Tile) => t[0] >= 0 && t[1] >= 0 && t[0] < mapWidth(st) && t[1] < mapHeight(st);
 
-export interface MoveMods { pathfinding: number; guides: boolean }
-/** The movement modifiers of a hero: its Pathfinding skill and the village guides. */
+export interface MoveMods { pathfinding: number; guides: boolean; boatmen?: boolean }
+/** The movement modifiers of a hero: its Pathfinding skill, the village guides and hired boatmen. */
 export function moveMods(st: WorldState, p: number, hero: HeroState): MoveMods {
-  return { pathfinding: skillValue(hero, 'pathfinding'), guides: st.day <= st.players[p].guidesUntil };
+  return { pathfinding: skillValue(hero, 'pathfinding'), guides: st.day <= st.players[p].guidesUntil, boatmen: st.day <= (st.players[p].boatmenUntil ?? 0) };
 }
+/** What a boat costs player p at a landing now (nothing while hired boatmen serve it). */
+export const boatFee = (st: WorldState, p: number) => (st.day <= (st.players[p].boatmenUntil ?? 0) ? 0 : factionOf(st.players[p].faction).boat.fee);
 
 /** Movement cost (in tenths of a point) to step onto a tile. */
 export function stepCost(st: WorldState, faction: string, to: Tile, diagonal: boolean, mods?: MoveMods): number {
@@ -489,6 +515,26 @@ export function stepCost(st: WorldState, faction: string, to: Tile, diagonal: bo
   if (mods?.pathfinding && (t === 'f' || t === 'F')) c = Math.round(m.grass + (c - m.grass) * (1 - mods.pathfinding));
   if (diagonal) c = Math.round(c * 1.4);
   return c;
+}
+
+const WATER = (t: string) => t === '~' || t === 'F';
+/** A landing (where boats are hired) on this tile, if any. */
+export const landingAt = (st: WorldState, t: Tile) => st.objects.find(o => o.type === 'landing' && !o.gone && sameTile(o.tile, t));
+/** One step with boats: its cost and whether the hero is afloat after it (Infinity when it can't be taken).
+ * Afloat, a hero moves over water and fords at the boat's rate, carries a canoe over portages, and steps
+ * ashore onto any other passable ground. On land, a hero boards only from a landing, onto open water. */
+export function boatStep(st: WorldState, faction: string, to: Tile, diagonal: boolean, afloat: boolean, fromLanding: boolean, mods?: MoveMods): { cost: number; afloat: boolean } {
+  const t = terrainAt(st, to);
+  const boat = factionOf(faction).boat;
+  const d = (c: number) => (diagonal ? Math.round(c * 1.4) : c);
+  const water = boat.water - (mods?.boatmen ? BOATMEN_SPEED : 0);
+  if (afloat) {
+    if (WATER(t)) return { cost: d(water), afloat: true };
+    if (t === 'P' && boat.carried) return { cost: stepCost(st, faction, to, diagonal, mods), afloat: true };
+    return { cost: stepCost(st, faction, to, diagonal, mods), afloat: false };
+  }
+  if (t === '~' && fromLanding) return { cost: boat.board + d(water), afloat: true };
+  return { cost: stepCost(st, faction, to, diagonal, mods), afloat: false };
 }
 
 /** The tiles a town covers: 6 wide x 4 tall, the entrance (the town's own tile) at the bottom centre, excluded. */
@@ -504,9 +550,9 @@ const towns = (st: WorldState) => st.objects.filter(o => o.type === 'town' && !o
 /** The town whose footprint (not entrance) covers this tile. */
 const footprintTown = (st: WorldState, t: Tile) => towns(st).find(o => inFootprint(o, t));
 /** The object standing exactly on this tile (a town's entrance counts, its footprint does not). */
-const objectOn = (st: WorldState, t: Tile) => st.objects.find(o => !o.gone && sameTile(o.tile, t));
+const objectOn = (st: WorldState, t: Tile) => st.objects.find(o => !o.gone && o.type !== 'landing' && sameTile(o.tile, t));
 /** The object at a tile; any tile of a town's footprint returns the town (for tooltips). */
-export const objectAt = (st: WorldState, t: Tile) => objectOn(st, t) ?? footprintTown(st, t);
+export const objectAt = (st: WorldState, t: Tile) => objectOn(st, t) ?? footprintTown(st, t) ?? landingAt(st, t);
 /** The hero standing on a tile (any player's), other than `except`. */
 const heroAt = (st: WorldState, t: Tile, except?: HeroState): { player: number; hero: HeroState } | undefined => {
   for (let player = 0; player < st.players.length; player++) {
@@ -518,6 +564,41 @@ const heroAt = (st: WorldState, t: Tile, except?: HeroState): { player: number; 
 /** Guards standing next to this tile; stepping here starts a fight. */
 export const guardsNear = (st: WorldState, t: Tile) => st.objects.filter(o => o.type === 'guard' && !o.gone && cheb(o.tile, t) <= 1);
 
+/** A binary min-heap of items by priority (path searches). */
+class MinHeap<T> {
+  private p: number[] = [];
+  private v: T[] = [];
+  get size() { return this.p.length; }
+  push(pri: number, val: T) {
+    let i = this.p.length;
+    this.p.push(pri); this.v.push(val);
+    while (i > 0) {
+      const up = (i - 1) >> 1;
+      if (this.p[up] <= pri) break;
+      this.p[i] = this.p[up]; this.v[i] = this.v[up]; i = up;
+    }
+    this.p[i] = pri; this.v[i] = val;
+  }
+  pop(): [number, T] {
+    const top: [number, T] = [this.p[0], this.v[0]];
+    const lp = this.p.pop()!, lv = this.v.pop()!;
+    const n = this.p.length;
+    if (n) {
+      let i = 0;
+      for (;;) {
+        const l = 2 * i + 1, r = l + 1;
+        let m = i, mp = lp;
+        if (l < n && this.p[l] < mp) { m = l; mp = this.p[l]; }
+        if (r < n && this.p[r] < mp) { m = r; mp = this.p[r]; }
+        if (m === i) break;
+        this.p[i] = this.p[m]; this.v[i] = this.v[m]; i = m;
+      }
+      this.p[i] = lp; this.v[i] = lv;
+    }
+    return top;
+  }
+}
+
 /** Cheapest path for a player's active hero to a tile, or null. Objects, other heroes (yours too) and guard zones can only be the last step.
  * With `throughOwn` your own heroes are ignored (the map AI uses it to find which of them blocks a crossing; moveHero still stops before one). */
 export function findPath(st: WorldState, p: number, goal: Tile, throughOwn = false): { path: Tile[]; cost: number[] } | null {
@@ -528,42 +609,61 @@ export function findPath(st: WorldState, p: number, goal: Tile, throughOwn = fal
   if (fpTown) goal = fpTown.tile; // aiming at the body of a town means heading for its gate
   if (sameTile(goal, hero.tile)) return null;
   const faction = st.players[p].faction;
-  const dist = new Map<string, number>([[k(hero.tile), 0]]);
-  const prev = new Map<string, Tile>();
-  const open: Tile[] = [hero.tile];
+  // boats: a hero can board at a landing only if it can pay for the boat
+  const canBoard = st.players[p].resources.coin >= boatFee(st, p);
+  // search states are a tile and whether the hero is afloat there
+  const sk = (t: Tile, a: boolean) => `${t[0]},${t[1]},${a ? 1 : 0}`;
+  const startA = !!hero.afloat;
+  const dist = new Map<string, number>([[sk(hero.tile, startA), 0]]);
+  const prev = new Map<string, [Tile, boolean]>();
+  const open = new MinHeap<[Tile, boolean]>();
+  open.push(0, [hero.tile, startA]);
   // per-search lookups: scanning every object at every node is what made searches slow
-  const objAt = new Map<string, WObject>(), zoneAt = new Set<string>(), body = new Set<string>(), heroTiles = new Set<string>();
+  const objAt = new Map<string, WObject>(), zoneAt = new Set<string>(), body = new Set<string>(), heroTiles = new Set<string>(), landings = new Set<string>();
   for (const o of st.objects) {
     if (o.gone) continue;
+    if (o.type === 'landing') { landings.add(k(o.tile)); continue; }
     if (!objAt.has(k(o.tile))) objAt.set(k(o.tile), o);
     if (o.type === 'town') for (const f of townFootprint(o)) body.add(k(f));
     if (o.type === 'guard') for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) zoneAt.add(k([o.tile[0] + x, o.tile[1] + y]));
   }
   st.players.forEach((pl, q) => { if (!(throughOwn && q === p)) for (const h of pl.heroes) if (h !== hero) heroTiles.add(k(h.tile)); });
-  while (open.length) {
-    let bi = 0;
-    for (let i = 1; i < open.length; i++) if (dist.get(k(open[i]))! < dist.get(k(open[bi]))!) bi = i;
-    const cur = open.splice(bi, 1)[0];
-    if (sameTile(cur, goal)) break;
-    const start = sameTile(cur, hero.tile);
+  // stepping ashore ends the day's move: it costs whatever movement is left today
+  const perDay = Math.max(1, maxMove(st, p, hero));
+  const dayEnd = (d: number) => (d <= hero.mp ? hero.mp : hero.mp + Math.ceil((d - hero.mp) / perDay) * perDay);
+  let end: string | null = null;
+  while (open.size) {
+    const [d0, [cur, afloat]] = open.pop();
+    const ck = sk(cur, afloat);
+    if (d0 > dist.get(ck)!) continue; // a stale entry: this state was reached more cheaply since
+    if (sameTile(cur, goal)) { end = ck; break; }
+    const start = sameTile(cur, hero.tile) && afloat === startA;
     if (!start && (objAt.has(k(cur)) || heroTiles.has(k(cur)))) continue;
     // inside a guard's zone you can only step onto the guard itself (to attack it)
     const zone = !start && zoneAt.has(k(cur));
+    const fromLanding = !afloat && canBoard && landings.has(k(cur));
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
       if (!dx && !dy) continue;
       const n: Tile = [cur[0] + dx, cur[1] + dy];
       if (!inMap(st, n) || body.has(k(n))) continue;
       if (zone && !(sameTile(n, goal) && objAt.get(k(n))?.type === 'guard')) continue;
-      const c = stepCost(st, faction, n, !!(dx && dy), mods);
-      if (!isFinite(c)) continue;
-      const nd = dist.get(k(cur))! + c;
-      if (nd < (dist.get(k(n)) ?? Infinity)) { dist.set(k(n), nd); prev.set(k(n), cur); open.push(n); }
+      const step = boatStep(st, faction, n, !!(dx && dy), afloat, fromLanding, mods);
+      if (!isFinite(step.cost)) continue;
+      // stepping ashore onto an object or a hero leaves the hero in its boat beside it
+      const na = step.afloat || (afloat && (objAt.has(k(n)) || heroTiles.has(k(n))));
+      const nk = sk(n, na);
+      // from a boat, stepping ashore, or visiting or fighting whatever stands on the shore, ends the day
+      const nd = afloat && (!na || objAt.has(k(n)) || heroTiles.has(k(n))) ? dayEnd(dist.get(ck)! + step.cost) : dist.get(ck)! + step.cost;
+      if (nd < (dist.get(nk) ?? Infinity)) { dist.set(nk, nd); prev.set(nk, [cur, afloat]); open.push(nd, [n, na]); }
     }
   }
-  if (!dist.has(k(goal))) return null;
-  const path: Tile[] = [];
-  for (let t: Tile | undefined = goal; t && !sameTile(t, hero.tile); t = prev.get(k(t))) path.unshift(t);
-  return { path, cost: path.map(t => dist.get(k(t))!) };
+  if (!end) return null;
+  const path: Tile[] = [], cost: number[] = [];
+  for (let s: [Tile, boolean] | undefined = [goal, end.endsWith(',1')]; s && sk(...s) !== sk(hero.tile, startA); s = prev.get(sk(...s))) {
+    path.unshift(s[0]);
+    cost.unshift(dist.get(sk(...s))!);
+  }
+  return { path, cost };
 }
 
 /** Why player p's active hero can't reach tile t (when findPath finds no way), in a few words for the map tooltip.
@@ -575,7 +675,7 @@ export function whyUnreachable(st: WorldState, p: number, t: Tile): string {
   if (sameTile(t, hero.tile)) return '';
   if (findPath(st, p, t)) return '';
   const ter = terrainAt(st, t);
-  if (ter === '~') return 'Deep water: cross at a ford or a portage';
+  if (ter === '~') return hero.afloat ? 'No way there by water' : 'Deep water: hire a boat at a landing, or cross at a ford or a portage';
   if (ter === '^') return 'Bare rock: no way over it';
   if (!isFinite(stepCost(st, st.players[p].faction, t, false))) return 'Impassable ground';
   if (findPath(st, p, t, true)) return 'One of your own heroes blocks the way: move it aside first';
@@ -625,12 +725,17 @@ export function moveHero(st: WorldState, path: Tile[]): WorldEvent[] {
   const events: WorldEvent[] = [];
   if (!hero || st.encounter || st.winner !== null) return events;
   const mods = moveMods(st, p, hero);
+  const boat = factionOf(pl.faction).boat, fee = boatFee(st, p);
   for (const t of path) {
     const diag = Math.abs(t[0] - hero.tile[0]) + Math.abs(t[1] - hero.tile[1]) === 2;
-    const c = stepCost(st, pl.faction, t, diag, mods);
+    const fromLanding = !hero.afloat && !!landingAt(st, hero.tile) && pl.resources.coin >= fee;
+    const step = boatStep(st, pl.faction, t, diag, !!hero.afloat, fromLanding, mods);
+    const c = step.cost;
     if (c > hero.mp || footprintTown(st, t)) break;
     const obj = objectOn(st, t);
     const other = heroAt(st, t, hero);
+    // from a boat, whatever happens at the shore (a visit or a fight) takes the rest of the day
+    if (hero.afloat && (obj || other || (!step.afloat && guardsNear(st, t).length))) hero.mp = c;
     if (other) {
       if (other.player === p) break; // your own hero: stop before it
       hero.mp -= c;
@@ -642,11 +747,19 @@ export function moveHero(st: WorldState, path: Tile[]): WorldEvent[] {
     if (obj && obj.type === 'town' && obj.owner !== p) { hero.mp -= c; st.encounter = { kind: 'town', attacker: hero.id, object: obj.id }; events.push({ type: 'encounter', player: p, encounter: st.encounter }); break; }
     hero.mp -= c;
     if (obj) { visit(st, p, hero, obj, events); break; } // visiting an object ends the walk next to it
+    if (step.afloat && !hero.afloat) {
+      pl.resources.coin -= fee;
+      st.log.push(`${hero.name} ${fee ? `hires a ${boat.name} at the landing (${fee} coin)` : `takes a ${boat.name} with the hired boatmen`}.`);
+    }
+    const ashore = !!hero.afloat && !step.afloat;
+    hero.afloat = step.afloat;
     hero.tile = t;
-    events.push({ type: 'step', player: p, hero: hero.id, tile: t });
+    events.push({ type: 'step', player: p, hero: hero.id, tile: t, afloat: step.afloat });
+    if (ashore) hero.mp = 0; // landing takes the rest of the day
     revealAround(st, p);
     const g = guardsNear(st, t)[0];
     if (g) { st.encounter = { kind: 'guard', attacker: hero.id, object: g.id }; events.push({ type: 'encounter', player: p, encounter: st.encounter }); break; }
+    if (ashore) break;
   }
   return events;
 }
@@ -901,73 +1014,103 @@ export const scaleCost = (cost: Partial<Record<Res, number>>, discount: number) 
 export const canPay = (pl: PlayerState, cost: Partial<Record<Res, number>>) => RESOURCES.every(r => pl.resources[r] >= (cost[r] ?? 0));
 const pay = (pl: PlayerState, cost: Partial<Record<Res, number>>) => { for (const r of RESOURCES) pl.resources[r] -= cost[r] ?? 0; };
 
+/** One agreement a community offers a player now: its cost, whether it can be signed, and why not. */
+export interface AgreementOffer { cost: Partial<Record<Res, number>>; available: boolean; reason: string }
 export interface VillageOffer {
+  kind: CommunityDef;
   ally: number | null; // the allied player, if any
   heroHere: boolean; // one of the player's heroes is at the village
   discount: number; // Diplomacy discount on agreements
-  alliance: { cost: Partial<Record<Res, number>>; available: boolean; reason: string };
-  guides: { cost: Partial<Record<Res, number>>; available: boolean; reason: string; activeUntil: number };
-  trade: { available: boolean; reason: string; deals: { id: TradeDeal; give: Partial<Record<Res, number>>; get: Partial<Record<Res, number>>; affordable: boolean }[] };
+  alliance?: AgreementOffer;
+  guides?: AgreementOffer & { activeUntil: number };
+  boatmen?: AgreementOffer & { activeUntil: number };
+  contract?: AgreementOffer & { income: Partial<Record<Res, number>>; days: number; activeUntil: number };
+  scouts?: AgreementOffer;
+  trade?: { available: boolean; reason: string; deals: { id: TradeDeal; give: Partial<Record<Res, number>>; get: Partial<Record<Res, number>>; affordable: boolean }[] };
   stock: Record<string, number>; // warriors the ally can recruit now (empty for anyone else)
 }
 
-/** What a player can do at the village right now, and what it costs. */
+/** What a player can do at a community right now, and what it costs. */
 export function villageOffer(st: WorldState, villageId: string, player: number): VillageOffer | null {
   const v = villageOf(st, villageId);
   if (!v) return null;
+  const kind = communityOf(v), has = (a: AgreementKind) => kind.agreements.includes(a);
   const pl = st.players[player];
   const here = pl.heroes.some(h => cheb(h.tile, v.tile) <= 1);
   const discount = agreementDiscount(st, player);
   const ally = v.owner ?? null;
   const week = weekOf(st.day);
-  const need = (cost: Partial<Record<Res, number>>) => (!here ? 'No hero at the village' : !canPay(pl, cost) ? 'Cannot afford it' : '');
-  const allianceCost = scaleCost(ALLIANCE_COST, discount), guidesCost = scaleCost(GUIDES_COST, discount);
-  const aReason = ally === player ? 'Already allied' : ally !== null ? 'Allied to another power' : need(allianceCost);
-  const gActive = st.day <= pl.guidesUntil;
-  const gReason = gActive ? 'Guides already hired this week' : need(guidesCost);
-  const tReason = !here ? 'No hero at the village' : pl.tradeWeek === week ? 'Already traded this week' : '';
-  return {
-    ally, heroHere: here, discount,
-    alliance: { cost: allianceCost, available: !aReason, reason: aReason },
-    guides: { cost: guidesCost, available: !gReason, reason: gReason, activeUntil: pl.guidesUntil },
-    trade: {
-      available: !tReason, reason: tReason,
-      deals: (Object.keys(TRADE_DEALS) as TradeDeal[]).map(id => ({ id, give: { ...TRADE_DEALS[id].give }, get: { ...TRADE_DEALS[id].get }, affordable: canPay(pl, TRADE_DEALS[id].give) })),
-    },
-    stock: ally === player ? { ...v.stock } : {},
-  };
+  const where = `the ${kind.name}`;
+  const need = (cost: Partial<Record<Res, number>>) => (!here ? `No hero at ${where}` : !canPay(pl, cost) ? 'Cannot afford it' : '');
+  const offer = (cost: Partial<Record<Res, number>>, block = ''): AgreementOffer => { const reason = block || need(cost); return { cost, available: !reason, reason }; };
+  const out: VillageOffer = { kind, ally, heroHere: here, discount, stock: ally === player ? { ...v.stock } : {} };
+  if (has('alliance')) out.alliance = offer(scaleCost(ALLIANCE_COST, discount), ally === player ? 'Already allied' : ally !== null ? 'Allied to another power' : '');
+  if (has('guides')) out.guides = { ...offer(scaleCost(GUIDES_COST, discount), st.day <= pl.guidesUntil ? 'Guides already hired this week' : ''), activeUntil: pl.guidesUntil };
+  if (has('boatmen')) out.boatmen = { ...offer(scaleCost(BOATMEN_COST, discount), st.day <= (pl.boatmenUntil ?? 0) ? 'Boatmen already hired this week' : ''), activeUntil: pl.boatmenUntil ?? 0 };
+  if (has('contract')) {
+    const mine = (pl.contracts ?? []).find(c => c.from === v.id && st.day <= c.until);
+    out.contract = { ...offer(scaleCost(CONTRACT_COST, discount), mine ? 'A contract is already running' : ''), income: { ...CONTRACT_INCOME }, days: CONTRACT_DAYS, activeUntil: mine?.until ?? 0 };
+  }
+  if (has('scouts')) out.scouts = offer(scaleCost(SCOUTS_COST, discount), (pl.scouted ?? []).includes(v.id) ? 'Their scouts have mapped the land for you' : '');
+  if (has('trade')) {
+    const traded = (pl.traded ?? {})[v.id] === week || (!kind.agreements.includes('boatmen') && !v.community && pl.tradeWeek === week && !pl.traded);
+    const reason = !here ? `No hero at ${where}` : traded ? 'Already traded this week' : '';
+    out.trade = { available: !reason, reason, deals: kind.trade.map(id => ({ id, give: { ...TRADE_DEALS[id].give }, get: { ...TRADE_DEALS[id].get }, affordable: canPay(pl, TRADE_DEALS[id].give) })) };
+  }
+  return out;
 }
 
 /**
- * Sign an agreement with the village for the current player (a hero must be at the village).
- * 'alliance' (one ally at a time), 'guides' (grass cost in forest until the end of the week) and
- * 'trade' (once a week; `deal` picks 'provisions' = 10 provisions for 400 coin, or 'iron' = 300 coin for 4 iron).
+ * Sign an agreement with a community for the current player (a hero must be at it). What each kind offers is in
+ * communities.json: 'alliance' (one ally at a time), 'guides' (open-ground cost in forest until the week ends),
+ * 'boatmen' (free, faster boats until the week ends), 'contract' (coin each day for a week), 'scouts' (the land
+ * around it mapped, once) and 'trade' (once a week at each community; `deal` picks one of its deals).
  */
-export function signAgreement(st: WorldState, villageId: string, kind: AgreementKind, deal: TradeDeal = 'provisions'): boolean {
+export function signAgreement(st: WorldState, villageId: string, kind: AgreementKind, deal?: TradeDeal): boolean {
   const p = st.turn, pl = st.players[p];
   const v = villageOf(st, villageId);
   const offer = v && villageOffer(st, villageId, p);
   if (!v || !offer || st.winner !== null) return false;
+  const take = (o: AgreementOffer | undefined) => { if (!o?.available) return false; pay(pl, o.cost); return true; };
   if (kind === 'alliance') {
-    if (!offer.alliance.available) return false;
-    pay(pl, offer.alliance.cost);
+    if (!take(offer.alliance)) return false;
     v.owner = p;
     revealAround(st, p);
     st.log.push(`${pl.name} sign an alliance with ${v.name}.`);
     return true;
   }
   if (kind === 'guides') {
-    if (!offer.guides.available) return false;
-    pay(pl, offer.guides.cost);
+    if (!take(offer.guides)) return false;
     pl.guidesUntil = weekOf(st.day) * 7;
     st.log.push(`${pl.name} hire guides from ${v.name} until the week's end.`);
     return true;
   }
+  if (kind === 'boatmen') {
+    if (!take(offer.boatmen)) return false;
+    pl.boatmenUntil = weekOf(st.day) * 7;
+    st.log.push(`${pl.name} hire boatmen from ${v.name} until the week's end.`);
+    return true;
+  }
+  if (kind === 'contract') {
+    if (!take(offer.contract)) return false;
+    pl.contracts = [...(pl.contracts ?? []).filter(c => st.day <= c.until), { from: v.id, until: st.day + CONTRACT_DAYS, income: { ...CONTRACT_INCOME } }];
+    st.log.push(`${pl.name} sign a fur contract with ${v.name}: ${resText(CONTRACT_INCOME)} a day for ${CONTRACT_DAYS} days.`);
+    return true;
+  }
+  if (kind === 'scouts') {
+    if (!take(offer.scouts)) return false;
+    pl.scouted = [...(pl.scouted ?? []), v.id];
+    revealAround(st, p, SCOUTS_RADIUS, v.tile);
+    st.log.push(`Scouts from ${v.name} map the land for ${pl.name}.`);
+    return true;
+  }
   if (kind === 'trade') {
-    const d = TRADE_DEALS[deal];
-    if (!d || !offer.trade.available || !canPay(pl, d.give)) return false;
+    const id = deal ?? offer.kind.trade[0];
+    const d = TRADE_DEALS[id];
+    if (!d || !offer.trade?.available || !offer.kind.trade.includes(id) || !canPay(pl, d.give)) return false;
     pay(pl, d.give);
     addRes(pl, d.get);
+    pl.traded = { ...(pl.traded ?? {}), [v.id]: weekOf(st.day) };
     pl.tradeWeek = weekOf(st.day);
     st.log.push(`${pl.name} trade with ${v.name}: ${resText(d.give)} for ${resText(d.get)}.`);
     return true;
@@ -1012,6 +1155,9 @@ export function endTurn(st: WorldState): WorldEvent[] {
         if (o.type === 'town') v += townDefs(o).reduce((n, b) => n + (b.income?.[r] ?? 0), 0);
         if (v) got[r] = (got[r] ?? 0) + v;
       }
+      // fur contracts pay every day they run
+      for (const c of pl.contracts ?? []) if (st.day <= c.until) for (const r of RESOURCES) if (c.income[r]) got[r] = (got[r] ?? 0) + c.income[r]!;
+      pl.contracts = (pl.contracts ?? []).filter(c => st.day < c.until);
       addRes(pl, got);
       return got;
     });
@@ -1022,7 +1168,7 @@ export function endTurn(st: WorldState): WorldEvent[] {
         const held = camp && o.owner != null ? st.objects.filter(h => h.owner === o.owner && (h.type === 'mine' || ROUTE_OBJECTS.includes(h.id))).length : 0;
         const bonus = 1 + townDefs(o).reduce((n, b) => n + (b.growth ?? 0), 0) + (camp ? Math.min(camp.max, camp.per * held) : 0);
         for (const u of available(o)) o.stock[u] = (o.stock[u] ?? 0) + Math.round(growthOf(o.faction!)[u] * bonus);
-      } else if (o.type === 'village') o.stock = { ...VILLAGE_STOCK };
+      } else if (o.type === 'village') o.stock = { ...communityOf(o).stock };
       st.log.push(`Week ${weekOf(st.day)} begins: new recruits gather in the towns.`);
     }
   }

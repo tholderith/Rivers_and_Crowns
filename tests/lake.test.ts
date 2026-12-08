@@ -53,6 +53,7 @@ describe('the lake map', () => {
     for (const f of FACTION_IDS) {
       const st = createWorld(1, undefined, [f, f], 'lake');
       st.objects = st.objects.filter(o => o.type !== 'guard');
+      for (const pl of st.players) pl.resources.coin = 0; // on foot (boats: the next test)
       const cost = (p: number, id: string) => {
         const o = st.objects.find(x => x.id === id)!;
         const r = findPath(st, p, o.tile, true);
@@ -63,6 +64,22 @@ describe('the lake map', () => {
       west.forEach((c, i) => { expect(isFinite(c), `${f} ${i}`).toBe(true); expect(Math.abs(c - east[i]), `${f}: ${west} vs ${east}`).toBeLessThanOrEqual(60); });
       const sum = (a: number[]) => a.reduce((n, x) => n + x, 0);
       expect(Math.abs(sum(west) - sum(east)) / sum(west), `${f}: ${west} vs ${east}`).toBeLessThan(0.03);
+    }
+  });
+});
+
+describe('boats on the lake', () => {
+  it('a boat from either town landing reaches the route posts at much the same cost', () => {
+    for (const f of FACTION_IDS) {
+      const st = createWorld(1, undefined, [f, f], 'lake');
+      st.objects = st.objects.filter(o => o.type !== 'guard');
+      const cost = (p: number, id: string) => {
+        const o = st.objects.find(x => x.id === id)!;
+        const r = findPath(st, p, o.tile, true);
+        return r ? r.cost[r.cost.length - 1] : Infinity;
+      };
+      const sum = (p: number) => ROUTE_OBJECTS.reduce((n, id) => n + cost(p, id), 0);
+      expect(Math.abs(sum(0) - sum(1)) / sum(0), f).toBeLessThan(0.08);
     }
   });
 });

@@ -5,7 +5,7 @@
 import { Application, Assets, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
 import { type Tile, type WorldState, type WObject, TILE, isExplored, ROSTER, activeHero, mapImage, mapWidth, mapHeight } from '../sim/world';
 import { asset } from './assets';
-import { factionColor } from '../data/factions';
+import { factionColor, factionOf } from '../data/factions';
 import { sfx } from '../audio/sfx';
 import { SIZE, SPRITE_BOUNDS, placeObject, groundUnder, needsClearing, clearingFor } from './placement';
 
@@ -49,6 +49,7 @@ export async function loadMapTextures(world: WorldState): Promise<Record<string,
   const urls = new Set<string>([asset(BG)]);
   for (const o of world.objects) urls.add(spriteUrl(o.sprite));
   for (const c of CLEARINGS) urls.add(spriteUrl(c));
+  for (const p of world.players) urls.add(spriteUrl(factionOf(p.faction).boat.sprite));
   const heroIds = allHeroIds(world);
   for (const id of heroIds) urls.add(spriteUrl(`heroes/${id}`));
   // a hero without a map sprite yet borrows the first faction's heroes (by position in the roster)
@@ -70,7 +71,9 @@ function townPos(o: WObject) {
   return { x: o.tile[0] * TILE, y: (o.tile[1] + 1) * TILE };
 }
 
-interface HeroView { sprite: Sprite; idle: Texture; frames: Texture[]; baseScale: number; frameScale: number; player: number }
+interface HeroView { sprite: Sprite; idle: Texture; frames: Texture[]; baseScale: number; frameScale: number; player: number; boat: Texture; boatScale: number }
+/** A hero afloat is drawn as its faction's boat, this many tiles wide. */
+const BOAT_TILES = 2.3;
 
 export class MapView {
   app = new Application();
@@ -116,7 +119,7 @@ export class MapView {
       const { width: tw, height: th } = sp.texture;
       const pl = placeObject(o, SPRITE_BOUNDS[o.sprite] ?? { w: tw, h: th, box: [0, 0, tw, th] });
       sp.anchor.set(pl.anchorX, pl.anchorY);
-      sp.scale.set(pl.scale);
+      sp.scale.set(pl.scale * (o.flip ? -1 : 1), pl.scale);
       sp.position.set(pl.x, pl.y);
       sp.zIndex = pl.z;
       // standing in the woods: a clearing under it, so it stands in a gap in the trees, not on the treetops
@@ -352,9 +355,7 @@ export class MapView {
       const c = tileCenter(h.tile);
       hv.sprite.position.set(c.x, c.y + TILE * 0.42);
       hv.sprite.zIndex = c.y + 1;
-      hv.sprite.texture = hv.idle;
-      hv.sprite.anchor.set(0.5, 0.92);
-      hv.sprite.scale.set(hv.baseScale * (i === 1 ? -1 : 1), hv.baseScale);
+      this.pose(hv, !!h.afloat, i === 1 ? -1 : 1);
       hv.sprite.rotation = 0;
     }));
     for (const [id, hv] of this.heroes) if (!alive.has(id)) { hv.sprite.destroy(); this.heroes.delete(id); }
@@ -425,9 +426,24 @@ export class MapView {
   }
 
   /** The sprite for a hero, made the first time the hero is seen (hired heroes appear mid-game). */
+  /** Show a hero standing (idle sprite) or afloat (its boat), facing right (1) or left (-1). */
+  private pose(hv: HeroView, afloat: boolean, dir: number) {
+    const sp = hv.sprite;
+    if (afloat) {
+      sp.texture = hv.boat;
+      sp.anchor.set(0.5, 0.7);
+      sp.scale.set(hv.boatScale * dir, hv.boatScale);
+    } else {
+      sp.texture = hv.idle;
+      sp.anchor.set(0.5, 0.92);
+      sp.scale.set(hv.baseScale * dir, hv.baseScale);
+    }
+  }
+
   private heroView(id: string, player: number): HeroView {
     let hv = this.heroes.get(id);
     if (hv) return hv;
+    const boat = this.tex[spriteUrl(factionOf(this.lastWorld?.players[player]?.faction ?? '').boat.sprite)];
     const idle = this.tex[spriteUrl(`heroes/${id}`)];
     const frames = walkFrameUrls(id).map(u => this.tex[u]).filter(Boolean);
     const sp = new Sprite(idle);
@@ -436,7 +452,8 @@ export class MapView {
     sp.scale.set(baseScale);
     this.objLayer.addChild(sp);
     // frames are drawn at the same on-screen height as the idle sprite
-    hv = { sprite: sp, idle, frames: frames.length >= 4 ? frames : [], baseScale, frameScale: frames.length ? baseScale * (idle.height * 0.95) / frames[0].height : baseScale, player };
+    hv = { sprite: sp, idle, frames: frames.length >= 4 ? frames : [], baseScale, frameScale: frames.length ? baseScale * (idle.height * 0.95) / frames[0].height : baseScale, player,
+      boat, boatScale: boat ? (TILE * BOAT_TILES) / boat.width : baseScale };
     this.heroes.set(id, hv);
     return hv;
   }
@@ -457,8 +474,9 @@ export class MapView {
     });
   }
 
-  /** Walk a hero along tiles: walk-cycle frames if we have them, plus a gait bob, a lean and hoof dust. */
-  async walk(heroId: string, from: Tile, steps: Tile[]) {
+  /** Walk a hero along tiles: walk-cycle frames if we have them, plus a gait bob, a lean and hoof dust.
+   *  Steps taken afloat (afloat[i]) show the boat instead, rocking gently, with a splash. */
+  async walk(heroId: string, from: Tile, steps: Tile[], afloat: boolean[] = []) {
     const hv = this.heroes.get(heroId);
     if (!hv) return;
     const sp = hv.sprite;
@@ -467,21 +485,32 @@ export class MapView {
     let prev = from, frame = 0, elapsed = 0;
     const start = tileCenter(from);
     this.keepInView(start.x, start.y);
-    for (const t of steps) {
+    for (const [i, t] of steps.entries()) {
       const a = tileCenter(prev), b = tileCenter(t);
       const dir = b.x === a.x ? Math.sign(sp.scale.x) || 1 : b.x > a.x ? 1 : -1;
-      const sc = hv.frames.length ? hv.frameScale : hv.baseScale;
-      sp.scale.set(sc * dir, sc);
-      if (hv.frames.length) sp.anchor.set(0.5, 0.97);
-      this.dust(a.x, a.y + TILE * 0.4);
-      if (hv.player === 0 && hv.frames.length >= 6) sfx.hoof(); else sfx.step();
+      const boat = !!afloat[i];
+      if (boat) this.pose(hv, true, dir);
+      else {
+        const sc = hv.frames.length ? hv.frameScale : hv.baseScale;
+        sp.texture = hv.idle;
+        sp.scale.set(sc * dir, sc);
+        sp.anchor.set(0.5, hv.frames.length ? 0.97 : 0.92);
+      }
+      if (boat) this.splash(a.x, a.y + TILE * 0.3);
+      else this.dust(a.x, a.y + TILE * 0.4);
+      if (boat) sfx.step(); else if (hv.player === 0 && hv.frames.length >= 6) sfx.hoof(); else sfx.step();
       await this.tween(STEP_MS, k => {
         const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
         const phase = (elapsed + k * STEP_MS) / 115;
-        sp.position.set(x, y + TILE * 0.42 - Math.abs(Math.sin(phase * Math.PI)) * 5);
-        sp.rotation = Math.sin(phase * Math.PI) * 0.035 * dir;
+        if (boat) {
+          sp.position.set(x, y + TILE * 0.42 + Math.sin(phase * Math.PI * 0.5) * 2);
+          sp.rotation = Math.sin(phase * Math.PI * 0.5) * 0.02;
+        } else {
+          sp.position.set(x, y + TILE * 0.42 - Math.abs(Math.sin(phase * Math.PI)) * 5);
+          sp.rotation = Math.sin(phase * Math.PI) * 0.035 * dir;
+        }
         sp.zIndex = y + 1;
-        if (hv.frames.length) {
+        if (hv.frames.length && !boat) {
           const f = Math.floor((elapsed + k * STEP_MS) / 95) % hv.frames.length;
           if (f !== frame) { frame = f; sp.texture = hv.frames[f]; }
         }
@@ -491,12 +520,19 @@ export class MapView {
       prev = t;
     }
     this.ring.visible = true;
-    sp.texture = hv.idle;
-    sp.anchor.set(0.5, 0.92);
-    sp.scale.set(hv.baseScale * Math.sign(sp.scale.x || 1), hv.baseScale);
+    this.pose(hv, !!afloat[steps.length - 1], Math.sign(sp.scale.x || 1));
     sp.rotation = 0;
     const end = tileCenter(prev);
     sp.position.set(end.x, end.y + TILE * 0.42);
+  }
+
+  /** White water at the bow of a boat. */
+  private splash(x: number, y: number) {
+    const g = new Graphics();
+    for (let i = 0; i < 3; i++) g.ellipse((i - 1) * 9, 0, 6 + i * 2, 2.5).fill({ color: 0xe8f4ff, alpha: 0.7 });
+    g.position.set(x, y);
+    this.fx.addChild(g);
+    void this.tween(600, k => { g.alpha = 1 - k; g.scale.set(1 + k * 1.2, 1 + k * 0.4); }).then(() => g.destroy());
   }
 
   private dust(x: number, y: number) {

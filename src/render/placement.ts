@@ -6,7 +6,7 @@ import MASKS from '../data/mapMask.json';
 import BOUNDS from '../data/spriteBounds.json';
 
 /** Sprite width in tiles. Towns fill their 6×4 footprint. */
-export const SIZE: Record<string, number> = { town: 6.6, mine: 2.2, tower: 2.0, pickup: 1.2, guard: 1.8, hero: 1.7, village: 2.6 };
+export const SIZE: Record<string, number> = { town: 6.6, mine: 2.2, tower: 2.0, pickup: 1.2, guard: 1.8, hero: 1.7, village: 2.6, landing: 1.9 };
 
 export interface Bounds { w: number; h: number; box: [number, number, number, number]; bytes?: number; water?: number[][] }
 export const SPRITE_BOUNDS = BOUNDS as unknown as Record<string, Bounds>;
@@ -21,7 +21,7 @@ export interface Placement {
 }
 
 /** Where an object's sprite goes: centred on its tile (towns: on their footprint, feet at the entrance row). */
-export function placeObject(o: { type: string; tile: Tile }, b: Bounds): Placement {
+export function placeObject(o: { type: string; tile: Tile; flip?: boolean }, b: Bounds): Placement {
   let scale = (TILE * (SIZE[o.type] ?? 1.5)) / b.w;
   let x: number, y: number, ax: number, ay: number, z: number;
   if (o.type === 'town') {
@@ -33,7 +33,9 @@ export function placeObject(o: { type: string; tile: Tile }, b: Bounds): Placeme
     z = o.tile[1] * TILE + TILE / 2;
   }
   const left = x - b.w * scale * ax, top = y - b.h * scale * ay;
-  const box = { x0: left + b.box[0] * scale, y0: top + b.box[1] * scale, x1: left + b.box[2] * scale, y1: top + b.box[3] * scale };
+  // a mirrored sprite (flip) has its visible pixels mirrored about the sprite's middle
+  const [bx0, bx1] = o.flip ? [b.w - b.box[2], b.w - b.box[0]] : [b.box[0], b.box[2]];
+  const box = { x0: left + bx0 * scale, y0: top + b.box[1] * scale, x1: left + bx1 * scale, y1: top + b.box[3] * scale };
   // the feet: the bottom of the visible pixels, less a little for the shadow
   const foot = { x: (box.x0 + box.x1) / 2, y: box.y1 - TILE * 0.12, w: (box.x1 - box.x0) * 0.6 };
   return { x, y, anchorX: ax, anchorY: ay, scale, z, box, foot };
@@ -61,7 +63,7 @@ export function groundUnder(image: string, p: Placement): Record<string, number>
 
 /** Objects standing mostly on treetops get a clearing drawn under them, so they stand in a gap in the woods. */
 export const needsClearing = (o: { type: string }, under: Record<string, number>) =>
-  o.type !== 'town' && (under.f ?? 0) >= 0.4;
+  o.type !== 'town' && o.type !== 'landing' && (under.f ?? 0) >= 0.4; // landings stand on the shore: a clearing would spill onto the water
 
 /** The clearing under an object: a ragged oval of grass wider than the object, centred on its feet, in one
  *  of three versions (by tile) so neighbouring clearings don't repeat. */

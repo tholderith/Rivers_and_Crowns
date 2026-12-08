@@ -3,7 +3,8 @@
     "id": "basin",
     "name": "The River Basin",
     "blurb": "Explore, claim mines, cross the ford and the portage, and take the enemy town, or hold all three river posts for four days.",
-    "map": "basin"
+    "map": "basin",
+    "bonus": [{}, { "coin": 500, "timber": 5 }]
   },
   {
     "id": "lake",

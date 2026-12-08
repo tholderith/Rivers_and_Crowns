@@ -1,0 +1,24 @@
+{
+  "_note": "Independent communities on the map (objects of type village; their 'community' field picks a kind here, default village). Each kind offers some of the agreements: alliance (one ally at a time: warriors each week from 'stock'), guides (forest as open ground until the week ends), trade (the deals listed, once a week), boatmen (boats free and faster until the week ends), contract (pay once, coin every day for a week) and scouts (the land around mapped at once). Costs are in src/sim/world.ts.",
+  "village": {
+    "name": "village",
+    "about": "An independent village",
+    "agreements": ["alliance", "guides", "trade"],
+    "trade": ["provisions", "iron"],
+    "stock": { "U-HD-01": 8, "U-HD-02": 10 }
+  },
+  "fishers": {
+    "name": "fishing village",
+    "about": "A fishing village on the shore",
+    "agreements": ["alliance", "boatmen", "trade"],
+    "trade": ["provisions"],
+    "stock": { "U-WB-01": 8, "U-WB-02": 6 }
+  },
+  "traders": {
+    "name": "trading post",
+    "about": "Independent fur traders",
+    "agreements": ["contract", "scouts", "trade"],
+    "trade": ["iron", "timber"],
+    "stock": {}
+  }
+}

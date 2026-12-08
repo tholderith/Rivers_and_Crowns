@@ -497,7 +497,7 @@ describe('the independent village', () => {
     expect(signAgreement(st, 'village', 'alliance')).toBe(false);
     endTurn(st);
     near(st, 1, hero0(st, 1));
-    expect(villageOffer(st, 'village', 1)!.alliance.available).toBe(false);
+    expect(villageOffer(st, 'village', 1)!.alliance!.available).toBe(false);
     expect(signAgreement(st, 'village', 'alliance')).toBe(false);
     expect(v.owner).toBe(0);
   });
@@ -506,8 +506,8 @@ describe('the independent village', () => {
     const st = createWorld(); rich(st);
     hero0(st).skills.diplomacy = 3; // 50%
     near(st, 0, hero0(st));
-    expect(villageOffer(st, 'village', 0)!.alliance.cost).toEqual({ coin: 400, provisions: 5 });
-    expect(villageOffer(st, 'village', 0)!.guides.cost).toEqual({ coin: 150 });
+    expect(villageOffer(st, 'village', 0)!.alliance!.cost).toEqual({ coin: 400, provisions: 5 });
+    expect(villageOffer(st, 'village', 0)!.guides!.cost).toEqual({ coin: 150 });
   });
 
   it('the ally recruits the village warriors from a weekly stock, into the hero there', () => {
@@ -545,7 +545,7 @@ describe('the independent village', () => {
     expect(signAgreement(st, 'village', 'trade', 'provisions')).toBe(true);
     expect([r.coin, r.provisions]).toEqual([coin + 400, prov - 10]);
     expect(signAgreement(st, 'village', 'trade', 'iron')).toBe(false);
-    expect(villageOffer(st, 'village', 0)!.trade.available).toBe(false);
+    expect(villageOffer(st, 'village', 0)!.trade!.available).toBe(false);
     for (let i = 0; i < 7; i++) nextDay(st);
     expect(signAgreement(st, 'village', 'trade', 'iron')).toBe(true);
     expect(r.iron).toBe(iron + 4);

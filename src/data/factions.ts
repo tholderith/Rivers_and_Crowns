@@ -26,6 +26,9 @@ export interface FactionDef {
   aiBuild: string[];
   /** Map movement cost in tenths of a point per step. */
   move: { grass: number; forest: number; ford: number; portage: number };
+  /** Boats hired at a landing: cost per water tile, the movement spent boarding, the coin fee, and
+   * whether the boat is carried over portages (a canoe) instead of being left at the shore. */
+  boat: { name: string; sprite: string; water: number; board: number; fee: number; carried: boolean };
   startArmy: FactionStack[];
   startResources: Record<string, number>;
 }

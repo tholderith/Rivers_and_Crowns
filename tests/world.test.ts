@@ -9,14 +9,16 @@ const teleport = (st: WorldState, p: number, t: Tile) => { st.players[p].heroes[
 describe('adventure map', () => {
   it('says why a tile cannot be reached', () => {
     const st = createWorld();
+    st.players[0].resources.coin = 0; // no boat
     expect(terrainAt(st, [20, 4])).toBe('~');
     expect(whyUnreachable(st, 0, [20, 4])).toMatch(/water/);
     expect(terrainAt(st, [38, 0])).toBe('^');
     expect(whyUnreachable(st, 0, [38, 0])).toMatch(/rock/);
     expect(whyUnreachable(st, 0, [8, 13])).toBe('');
   });
-  it('the only ways across the river are the ford and the portage', () => {
+  it('on foot, the only ways across the river are the ford and the portage', () => {
     const st = createWorld();
+    st.players[0].resources.coin = 0; // no boat
     st.objects = st.objects.filter(o => o.type !== 'guard');
     st.players[0].heroes[0].mp = 99999;
     const r = findPath(st, 0, [33, 15])!;

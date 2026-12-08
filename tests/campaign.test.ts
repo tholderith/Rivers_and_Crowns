@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createWorld, encounterArmies, encounterBattle, endTurn, heroById, resolveBattle, type WorldState } from '../src/sim/world';
 import { type AiProfile, type Difficulty, AI_PROFILES, DIFFICULTIES, aiTurn as playAiTurn, newWorld } from '../src/sim/mapAi';
 import { act, begin } from '../src/sim/battle';
-import { DEFAULT_FACTIONS, FACTION_IDS, factionName } from '../src/data/factions';
+import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionName } from '../src/data/factions';
 import { chooseAbility, chooseAction } from '../src/sim/ai';
 
 function fightOut(world: WorldState, seed: number) {
@@ -48,6 +48,10 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     // tuning aid: TUNE='{"hard":{"attackRatio":1.25}}' overrides profile fields for this run only
     const tune = JSON.parse(process.env.TUNE ?? '{}') as Partial<Record<Difficulty, Partial<AiProfile>>>;
     for (const d of DIFFICULTIES) Object.assign(AI_PROFILES[d], tune[d]);
+    // boat tuning aid: BOATS='{"wabanaki":{"water":14}}' overrides faction boat fields for this run only
+    for (const [f, b] of Object.entries(JSON.parse(process.env.BOATS ?? '{}') as Record<string, object>)) Object.assign(FACTIONS[f].boat, b);
+    // movement tuning aid: MOVE='{"wabanaki":{"ford":30}}' overrides faction move costs for this run only
+    for (const [f, m] of Object.entries(JSON.parse(process.env.MOVE ?? '{}') as Record<string, object>)) Object.assign(FACTIONS[f].move, m);
     // unset: the plain createWorld game, exactly as before difficulty existed
     const factions = envFactions();
     const scen = process.env.SCENARIO; // a scenario id (scenarios.json), default the basin

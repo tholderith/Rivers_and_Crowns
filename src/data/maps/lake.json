@@ -231,7 +231,7 @@
   {
    "id": "village",
    "type": "village",
-   "name": "Riverside Village",
+   "name": "Weir Point",
    "tile": [
     15,
     24
@@ -239,14 +239,15 @@
    "sprite": "L-03/L-03-01",
    "owner": null,
    "stock": {
-    "U-HD-01": 8,
-    "U-HD-02": 10
-   }
+    "U-WB-01": 8,
+    "U-WB-02": 6
+   },
+   "community": "fishers"
   },
   {
    "id": "village-e",
    "type": "village",
-   "name": "Lakeshore Village",
+   "name": "Heron Cove",
    "tile": [
     32,
     7
@@ -254,9 +255,10 @@
    "sprite": "L-03/L-03-01",
    "owner": null,
    "stock": {
-    "U-HD-01": 8,
-    "U-HD-02": 10
-   }
+    "U-WB-01": 8,
+    "U-WB-02": 6
+   },
+   "community": "fishers"
   },
   {
    "id": "tower-west",
@@ -511,6 +513,27 @@
     11
    ],
    "sprite": "U-NE-04/U-NE-04-01"
+  },
+  {
+   "id": "landing-w",
+   "type": "landing",
+   "name": "Town Landing",
+   "tile": [
+    13,
+    15
+   ],
+   "sprite": "L-13/L-13-01",
+   "flip": true
+  },
+  {
+   "id": "landing-e",
+   "type": "landing",
+   "name": "Town Landing",
+   "tile": [
+    34,
+    16
+   ],
+   "sprite": "L-13/L-13-01"
   }
  ],
  "players": [

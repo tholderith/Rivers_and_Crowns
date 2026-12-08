@@ -7,7 +7,7 @@ import {
   garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, type WObject, encounterBattle,
   activeHero, selectHero, heroById, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
-  routeHold, ROUTE_OBJECTS, routeDaysToWin, scenarioOf, serializeWorld, deserializeWorld, whyUnreachable,
+  routeHold, ROUTE_OBJECTS, routeDaysToWin, scenarioOf, serializeWorld, deserializeWorld, whyUnreachable, type AgreementKind, type TradeDeal, communityOf, boatFee,
 } from '../sim/world';
 import { type BattleState, UNITS, act, begin } from '../sim/battle';
 import { chooseAbility, chooseAction } from '../sim/ai';
@@ -25,8 +25,9 @@ type PlayBattle = (st: BattleState, ctrl: [Ctrl, Ctrl]) => Promise<BattleState>;
 
 const $ = (id: string) => document.getElementById(id)!;
 const RES_ICON: Record<string, string> = { coin: 'I-01/I-01-01', timber: 'I-01/I-01-02', provisions: 'I-01/I-01-03', iron: 'I-01/I-01-04' };
-const TERRAIN_NAME: Record<string, string> = { '.': 'Open ground', f: 'Forest', F: 'Ford', P: 'Portage', '~': 'River', '^': 'Rock' };
+const TERRAIN_NAME: Record<string, string> = { '.': 'Open ground', f: 'Forest', F: 'Ford', P: 'Portage', '~': 'Water', '^': 'Rock' };
 const SAVE_KEY = 'rivers-and-crowns-save';
+const AGREEMENT_NAME: Record<AgreementKind, string> = { alliance: 'alliance', guides: 'guides', trade: 'trade', boatmen: 'boatmen', contract: 'fur contract', scouts: 'scouts' };
 
 let world: WorldState;
 let view: MapView;
@@ -240,13 +241,21 @@ function onHover(t: Tile | null) {
   const other = world.players.flatMap((pl, i) => pl.heroes.map(h => ({ h, i }))).find(x => x.h.tile[0] === t[0] && x.h.tile[1] === t[1]);
   if (other) {
     const mine = other.i === world.turn;
-    lines.push(`<b>${other.h.name}</b>${world.players[other.i].name} · level ${other.h.level}<small>${mine ? (other.h === hero() ? 'Selected' : 'Click to select; next to your selected hero, click to exchange troops') : strength(other.h.army)}</small>`);
+    lines.push(`<b>${other.h.name}</b>${world.players[other.i].name} · level ${other.h.level}${other.h.afloat ? ` · in a ${factionOf(world.players[other.i].faction).boat.name}` : ''}<small>${mine ? (other.h === hero() ? 'Selected' : 'Click to select; next to your selected hero, click to exchange troops') : strength(other.h.army)}</small>`);
   } else if (o) {
     if (o.type === 'guard') lines.push(`<b>${o.name}</b>${o.army!.map(a => `${a.count} ${UNITS[a.unit].name}`).join(', ')}<small>${strength(o.army!)}</small>`);
     else if (o.type === 'mine') lines.push(`<b>${o.name}</b>+${Object.entries(o.income ?? {}).map(([r, n]) => `${n} ${r}`).join(', ')} a day${ROUTE_OBJECTS.includes(o.id) ? '<small>A river-route post</small>' : ''}${o.owner != null ? `<small>Held by ${world.players[o.owner].name}</small>` : '<small>Unclaimed</small>'}`);
     else if (o.type === 'town') lines.push(`<b>${o.name}</b>${world.players[o.owner ?? 0]?.name ?? ''}${o.owner !== world.turn ? `<small>Capture it to win · ${strength(garrisonOf(o))}</small>` : '<small>Your town: build, recruit, hire heroes</small>'}`);
-    else if (o.type === 'village') lines.push(`<b>${o.name}</b>An independent village${o.owner != null ? `<small>Allied to ${world.players[o.owner].name}</small>` : '<small>Visit to talk: alliance, guides, trade</small>'}`);
+    else if (o.type === 'village') {
+      const kind = communityOf(o);
+      lines.push(`<b>${o.name}</b>${kind.about}${o.owner != null ? `<small>Allied to ${world.players[o.owner].name}</small>` : `<small>Visit to talk: ${kind.agreements.map(a => AGREEMENT_NAME[a]).join(', ')}</small>`}`);
+    }
     else if (o.type === 'tower') lines.push(`<b>${o.name}</b>Climb it to see far across the basin`);
+    else if (o.type === 'landing') {
+      const boat = factionOf(world.players[world.turn].faction).boat;
+      const fee = boatFee(world, world.turn);
+      lines.push(`<b>${o.name}</b>${fee ? `Hire a ${boat.name} here: ${fee} coin` : `Your hired boatmen have a ${boat.name} ready`}<small>Afloat, a hero moves over water and steps ashore anywhere${boat.carried ? '. Canoes are carried over portages' : ''}</small>`);
+    }
     else lines.push(`<b>Supplies</b>${o.give ? Object.entries(o.give).map(([r, n]) => `${n} ${r}`).join(', ') : ''}${o.bonus === 'reveal' ? 'A chart of the whole basin' : ''}${o.bonus === 'command' ? ' · dispatches' : ''}`);
   } else {
     lines.push(`<b>${TERRAIN_NAME[terrainAt(world, t)] ?? ''}</b>${g ? `Guarded by the ${g.name}` : ''}`);
@@ -254,7 +263,11 @@ function onHover(t: Tile | null) {
   if (humanTurn()) {
     const r = action.path;
     lines.unshift(`<em class="act act-${action.act}">${ACTION_LABEL[action.act]}</em>`);
-    if (r) lines.push(`<small>${Math.ceil(r.cost[r.cost.length - 1] / 10)} movement · ${r.cost[r.cost.length - 1] <= (hero()?.mp ?? 0) ? 'reachable today' : 'more than one day'}</small>`);
+    if (r) {
+      const boards = !hero()?.afloat && r.path.some(s => terrainAt(world, s) === '~');
+      const fee = boatFee(world, world.turn);
+      lines.push(`<small>${Math.ceil(r.cost[r.cost.length - 1] / 10)} movement · ${r.cost[r.cost.length - 1] <= (hero()?.mp ?? 0) ? 'reachable today' : 'more than one day'}${boards ? ` · by boat (${fee} coin)` : ''}</small>`);
+    }
     else if (action.act === 'none' && hero()) { const why = whyUnreachable(world, world.turn, t); if (why) lines.push(`<small class="why">${why}</small>`); }
   }
   tip.innerHTML = lines.join('');
@@ -325,9 +338,10 @@ async function walk(path: Tile[]) {
 }
 
 async function animate(p: number, heroId: string, from: Tile, events: WorldEvent[]) {
-  const steps = events.filter((e): e is Extract<WorldEvent, { type: 'step' }> => e.type === 'step').map(e => e.tile);
+  const stepEvents = events.filter((e): e is Extract<WorldEvent, { type: 'step' }> => e.type === 'step');
+  const steps = stepEvents.map(e => e.tile);
   const visible = p === viewer() || steps.some(s => isExplored(world, viewer(), s));
-  if (steps.length && visible) await view.walk(heroId, from, steps);
+  if (steps.length && visible) await view.walk(heroId, from, steps, stepEvents.map(e => !!e.afloat));
   const at = heroById(world, heroId)?.hero.tile ?? steps[steps.length - 1] ?? from;
   for (const e of events) {
     if (e.type === 'collect') { view.float(e.text.split('.')[0], at); if (visible) sfx.coins(); }
@@ -484,22 +498,29 @@ function openVillage(villageId: string) {
     return `<div class="rrow"><img src="${poseUrl(u, 'ready')}" alt=""><div><b>${UNITS[u].name}</b><span>${c} coin each · ${n} available</span></div>
       <button class="btn" data-vu="${u}" data-n="1" ${afford >= 1 && offer.heroHere ? '' : 'disabled'}>+1</button><button class="btn" data-vu="${u}" data-n="${afford}" ${afford >= 1 && offer.heroHere ? '' : 'disabled'}>All (${afford})</button></div>`;
   }).join('');
+  const card = (title: string, text: string, o: { cost: Partial<Record<Res, number>>; available: boolean; reason: string }, kind: string, label: string) =>
+    `<div class="bcard"><div><b>${title}</b><span>${text}</span><div class="costs">${costHtml(o.cost)}</div>${reason(o.reason)}</div>
+      <button class="btn${o.available ? ' cmd' : ''}" data-va="${kind}" ${o.available ? '' : 'disabled'}>${label}</button></div>`;
+  const until = (day: number) => (day >= world.day ? ` Active to day ${dayOfWeek(day)}.` : '');
+  const cards = [
+    offer.alliance && card('Alliance', `Warriors to recruit each week, and the ${offer.kind.name}'s eyes on the land around it.`, offer.alliance, 'alliance', 'Sign'),
+    offer.guides && card('Guides', `Forest costs no more than open ground for all your heroes until the week ends.${until(offer.guides.activeUntil)}`, offer.guides, 'guides', 'Hire'),
+    offer.boatmen && card('Boatmen', `Boats cost nothing at the landings, and every boat moves faster on the water, until the week ends.${until(offer.boatmen.activeUntil)}`, offer.boatmen, 'boatmen', 'Hire'),
+    offer.contract && card('Fur contract', `Pay now; the traders send ${costHtml(offer.contract.income)} every day for ${offer.contract.days} days.${offer.contract.activeUntil >= world.day ? ` Running to day ${offer.contract.activeUntil}.` : ''}`, offer.contract, 'contract', 'Sign'),
+    offer.scouts && card('Scouts', 'Their scouts map the land all around the post for you, once.', offer.scouts, 'scouts', 'Hire'),
+    ...(offer.trade ? offer.trade.deals.map(dl => `<div class="bcard"><div><b>Trade</b><span>Once a week.</span><div class="costs">${costHtml(dl.give)} → ${costHtml(dl.get)}</div>${reason(offer.trade!.reason)}</div>
+      <button class="btn" data-vt="${dl.id}" ${offer.trade!.available && dl.affordable ? '' : 'disabled'}>Trade</button></div>`) : []),
+  ].filter(Boolean).join('');
+  const stance = allyName ? `The ${offer.kind.name} is allied to <b>${allyName}</b>.` : offer.alliance ? `The ${offer.kind.name} keeps its own counsel. Its people will hear an offer.` : `${offer.kind.about}: they deal with anyone who pays.`;
   const el = openDlg(`<div class="townhead"><h2>${v.name}</h2><div class="mapres">${resBar(pl.resources)}</div><button class="btn" id="vClose">Leave</button></div>
     <img class="vilpic" src="${asset(`sprites/${v.sprite}.webp`)}" alt="">
-    <p>${allyName ? `The village is allied to <b>${allyName}</b>.` : 'The village keeps its own counsel. Its people will hear an offer.'}${offer.discount ? ` <span class="ok">Diplomacy: ${Math.round(offer.discount * 100)}% off agreements.</span>` : ''}</p>
-    <div class="bgrid">
-      <div class="bcard"><div><b>Alliance</b><span>Warriors to recruit each week, and the village's eyes on the land around it.</span><div class="costs">${costHtml(offer.alliance.cost)}</div>${reason(offer.alliance.reason)}</div>
-        <button class="btn${offer.alliance.available ? ' cmd' : ''}" data-va="alliance" ${offer.alliance.available ? '' : 'disabled'}>Sign</button></div>
-      <div class="bcard"><div><b>Guides</b><span>Forest costs no more than open ground for all your heroes until the week ends.${offer.guides.activeUntil >= world.day ? ` Active to day ${dayOfWeek(offer.guides.activeUntil)}.` : ''}</span><div class="costs">${costHtml(offer.guides.cost)}</div>${reason(offer.guides.reason)}</div>
-        <button class="btn${offer.guides.available ? ' cmd' : ''}" data-va="guides" ${offer.guides.available ? '' : 'disabled'}>Hire</button></div>
-      ${offer.trade.deals.map(dl => `<div class="bcard"><div><b>Trade</b><span>Once a week.</span><div class="costs">${costHtml(dl.give)} → ${costHtml(dl.get)}</div>${reason(offer.trade.reason)}</div>
-        <button class="btn" data-vt="${dl.id}" ${offer.trade.available && dl.affordable ? '' : 'disabled'}>Trade</button></div>`).join('')}
-    </div>
-    ${stock ? `<h3 class="sidehead">Warriors of the village</h3>${stock}` : ''}
-    ${offer.heroHere ? '' : '<p class="muted">Bring a hero to the village to deal with it.</p>'}`);
+    <p>${stance}${offer.discount ? ` <span class="ok">Diplomacy: ${Math.round(offer.discount * 100)}% off agreements.</span>` : ''}</p>
+    <div class="bgrid">${cards}</div>
+    ${stock ? `<h3 class="sidehead">Warriors of the ${offer.kind.name}</h3>${stock}` : ''}
+    ${offer.heroHere ? '' : `<p class="muted">Bring a hero to the ${offer.kind.name} to deal with it.</p>`}`);
   const again = () => { render(); openVillage(villageId); };
-  el.querySelectorAll<HTMLButtonElement>('[data-va]').forEach(b => b.onclick = () => { if (signAgreement(world, villageId, b.dataset.va as 'alliance' | 'guides')) sfx.coins(); again(); });
-  el.querySelectorAll<HTMLButtonElement>('[data-vt]').forEach(b => b.onclick = () => { if (signAgreement(world, villageId, 'trade', b.dataset.vt as 'provisions' | 'iron')) sfx.coins(); again(); });
+  el.querySelectorAll<HTMLButtonElement>('[data-va]').forEach(b => b.onclick = () => { if (signAgreement(world, villageId, b.dataset.va as AgreementKind)) sfx.coins(); again(); });
+  el.querySelectorAll<HTMLButtonElement>('[data-vt]').forEach(b => b.onclick = () => { if (signAgreement(world, villageId, 'trade', b.dataset.vt as TradeDeal)) sfx.coins(); again(); });
   el.querySelectorAll<HTMLButtonElement>('[data-vu]').forEach(b => b.onclick = () => { if (recruitAtVillage(world, villageId, b.dataset.vu!, Number(b.dataset.n))) sfx.coins(); again(); });
   $('vClose').onclick = () => { closeDlg(); render(); };
 }

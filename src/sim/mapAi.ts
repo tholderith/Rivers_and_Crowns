@@ -9,7 +9,7 @@ import {
   ALLIANCE_COST, BUILDINGS, MAX_HEROES, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
   RESOURCES, agreementDiscount, armyPower, createWorld, build, canPay, canTake, cannotBuild, chooseSkill, findPath, garrisonOf, heroById, heroNear, wallsOf,
   heroPool, hireCost, objectAt, guardsNear, hireHero, isExplored, maxMove, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
-  skillValue, townDefs, townHere, transfer, unitCost,
+  skillValue, townDefs, townHere, transfer, unitCost, villageOffer, communityOf,
 } from './world';
 
 const cheb = (a: Tile, b: Tile) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
@@ -223,8 +223,10 @@ export function aiTarget(st: WorldState): Tile | null {
     else if (o.type === 'guard' && power > armyPower(o.army!) * prof.guardRatio) consider(o.tile, 25);
     else if (o.type === 'town' && o.owner !== p && power > (o === foe ? foeStrength : townDefence(o)) * prof.attackRatio) consider(o.tile, 400);
     else if (o.type === 'village' && cheb(o.tile, hero.tile) > 1) {
-      if (o.owner === null && canPay(pl, scaleCost(ALLIANCE_COST, agreementDiscount(st, p)))) consider(o.tile, 90);
+      const kind = communityOf(o);
+      if (o.owner === null && kind.agreements.includes('alliance') && canPay(pl, scaleCost(ALLIANCE_COST, agreementDiscount(st, p)))) consider(o.tile, 90);
       else if (o.owner === p && Object.values(o.stock ?? {}).some(n => n > 0) && pl.resources.coin >= 120) consider(o.tile, 40);
+      else if (kind.agreements.includes('contract') && pl.resources.coin >= 1200 && !(pl.contracts ?? []).some(c => c.from === o.id && st.day <= c.until)) consider(o.tile, 70);
     }
   }
 
@@ -397,19 +399,30 @@ const AI_MAX_HEROES = 2;
 export function aiManageTowns(st: WorldState) {
   const p = st.turn, pl = st.players[p];
   aiChooseSkills(st, p);
-  const village = st.objects.find(o => o.type === 'village' && !o.gone);
-  // a village visit: sign the alliance when affordable, then buy warriors for the hero there
-  if (village) {
-    if (village.owner === null && signAgreement(st, village.id, 'alliance')) { /* signed */ }
-    if (village.owner === p) {
-      const hero = heroNear(st, p, village.tile);
-      if (hero) for (const unit of Object.keys(village.stock ?? {}).sort((a, b) => UNITS[b].tier - UNITS[a].tier)) {
-        const n = Math.min(village.stock![unit], Math.floor(pl.resources.coin / unitCost(unit)));
-        if (n > 0) recruitAtVillage(st, village.id, unit, n, hero.id);
+  const communities = st.objects.filter(o => o.type === 'village' && !o.gone);
+  // community visits: sign what is worth it (an alliance first), then buy warriors for the hero there
+  for (const v of communities) {
+    if (!heroNear(st, p, v.tile)) continue;
+    const offer = villageOffer(st, v.id, p);
+    if (!offer) continue;
+    if (offer.alliance?.available) signAgreement(st, v.id, 'alliance');
+    // a fur contract pays back its cost and half again within the week; keep coin for recruits
+    if (offer.contract?.available && pl.resources.coin >= 1200) signAgreement(st, v.id, 'contract');
+    if (offer.scouts?.available && pl.resources.coin >= 900) signAgreement(st, v.id, 'scouts');
+    // boatmen: worth it when a hero is afloat or by a landing
+    const nearWater = pl.heroes.some(h => h.afloat || st.objects.some(o => o.type === 'landing' && cheb(o.tile, h.tile) <= 4));
+    if (offer.boatmen?.available && nearWater && pl.resources.coin >= 900) signAgreement(st, v.id, 'boatmen');
+    if (v.owner === p) {
+      const hero = heroNear(st, p, v.tile)!;
+      for (const unit of Object.keys(v.stock ?? {}).sort((a, b) => UNITS[b].tier - UNITS[a].tier)) {
+        const n = Math.min(v.stock![unit], Math.floor(pl.resources.coin / unitCost(unit)));
+        if (n > 0) recruitAtVillage(st, v.id, unit, n, hero.id);
       }
     }
   }
-  const reserve = village && village.owner === null && pl.resources.provisions >= (ALLIANCE_COST.provisions ?? 0) ? (ALLIANCE_COST.coin ?? 0) : 0;
+  // saving for an alliance: coin a free community's alliance needs stays out of the recruiting
+  const allyable = communities.some(v => v.owner === null && communityOf(v).agreements.includes('alliance'));
+  const reserve = allyable && pl.resources.provisions >= (ALLIANCE_COST.provisions ?? 0) ? (ALLIANCE_COST.coin ?? 0) : 0;
   for (const o of st.objects) {
     if (o.type !== 'town' || o.owner !== p) continue;
     if (pl.heroes.length < AI_MAX_HEROES && pl.resources.coin >= hireCost(st, p)) {

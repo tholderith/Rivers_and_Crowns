@@ -45,8 +45,16 @@ North America around 1700. This is a personal project; none of it is meant as re
 - Experience and levels: each level offers a choice of two skills from eight, three levels each
   (Pathfinding, Logistics, Scouting, Leadership, Marksmanship, Tactics, Diplomacy, Surgery).
 - Mines with daily income, pickups, a lookout tower, neutral guards with zones of control.
-- Riverside Village (independent): alliance (weekly warriors), guides (forest at grass cost for
-  the week), weekly trade.
+- Independent communities (`src/data/communities.json`), each with its own agreements:
+  - Riverside Village: alliance (weekly warriors), guides (forest at grass cost for the week), weekly trade.
+  - Fishing villages (Weir Point and Heron Cove on the lake): alliance, boatmen (free boats and faster water travel
+    for the week), trade.
+  - Fur Traders' Post (on the basin): a fur contract (600 coin now, 150 a day for 7 days), scouts (reveal the land
+    within 16 tiles), trade in iron and timber.
+- Boats (Lake Crossing): any hero hires a boat at a landing (French bateau, Haudenosaunee elm-bark canoe, English
+  whaleboat, Wabanaki birchbark canoe; each faction's fee, boarding cost and water speed are in `factions.json`).
+  Going ashore, or reaching an object or a hero from the water, ends the day. Wabanaki canoes are cheaper, faster
+  and carried over portages.
 - Two victories: capture the enemy town, or hold the ford blockhouse, portage camp and Island
   Trading Post at the start of 4 of your turns in a row. Elimination also ends the game.
 - Cursor and target ring show what a click does (move, enter, attack, claim, pick up, talk,
@@ -111,7 +119,29 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 (Pathfinding); War Captain (Tactics), Clan Mother (Diplomacy), Pathfinder (Scouting); Edward Hartwell, Samuel
 Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trader (Wabanaki).
 
-## Latest test results (2026-12-06)
+## Latest test results (2026-12-08)
+
+- 187 unit tests pass (8 gated reports skipped), including boats (`tests/boats.test.ts`) and the communities
+  (`tests/communities.test.ts`).
+- Four-faction balance on the river basin after the start-army pass (variant I: French Habitant Militia 19, English
+  Rangers 17, Wabanaki River Hunters 18 and Harpooners 13) and the Fur Traders' Post: 30 AI-vs-AI campaigns per
+  ordered pairing at Normal, 60 per pairing (about ±6 points of noise):
+
+  | Pairing | First named wins |
+  |---|---|
+  | French vs Haudenosaunee | 35% |
+  | French vs English | 50% |
+  | French vs Wabanaki | 50% |
+  | Haudenosaunee vs English | 57% |
+  | Haudenosaunee vs Wabanaki | 47% |
+  | English vs Wabanaki | 42% |
+
+  Overall: French 45%, Haudenosaunee 56%, English 45%, Wabanaki 53%. The west seat wins 52% (190 of 360); it won
+  about 80% of English games before. No stalemates.
+- Lake Crossing with boats (12 ordered pairings): Wabanaki 94%, English 48%, Haudenosaunee 41%, French 15%, west
+  seat 48%. See Known issues.
+
+Earlier results (2026-12-06):
 
 - 147 unit tests pass, including every pairing of the four factions playing 12 AI days, every unit recruitable,
   and a sprite file for every unit pose.
@@ -154,9 +184,20 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
 
 ## Known issues
 
-- **Seat lean in English pairings:** the west seat wins about 80% of English games (39 and 41 of 50), whichever
-  faction sits there. Other pairings lean less. Not yet understood; probably the slow English march against the
-  map's distances.
+- **The Wabanaki win almost every Lake Crossing game (94%).** Their canoes cost 40 coin to the others' 100–150
+  and are carried over portages, and the AI uses them to land an army beside the enemy town by day 3. The trace
+  shows the defending hero, weakened after handing troops to the garrison, beaten in the field. Before boats the
+  Wabanaki already won 23 of 24 lake games against the French. Tried without effect: slower Wabanaki fords (30, or
+  40 with portages at 30), and moving every troop behind the walls when an enemy hero is at the gate. Next ideas:
+  give the lake towns a landing watch (sight and a free garrison unit), or make the lake map's crossing longer for
+  canoes.
+- **No boats on the river basin.** With a landing on the basin the Wabanaki won 22–23 of 24 games, even with slow
+  canoes or boats equal to the others', by raiding behind the French lines by canoe. The basin keeps its ford and
+  portage only; boats are a Lake Crossing feature.
+- **Lake shore painted differently from the terrain grid** near the west landing: column 14, rows 14–18, is water
+  in the grid but painted partly as sand and grass, so a boat seems to sail over the beach for a tile.
+- Fixed 2026-12-08: the seat lean in English pairings (the west seat won about 80% of English games). The start-army
+  pass brought the west seat to 52% overall.
 - Balance is only checked at Normal; Easy and Hard (which leaned Haudenosaunee in Phase 1) still need a run with
   four factions. The Haudenosaunee result swings a lot on about 20 points of start army.
 - Art weak spots: the en2 siege wall reads as an earthwork, and the empty town fields are flat. (Fixed 2026-12-07:

@@ -189,8 +189,9 @@ PAIRS = [
     # the island post one tile east of centre, the satchel one west: the east's road north goes round its own town
     ({'id': 'pk-satchel', 'type': 'pickup', 'give': {'coin': 300}, 'bonus': 'command', 'tile': [23, 15], 'sprite': 'L-07/L-07-06'},
      {'id': 'post-island', 'type': 'mine', 'kind': 'coin', 'name': 'Island Trading Post', 'income': {'coin': 250}, 'sprite': 'L-05/L-05-02', 'give': None, 'bonus': None}),
-    ({'id': 'village', 'type': 'village', 'name': 'Riverside Village', 'tile': [15, 24], 'sprite': 'L-03/L-03-01', 'owner': None, 'stock': {'U-HD-01': 8, 'U-HD-02': 10}},
-     {'id': 'village-e', 'name': 'Lakeshore Village'}),
+    # the two fishing villages (Phase 5: communities.json 'fishers': alliance, boatmen, trade)
+    ({'id': 'village', 'type': 'village', 'community': 'fishers', 'name': 'Weir Point', 'tile': [15, 24], 'sprite': 'L-03/L-03-01', 'owner': None, 'stock': {'U-WB-01': 8, 'U-WB-02': 6}},
+     {'id': 'village-e', 'name': 'Heron Cove'}),
     ({'id': 'tower-west', 'type': 'tower', 'name': 'Lookout Tower', 'radius': 12, 'tile': [4, 4], 'sprite': 'L-05/L-05-03'},
      {'id': 'tower-east'}),
     ({'id': 'pk-chest', 'type': 'pickup', 'give': {'coin': 500}, 'tile': [5, 9], 'sprite': 'L-07/L-07-05'}, {'id': 'pk-chest-e'}),
@@ -203,6 +204,9 @@ PAIRS = [
     ({'id': 'g-bear', 'type': 'guard', 'name': 'Black bear', 'army': NE(('U-NE-02', 3)), 'tile': [21, 7], 'sprite': 'L-08/L-08-02'},
      {'id': 'g-bear-e', 'name': 'Black bear'}),
     ({'id': 'g-cat-west', 'type': 'guard', 'name': 'Catamounts', 'army': NE(('U-NE-04', 4)), 'tile': [3, 20], 'sprite': 'U-NE-04/U-NE-04-01'}, {'id': 'g-cat-east'}),
+    # landing (Phase 5): boats are hired here, on the shore below each town; the jetty faces the lake
+    ({'id': 'landing-w', 'type': 'landing', 'name': 'Town Landing', 'tile': [13, 15], 'sprite': 'L-13/L-13-01', 'flip': True},
+     {'id': 'landing-e', 'flip': None}),
 ]
 # The starts are exact twins; each town's gate is the tile above its start (the town sprite has its gate at the
 # bottom, so the towns themselves can't be twins).
@@ -258,7 +262,7 @@ def write_map(g, path: Path, image: str):
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf8')
     g2 = [list(r) for r in rows]
     for o in data['objects']:
-        g2[o['tile'][1]][o['tile'][0]] = {'town': 'T', 'mine': 'M', 'guard': 'G', 'pickup': '*', 'village': 'V', 'tower': 'L'}[o['type']]
+        g2[o['tile'][1]][o['tile'][0]] = {'town': 'T', 'mine': 'M', 'guard': 'G', 'pickup': '*', 'village': 'V', 'tower': 'L', 'landing': 'D'}[o['type']]
     for s in STARTS:
         g2[s[1]][s[0]] = 'S'
     print('\n'.join(f'{i:2} {"".join(r)}' for i, r in enumerate(g2)))
