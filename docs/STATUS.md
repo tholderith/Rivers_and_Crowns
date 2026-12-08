@@ -85,8 +85,8 @@ North America around 1700. This is a personal project; none of it is meant as re
   Fieldworks.
 
 ### Audio
-- Eight Lyria 3 music tracks with a crossfading player (title, map per faction, town per
-  faction, battle, victory, defeat).
+- Twelve Lyria 3 music tracks with a crossfading player (title, map and town for each of the four factions,
+  battle, victory, defeat).
 - Recorded sound effects in `public/assets/sfx/` (credits in `CREDITS.md` there and on the title
   screen): Oculus Audio Pack 01 (CC BY 4.0), Kenney packs (CC0), Musket Mod shots (MIT/CC0).
   Synthesized fallbacks in `src/audio/sfx.ts`; hoofbeats are still synthesized.
@@ -153,7 +153,7 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   map's distances.
 - Balance is only checked at Normal; Easy and Hard (which leaned Haudenosaunee in Phase 1) still need a run with
   four factions. The Haudenosaunee result swings a lot on about 20 points of start army.
-- Art gaps: no music of their own for the English and Wabanaki, no walk cycles for their six heroes. Weak spots:
+- Art gaps: no walk cycles for the six English and Wabanaki heroes. Weak spots:
   the en2 wall reads as an earthwork, the English Star Fort town layer is in pieces, the Wabanaki Fortified
   Palisade is crude and its council house includes a European-looking cottage, the empty town fields are flat, and
   the Trader's map figure looks older than her portrait.
@@ -212,7 +212,7 @@ BALANCE=1 npx vitest run tests/balance.test.ts --reporter=verbose
   `art/incoming/siege-walls/v5/tools/make_walls_v5.py`
   (English and Wabanaki walls: `art/incoming/siege-walls/v6/tools/make_walls_v6.py`). Town layers:
   `tools/town_layers.py`, `tools/town_fill.py`, `tools/town_upgrade.py`.
-- Legacy: `tools/gen_art.py`, `tools/cut_all.py` and `tools/gen_music.py` (OpenRouter; need `OPENROUTER_API_KEY`).
+- Legacy: `tools/gen_art.py`, `tools/cut_all.py` and `tools/gen_music.py` (OpenRouter; key from `OPENROUTER_API_KEY` or `~/.openrouter_key`).
 - More reports: `UNITS=1` (unit stat harness), `POWER=1` (army-strength calibration), `SIEGE=1` (attackers' win
   rate at walls 0, 1 and 2); the campaign report takes
   `DIFF` / `DIFF0` (easy, normal, hard) for the Haudenosaunee / French AI.
