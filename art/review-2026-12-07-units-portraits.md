@@ -86,7 +86,7 @@ portrait was then reviewed again at full size on magenta and at game size, and c
 | U-FR-04 | Drummer added to reload |
 | U-HD-04 | The second man is the same young man in a white shirt and red head-wrap in every pose |
 | U-HD-05 | Three men in reload, as in the other poses |
-| U-HD-07 | One blue headband throughout; plain wooden shields (no metal bosses) and wooden clubs; tan leggings on every man |
+| U-HD-07 | One blue headband throughout; plain wooden shields (no metal bosses) and wooden clubs; tan leggings on every man; the attack pose's headband man repainted with brows, eye and mouth, because his face read as blank at game size |
 | U-NE-01 | Two wolves in attack |
 | U-NE-03 | The deserter keeps his tricorn when fallen (whole-sheet edit) |
 | U-NE-05 | No canoe: the brigands reload on foot |

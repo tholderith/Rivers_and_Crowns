@@ -122,6 +122,10 @@ between legs, under arms, inside the clothing or under bodies, paint what should
   and scales all four poses so the ready pose keeps its old height on the board.
 - A repaint closes cut-out holes and keeps the look, but **keeps every inconsistency** (a missing man, a
   changed hat). Fix those after it, one change per edit.
+- **Faces at game size:** the repaint can thin a face to a single eye line, which looks blank at 118 px
+  (U-HD-07's attack pose). Check every face in the game-size row of the preview; if one reads as blank,
+  edit that cell alone: "Give the left warrior a clearly painted face: strong dark eyebrows, a visible
+  dark eye, a defined nose and a set mouth … Keep everything else exactly as it is."
 
 **Single changes.** An instruction aimed at one figure in a whole sheet often does nothing, or changes the
 wrong pose. Edit the one cell alone instead and paste it back:

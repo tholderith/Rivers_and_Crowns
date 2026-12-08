@@ -1272,7 +1272,7 @@
   },
   "public/assets/sprites/U-HD-07/U-HD-07-21.webp": {
    "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "ready pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "note": "ready pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time; attack pose edited alone to give the left man a clear face",
    "passes": [
     {
      "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
@@ -1345,6 +1345,15 @@
      "quality": "draft",
      "transparent": true,
      "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "20261207-182316_game_rc-U-HD-07-q1face_s300345313.png",
+     "prompt": "Give the left warrior (blue headband, raising his club) a clearly painted, fierce face like the right warrior's: strong dark eyebrows drawn down, a visible dark eye, a defined nose and a shut, set mouth, with shading on the cheek and jaw, his face in three-quarter view looking right toward the enemy. Keep everything else exactly as it is: both men, their poses, headband, feathers, clothes, slat armour, sashes, clubs, shields, colours and painting style. No background: nothing outside the figures.",
+     "seed": 300345313,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T18:23:16"
     },
     {
      "file": "U-HD-07-patched.png"
@@ -1353,7 +1362,7 @@
   },
   "public/assets/sprites/U-HD-07/U-HD-07-03.webp": {
    "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "attack pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "note": "attack pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time; attack pose edited alone to give the left man a clear face",
    "passes": [
     {
      "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
@@ -1426,6 +1435,15 @@
      "quality": "draft",
      "transparent": true,
      "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "20261207-182316_game_rc-U-HD-07-q1face_s300345313.png",
+     "prompt": "Give the left warrior (blue headband, raising his club) a clearly painted, fierce face like the right warrior's: strong dark eyebrows drawn down, a visible dark eye, a defined nose and a shut, set mouth, with shading on the cheek and jaw, his face in three-quarter view looking right toward the enemy. Keep everything else exactly as it is: both men, their poses, headband, feathers, clothes, slat armour, sashes, clubs, shields, colours and painting style. No background: nothing outside the figures.",
+     "seed": 300345313,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T18:23:16"
     },
     {
      "file": "U-HD-07-patched.png"
@@ -1434,7 +1452,7 @@
   },
   "public/assets/sprites/U-HD-07/U-HD-07-04.webp": {
    "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "reload pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "note": "reload pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time; attack pose edited alone to give the left man a clear face",
    "passes": [
     {
      "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
@@ -1507,6 +1525,15 @@
      "quality": "draft",
      "transparent": true,
      "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "20261207-182316_game_rc-U-HD-07-q1face_s300345313.png",
+     "prompt": "Give the left warrior (blue headband, raising his club) a clearly painted, fierce face like the right warrior's: strong dark eyebrows drawn down, a visible dark eye, a defined nose and a shut, set mouth, with shading on the cheek and jaw, his face in three-quarter view looking right toward the enemy. Keep everything else exactly as it is: both men, their poses, headband, feathers, clothes, slat armour, sashes, clubs, shields, colours and painting style. No background: nothing outside the figures.",
+     "seed": 300345313,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T18:23:16"
     },
     {
      "file": "U-HD-07-patched.png"
@@ -1515,7 +1542,7 @@
   },
   "public/assets/sprites/U-HD-07/U-HD-07-05.webp": {
    "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "defeated pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time",
+   "note": "defeated pose; Qwen repaint; attack and reload poses edited alone for his blue headband; whole-sheet edits for wooden shields without metal bosses, wooden clubs and tan leggings, finished one pose at a time; attack pose edited alone to give the left man a clear face",
    "passes": [
     {
      "file": "20261207-145356_game_rc-U-HD-07-repaint_s958575234.png",
@@ -1588,6 +1615,15 @@
      "quality": "draft",
      "transparent": true,
      "made": "2026-12-07T15:45:24"
+    },
+    {
+     "file": "20261207-182316_game_rc-U-HD-07-q1face_s300345313.png",
+     "prompt": "Give the left warrior (blue headband, raising his club) a clearly painted, fierce face like the right warrior's: strong dark eyebrows drawn down, a visible dark eye, a defined nose and a shut, set mouth, with shading on the cheek and jaw, his face in three-quarter view looking right toward the enemy. Keep everything else exactly as it is: both men, their poses, headband, feathers, clothes, slat armour, sashes, clubs, shields, colours and painting style. No background: nothing outside the figures.",
+     "seed": 300345313,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": true,
+     "made": "2026-12-07T18:23:16"
     },
     {
      "file": "U-HD-07-patched.png"
