@@ -1,6 +1,6 @@
 # Rivers & Crowns: roadmap
 
-_Last updated 2026-12-07. Current state: [STATUS.md](STATUS.md)._
+_Last updated 2026-12-08. Current state: [STATUS.md](STATUS.md)._
 
 **Overnight run, decided 2026-12-07:** finish Phase 2, then Phases 3, 4 and 5 without stopping for review. Commit and
 push after each item once checks pass; republish the playable build at the end of each phase. What can't be done
@@ -47,10 +47,10 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
       towns, siege backgrounds and walls, map town sprites. Music (2 tracks each) and hero walk cycles done. Still to do:
       the weak spots listed in [STATUS.md](STATUS.md).
 - [x] Buildings, growth and AI build order for both.
-- [ ] Faction balance across all four (moved here from Phase 1). First pass done at Normal, 50 campaigns per
-      pairing: every pairing within 42–58%, start armies trimmed (Haudenosaunee 756, French 742, English 692,
-      Wabanaki 646). Still to do: the west seat wins about 80% of English pairings; Easy and Hard with four
-      factions (mirrored between factions); the right-hand-seat lean in battles; the French palisade.
+- [ ] Faction balance across all four (moved here from Phase 1). Second pass done 2026-12-08 on the basin at
+      Normal, 60 campaigns per pairing: every faction wins 45–56%, the west seat 52% (it won about 80% of English
+      games before). Still to do: French vs Haudenosaunee (35%); Easy and Hard with four factions; the
+      right-hand-seat lean in battles; the French palisade; the Wabanaki on the Lake Crossing (94%).
 
 ## Phase 3: Onboarding and feedback (no art cost)
 
@@ -58,33 +58,39 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [x] End-of-day summary: income, new recruits, enemy moves you saw (a morning report).
 - [x] Hotkeys: next hero, end turn, open town; clearer reasons when a tile can't be reached.
 - [x] Siege walls drawn as wall art instead of cover hexes, and blocking movement (moved up into Phase 1).
-- [ ] Confirm the melee sword cursor and the sound effects in real play.
+- [x] Confirm the melee sword cursor in real play (checked in a live fight). The sound effects fire at the right
+      moments; how they sound still needs a person to listen.
 
 ## Phase 4: Second map or scenario (about $0.50 of art)
 
-- [ ] A new painted basin with a different layout: a lake crossing (decided 2026-12-07).
-- [ ] A larger map than today's 40×26 tiles (1920×1248 px at 48 px a tile). Check first:
+- [x] A new painted basin with a different layout: the Lake Crossing (2026-12-07).
+- [x] A larger map than the basin's 40×26 tiles: the lake is 48×32, painted in six pieces and stitched; an AI day
+      takes a median 0.4 s. The plan as written: a larger map than 40×26 tiles (1920×1248 px at 48 px a tile). Check first:
       - the painting: the Studio may not paint that size in one image at full detail, so it may need painting in
         tiles or extending outward; check the joins at full size;
       - AI turn time: an AI day already takes up to about 5 s, so time a few AI days on the bigger map.
       Paint water where the water features sit (mills, weir, village), which also fixes that known issue in
       STATUS.md.
-- [ ] Treetops as their own layer, so things can stand partly behind trees. Paint the map in two layers from the
+- [ ] Not done in the overnight run: it means repainting both maps in two layers (ground and crowns) and redoing
+      the masks and placement checks, too large to do well alongside Phase 5. Treetops as their own layer, so things can stand partly behind trees. Paint the map in two layers from the
       start: the ground (with the ground under the trees painted too) and the tree crowns, cut into separate trees
       or rows of trees so each can be drawn in order with the objects and heroes. Fade the crowns near heroes and
       anything you can click. Then the clearings under objects in the woods (`src/render/placement.ts`) can go,
       and heroes stop walking over the treetops. Make the terrain grid from the painting's masks
       (`tools/map_masks.py`) so walkable ground and painted ground match.
-- [ ] Per-scenario setup and goals (e.g. the village starts allied to one side, a two-hero start).
-- [ ] Scenario picker on the title screen.
+- [x] Per-scenario setup and goals (`src/data/scenarios.json`: the Village Treaty and Race for the Island).
+- [x] Scenario picker on the title screen.
 
 ## Phase 5: Rivers, neighbours and a campaign
 
-- [ ] Boats on the adventure map (would add to the Wabanaki river play): any hero boards at a landing; Wabanaki
-      canoes cost less, move further and are carried over portages.
-- [ ] More independent communities, and more kinds of agreement with them.
-- [ ] A short campaign linking the scenarios (needs Phase 4's scenarios and scenario picker): three chapters,
-      playable as any of the four factions; the hero's level and skills and part of his army carry over.
+- [x] Boats on the adventure map: any hero boards at a landing and pays their faction's fee; Wabanaki canoes cost
+      less, move further and are carried over portages. Landings on the Lake Crossing only: on the basin, canoe raids
+      made the Wabanaki win 22 of 24 games. Known issue: the Wabanaki win 94% of lake games.
+- [x] More independent communities, and more kinds of agreement with them: fishing villages (boatmen) on the lake,
+      the Fur Traders' Post (fur contract, scouts, iron and timber) on the basin; all data in
+      `src/data/communities.json`, all used by the AI.
+- [x] A short campaign linking the scenarios: The Three Crossings, three chapters (basin, lake, treaty) playable as
+      any faction against the other three in turn; the best hero's level, skills and half of each stack carry over.
 
 ## Later
 

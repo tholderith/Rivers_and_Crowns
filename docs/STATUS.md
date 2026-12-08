@@ -1,6 +1,6 @@
 # Rivers & Crowns: development status
 
-_Last updated 2026-12-07 · Phase 2 (new factions) under way · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
+_Last updated 2026-12-08 · Phases 3–5 done, Phase 2 balance and art polish left · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
 
 A HoMM II-style turn-based strategy game set in a fictional river basin inspired by northeastern
 North America around 1700. This is a personal project; none of it is meant as real history.
@@ -9,9 +9,9 @@ North America around 1700. This is a personal project; none of it is meant as re
 
 | | |
 |---|---|
-| Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing, on one river map, vs AI or hotseat |
+| Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing; two maps (the River Basin and the Lake Crossing) and four scenarios, vs AI or hotseat; a three-chapter campaign for any faction |
 | Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 154 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
+| Tests | 193 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
 | Heroes | 12 (3 per faction), each with a portrait, a map figure and a walk cycle |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
@@ -38,7 +38,12 @@ North America around 1700. This is a personal project; none of it is meant as re
   a sword pointing the way the blow lands, flag (Rally), spade (Fieldworks).
 
 ### Adventure map (`src/sim/world.ts`, `src/render/mapView.ts`, `src/ui/mapScreen.ts`)
-- 40×26 tile map over a painted basin; the ford and the portage are the only river crossings.
+- Two painted maps: the River Basin (40×26 tiles; the ford and the portage are the only river crossings) and the
+  Lake Crossing (48×32; round the lake by the north ford or the south portage, over the sandbars to the island, or
+  by boat). Four scenarios (`src/data/scenarios.json`) with a picker on the title screen.
+- The Three Crossings campaign (`src/sim/campaign.ts`, `src/data/campaign.json`): pick a faction and play three
+  chapters (the basin, the lake, the Village Treaty) against the other three factions in turn. The best hero carries
+  their level, skills and half of each stack into the next chapter; a lost chapter can be tried again.
 - Scrolling, zooming camera; minimap; fog of war; town labels.
 - Up to 3 heroes per side: hire in a town (1,500 coin), select from the sidebar or map, swap
   troops between adjacent heroes. Defeated heroes return to the hire pool.
@@ -121,8 +126,11 @@ Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trad
 
 ## Latest test results (2026-12-08)
 
-- 187 unit tests pass (8 gated reports skipped), including boats (`tests/boats.test.ts`) and the communities
-  (`tests/communities.test.ts`).
+- 193 unit tests pass (10 gated reports skipped), including boats (`tests/boats.test.ts`), the communities
+  (`tests/communities.test.ts`) and the campaign (`tests/chapters.test.ts`).
+- The AI played The Three Crossings three times as each faction (`CHAPTERS=1 GAMES=3`), retrying lost chapters up
+  to six times: 10 of 12 campaigns won, the carried hero at level 1–3. The French lost chapter 1 to the
+  Haudenosaunee most often (one French run never got past it).
 - Four-faction balance on the river basin after the start-army pass (variant I: French Habitant Militia 19, English
   Rangers 17, Wabanaki River Hunters 18 and Harpooners 13) and the Fur Traders' Post: 30 AI-vs-AI campaigns per
   ordered pairing at Normal, 60 per pairing (about ±6 points of noise):
@@ -215,7 +223,7 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   - Fixed 2026-12-07: objects standing on tree crowns (the wolves, the eastern catamount and campfire, the corn,
     satchel and crate pickups, the island post) now get a clearing drawn under them, chosen from the painting by
     `src/render/placement.ts`. Weak spot: where a clearing covers tree crowns, their trunks can show below it, so
-    it reads a little like a platform (most visible at the wolves). The real fix is the canopy layer in Phase 4.
+    it reads a little like a platform (most visible at the wolves). The real fix is the canopy layer (Phase 4, not done yet).
   - The iron pickup (31,17) is mostly hidden behind the lumber camp's mill (30,18).
   - The terrain grid and the painting disagree in places (found 2026-12-07). Walkable tiles painted as deep river:
     the ford's top row (14–17, 9) and (15–16, 10), its east edge (15,13), (17,15), (16–17, 16–17); the island's
@@ -242,7 +250,7 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   (`WALL_WORTH`); higher values made it leave its town too thin.
 - Battles favour the right-hand seat (about 80/120 in the standard battle test).
 - Route hold stays at 4 turns: at 5, routes wins fell from 10 to 3 in 30 games and games ran five days longer.
-- Not yet checked by a person: the melee sword cursor in a live fight, and how the recorded sound effects sound.
+- Not yet checked by a person: how the recorded sound effects sound (they fire at the right moments).
 
 ## Working on it
 
