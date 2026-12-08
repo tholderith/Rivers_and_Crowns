@@ -1,6 +1,12 @@
 # Rivers & Crowns: roadmap
 
-_Last updated 2026-12-06. Current state: [STATUS.md](STATUS.md)._
+_Last updated 2026-12-07. Current state: [STATUS.md](STATUS.md)._
+
+**Overnight run, decided 2026-12-07:** finish Phase 2, then Phases 3, 4 and 5 without stopping for review. Commit and
+push after each item once checks pass; republish the playable build at the end of each phase. What can't be done
+well goes into STATUS.md as a known issue. Paid generation (OpenRouter) up to $5 in all, logged in the music README.
+Choices: Phase 4's map is a **lake crossing**; Phase 5's boats are open to **every faction, Wabanaki canoes best**
+(cheaper, faster, carried over portages); the campaign is **three chapters playable as any faction**.
 
 Ordered by value for effort. Art is now made on the Mac Studio (see [art-pipeline.md](art-pipeline.md)), so the
 OpenRouter costs below are only a guide to how much art a phase needs.
@@ -56,7 +62,7 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 
 ## Phase 4: Second map or scenario (about $0.50 of art)
 
-- [ ] A new painted basin with a different layout (lake crossing or contested island).
+- [ ] A new painted basin with a different layout: a lake crossing (decided 2026-12-07).
 - [ ] A larger map than today's 40×26 tiles (1920×1248 px at 48 px a tile). Check first:
       - the painting: the Studio may not paint that size in one image at full detail, so it may need painting in
         tiles or extending outward; check the joins at full size;
@@ -74,9 +80,11 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 
 ## Phase 5: Rivers, neighbours and a campaign
 
-- [ ] Boats on the adventure map (would add to the Wabanaki river play).
+- [ ] Boats on the adventure map (would add to the Wabanaki river play): any hero boards at a landing; Wabanaki
+      canoes cost less, move further and are carried over portages.
 - [ ] More independent communities, and more kinds of agreement with them.
-- [ ] A short campaign linking the scenarios (needs Phase 4's scenarios and scenario picker).
+- [ ] A short campaign linking the scenarios (needs Phase 4's scenarios and scenario picker): three chapters,
+      playable as any of the four factions; the hero's level and skills and part of his army carry over.
 
 ## Later
 
