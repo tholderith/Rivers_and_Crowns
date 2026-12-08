@@ -148,6 +148,7 @@ export interface WorldState {
   difficulty?: Difficulty[]; // per player; missing in older saves (= normal)
   map?: string; // which map (MAPS); missing in older saves (= basin)
   scenario?: string; // which scenario (SCENARIOS): its goals; missing in older saves (= basin)
+  chapter?: number; // a chapter of the campaign (src/sim/campaign.ts), counted from 0; missing in a single game
 }
 
 export type WorldEvent =
@@ -250,7 +251,7 @@ const hash01 = (...parts: (string | number)[]): number => {
   return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
 };
 
-function makeHero(def: HeroDef, tile: Tile, army: ArmyStack[]): HeroState {
+export function makeHero(def: HeroDef, tile: Tile, army: ArmyStack[]): HeroState {
   const h: HeroState = {
     id: def.id, name: def.name, portrait: def.portrait, sprite: `heroes/${def.id}`, title: def.title, lean: def.lean,
     tile: [...tile] as Tile, home: [...tile] as Tile, mp: 0, mpMax: 0, moveBase: def.move * 10,
@@ -306,7 +307,7 @@ export function createWorld(seed = 1, difficulty?: Difficulty[], factions: reado
     if (sc.bonus?.[i]) addRes(pl, sc.bonus[i]);
   });
   for (const [id, p] of Object.entries(sc.held ?? {})) { const o = st.objects.find(x => x.id === id); if (o && p < st.players.length) o.owner = p; }
-  st.players.forEach((_, i) => revealAround(st, i));
+  st.players.forEach((pl, i) => { revealAround(st, i); pl.heroes.forEach(h => { h.mp = maxMove(st, i, h); }); }); // day 1 counts the town's movement buildings too
   return st;
 }
 
@@ -341,6 +342,8 @@ export const hireDiscount = (st: WorldState, p: number): number => { const l = d
 export const hireCost = (st: WorldState, p: number): number => Math.round(HIRE_COST * (1 - hireDiscount(st, p)));
 
 const maxMoveOf = (h: HeroState) => Math.round(h.moveBase * (1 + skillValue(h, 'logistics')));
+/** Reset a hero's movement allowance to full (after its skills changed outside the game, as a campaign carry does). */
+export function refreshMove(h: HeroState) { h.mpMax = maxMoveOf(h); h.mp = h.mpMax; }
 const sightOf = (h: HeroState) => 8 + (skillLevel(h, 'scouting') ? SKILLS.scouting.values[skillLevel(h, 'scouting') - 1] : 0);
 /** Movement a hero gets at the start of its player's turn. */
 export const maxMove = (st: WorldState, p: number, h: HeroState) => h.mpMax + moveBonus(st, p);

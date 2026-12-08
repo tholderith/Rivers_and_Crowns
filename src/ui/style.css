@@ -91,6 +91,8 @@ button { font: inherit; color: inherit; }
 .sidepick select { font: 700 13px/1 var(--ui); padding: 7px 8px; background: #0e1a33; color: var(--ink); border: 1px solid #6d5a2f; border-radius: 6px; }
 .sidepick select:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 1px; }
 .sidepick .choice { flex: 1 1 200px; }
+.camppick .hint { flex: 1 0 100%; margin: -2px 0 0; font-size: 13px; color: var(--muted); }
+.card.chapter .kicker { margin: 0 0 -6px; font: 700 12px/1.2 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-hi); }
 .diffpick .hint { flex: 1 1 200px; font-size: 13px; color: var(--muted); }
 #mapday .rival { display: block; font-size: 11px; color: var(--ink); }
 #mapday .rival.diff-easy { color: var(--good); }

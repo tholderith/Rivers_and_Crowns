@@ -9,7 +9,8 @@ import { chooseAbility, chooseAction } from './sim/ai';
 import { type Hex, distance, fromKey, key, neighbors, same } from './sim/hex';
 import { BattleView, center } from './render/battleView';
 import { asset, loadBattleTextures, poseUrl, portraitUrl } from './render/assets';
-import { startCampaign, savedCampaign, continueCampaign } from './ui/mapScreen';
+import { startCampaign, savedCampaign, continueCampaign, storedCampaign, openChapter, savedChapter } from './ui/mapScreen';
+import { CAMPAIGN, newCampaign } from './sim/campaign';
 import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './sim/mapAi';
 import { SCENARIOS, scenarioOf } from './sim/world';
 import { music, mountMusicControl } from './audio/music';
@@ -73,8 +74,19 @@ function startScreen() {
   el.style.backgroundImage = `url(${asset('scenes/K-01.webp')})`;
   el.hidden = false;
   const saved = savedCampaign();
+  const camp = storedCampaign();
+  const resumable = camp && savedChapter() !== camp.chapter ? camp : null; // a chapter in play resumes from Continue
   el.innerHTML = `<div class="card">
     <h1>Rivers &amp; Crowns</h1>
+    <div class="sidepick camppick">
+      <span class="lbl">Campaign: ${CAMPAIGN.name}</span>
+      <p class="hint">${CAMPAIGN.blurb}</p>
+      <label>Your faction
+        <select id="campFac" aria-label="Campaign faction">${FACTION_IDS.map(f => `<option value="${f}"${f === (camp?.faction ?? WEST) ? ' selected' : ''}>${FACTIONS[f].name}</option>`).join('')}</select>
+      </label>
+      <button class="choice${saved || resumable ? '' : ' primary'}" id="campGo"><b>Begin the campaign</b><span>Three chapters · the rivals play at <i class="campdiff"></i></span></button>
+      ${resumable ? `<button class="choice${saved ? '' : ' primary'}" id="campResume"><b>Chapter ${resumable.chapter + 1}: ${CAMPAIGN.chapters[resumable.chapter].name}</b><span>Resume the ${FACTIONS[resumable.faction].name} campaign</span></button>` : ''}
+    </div>
     <div class="diffpick scenpick">
       <span class="lbl" id="scenLbl">Scenario</span>
       <div class="seg" role="radiogroup" aria-labelledby="scenLbl">
@@ -84,9 +96,9 @@ function startScreen() {
     <p id="scenText"></p>
     <div class="choices">
       ${saved ? `<button class="choice primary" id="contGame"><b>Continue</b><span>${saved}</span></button>` : ''}
-      <button class="choice${saved ? '' : ' primary'}" data-camp="west"><b>Campaign: ${factionName(WEST)}</b><span>Against the ${factionName(EAST)} AI · <i class="campdiff"></i></span></button>
-      <button class="choice" data-camp="east"><b>Campaign: ${factionName(EAST)}</b><span>Against the ${factionName(WEST)} AI · <i class="campdiff"></i></span></button>
-      <button class="choice" data-camp="hotseat"><b>Campaign hotseat</b><span>Two players, one screen</span></button>
+      <button class="choice" data-camp="west"><b>New game: ${factionName(WEST)}</b><span>Against the ${factionName(EAST)} AI · <i class="campdiff"></i></span></button>
+      <button class="choice" data-camp="east"><b>New game: ${factionName(EAST)}</b><span>Against the ${factionName(WEST)} AI · <i class="campdiff"></i></span></button>
+      <button class="choice" data-camp="hotseat"><b>Hotseat game</b><span>Two players, one screen</span></button>
     </div>
     <div class="diffpick">
       <span class="lbl" id="diffLbl">Rival AI</span>
@@ -96,12 +108,12 @@ function startScreen() {
       <span class="hint" id="diffHint"></span>
     </div>
     <div class="sidepick">
-      <span class="lbl">Custom campaign</span>
+      <span class="lbl">Custom game</span>
       ${(['West', 'East'] as const).map((side, i) => `<label>${side} start
         <select id="fac${i}" aria-label="${side} faction">${FACTION_IDS.map(f => `<option value="${f}"${f === DEFAULT_FACTIONS[i] ? ' selected' : ''}>${FACTIONS[f].name}</option>`).join('')}</select>
         <select id="ctl${i}" aria-label="${side} player"><option value="human"${i === 0 ? ' selected' : ''}>Human</option><option value="ai"${i === 1 ? ' selected' : ''}>AI</option></select>
       </label>`).join('')}
-      <button class="choice" id="customGo"><b>Start custom campaign</b><span>Any AI side plays at <i class="campdiff"></i></span></button>
+      <button class="choice" id="customGo"><b>Start custom game</b><span>Any AI side plays at <i class="campdiff"></i></span></button>
     </div>
     <p><b>Quick battle.</b> ${battleInfo(BATTLE).name}.</p>
     <div class="choices">
@@ -174,6 +186,9 @@ function startScreen() {
   showScenario();
   const cont = document.getElementById('contGame');
   if (cont) cont.onclick = () => { el.hidden = true; void continueCampaign(playBattle, startScreen).then(ok => { if (!ok) startScreen(); }); };
+  $('campGo').onclick = () => { el.hidden = true; openChapter(newCampaign(($('campFac') as HTMLSelectElement).value, difficulty), playBattle, startScreen); };
+  const resume = document.getElementById('campResume');
+  if (resume && resumable) resume.onclick = () => { el.hidden = true; openChapter({ ...resumable, difficulty }, playBattle, startScreen); };
   el.querySelectorAll<HTMLButtonElement>('[data-camp]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.camp!;
     const ctrl: [Controller, Controller] = m === 'west' ? ['human', 'ai'] : m === 'east' ? ['ai', 'human'] : ['human', 'human'];

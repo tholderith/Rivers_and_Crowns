@@ -1,0 +1,26 @@
+{
+  "id": "three-crossings",
+  "name": "The Three Crossings",
+  "blurb": "Three chapters for any faction, each against a different rival. Your best hero carries their level, skills and half of their army from one chapter to the next.",
+  "carryShare": 0.5,
+  "chapters": [
+    {
+      "name": "First Season",
+      "scenario": "basin",
+      "intro": "Your people's first season in the river basin, and a rival has come up the river in the same weeks. Claim the mines, find the ford and the portage, and take their town before they take yours, or hold the three river posts for four days.",
+      "won": "The basin is yours for now. Word of the season carries north along the trails."
+    },
+    {
+      "name": "Across the Lake",
+      "scenario": "lake",
+      "intro": "North of the basin a wide lake parts you from a second rival. Go round by the ford or the portage, or hire a boat at a landing and cross the open water. The fishing villages know these shores.",
+      "won": "The lake shore is quiet. Only one rival is left, and they have made friends where you have none."
+    },
+    {
+      "name": "The Treaty Village",
+      "scenario": "treaty",
+      "intro": "Back in the basin, the last rival has signed a treaty with the Riverside Village and comes with two heroes. You have two as well, and a full chest. Only their town will settle it.",
+      "won": "The three crossings are yours. Traders on every river know your name."
+    }
+  ]
+}

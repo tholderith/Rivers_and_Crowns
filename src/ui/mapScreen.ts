@@ -19,6 +19,8 @@ import { sfx } from '../audio/sfx';
 import { type MapAction, cursorFor, ACTION_COLOR, ACTION_LABEL } from './cursors';
 import { townFootprint } from '../sim/world';
 import { FACTION_IDS, factionName, factionOf } from '../data/factions';
+import { type CampaignState, type Carry, CAMPAIGN, advance, campaignDone, chapterRival, chapterWorld } from '../sim/campaign';
+import { ROSTER } from '../sim/world';
 
 type Ctrl = 'human' | 'ai';
 type PlayBattle = (st: BattleState, ctrl: [Ctrl, Ctrl]) => Promise<BattleState>;
@@ -102,7 +104,15 @@ export function savedCampaign(): string | null {
     const st = deserializeWorld(w);
     const who = ctrl[0] === 'human' && ctrl[1] === 'human' ? 'Hotseat' : st.players[ctrl.indexOf('human')].name;
     const rival = aiRival(st, ctrl);
-    return `${scenarioOf(st.scenario).name} · ${who}${rival ? ` vs ${DIFFICULTY_NAME[rival.difficulty]} AI` : ''} · week ${weekOf(st.day)}, day ${dayOfWeek(st.day)}`;
+    return `${st.chapter != null ? `Chapter ${st.chapter + 1} · ` : ''}${scenarioOf(st.scenario).name} · ${who}${rival ? ` vs ${DIFFICULTY_NAME[rival.difficulty]} AI` : ''} · week ${weekOf(st.day)}, day ${dayOfWeek(st.day)}`;
+  } catch { return null; }
+}
+
+/** The campaign chapter of the saved game (null if there is none, or it is a single game). */
+export function savedChapter(): number | null {
+  try {
+    const { world: w } = JSON.parse(localStorage.getItem(SAVE_KEY) ?? '') as { world: string };
+    return deserializeWorld(w).chapter ?? null;
   } catch { return null; }
 }
 
@@ -150,7 +160,7 @@ function render() {
   const held = ROUTE_OBJECTS.filter(id => world.objects.find(o => o.id === id)?.owner === v).length;
   const rival = aiRival(world, control);
   $('mapday').innerHTML = `<b>Week ${weekOf(world.day)} · Day ${dayOfWeek(world.day)}</b>${pl.name} to move
-    ${rival ? `<span class="rival diff-${rival.difficulty}" title="The AI rival's difficulty, chosen at the start of the campaign">Rival: ${world.players[rival.p].name} AI · ${DIFFICULTY_NAME[rival.difficulty]}</span>` : ''}
+    ${rival ? `<span class="rival diff-${rival.difficulty}" title="${world.chapter != null ? `${CAMPAIGN.name}, chapter ${world.chapter + 1}: ${CAMPAIGN.chapters[world.chapter]?.name ?? ''}. ` : ''}The AI rival's difficulty, chosen at the start of the campaign">${world.chapter != null ? `Chapter ${world.chapter + 1} · vs` : 'Rival:'} ${world.players[rival.p].name} AI · ${DIFFICULTY_NAME[rival.difficulty]}</span>` : ''}
     ${routeDaysToWin(world) ? `<span class="routes" title="Hold the ford blockhouse, the portage camp and the Island Trading Post at the start of ${routeDaysToWin(world)} of your turns in a row to win">River routes ${held}/3${held === 3 ? ` · ${routeHold(world, v)}/${routeDaysToWin(world)} days` : ''}</span>` : `<span class="routes" title="${scenarioOf(world.scenario).name}: only taking the enemy town wins">Take the town</span>`}`;
   const h = hero();
   const ok = humanTurn() && !busy;
@@ -450,9 +460,72 @@ function finish() {
     : world.winReason === 'elimination' ? `${world.players[(w + 1) % 2].name} have no heroes and no towns left (${when}).`
     : `${world.players[w].name} took the enemy town in ${when}.`;
   el.style.backgroundImage = `url(${asset(`scenes/${humans.length !== 1 || humans[0] === w ? 'K-06' : 'K-07'}.webp`)})`;
+  const camp = world.chapter != null && control[0] === 'human' && control[1] === 'ai' ? storedCampaign() : null;
+  if (camp && camp.chapter === world.chapter) return finishChapter(camp, title, how);
   el.innerHTML = `<div class="card"><h2>${title}</h2><p>${how}</p>
     <div class="choices"><button class="choice primary" id="endMenu"><b>Main menu</b><span>Play again</span></button></div></div>`;
   el.hidden = false;
+  $('endMenu').onclick = () => { el.hidden = true; $('map').hidden = true; exitToMenu(); };
+}
+
+// ------------------------------------------------------------------ the campaign: chapter cards
+
+const CAMPAIGN_KEY = 'rivers-and-crowns-campaign';
+
+/** The campaign in progress in this browser, or null. */
+export function storedCampaign(): CampaignState | null {
+  try {
+    const c = JSON.parse(localStorage.getItem(CAMPAIGN_KEY) ?? 'null') as CampaignState | null;
+    return c && typeof c.chapter === 'number' && FACTION_IDS.includes(c.faction) && !campaignDone(c) ? c : null;
+  } catch { return null; }
+}
+function storeCampaign(c: CampaignState | null) {
+  try { if (c && !campaignDone(c)) localStorage.setItem(CAMPAIGN_KEY, JSON.stringify(c)); else localStorage.removeItem(CAMPAIGN_KEY); } catch { /* best-effort */ }
+}
+
+/** One line on what a hero carries into a chapter: name, level, skills and troops. */
+function carryText(faction: string, c: Carry): string {
+  const name = ROSTER[faction]?.find(d => d.id === c.id)?.name ?? 'Your hero';
+  const skills = Object.entries(c.skills).map(([k, l]) => `${SKILLS[k]?.name ?? k} ${'I'.repeat(Math.min(3, l))}`).join(', ');
+  const troops = c.army.map(a => `${a.count} ${UNITS[a.unit]?.name ?? a.unit}`).join(', ');
+  return `<b>${name}</b> comes with you: level ${c.level}${skills ? ` (${skills})` : ''}${troops ? `, bringing ${troops}` : ''}.`;
+}
+
+/** The card before a chapter: its story, the rival and the hero carried in. Begin starts it. */
+export function openChapter(c: CampaignState, play: PlayBattle, onExit: () => void) {
+  storeCampaign(c);
+  const ch = CAMPAIGN.chapters[c.chapter];
+  const el = $('end');
+  el.style.backgroundImage = `url(${asset(`scenes/${c.chapter === 1 ? 'K-02' : c.chapter === 2 ? 'K-03' : 'K-01'}.webp`)})`;
+  el.innerHTML = `<div class="card chapter"><p class="kicker">${CAMPAIGN.name} · Chapter ${c.chapter + 1} of ${CAMPAIGN.chapters.length}</p><h2>${ch.name}</h2>
+    <p>${ch.intro}</p>
+    <p>You play the ${factionName(c.faction)} against the ${factionName(chapterRival(c))} AI (${DIFFICULTY_NAME[c.difficulty]}) on ${scenarioOf(ch.scenario).name}.</p>
+    ${c.carry ? `<p>${carryText(c.faction, c.carry)}</p>` : ''}
+    <div class="choices"><button class="choice primary" id="chapGo"><b>Begin</b><span>${ch.name}</span></button>
+    <button class="choice" id="chapMenu"><b>Main menu</b><span>The campaign waits on the title screen</span></button></div></div>`;
+  el.hidden = false;
+  $('chapGo').onclick = () => { el.hidden = true; void startCampaign(['human', 'ai'], play, onExit, chapterWorld(c, Date.now() % 100000)); };
+  $('chapMenu').onclick = () => { el.hidden = true; onExit(); };
+}
+
+/** The end of a campaign chapter: on to the next one (carrying the best hero), or try this one again. */
+function finishChapter(c: CampaignState, title: string, how: string) {
+  const el = $('end');
+  const won = world.winner === 0;
+  const ch = CAMPAIGN.chapters[c.chapter];
+  const next = won ? advance(c, world) : c;
+  storeCampaign(next);
+  const done = campaignDone(next);
+  const nextCh = CAMPAIGN.chapters[next.chapter];
+  el.innerHTML = `<div class="card chapter"><p class="kicker">${CAMPAIGN.name} · Chapter ${c.chapter + 1} of ${CAMPAIGN.chapters.length}</p>
+    <h2>${won ? (done ? 'The campaign is won' : `${ch.name}: won`) : title}</h2><p>${how}</p>
+    ${won ? `<p>${ch.won}</p>` : '<p>Try the chapter again: you start it as you did before.</p>'}
+    ${won && !done && next.carry ? `<p>${carryText(c.faction, next.carry)}</p>` : ''}
+    <div class="choices">${done ? '' : `<button class="choice primary" id="chapNext"><b>${won ? `Chapter ${next.chapter + 1}: ${nextCh.name}` : 'Try again'}</b><span>Against the ${factionName(chapterRival(next))} AI</span></button>`}
+    <button class="choice${done ? ' primary' : ''}" id="endMenu"><b>Main menu</b><span>${done ? 'Play again' : 'The campaign waits on the title screen'}</span></button></div></div>`;
+  el.hidden = false;
+  const next$ = document.getElementById('chapNext');
+  if (next$) next$.onclick = () => { $('map').hidden = true; openChapter(next, playBattle, exitToMenu); };
   $('endMenu').onclick = () => { el.hidden = true; $('map').hidden = true; exitToMenu(); };
 }
 
