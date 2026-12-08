@@ -4,8 +4,9 @@ Uses the v5 renderer and geometry unchanged (make_walls_v5.py: same canvas, same
 slicing), so the slices line up with the hex grid exactly like fr/hd. Only the models differ:
 
   en1  English palisade: weathered grey round logs with sharpened points, two rails, a low turf bank at the foot
-  en2  English star-fort works: an earth rampart faced with upright log revetment, a turf parapet with wicker
-       gabions on top, and a gate between two heavy timber piers with plank caps (row 3 stays open)
+  en2  English star fort (2026-12-08, to match the Star Fort on the town screen): a rampart faced with grey dry
+       fieldstone, a turf top and turf parapet with gun embrasures, and a gate between two fieldstone piers with
+       turf tops (row 3 stays open). Before that it was a log-faced earth rampart, which read as an earthwork.
   wb1  Wabanaki palisade: pale birch-bark-covered posts with dark bark marks, lashed with spruce root, bark sheets
        hung between the rails
   wb2  Wabanaki fortified palisade: double rank of birch posts with bark-sheet panels, a bark-planked fighting
@@ -196,6 +197,97 @@ def roof_pyramid(sc, X, Y, w, z0, hgt, salt):
             sc.add(p[:, 0], p[:, 1], p[:, 2], nn, col, oid)
 
 
+FIELD = [C(128, 124, 116), C(112, 108, 102), C(140, 134, 122), C(100, 98, 94), C(122, 114, 102), C(150, 144, 132)]
+FIELD_MORTAR = C(70, 64, 58)
+
+
+def fieldstone(s, z, salt, course=2.8, length=4.6):
+    """dry-laid grey fieldstone in face coordinates (s along the wall, z up): uneven courses, dark joints"""
+    row = np.floor(z / course).astype(int)
+    off = hv(row, 9, salt) * length
+    sl = (s + off) / (length * (0.8 + 0.4 * hv(row, 4, salt)))
+    k = np.floor(sl).astype(int)
+    fs = sl - k
+    fz = z / course - row
+    idx = (hv(k, row, salt) * len(FIELD)).astype(int) % len(FIELD)
+    col = np.stack(FIELD)[idx]
+    col = col * (0.88 + 0.2 * vnoise(s, z, 1.6, salt + 1))[:, None]
+    col = col * (0.9 + 0.16 * fz)[:, None]                              # each stone lit a little on top
+    edge = np.minimum(np.minimum(fs, 1 - fs) * length, np.minimum(fz, 1 - fz) * course)
+    col[edge < 0.42] = FIELD_MORTAR * (0.9 + 0.2 * hv(k[edge < 0.42], row[edge < 0.42], salt))[:, None]
+    return col
+
+
+def stone_rampart(sc, P, H, t, salt):
+    """a rampart faced with fieldstone on both sides, a turf top and a turf parapet along the outer edge, cut by
+    gun embrasures, like the town screen's Star Fort"""
+    oid = sc.new_id()
+    P = np.asarray(P, float)
+    Q = offset(P, t)
+    u, n, L = seg_frames(P)
+    s0 = 0.0
+    pw, ph = 3.4, 3.2
+    Pp = offset(P, pw)
+    for i in range(len(L)):
+        a = np.arange(0, 1 + 1e-6, 0.3 / L[i])
+        z = np.arange(0, H, 0.3)
+        A_, Z_ = np.meshgrid(a, z); A_, Z_ = A_.ravel(), Z_.ravel()
+        for (S, nrm, sh, sl) in ((P, n[i], 1.0, 0), (Q, -n[i], 0.84, 3)):
+            p = S[i] + np.outer(A_, S[i + 1] - S[i])
+            sc.add(p[:, 0], p[:, 1], Z_, np.r_[nrm, 0], fieldstone(s0 + A_ * L[i], Z_, salt + sl) * sh, oid)
+        # a dressed coping course along the top of the outer face
+        zc = np.arange(H - 1.2, H, 0.3)
+        Ac, Zc = np.meshgrid(a, zc); Ac, Zc = Ac.ravel(), Zc.ravel()
+        pc = P[i] + np.outer(Ac, P[i + 1] - P[i])
+        sc.add(pc[:, 0], pc[:, 1], Zc, np.r_[n[i], 0], np.outer(0.92 + 0.1 * vnoise(s0 + Ac * L[i], Zc, 3, salt + 6), C(154, 148, 136)), oid)
+        # turf walk on top
+        b = np.arange(0, 1 + 1e-6, 0.3 / t)
+        A2, B2 = np.meshgrid(a, b); A2, B2 = A2.ravel(), B2.ravel()
+        po = P[i] + np.outer(A2, P[i + 1] - P[i]); qi = Q[i] + np.outer(A2, Q[i + 1] - Q[i])
+        p = po + (qi - po) * B2[:, None]
+        sflag = s0 + A2 * L[i]
+        col = np.outer(0.86 + 0.26 * vnoise(sflag, B2 * t, 2.0, salt + 5), TURF * 1.05)
+        sc.add(p[:, 0], p[:, 1], np.full(len(A2), H), (0, 0, 1), col, oid)
+        # turf parapet along the outer edge, with an embrasure every 9 px
+        sa = s0 + a * L[i]
+        keep = ((sa + 2.0) % 9.0) > 2.2
+        zs = np.arange(0, ph, 0.3)
+        Aa, Zp = np.meshgrid(a[keep], zs); Aa, Zp = Aa.ravel(), Zp.ravel()
+        p1 = P[i] + np.outer(Aa, P[i + 1] - P[i])
+        sc.add(p1[:, 0], p1[:, 1], H + Zp, np.r_[n[i] * 0.8, 0.6],
+               np.outer(0.88 + 0.2 * vnoise(s0 + Aa * L[i], Zp, 2, salt + 9), TURF * 0.92), oid)
+        b2 = np.arange(0, 1 + 1e-6, 0.3 / pw)
+        A3, B3 = np.meshgrid(a[keep], b2); A3, B3 = A3.ravel(), B3.ravel()
+        pa = P[i] + np.outer(A3, P[i + 1] - P[i]); pb = Pp[i] + np.outer(A3, Pp[i + 1] - Pp[i])
+        pp = pa + (pb - pa) * B3[:, None]
+        sc.add(pp[:, 0], pp[:, 1], np.full(len(A3), H + ph), (0, 0, 1),
+               np.outer(0.86 + 0.25 * vnoise(s0 + A3 * L[i], B3 * pw, 2.0, salt + 12), TURF * 1.12), oid)
+        s0 += L[i]
+    for k, (pi, qi, nrm) in enumerate(((P[0], Q[0], -np.r_[u[0], 0]), (P[-1], Q[-1], np.r_[u[-1], 0]))):
+        quad(sc, np.r_[pi, 0], np.r_[qi - pi, 0], (0, 0, H), nrm,
+             lambda a_, b_, k=k: fieldstone(a_ + 40 * k, b_, salt + 11) * 0.95, oid)
+    return Q
+
+
+def stone_pier(sc, X, Y, w, H, salt, u=(0.0, 1.0)):
+    """a square fieldstone gate pier with dressed corner stones and a turf top"""
+    oid = sc.new_id()
+    u = np.asarray(u, float); u /= np.linalg.norm(u); n = np.array([-u[1], u[0]])
+    u3, n3 = np.r_[u, 0], np.r_[n, 0]
+    base = np.array([X, Y, 0.0]) - u3 * w / 2 - n3 * w / 2
+    up = np.array([0, 0, H])
+    def face(a, b, sh=1.0, ww=w):
+        col = fieldstone(a, b, salt, course=2.6, length=4.0)
+        quoin = (a < 1.6) | (a > ww - 1.6)                              # dressed, paler corner stones
+        col[quoin] = C(160, 154, 142) * (0.9 + 0.12 * ((np.floor(b[quoin] / 2.6) % 2)))[:, None]
+        return col * sh
+    quad(sc, base + n3 * w, u3 * w, up, n3, face, oid)
+    quad(sc, base, u3 * w, up, -n3, lambda a, b: face(a, b, 0.84), oid)
+    quad(sc, base, n3 * w, up, -u3, face, oid)
+    quad(sc, base + u3 * w, n3 * w, up, u3, face, oid)
+    quad(sc, base + up, u3 * w, n3 * w, (0, 0, 1), lambda a, b: np.outer(0.86 + 0.25 * vnoise(a, b, 2.0, salt + 5), TURF * 1.08), oid)
+
+
 def build6(kind):
     sc = Scene()
     if kind == 'en1':
@@ -212,12 +304,10 @@ def build6(kind):
                 rail_along(sc, P, 0.9, z, 1.2, C(104, 82, 58), sc.new_id())
     elif kind == 'en2':
         for P in (zig_north(), zig_south()):
-            timber_rampart(sc, P, 21, 11, 2)
+            stone_rampart(sc, P, 21, 11, 2)
         g0, g1 = gate_points()
         for gx, gy, sd in ((g0[0] + 1.5, g0[1] - 4.5, 3), (g1[0] + 1.5, g1[1] + 4.5, 4)):
-            timber_pier(sc, gx, gy, 11, 26, sd)
-            square_post(sc, gx, gy, np.array([0.0, 1.0]), np.array([-1.0, 0.0]), 12.5, 0.1, 0.1, LOGBR, 9) if False else None
-            roof_pyramid(sc, gx, gy, 14.0, 26 + 3.0, 10.0, sd)
+            stone_pier(sc, gx, gy, 12, 27, sd)
     elif kind == 'wb1':
         for r in (1, 3, 5):
             P = bracket(r)

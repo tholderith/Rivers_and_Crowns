@@ -7,16 +7,22 @@ import { type Tile, type WorldState, type WObject, TILE, isExplored, showsHero, 
 import { asset } from './assets';
 import { factionColor, factionOf } from '../data/factions';
 import { sfx } from '../audio/sfx';
-import { SIZE, SPRITE_BOUNDS, placeObject, groundUnder, needsClearing, clearingFor } from './placement';
+import { SIZE, SPRITE_BOUNDS, placeObject } from './placement';
+import { type Box, type CanopyDef, canopyFor } from './canopy';
+import { type CrownRow, crownRows, fadeRows } from './canopyMesh';
 
 // The map on show: its size in tiles and pixels, and its painting. Set from the world by useMap.
 let MAP_W = 40, MAP_H = 26, MW = MAP_W * TILE, MH = MAP_H * TILE;
 let MAP_IMAGE = 'L-10';
-let BG = 'scenes/L-10-hd.webp';
+let BG = 'scenes/L-10-hd.webp';   // the whole painting (the minimap)
+let GROUND = BG;                   // what the map is drawn on: the ground under the trees, when the map has a canopy
+let CANOPY: CanopyDef | undefined;
 function useMap(world: WorldState) {
   MAP_W = mapWidth(world); MAP_H = mapHeight(world); MW = MAP_W * TILE; MH = MAP_H * TILE;
   MAP_IMAGE = mapImage(world);
   BG = `scenes/${MAP_IMAGE}-hd.webp`;
+  CANOPY = canopyFor(MAP_IMAGE);
+  GROUND = CANOPY?.ground ?? BG;
 }
 /** Seat colours, used when both players play the same faction. */
 const SEAT_COLOUR = ['#2f5aa8', '#7a3b8f'];
@@ -31,7 +37,6 @@ const lighten = (hex: string, k = 0.25): string => '#' + [1, 3, 5].map(i => {
   return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0');
 }).join('');
 const VISIBLE_TILES = 20; // tiles across the view at the default zoom
-const CLEARINGS = [1, 2, 3].map(i => `clearing-${i}`);
 
 export const tileCenter = (t: Tile) => ({ x: t[0] * TILE + TILE / 2, y: t[1] * TILE + TILE / 2 });
 const spriteUrl = (s: string) => asset(`sprites/${s}.webp`);
@@ -46,9 +51,9 @@ const allHeroIds = (world: WorldState) => {
 
 export async function loadMapTextures(world: WorldState): Promise<Record<string, Texture>> {
   useMap(world);
-  const urls = new Set<string>([asset(BG)]);
+  const urls = new Set<string>([asset(GROUND)]);
+  if (CANOPY) urls.add(asset(CANOPY.atlas));
   for (const o of world.objects) urls.add(spriteUrl(o.sprite));
-  for (const c of CLEARINGS) urls.add(spriteUrl(c));
   for (const p of world.players) urls.add(spriteUrl(factionOf(p.faction).boat.sprite));
   const heroIds = allHeroIds(world);
   for (const id of heroIds) urls.add(spriteUrl(`heroes/${id}`));
@@ -80,7 +85,8 @@ export class MapView {
   private tex: Record<string, Texture> = {};
   private worldLayer = new Container();
   private objLayer = new Container();
-  private groundLayer = new Container(); // clearings under objects in the woods, under paths and objects
+  private crowns: CrownRow[] = []; // tree crowns, one mesh per tile row, sorted with the objects
+  private stillBoxes: Box[] = [];   // the objects on show, which the crowns fade around
   private flags = new Graphics();
   private pathG = new Graphics();
   private markG = new Graphics();
@@ -90,6 +96,7 @@ export class MapView {
   private ring = new Graphics();
   private heroes = new Map<string, HeroView>();
   private objSprites = new Map<string, Sprite>();
+  private objBoxes = new Map<string, Box>();
   private townLabels = new Map<string, Container>();
   private host!: HTMLElement;
   private zoom = 1;
@@ -109,10 +116,15 @@ export class MapView {
     this.cam = { x: MW / 2, y: MH / 2 };
     await this.app.init({ resizeTo: host, background: '#0b1428', antialias: true, resolution: Math.min(window.devicePixelRatio || 1, 2), autoDensity: true });
     host.appendChild(this.app.canvas);
-    const bg = new Sprite(this.tex[asset(BG)]);
+    const bg = new Sprite(this.tex[asset(GROUND)]);
     bg.scale.set(MW / bg.texture.width);
     this.objLayer.sortableChildren = true;
-    this.worldLayer.addChild(bg, this.groundLayer, this.pathG, this.objLayer, this.flags, this.markG, this.ring, this.fog, this.spotted, this.fx);
+    // the route goes over the trees, so it shows in the woods too
+    this.worldLayer.addChild(bg, this.objLayer, this.pathG, this.flags, this.markG, this.ring, this.fog, this.spotted, this.fx);
+    if (CANOPY) {
+      this.crowns = crownRows(CANOPY, this.tex[asset(CANOPY.atlas)].source);
+      for (const r of this.crowns) this.objLayer.addChild(r.mesh);
+    }
     this.app.stage.addChild(this.worldLayer);
 
     for (const o of world.objects) {
@@ -123,16 +135,8 @@ export class MapView {
       sp.scale.set(pl.scale * (o.flip ? -1 : 1), pl.scale);
       sp.position.set(pl.x, pl.y);
       sp.zIndex = pl.z;
-      // standing in the woods: a clearing under it, so it stands in a gap in the trees, not on the treetops
-      if (needsClearing(o, groundUnder(MAP_IMAGE, pl))) {
-        const c = clearingFor(o, pl);
-        const cs = new Sprite(this.tex[spriteUrl(c.sprite)]);
-        cs.anchor.set(0.5);
-        cs.position.set(c.x, c.y);
-        cs.width = c.w; cs.height = c.h;
-        this.groundLayer.addChild(cs);
-      }
       this.objLayer.addChild(sp);
+      this.objBoxes.set(o.id, { ...pl.box, z: pl.z });
       this.objSprites.set(o.id, sp);
       if (o.type === 'town') {
         const p = townPos(o);
@@ -348,6 +352,7 @@ export class MapView {
       const lab = this.townLabels.get(o.id);
       if (lab) lab.visible = isExplored(world, viewer, o.tile);
     }
+    this.stillBoxes = world.objects.filter(o => !o.gone).map(o => this.objBoxes.get(o.id)!).filter(Boolean);
     const alive = new Set<string>();
     world.players.forEach((p, i) => p.heroes.forEach(h => {
       alive.add(h.id);
@@ -363,6 +368,7 @@ export class MapView {
       hv.sprite.rotation = 0;
     }));
     for (const [id, hv] of this.heroes) if (!alive.has(id)) { hv.sprite.destroy(); this.heroes.delete(id); }
+    this.fadeCrowns();
     const f = this.flags;
     f.clear();
     for (const o of world.objects) {
@@ -444,6 +450,20 @@ export class MapView {
     }
   }
 
+  /** Fade the crowns in front of every hero on show (and, from sync, every object). */
+  private fadeCrowns() {
+    if (!this.crowns.length) return;
+    const heroes: Box[] = [];
+    for (const hv of this.heroes.values()) {
+      const sp = hv.sprite;
+      if (!sp.visible || sp.parent !== this.objLayer) continue;
+      const w = Math.abs(sp.scale.x) * sp.texture.width, h = sp.scale.y * sp.texture.height;
+      const x0 = sp.x - sp.anchor.x * w, y0 = sp.y - sp.anchor.y * h;
+      heroes.push({ x0, y0, x1: x0 + w, y1: y0 + h, z: sp.zIndex });
+    }
+    fadeRows(this.crowns, [...heroes, ...this.stillBoxes]);
+  }
+
   private heroView(id: string, player: number): HeroView {
     let hv = this.heroes.get(id);
     if (hv) return hv;
@@ -514,6 +534,7 @@ export class MapView {
           sp.rotation = Math.sin(phase * Math.PI) * 0.035 * dir;
         }
         sp.zIndex = y + 1;
+        this.fadeCrowns();
         if (hv.frames.length && !boat) {
           const f = Math.floor((elapsed + k * STEP_MS) / 95) % hv.frames.length;
           if (f !== frame) { frame = f; sp.texture = hv.frames[f]; }
@@ -528,6 +549,7 @@ export class MapView {
     sp.rotation = 0;
     const end = tileCenter(prev);
     sp.position.set(end.x, end.y + TILE * 0.42);
+    this.fadeCrowns();
   }
 
   /** White water at the bow of a boat. */

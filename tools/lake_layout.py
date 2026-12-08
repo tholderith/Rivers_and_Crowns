@@ -110,6 +110,10 @@ def terrain():
             for (a, b) in ((x, y), tuple(round(v) for v in rot(x, y))):
                 if a in (22, 23) and 5 <= b <= 13 and g[y][x] == '~':
                     g[y][x] = 'F'
+    # the beach by the west landing, painted as sand and reeds (2026-12-08), and its twin by the east landing
+    for (x, y) in ((14, 14), (14, 15), (14, 18)):
+        for (a, b) in ((x, y), (W - 1 - x, H - 1 - y)):
+            g[b][a] = '.'
     return g
 
 

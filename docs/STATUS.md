@@ -11,7 +11,7 @@ North America around 1700. This is a personal project; none of it is meant as re
 |---|---|
 | Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing; two maps (the River Basin and the Lake Crossing) and four scenarios, vs AI or hotseat; a three-chapter campaign for any faction |
 | Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 193 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
+| Tests | 204 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
 | Heroes | 12 (3 per faction), each with a portrait, a map figure and a walk cycle |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
@@ -41,6 +41,10 @@ North America around 1700. This is a personal project; none of it is meant as re
 - Two painted maps: the River Basin (40×26 tiles; the ford and the portage are the only river crossings) and the
   Lake Crossing (48×32; round the lake by the north ford or the south portage, over the sandbars to the island, or
   by boat). Four scenarios (`src/data/scenarios.json`) with a picker on the title screen.
+- Tree crowns are their own layer (2026-12-08): each map is a ground painting with the trees taken off plus the
+  crowns in half-tile pieces (`src/data/canopy.json`, `tools/map_canopy.py`), drawn row by row with the objects and
+  heroes, so a hero passes behind a tall tree and in front of the one below. Crowns fade smoothly (a shader,
+  `src/render/canopyMesh.ts`) over heroes and anything you can click.
 - The Three Crossings campaign (`src/sim/campaign.ts`, `src/data/campaign.json`): pick a faction and play three
   chapters (the basin, the lake, the Village Treaty) against the other three factions in turn. The best hero carries
   their level, skills and half of each stack into the next chapter; a lost chapter can be tried again.
@@ -145,7 +149,8 @@ Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trad
 - River basin with the same AI (12 campaigns per ordered pairing): Wabanaki 64%, Haudenosaunee 58%, French 44%,
   English 33%; west seat 51%. A 96-game check of the Wabanaki pairings with the new AI behaviour switched on and
   off gave 65% and 60%: within noise, so the change isn't the cause. The Wabanaki basin share above the 53% below
-  needs a bigger rerun.
+  needs a bigger rerun. After the canopy and the ford fixes (2026-12-08, 20 games per ordered pairing): Wabanaki
+  62%, Haudenosaunee 56%, French 44%, English 38%; west seat 48%: the same within noise.
 - The AI played The Three Crossings three times as each faction (`CHAPTERS=1 GAMES=3`), retrying lost chapters up
   to six times: 10 of 12 campaigns won, the carried hero at level 1–3. The French lost chapter 1 to the
   Haudenosaunee most often (one French run never got past it).
@@ -224,16 +229,19 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
 - **No boats on the river basin.** With a landing on the basin the Wabanaki won 22–23 of 24 games, even with slow
   canoes or boats equal to the others', by raiding behind the French lines by canoe. The basin keeps its ford and
   portage only; boats are a Lake Crossing feature.
-- **Lake shore painted differently from the terrain grid** near the west landing: column 14, rows 14–18, is water
-  in the grid but painted partly as sand and grass, so a boat seems to sail over the beach for a tile.
+- Fixed 2026-12-08: the lake shore near the west landing (and its twin in the east) was water in the grid but
+  painted as beach; those tiles are now ground (`tools/lake_layout.py`).
 - Fixed 2026-12-08: the seat lean in English pairings (the west seat won about 80% of English games). The start-army
   pass brought the west seat to 52% overall.
 - Balance is only checked at Normal; Easy and Hard (which leaned Haudenosaunee in Phase 1) still need a run with
   four factions. The Haudenosaunee result swings a lot on about 20 points of start army.
-- Art weak spots: the en2 siege wall reads as an earthwork, and the empty town fields are flat. (Fixed 2026-12-07:
-  the English Star Fort is one stone rampart with bastions, the Wabanaki Fortified Palisade is the stockade made
-  stronger in its own style, and the council house is a long bark lodge, not cottages.) The two English riders' walk frames show the horse more side-on than the idle figure (a small turn when
-  they start walking); the Sagamore's group walks a little more spread out than it stands.
+- Art weak spots: the two English riders' walk frames show the horse more side-on than the idle figure (a small
+  turn when they start walking); the Sagamore's group walks a little more spread out than it stands. Fixed
+  2026-12-08: the English level-2 siege wall is now the Star Fort's grey fieldstone and turf (it read as an
+  earthwork), and the empty English and Wabanaki town screens have painted meadow instead of a flat copied-grass
+  fill (`tools/town_meadow.py`). (Fixed 2026-12-07: the English Star Fort is one stone rampart with bastions, the
+  Wabanaki Fortified Palisade is the stockade made stronger in its own style, and the council house is a long bark
+  lodge, not cottages.)
 - **Map art that doesn't suit the ground under it** (tabled 2026-12-06; found with `tools/map_inplace.py`;
   `tests/mapPlacement.test.ts` lists each one as known and fails on anything new):
   - Fixed 2026-12-07: sprites that brought their own water. Qwen-Image 2.1 edits took it out, keeping the rest of
@@ -242,17 +250,15 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
     log stack; the lumber camp shares the sprite), and the fishing weir, now a Fishing Camp on dry land. The
     harbours stay on the town screens. Left: "Pentagoet Landing" no longer shows a landing on the map; a creek
     painted into the larger map (Phase 4) could bring the water back where it belongs.
-  - Fixed 2026-12-07: objects standing on tree crowns (the wolves, the eastern catamount and campfire, the corn,
-    satchel and crate pickups, the island post) now get a clearing drawn under them, chosen from the painting by
-    `src/render/placement.ts`. Weak spot: where a clearing covers tree crowns, their trunks can show below it, so
-    it reads a little like a platform (most visible at the wolves). The real fix is the canopy layer (Phase 4, not done yet).
-  - The iron pickup (31,17) is mostly hidden behind the lumber camp's mill (30,18).
-  - The terrain grid and the painting disagree in places (found 2026-12-07). Walkable tiles painted as deep river:
-    the ford's top row (14–17, 9) and (15–16, 10), its east edge (15,13), (17,15), (16–17, 16–17); the island's
-    south tip (19,18), (20–21, 19); the west bank further south (17,23), (16,24), (15,25). A hero there looks as if
-    it is swimming. The other way round, a few river tiles on the east bank are painted as dry rock (25, 6–9 and
-    18–20): harmless, nothing stands there. Fixing it means editing the terrain grid, which narrows the ford and
-    changes paths and balance, so it is left for now.
+  - Fixed 2026-12-08: objects standing on tree crowns. The 2026-12-07 clearings under them (which showed tree
+    trunks below, like a platform) are gone: the crowns are their own layer now and fade over the object.
+  - Fixed 2026-12-08: the iron pickup moved from (31,17), behind the lumber camp's mill, to (32,16).
+  - Fixed 2026-12-08: walkable basin tiles painted as deep river (the ford's top row, its lower east edge, the
+    island's south tip, the west bank further south) are river in the grid now, so no hero looks as if it is
+    swimming; the island's north tip (20,6) too. The ford still crosses, and the balance check above didn't move.
+    Left as they are: (15,13) and (17,15), stony shallows in the middle of the ford, and a few east-bank river
+    tiles painted as dry rock (25, 6–9 and 18–20), where nothing stands. The forest/grass grid is still as laid
+    out, not rebuilt from the masks (that would change 154 lake tiles and the balance).
 - **Units and portraits regenerated 2026-12-07** with Qwen-Image 2.1 (personal, non-commercial licence; every
   asset is in `art/model-provenance.json`): one repaint pass for all 33 unit sheets and 13 portraits, with real
   transparency and code-drawn shadows, then single-change edits for 16 units whose men changed from pose to pose

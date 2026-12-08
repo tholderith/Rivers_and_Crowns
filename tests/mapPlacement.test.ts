@@ -7,18 +7,16 @@ import { describe, expect, it } from 'vitest';
 import { FACTIONS, FACTION_IDS } from '../src/data/factions';
 import MASKS from '../src/data/mapMask.json';
 import { MAPS, TILE } from '../src/sim/world';
-import { SPRITE_BOUNDS, placeObject, groundUnder, needsClearing, clearingFor, groundAt, waterOnWater, type Placement } from '../src/render/placement';
+import { SPRITE_BOUNDS, placeObject, groundUnder, waterOnWater, type Placement } from '../src/render/placement';
 
 /** Logged in docs/STATUS.md under "Map art that doesn't suit the ground under it" (tabled 2026-12-06).
  *  Take an entry out when it is fixed; never add one without logging it there. */
 const KNOWN_BY_MAP: Record<string, { dryWater: Set<string>; hidden: Set<string>; wetTiles: Set<string> }> = {
   basin: {
     dryWater: new Set<string>(), // all fixed 2026-12-07: the water was edited out of the sprites (art/model-provenance.json)
-    hidden: new Set(['mine-lumber>pk-iron']),
-    // walkable tiles the painting shows as deep river: the ford's top row and east edge, the island's south tip,
-    // the west bank further south. Heroes there look as if they are swimming.
-    wetTiles: new Set(['14,9', '15,9', '16,9', '17,9', '15,10', '16,10', '15,13', '17,15', '16,16', '17,16', '16,17',
-      '17,17', '19,18', '20,19', '21,19', '17,23', '16,24', '15,25']),
+    hidden: new Set<string>(),
+    // stony shallows in the middle of the ford that the mask reads as water (the rest was made river 2026-12-08)
+    wetTiles: new Set(['15,13', '17,15']),
   },
 };
 
@@ -56,20 +54,6 @@ describe.each(Object.keys(MAPS))('map art in place: %s', mapId => {
       if (t === 'F' || t === 'P') continue;
       expect(groundUnder(IMG, p)['~'] ?? 0, o.id).toBeLessThan(o.type === 'landing' ? 0.6 : 0.3);
     }
-  });
-
-  it('objects in the woods stand in a clearing that keeps off the water', () => {
-    let n = 0;
-    for (const { o, p } of placed) {
-      if (!needsClearing(o, groundUnder(IMG, p))) continue;
-      n++;
-      const c = clearingFor(o, p);
-      let water = 0, all = 0;
-      for (let y = c.y - c.h / 2; y <= c.y + c.h / 2; y += 6)
-        for (let x = c.x - c.w / 2; x <= c.x + c.w / 2; x += 6) { all++; if (groundAt(IMG, x, y) === '~') water++; }
-      expect(water / all, `${o.id}'s clearing covers water`).toBeLessThan(0.1);
-    }
-    expect(n).toBeGreaterThan(0); // on the basin: the wolves, the eastern catamount and most pickups stand in the woods
   });
 
   it('water painted in a sprite lands on the map\'s water', () => {

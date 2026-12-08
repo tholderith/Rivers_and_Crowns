@@ -6973,6 +6973,426 @@
      "made": "2026-12-07T23:37:00"
     }
    ]
+  },
+  "public/assets/scenes/L-10-ground.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the ground under the trees, painted by taking every tree off the map painting in overlapping pieces (tools/map_canopy.py); the crowns are the original painting",
+   "passes": [
+    {
+     "file": "20261208-110140_game_rc-canopy-L-10-p0_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:01:40"
+    },
+    {
+     "file": "20261208-110209_game_rc-canopy-L-10-p1_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:02:09"
+    },
+    {
+     "file": "20261208-110238_game_rc-canopy-L-10-p2_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:02:38"
+    },
+    {
+     "file": "20261208-110307_game_rc-canopy-L-10-p3_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:03:07"
+    },
+    {
+     "file": "20261208-110335_game_rc-canopy-L-10-p4_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:03:35"
+    },
+    {
+     "file": "20261208-110403_game_rc-canopy-L-10-p5_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:04:03"
+    }
+   ]
+  },
+  "public/assets/scenes/L-10-crowns.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the ground under the trees, painted by taking every tree off the map painting in overlapping pieces (tools/map_canopy.py); the crowns are the original painting",
+   "passes": [
+    {
+     "file": "20261208-110140_game_rc-canopy-L-10-p0_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:01:40"
+    },
+    {
+     "file": "20261208-110209_game_rc-canopy-L-10-p1_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:02:09"
+    },
+    {
+     "file": "20261208-110238_game_rc-canopy-L-10-p2_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:02:38"
+    },
+    {
+     "file": "20261208-110307_game_rc-canopy-L-10-p3_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:03:07"
+    },
+    {
+     "file": "20261208-110335_game_rc-canopy-L-10-p4_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:03:35"
+    },
+    {
+     "file": "20261208-110403_game_rc-canopy-L-10-p5_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:04:03"
+    }
+   ]
+  },
+  "public/assets/scenes/L-20-ground.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the ground under the trees, painted by taking every tree off the map painting in overlapping pieces (tools/map_canopy.py); the crowns are the original painting",
+   "passes": [
+    {
+     "file": "20261208-110542_game_rc-canopy-L-20-p0_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:05:42"
+    },
+    {
+     "file": "20261208-110611_game_rc-canopy-L-20-p1_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:06:11"
+    },
+    {
+     "file": "20261208-110639_game_rc-canopy-L-20-p2_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:06:39"
+    },
+    {
+     "file": "20261208-110708_game_rc-canopy-L-20-p3_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:07:08"
+    },
+    {
+     "file": "20261208-110750_game_rc-canopy-L-20-p4_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:07:50"
+    },
+    {
+     "file": "20261208-110819_game_rc-canopy-L-20-p5_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:08:19"
+    },
+    {
+     "file": "20261208-110848_game_rc-canopy-L-20-p6_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:08:48"
+    },
+    {
+     "file": "20261208-110916_game_rc-canopy-L-20-p7_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:09:16"
+    },
+    {
+     "file": "20261208-110959_game_rc-canopy-L-20-p8_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:09:59"
+    },
+    {
+     "file": "20261208-111026_game_rc-canopy-L-20-p9_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:10:26"
+    },
+    {
+     "file": "20261208-111054_game_rc-canopy-L-20-p10_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:10:54"
+    },
+    {
+     "file": "20261208-111123_game_rc-canopy-L-20-p11_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:11:23"
+    }
+   ]
+  },
+  "public/assets/scenes/L-20-crowns.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the ground under the trees, painted by taking every tree off the map painting in overlapping pieces (tools/map_canopy.py); the crowns are the original painting",
+   "passes": [
+    {
+     "file": "20261208-110542_game_rc-canopy-L-20-p0_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:05:42"
+    },
+    {
+     "file": "20261208-110611_game_rc-canopy-L-20-p1_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:06:11"
+    },
+    {
+     "file": "20261208-110639_game_rc-canopy-L-20-p2_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:06:39"
+    },
+    {
+     "file": "20261208-110708_game_rc-canopy-L-20-p3_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:07:08"
+    },
+    {
+     "file": "20261208-110750_game_rc-canopy-L-20-p4_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:07:50"
+    },
+    {
+     "file": "20261208-110819_game_rc-canopy-L-20-p5_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:08:19"
+    },
+    {
+     "file": "20261208-110848_game_rc-canopy-L-20-p6_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:08:48"
+    },
+    {
+     "file": "20261208-110916_game_rc-canopy-L-20-p7_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:09:16"
+    },
+    {
+     "file": "20261208-110959_game_rc-canopy-L-20-p8_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:09:59"
+    },
+    {
+     "file": "20261208-111026_game_rc-canopy-L-20-p9_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:10:26"
+    },
+    {
+     "file": "20261208-111054_game_rc-canopy-L-20-p10_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:10:54"
+    },
+    {
+     "file": "20261208-111123_game_rc-canopy-L-20-p11_s11.png",
+     "prompt": "Remove every tree from this map painting: all the pine trees and all the autumn trees, their trunks and their shadows. In their place paint the forest floor that was under them: autumn grass, darker and mossier under where the woods were, with scattered fallen leaves in red, orange and yellow, a few ferns, small bushes, low roots and fallen twigs, so the ground keeps a varied texture and is not flat. Keep the dirt paths, the river, the lake, the rocks, the reeds and the open grass exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-08T11:11:23"
+    }
+   ]
   }
+ },
+ "public/assets/towns/english/base.webp": {
+  "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+  "note": "the empty town's grass inside the building outlines repainted in six overlapping pieces (tools/town_meadow.py, pieces kept in art/towns/meadow/english/); outside the outlines it is still the built painting",
+  "passes": [
+   {
+    "file": "20261208-113244_game_eng-x0-y0_s11.png",
+    "prompt": "Repaint the flat, blotchy grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, the church, the paths, the trees, the rocks, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:32:44"
+   },
+   {
+    "file": "20261208-113419_game_eng-x0-y64_s11.png",
+    "prompt": "Repaint the flat, blotchy grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, the church, the paths, the trees, the rocks, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:34:19"
+   },
+   {
+    "file": "20261208-113312_game_eng-x448-y0_s11.png",
+    "prompt": "Repaint the flat, blotchy grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, the church, the paths, the trees, the rocks, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:33:12"
+   },
+   {
+    "file": "20261208-113447_game_eng-x448-y64_s11.png",
+    "prompt": "Repaint the flat, blotchy grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, the church, the paths, the trees, the rocks, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:34:47"
+   },
+   {
+    "file": "20261208-113340_game_eng-x896-y0_s11.png",
+    "prompt": "Repaint the flat, blotchy grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, the church, the paths, the trees, the rocks, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:33:40"
+   },
+   {
+    "file": "20261208-113515_game_eng-x896-y64_s11.png",
+    "prompt": "Repaint the flat, blotchy grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, the church, the paths, the trees, the rocks, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:35:15"
+   }
+  ]
+ },
+ "public/assets/towns/wabanaki/base.webp": {
+  "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+  "note": "the empty town's grass inside the building outlines repainted in six overlapping pieces (tools/town_meadow.py, pieces kept in art/towns/meadow/wabanaki/); outside the outlines it is still the built painting",
+  "passes": [
+   {
+    "file": "20261208-112932_game_wab-x0-y0_s11.png",
+    "prompt": "Repaint the flat, smeared grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, animal, object, path, tree, rock, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:29:32"
+   },
+   {
+    "file": "20261208-113109_game_wab-x0-y64_s11.png",
+    "prompt": "Repaint the flat, smeared grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, animal, object, path, tree, rock, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:31:09"
+   },
+   {
+    "file": "20261208-113001_game_wab-x448-y0_s11.png",
+    "prompt": "Repaint the flat, smeared grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, animal, object, path, tree, rock, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:30:01"
+   },
+   {
+    "file": "20261208-113137_game_wab-x448-y64_s11.png",
+    "prompt": "Repaint the flat, smeared grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, animal, object, path, tree, rock, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:31:37"
+   },
+   {
+    "file": "20261208-113030_game_wab-x896-y0_s11.png",
+    "prompt": "Repaint the flat, smeared grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, animal, object, path, tree, rock, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:30:30"
+   },
+   {
+    "file": "20261208-113206_game_wab-x896-y64_s11.png",
+    "prompt": "Repaint the flat, smeared grass as a rich hand-painted autumn meadow: varied tufts of golden and green grass, small clumps of goldenrod and asters, scattered fallen leaves, worn darker patches and gentle shading so the ground has depth and texture. The empty building plots (the bare earth ovals with stakes) stay exactly where they are, now as trampled bare earth with footprints, a few pebbles and darker damp patches, still marked by the same stakes. Keep every person, animal, object, path, tree, rock, the shore and the water exactly the same. Same camera, same lighting, painterly pixel-art style.",
+    "seed": 11,
+    "reference_mode": "edit",
+    "quality": "draft",
+    "made": "2026-12-08T11:32:06"
+   }
+  ]
  }
 }

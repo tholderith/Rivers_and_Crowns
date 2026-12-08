@@ -5,7 +5,9 @@ Writes two files the game and tests read:
 
 - src/data/mapMask.json: for each map painting, a grid of 12 px cells (4 per tile), one letter each:
   '.' open ground (grass, paths), 'f' treetops, '~' water, '^' rock. Made from colour and texture:
-  grass and paths are smooth and yellow-green or tan, treetops are busy, water is blue, rock is grey.
+  grass and paths are smooth and yellow-green or tan, treetops are busy, water is blue, rock is grey. On a map
+  with a canopy (tools/map_canopy.py) the ground comes from the painting under the trees and the treetops from
+  the crown mask.
 - src/data/spriteBounds.json: each map sprite's size, the box around its visible pixels, where it has water
   painted in, and its file size so the tests notice when the art changes and this needs running again.
 
@@ -87,7 +89,19 @@ def main():
     for world in maps:
         cols, rows = len(world['terrain'][0]), len(world['terrain'])
         paint = Image.open(ROOT / f"public/assets/scenes/{world['image']}-hd.webp")
-        cls = classify(paint, cols, rows)
+        ground = ROOT / f"public/assets/scenes/{world['image']}-ground.webp"
+        crowns = ROOT / f"art/canopy/{world['image']}-crownmask.png"
+        if ground.exists() and crowns.exists():
+            # a map with a canopy (tools/map_canopy.py): the ground from the painting under the trees, and
+            # treetops wherever the crowns cover most of a cell
+            cls = classify(Image.open(ground), cols, rows)
+            cls[cls == 1] = 0
+            cm = np.asarray(Image.open(crowns).convert('L').resize((cols * T, rows * T), Image.BILINEAR), float) / 255
+            h, w = rows * T // CELL, cols * T // CELL
+            cover = cm.reshape(h, CELL, w, CELL).mean(axis=(1, 3))
+            cls[(cover >= 0.5) & (cls != 2)] = 1
+        else:
+            cls = classify(paint, cols, rows)
         mask[world['image']] = {'cell': CELL, 'rows': [''.join(LETTERS[v] for v in row) for row in cls]}
         painted.append((world, paint, cls, cols, rows))
     (ROOT / 'src/data/mapMask.json').write_text(json.dumps(mask, indent=1) + '\n', encoding='utf8')

@@ -61,17 +61,6 @@ export function groundUnder(image: string, p: Placement): Record<string, number>
   return n;
 }
 
-/** Objects standing mostly on treetops get a clearing drawn under them, so they stand in a gap in the woods. */
-export const needsClearing = (o: { type: string }, under: Record<string, number>) =>
-  o.type !== 'town' && o.type !== 'landing' && (under.f ?? 0) >= 0.4; // landings stand on the shore: a clearing would spill onto the water
-
-/** The clearing under an object: a ragged oval of grass wider than the object, centred on its feet, in one
- *  of three versions (by tile) so neighbouring clearings don't repeat. */
-export function clearingFor(o: { tile: Tile }, p: Placement): { sprite: string; x: number; y: number; w: number; h: number } {
-  const w = Math.max(TILE * 2, (p.box.x1 - p.box.x0) * 1.5);
-  return { sprite: `clearing-${((o.tile[0] * 7 + o.tile[1] * 3) % 3) + 1}`, x: p.foot.x, y: p.foot.y - TILE * 0.1, w, h: w * 0.6 };
-}
-
 /** Share of the water painted in a sprite (mill races, ponds, harbours) that lands on the map's water.
  *  Null when the sprite has no water in it. */
 export function waterOnWater(image: string, p: Placement, b: Bounds): number | null {

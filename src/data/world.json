@@ -9,26 +9,26 @@
   "ffff............f.~~~~..fffffff^^fffffff",
   "f.f..............~~~~~~.ffffff^^^fffffff",
   "ff..f...ff.......~~~~~~..ffff^^^ffff..ff",
-  "ff.....fffff....~~~~.~~~~~fff^^^fffffff.",
+  "ff.....fffff....~~~~~~~~~~fff^^^fffffff.",
   "fff....ffffff..~~~~.ff~~~~.ff^^^fffffff.",
   "fff....fffff..~~~~fffff~~~.ffff^ffffffff",
-  ".........ff.FFFFFFfffff~~~..^^^fffffffff",
-  "............FFFFFFffffff~~...^fffff....f",
+  ".........ff.FF~~~~fffff~~~..^^^fffffffff",
+  "............FFF~~Fffffff~~...^fffff....f",
   "............FFFFFFffffff~~..f^ffff......",
   "............FFFFFF.fffff~~...^ffff......",
   "............FFFFFFffffff~~....f.........",
   "............FFFFFFffffff~~....ff........",
   "......ff....FFFFFFfffffff~..fffff.......",
-  ".......ff...FFFFFF.fffff~~..ffffff......",
-  ".......fff..FFFFFF~.fffPPP..fffffff.....",
-  "fff.............~~~..ffPP~.ff..fffffffff",
-  "fffff........f..~~~~..~~~~.fffffffffffff",
+  ".......ff...FFFF~~.fffff~~..ffffff......",
+  ".......fff..FFFF~~~.fffPPP..fffffff.....",
+  "fff.............~~~~.ffPP~.ff..fffffffff",
+  "fffff........f..~~~~~~~~~~.fffffffffffff",
   "fffff.......fff..~~~~~~~~~.ffffffffff..f",
   "ffff........fffff.~~~~~~.....fffffffffff",
   "fff..ff.....fffff.~~~~~.f.ff..ffffffffff",
-  "ff..ffff.....ff...~~~~..ffffffffffffffff",
-  ".....fff.........~~~~~..ffffffffffffffff",
-  "..........ffff.f~~~~~~.ffffffff.fffffff."
+  "ff..ffff.....ff..~~~~~..ffffffffffffffff",
+  ".....fff........~~~~~~..ffffffffffffffff",
+  "..........ffff.~~~~~~~.ffffffff.fffffff."
  ],
  "objects": [
   {
@@ -224,8 +224,8 @@
     "iron": 3
    },
    "tile": [
-    31,
-    17
+    32,
+    16
    ],
    "sprite": "L-07/L-07-03"
   },

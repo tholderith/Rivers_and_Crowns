@@ -375,8 +375,8 @@ contact sheet where only the style was judged. The rules:
   `python tools/map_masks.py --overlay <file>` (look at the overlay: yellow ground, red treetops, blue water,
   grey rock) and then `npm test`. `tests/mapPlacement.test.ts` fails when sprite water lands on dry ground, an
   object stands in the river, one object hides another, a town site doesn't suit a faction's town, or a walkable
-  tile is painted as river. Objects on treetops get a clearing under them automatically
-  (`tools/make_clearing.py` makes the three clearing sprites). A test passing is not a review: still look.
+  tile is painted as river. Tree crowns are a layer of their own (below), so an object never needs a clearing
+  cut under it. A test passing is not a review: still look.
 - **Agents report against this list,** one line per image, and the coordinator checks each line by
   opening the image, not by trusting the line.
 
@@ -450,6 +450,27 @@ The other cutting tools still apply where the source is not a single object on p
 - **Town screens**: paint the town fully built, then `edit` it into the empty version and each
   upgrade, add them to `art/towns/<faction>.json`, and run
   `python tools/town_layers.py art/towns/french.json` for the base plus one layer per building.
+  Where the editor won't empty the town cleanly, `tools/town_fill.py` fills hand-drawn building outlines
+  with grass copied from the painting. That fill reads as a flat lawn, so repaint it afterwards: cut the
+  base into 1024 px pieces at x 0/448/896 and y 0/64, `edit` each (game style, seed 11, "repaint the flat
+  grass as a rich autumn meadow ... keep the plots, people, paths and water exactly the same"), put them
+  in a folder as `x0-y0.png` ... `x896-y64.png` and run `python tools/town_meadow.py english <folder> --tone 1`.
+  It changes the base only inside the outlines, so every layer still joins it; `--tone` keeps the
+  original's broad shading when the repaint stands out as patches next to untouched grass (English 1,
+  Wabanaki 0). The pieces are kept in `art/towns/meadow/<faction>/`, so a rerun needs no folder.
+- **Tree canopy on a map painting**: the map is drawn as a ground painting with no trees, plus the tree
+  crowns cut into half-tile pieces that are drawn in row order with heroes and objects, and fade where a
+  hero or a clickable object is under them. `python tools/map_canopy.py pieces L-10 --out <folder>` cuts the
+  painting into overlapping 1024 px pieces; `edit` each one (game style, seed 11, "remove every tree ... paint
+  the forest floor that was under them ... keep the paths, water, rocks and open grass exactly as they are"),
+  name them `<map>-p<i>` and run `python tools/map_canopy.py build L-10` (`--pick i=fragment` chooses among
+  several edits of a piece). It writes `scenes/<map>-ground.webp`, `scenes/<map>-crowns.webp` (an atlas) and
+  `src/data/canopy.json`, and checks that ground plus crowns rebuild the painting. Then rerun
+  `tools/map_masks.py` (treetops now come from the crown mask) and look at `map_canopy.py preview`.
+- **Siege walls** are drawn by code, not the image model: `art/incoming/siege-walls/v5/tools` (French,
+  Haudenosaunee) and `v6/tools/make_walls_v6.py` (English, Wabanaki) render row slices into
+  `public/assets/sprites/B-10/`. Run from its folder with an output folder and `--sheet`, look at the sheet,
+  and copy only the kinds you changed. The English level-2 wall is the Star Fort's grey fieldstone and turf.
 - **Textures**: `python tools/make_seamless.py SRC public/assets/textures/<ID>.webp`.
 - **Scenes** (battlefields, key art): just resize to 1920 px wide as WebP.
 

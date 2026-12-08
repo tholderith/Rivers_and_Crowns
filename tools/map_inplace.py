@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Draw every map object onto the painted map the way the game does, and crop around each one.
 
-Use it to check map art in place: water features on real water, nothing standing on tree crowns,
-no object hiding another, towns that suit the ground under them. Sizes and anchors follow
-src/render/mapView.ts (SIZE, townPos, the 0.82 / 0.95 anchors); update both together.
+Use it to check map art in place: water features on real water, no object hiding another, towns that
+suit the ground under them. Sizes and anchors follow src/render/mapView.ts (SIZE, townPos, the 0.82 / 0.95
+anchors); update both together.
 
     python tools/map_inplace.py --out C:/tmp/inplace
     python tools/map_inplace.py --out C:/tmp/inplace --factions english,wabanaki
 
-Objects standing mostly on treetops get the clearing sprite under them, as in the game
-(src/render/placement.ts: groundUnder, needsClearing, clearingFor; mask from tools/map_masks.py).
+On a map with a canopy (tools/map_canopy.py) the objects stand on the ground painting, and the tree crowns
+are drawn in order with them, faded round each one, as in the game (src/render/canopy.ts).
 
 Writes map-all.png (the whole map with every object) and inplace-N.png sheets of six crops,
 each labelled with the object id and sprite. Open every sheet at full size.
@@ -52,12 +52,12 @@ def main():
             o['sprite'] = factions[f]['town']['sprite']
 
     cols, rows = len(world['terrain'][0]), len(world['terrain'])
-    bg = Image.open(ROOT / f"public/assets/scenes/{world['image']}-hd.webp").convert('RGBA').resize((cols * T, rows * T), Image.LANCZOS)
+    canopy = json.loads((ROOT / 'src/data/canopy.json').read_text(encoding='utf8')).get(world['image'])
+    ground = canopy['ground'] if canopy else f"scenes/{world['image']}-hd.webp"
+    bg = Image.open(ROOT / 'public/assets' / ground).convert('RGBA').resize((cols * T, rows * T), Image.LANCZOS)
     m = bg.copy()
-    mask = json.loads((ROOT / 'src/data/mapMask.json').read_text(encoding='utf8'))[world['image']]
     bounds = json.loads((ROOT / 'src/data/spriteBounds.json').read_text(encoding='utf8'))
-    clearings = [Image.open(ROOT / f'public/assets/sprites/clearing-{i}.webp').convert('RGBA') for i in (1, 2, 3)]
-    placed = []
+    placed, boxes = [], []
     for o in world['objects']:
         sp = Image.open(ROOT / f"public/assets/sprites/{o['sprite']}.webp").convert('RGBA')
         s = T * SIZE.get(o['type'], 1.5) / sp.width
@@ -73,21 +73,26 @@ def main():
             sp = sp.transpose(Image.FLIP_LEFT_RIGHT)
         w, h = int(sp.width * s), int(sp.height * s)
         placed.append((z, sp.resize((w, h), Image.LANCZOS), (int(px - w * ax), int(py - h * ay))))
-        if o['type'] != 'town':
-            b = list(bounds[o['sprite']]['box'])
-            if o.get('flip'):
-                bw = bounds[o['sprite']]['w']
-                b[0], b[2] = bw - b[2], bw - b[0]
-            left, top = px - sp.width * s * ax, py - sp.height * s * ay
-            x0, x1, y1 = left + b[0] * s, left + b[2] * s, top + b[3] * s
-            fx, fy, fw = (x0 + x1) / 2, y1 - T * 0.12, (x1 - x0) * 0.6
-            cells = [mask['rows'][int((fy + dy) // mask['cell'])][int((fx + dx) // mask['cell'])]
-                     for dy in frange(-T * 0.125, T * 0.125) for dx in frange(-fw / 2, fw / 2)]
-            if o['type'] != 'landing' and cells.count('f') / len(cells) >= 0.4:
-                cw = max(T * 2, (x1 - x0) * 1.5)
-                clearing = clearings[(o['tile'][0] * 7 + o['tile'][1] * 3) % 3]
-                c = clearing.resize((int(cw), int(cw * 0.6)), Image.LANCZOS)
-                m.alpha_composite(c, (int(fx - c.width / 2), int(fy - T * 0.1 - c.height / 2)))
+        b = list(bounds[o['sprite']]['box'])
+        if o.get('flip'):
+            bw = bounds[o['sprite']]['w']
+            b[0], b[2] = bw - b[2], bw - b[0]
+        left, top = px - sp.width * s * ax, py - sp.height * s * ay
+        boxes.append((left + b[0] * s, top + b[1] * s, left + b[2] * s, top + b[3] * s, z))
+    if canopy:  # the crowns, faded round each object (src/render/canopy.ts, canopyMesh.ts)
+        atlas = Image.open(ROOT / 'public/assets' / canopy['atlas']).convert('RGBA')
+        k = canopy['scale']
+        for ax_, ay_, w, h, x, y, z in canopy['pieces']:
+            pz, x1, y1 = z - T / 2, x + w * k, y + h * k
+            alpha = 1.0
+            for bx0, by0, bx1, by1, bz in boxes:
+                d = (max(0, bx0 - x1, x - bx1) ** 2 + max(0, by0 - y1, y - by1) ** 2) ** 0.5
+                if d < T * 0.6:
+                    alpha = min(alpha, 0.3 + 0.7 * d / (T * 0.6))
+            piece = atlas.crop((ax_, ay_, ax_ + w, ay_ + h)).resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
+            if alpha < 1:
+                piece.putalpha(piece.getchannel('A').point(lambda v, a=alpha: int(v * a)))
+            placed.append((pz, piece, (round(x), round(y))))
     for _, im, xy in sorted(placed, key=lambda p: p[0]):  # the game's zIndex order
         m.alpha_composite(im, xy)
     m.convert('RGB').save(a.out / 'map-all.png')

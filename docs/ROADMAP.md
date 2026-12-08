@@ -72,13 +72,13 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
       - AI turn time: an AI day already takes up to about 5 s, so time a few AI days on the bigger map.
       Paint water where the water features sit (mills, weir, village), which also fixes that known issue in
       STATUS.md.
-- [ ] Not done in the overnight run: it means repainting both maps in two layers (ground and crowns) and redoing
-      the masks and placement checks, too large to do well alongside Phase 5. Treetops as their own layer, so things can stand partly behind trees. Paint the map in two layers from the
-      start: the ground (with the ground under the trees painted too) and the tree crowns, cut into separate trees
-      or rows of trees so each can be drawn in order with the objects and heroes. Fade the crowns near heroes and
-      anything you can click. Then the clearings under objects in the woods (`src/render/placement.ts`) can go,
-      and heroes stop walking over the treetops. Make the terrain grid from the painting's masks
-      (`tools/map_masks.py`) so walkable ground and painted ground match.
+- [x] Treetops as their own layer (2026-12-08): both maps are a ground painting (the trees taken off it in
+      overlapping pieces by the image editor, `tools/map_canopy.py`) plus the tree crowns, cut into half-tile pieces
+      and drawn in row order with the objects and heroes, so a hero walks behind a tall oak and in front of the
+      tree below her. The crowns fade smoothly near heroes and anything you can click (a shader on each row of
+      crowns). The clearings under objects in the woods are gone, and the treetop mask now comes from the crowns.
+      Not done: rebuilding the forest/grass grid from the masks, which would turn 154 lake forest tiles to grass and
+      change the balance; only the places where water and land disagreed were fixed.
 - [x] Per-scenario setup and goals (`src/data/scenarios.json`: the Village Treaty and Race for the Island).
 - [x] Scenario picker on the title screen.
 
