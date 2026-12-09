@@ -1,6 +1,6 @@
 # Rivers & Crowns: development status
 
-_Last updated 2026-12-08 · Phases 3–5 done, Phase 2 balance and art polish left · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
+_Last updated 2026-12-09 · Phases 3–5 done, Phase 2 balance and art polish left · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
 
 A HoMM II-style turn-based strategy game set in a fictional river basin inspired by northeastern
 North America around 1700. This is a personal project; none of it is meant as real history.
@@ -11,9 +11,10 @@ North America around 1700. This is a personal project; none of it is meant as re
 |---|---|
 | Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing; two maps (the River Basin and the Lake Crossing) and four scenarios, vs AI or hotseat; a three-chapter campaign for any faction |
 | Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 204 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
+| Tests | 207 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
 | Heroes | 12 (3 per faction), each with a portrait, a map figure and a walk cycle |
+| Install | A production build is an installable web app that plays offline (`src/pwa.ts`, `pwa/`); see the README. The artifact link plays online only. |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
 
 ## What the game has now
@@ -138,9 +139,9 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 (Pathfinding); War Captain (Tactics), Clan Mother (Diplomacy), Pathfinder (Scouting); Edward Hartwell, Samuel
 Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trader (Wabanaki).
 
-## Latest test results (2026-12-08)
+## Latest test results (2026-12-09)
 
-- 200 unit tests pass (10 gated reports skipped), including boats (`tests/boats.test.ts`), the communities
+- 207 unit tests pass (10 gated reports skipped), including the installable app (`tests/pwa.test.ts`), boats (`tests/boats.test.ts`), the communities
   (`tests/communities.test.ts`), the campaign (`tests/chapters.test.ts`) and the landing watch, the gate and the
   AI's sense of danger (`tests/landingWatch.test.ts`).
 - Lake Crossing after the landing watch, the gate rule and the AI's sense of danger (12 ordered pairings, 12

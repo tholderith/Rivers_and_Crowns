@@ -239,6 +239,8 @@ button { font: inherit; color: inherit; }
 .hirepic { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--gold); flex-shrink: 0; }
 .ok { color: var(--good); }
 #side > * { flex-shrink: 0; }
+.screen .pwa { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.screen .pwa[hidden] { display: none; }
 .credits { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
 #maptip .act { display: block; font-style: normal; font: 700 12px/1.3 var(--ui); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; color: #6cc25a; }
 #maptip .act-far { color: #d6b25a; } #maptip .act-attack { color: #ff7a5c; } #maptip .act-capture { color: #7fb0ff; }

@@ -84,6 +84,19 @@ npm run check      # typecheck + tests
 BALANCE=1 npx vitest run tests/balance.test.ts --reporter=verbose   # AI-vs-AI win rates
 ```
 
+**As an app.** A production build is an installable web app that plays offline:
+
+```bash
+npm run build
+npm run preview    # then open http://localhost:4173 in Chrome or Edge
+```
+
+Click **Install as an app** on the title screen (or the install icon in the address bar). The game opens in its
+own window, keeps its saves, and plays with no server or network once the title screen says *Ready to play
+offline* (it downloads the whole game, about 67 MB, the first time). After a new build, the title screen offers
+**Restart to update**; only changed files are downloaded again. The service worker is `pwa/sw.js`; the build adds
+its file list (`pwa/vitePlugin.ts`). Icons: `python tools/make_icons.py`.
+
 Stack: TypeScript, Vite and PixiJS. The battle rules live in `src/sim/` as pure, deterministic
 TypeScript (seeded dice, no DOM), so a battle replays exactly from its seed and actions.
 `src/render/` draws it with Pixi and `src/main.ts` runs the HTML interface and turn loop.

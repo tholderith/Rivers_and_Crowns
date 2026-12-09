@@ -90,6 +90,8 @@ function main() {
 
   rmSync(out, { recursive: true, force: true });
   cpSync(opts.dist, out, { recursive: true });
+  // the installable app's service worker can't run inside the artifact's frame (src/pwa.ts skips it there)
+  rmSync(join(out, 'sw.js'), { force: true });
   const reduced = reduceIndexHtml(readFileSync(index, 'utf8'));
   writeFileSync(join(out, 'index.html'), reduced);
   console.log(`Artifact folder ready: ${relative(process.cwd(), out) || out}`);

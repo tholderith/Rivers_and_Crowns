@@ -15,6 +15,7 @@ import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './s
 import { SCENARIOS, scenarioOf } from './sim/world';
 import { music, mountMusicControl } from './audio/music';
 import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionColor, factionName } from './data/factions';
+import { initPwa, mountPwa, pwaSlot } from './pwa';
 
 type Controller = 'human' | 'ai';
 const [WEST, EAST] = DEFAULT_FACTIONS;
@@ -78,6 +79,7 @@ function startScreen() {
   const resumable = camp && savedChapter() !== camp.chapter ? camp : null; // a chapter in play resumes from Continue
   el.innerHTML = `<div class="card">
     <h1>Rivers &amp; Crowns</h1>
+    ${pwaSlot()}
     <div class="sidepick camppick">
       <span class="lbl">Campaign: ${CAMPAIGN.name}</span>
       <p class="hint">${CAMPAIGN.blurb}</p>
@@ -131,6 +133,7 @@ function startScreen() {
     </ul>
     <p class="credits">Sound effects: “Oculus Audio Pack 01” by Oculus VR, LLC (CC BY 4.0); Kenney (CC0); Musket Mod by ewewukek (MIT/CC0). Details in assets/sfx/CREDITS.md.</p>
   </div>`;
+  mountPwa();
   const showDifficulty = () => {
     el.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach(b => {
       const on = b.dataset.diff === difficulty;
@@ -519,4 +522,5 @@ function endScreen() {
 void UNITS;
 mountMusicControl();
 $('game').hidden = true;
+initPwa();
 startScreen();

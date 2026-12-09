@@ -1,6 +1,6 @@
 # Rivers & Crowns: roadmap
 
-_Last updated 2026-12-08. Current state: [STATUS.md](STATUS.md)._
+_Last updated 2026-12-09. Current state: [STATUS.md](STATUS.md)._
 
 **Overnight run, decided 2026-12-07:** finish Phase 2, then Phases 3, 4 and 5 without stopping for review. Commit and
 push after each item once checks pass; republish the playable build at the end of each phase. What can't be done
@@ -96,9 +96,13 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 
 ## Later
 
+- [x] Installable web app (2026-12-09): manifest and icons, a service worker that downloads the whole game (about
+      67 MB) to play offline, an install button and a "Restart to update" offer on the title screen; an update
+      downloads only the files that changed. Needs a real web address to install from (`npm run preview` on this
+      computer works; the claude.ai artifact can't run a service worker).
 - Desktop build (moved from Phase 3, about a day): Electron wrapper with saves in the documents folder, fullscreen
-  and Quit; GitHub Actions builds for Windows, macOS and Linux (unsigned to start). Quicker option: an installable
-  web app (PWA), about an hour. Steam if wanted ($100 fee, achievements and cloud saves).
+  and Quit; GitHub Actions builds for Windows, macOS and Linux (unsigned to start). Steam if wanted ($100 fee,
+  achievements and cloud saves).
 
 ## Tooling debt
 
