@@ -100,17 +100,17 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [x] Finish battle, and leaving a fight to your officers from the map.
 - [x] Three named save slots, with export and import.
 - [x] One battle command of its own for each faction.
-- [ ] Things to find on the map: hero equipment and short events with a choice.
-- [ ] More battlefields: woods and rocks varied by seed, a river crossing.
-- [ ] Randomised setups: guards, mines and pickups shuffled within fair limits.
-- [ ] Seasons: autumn into winter, frozen fords (needs map art and a balance pass).
+- [x] Things to find on the map: hero equipment and short events with a choice (2026-12-15).
+- [x] More battlefields: woods and rocks varied by seed, a river crossing (2026-12-15).
+- [x] Randomised setups: guards, mines and pickups shuffled within fair limits (2026-12-15).
+- [x] Seasons: autumn into winter, frozen fords, winter paintings of both maps and every battlefield (2026-12-15).
 - [ ] Before sharing widely: watch two or three people play; ask Haudenosaunee and Wabanaki readers to look at the
       names, art and words.
 
 ## Later
 
 - [x] Installable web app (2026-12-09): manifest and icons, a service worker that downloads the whole game (about
-      67 MB) to play offline, an install button and a "Restart to update" offer on the title screen; an update
+      70 MB) to play offline, an install button and a "Restart to update" offer on the title screen; an update
       downloads only the files that changed. Needs a real web address to install from (`npm run preview` on this
       computer works; the claude.ai artifact can't run a service worker).
 - Desktop build (moved from Phase 3, about a day): Electron wrapper with saves in the documents folder, fullscreen

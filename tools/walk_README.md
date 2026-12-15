@@ -1,20 +1,22 @@
 # Walk cycles: how to make them
 
-A hero's walk cycle is six frames, `public/assets/sprites/hero-walk-<heroId>/frame-1..6.webp`,
-loaded by `walkFrameUrls` in `src/render/mapView.ts` and played at 95 ms a frame while the hero
-moves. Missing frames are skipped (three heroes have five); with fewer than four the hero just
-bobs its idle sprite.
+A hero's walk cycle is six frames (three heroes have five), kept in `art/walk/<heroId>/frame-1..6.webp`.
+`tools/walk_pack.py` puts them side by side in `public/assets/sprites/heroes/<heroId>-walk.webp`, which the game
+plays at 95 ms a frame while the hero moves, and works out (in `src/data/walk.json`) the scale and anchor that
+make the walking figure as tall as the standing one, with its foot and upper body in the same place. A hero
+without a strip just bobs its idle sprite.
 
 What the game expects of the frames (and what the scripts produce):
 
 - RGBA WebP, all six the same size, roughly as big as the idle sprite (about 250-320 px each way).
 - Facing right (the game mirrors them for walking left).
 - The planted foot 4-5 px above the bottom edge, ground shadow half-transparent (the game anchors
-  walk frames at 97% of their height).
+  them by `walk.json`).
 - The upper body at the same place relative to the image centre as on the idle sprite (both are
   anchored at the horizontal centre, so otherwise the hero jumps sideways when it starts walking).
-- The game draws the whole frame canvas at 95% of the idle sprite's height (`frameScale`), so
-  spare headroom makes the figure smaller on screen.
+- The standing sprite must look like the walk: if the edits turned the horse or moved the group, make the idle
+  sprite from a standing pose edited the same way (`walk_pack.py --idle`, done for the two English riders and the
+  Sagamore, 2026-12-15).
 
 ## The tools
 
@@ -74,12 +76,12 @@ match the existing art.
    existing frames), `--tolerance 38` (background colour distance).
 
 6. **Review.**
-   `python tools/walk_preview.py hd-pathfinder --row existing=public/assets/sprites/hero-walk-hd-pathfinder --row new=frames --sheet compare.jpg --anim walk.webp`
+   `python tools/walk_preview.py hd-pathfinder --row existing=art/walk/hd-pathfinder --row new=frames --sheet compare.jpg --anim walk.webp`
    Look at the sheet for size and baseline, and at the animation for sliding feet, popping
    colours and jitter.
 
 7. **Ship** (after the user has seen the samples): copy `frames/frame-1..6.webp` to
-   `public/assets/sprites/hero-walk-<heroId>/`. No code change is needed.
+   `art/walk/<heroId>/` and run `python tools/walk_pack.py`. No code change is needed.
 
 ## What did not work (so you do not try it again)
 

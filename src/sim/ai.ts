@@ -3,7 +3,7 @@
 
 import {
   type Action, type BattleState, type Stack, ABILITIES, abilityAllowed, act, activeStack, alive, engagedBy, hasActed, readyable, slipHexes,
-  WALL_COL, canFire, firePositions, has, isCover, isShooter, preview, reachable, unitOf, walled,
+  WALL_COL, blocked, canDig, canFire, firePositions, has, isCover, isShooter, preview, reachable, unitOf, walled,
 } from './battle';
 import { type Hex, allHexes, distance, fromKey, key, neighbors, same } from './hex';
 
@@ -170,7 +170,7 @@ function endHex(s: Stack, a: Action): Hex {
 function fieldworksSpot(st: BattleState, s: Stack, mine: Stack[], enemies: Stack[]): { hex: Hex; value: number } | null {
   if (!isShooter(s) || !enemies.some(isShooter)) return null;
   const spots = [...reachable(st, s).keys()].map(fromKey)
-    .filter(h => !same(h, s.hex) && !isCover(st, h) && !st.rocks.includes(key(h)) && mine.some(o => distance(o.hex, h) === 1))
+    .filter(h => !same(h, s.hex) && canDig(st, h) && mine.some(o => distance(o.hex, h) === 1))
     .map(h => ({ hex: h, value: 0.5 * (has(s, 'skirmish') ? HOLD_SKIRMISH : HOLD) * exposure(st, s, h, mine, enemies) }))
     .sort((a, b) => b.value - a.value)
     .slice(0, 6);
@@ -275,7 +275,9 @@ function bestOption(st: BattleState): Option {
   }
 
   // move into position
-  const march = !isShooter(s) && st.barriers?.length ? marchField(st, enemies) : null;
+  const march = !isShooter(s) && (st.barriers?.length || st.deep?.length) ? marchField(st, enemies) : null;
+  // a long stand-off: melee troops stop hanging back under cover and close in
+  const press = isShooter(s) ? 1 : Math.min(4, 1 + Math.max(0, st.round - 8) * 0.25);
   for (const [k, r] of reach) {
     if (r.cost === 0) continue;
     const h = fromKey(k);
@@ -286,12 +288,13 @@ function bestOption(st: BattleState): Option {
       v = adjacent ? -2 : inRange.length ? 0.4 : 0.1 - nearest(enemies, h) * 0.02;
     } else {
       const d = march ? march.get(k)! : nearest(enemies, h);
-      v = 0.6 - d * 0.08;
+      const now = march ? march.get(key(s.hex))! : nearest(enemies, s.hex);
+      v = 0.6 - d * 0.08 + (press - 1) * 0.2 * Math.min(8, now - d);
     }
-    v += isCover(st, h) ? 0.35 : 0; // woods, Fieldworks or a town's wall alike
+    v += isCover(st, h) ? 0.35 / press : 0; // woods, Fieldworks or a town's wall alike
     v -= sally(st, s, h);
     v += holdsGate(st, s, h, enemies);
-    v -= danger(st, s, h, enemies) * 0.25;
+    v -= danger(st, s, h, enemies) * 0.25 / press;
     options.push({ action: { type: 'move', to: h }, value: v });
   }
 
@@ -300,7 +303,7 @@ function bestOption(st: BattleState): Option {
 }
 
 /**
- * Steps from every hex to the nearest enemy, walking round rocks and walls (other stacks ignored, they move): the
+ * Steps from every hex to the nearest enemy, walking round rocks, deep water and walls (other stacks ignored, they move): the
  * march distance a melee stack should close, so attackers head for a town's gate instead of piling up against
  * its wall. A hex next to an enemy, over a wall or not, counts 1 (a blow can be struck over a wall).
  */
@@ -308,7 +311,7 @@ function marchField(st: BattleState, enemies: Stack[]): Map<string, number> {
   const dist = new Map<string, number>();
   let frontier: Hex[] = [];
   for (const e of enemies) for (const n of neighbors(e.hex)) {
-    if (st.rocks.includes(key(n)) || dist.has(key(n))) continue;
+    if (blocked(st, n) || dist.has(key(n))) continue;
     dist.set(key(n), 1);
     frontier.push(n);
   }
@@ -317,7 +320,7 @@ function marchField(st: BattleState, enemies: Stack[]): Map<string, number> {
     for (const h of frontier) {
       const d = dist.get(key(h))! + 1;
       for (const n of neighbors(h)) {
-        if (dist.has(key(n)) || st.rocks.includes(key(n)) || walled(st, h, n)) continue;
+        if (dist.has(key(n)) || blocked(st, n) || walled(st, h, n)) continue;
         dist.set(key(n), d);
         next.push(n);
       }

@@ -290,3 +290,23 @@ button { font: inherit; color: inherit; }
 .savename input:focus-visible, #saves textarea:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 1px; }
 .screen .savenote { min-height: 1.4em; color: var(--gold-hi); }
 .saverow .savebtns { grid-column: 2; }
+
+/* equipment, places with a choice, the season */
+.items { display: flex; flex-wrap: wrap; gap: 4px; }
+.item { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #6d5a2f; border-radius: 6px; background: #c6b98c; padding: 0; cursor: pointer; }
+.item img { max-width: 32px; max-height: 32px; }
+.items.give { margin-top: 8px; gap: 8px; }
+.items.give .item { display: inline-flex; align-items: center; gap: 8px; width: auto; padding: 0 10px 0 6px; color: var(--navy); font: 500 13px/1 var(--body); cursor: pointer; }
+.items.give .item small { display: block; margin-top: 3px; font-size: 11px; opacity: .8; max-width: 190px; }
+.items.give .item { padding-block: 5px; text-align: left; height: auto; }
+.items.give .item:hover, .items.give .item:focus-visible { border-color: var(--gold-hi); background: #e6dbb0; }
+.sitecard { display: flex; gap: 18px; align-items: center; }
+.sitecard .sitepic { width: 140px; height: 126px; padding: 6px; object-fit: contain; flex-shrink: 0; border-radius: 8px; background: #c6b98c; }
+.choice .gives { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.choice .gives i { font-style: normal; opacity: .75; }
+.choice .gives .cost { margin: 0; }
+#mapday .season { display: block; font-size: 11px; color: #f0b46a; }
+#mapday .season.winter { color: #bfe0ff; }
+.setuppick .pair { display: inline-flex; align-items: center; gap: 12px; }
+.setuppick .hint { flex-basis: 100%; }
+@media (max-width: 520px) { .sitecard { align-items: flex-start; gap: 12px; } .sitecard .sitepic { width: 84px; height: 80px; } }

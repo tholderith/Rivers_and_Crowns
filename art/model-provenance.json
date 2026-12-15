@@ -6274,510 +6274,6 @@
     }
    ]
   },
-  "public/assets/sprites/hero-walk-en-colonel/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-214441_game_walk-en-colonel-f1_s927153533.png",
-     "prompt": "Change the pose of the legs of the white horse: its legs are now in a long walking stride: the front legs spread wide, one reaching forward and one pushing back, and the hind legs likewise. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 927153533,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:44:41"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-colonel/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-214514_game_walk-en-colonel-f2_s457710437.png",
-     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 457710437,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:45:14"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-colonel/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-214546_game_walk-en-colonel-f3_s1479722565.png",
-     "prompt": "Change the pose of the legs of the white horse: its legs are now gathered under the body instead of spread: one foreleg is raised high with the knee bent and the other three hooves are on the ground. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1479722565,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:45:46"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-colonel/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-214650_game_walk-en-colonel-f4_s1098935262.png",
-     "prompt": "Change the pose of the legs of the white horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1098935262,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:46:50"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-colonel/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-214723_game_walk-en-colonel-f5_s167448833.png",
-     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 167448833,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:47:23"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-colonel/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-214827_game_walk-en-colonel-f6_s1389541123.png",
-     "prompt": "Change the pose of the legs of the white horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1389541123,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:48:27"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-captain/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-214926_game_walk-en-captain-f1_s217994816.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 217994816,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:49:26"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-captain/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-214959_game_walk-en-captain-f2_s1414661698.png",
-     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1414661698,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:49:59"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-captain/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-215031_game_walk-en-captain-f3_s450171907.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 450171907,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:50:31"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-captain/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-215103_game_walk-en-captain-f4_s1996644149.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1996644149,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:51:03"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-captain/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-215134_game_walk-en-captain-f5_s775797121.png",
-     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 775797121,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:51:34"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-captain/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-215206_game_walk-en-captain-f6_s1690615768.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1690615768,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:52:06"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-ranger/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-214031_game_walk-en-ranger-f1_s702051839.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 702051839,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:40:31"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-ranger/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-214105_game_walk-en-ranger-f2_s1581785031.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1581785031,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:41:05"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-ranger/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-214138_game_walk-en-ranger-f3_s365264110.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 365264110,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:41:38"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-ranger/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-214213_game_walk-en-ranger-f4_s453960577.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 453960577,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:42:13"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-ranger/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-214246_game_walk-en-ranger-f5_s643055934.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 643055934,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:42:46"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-en-ranger/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-214318_game_walk-en-ranger-f6_s998485713.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 998485713,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:43:18"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-sagamore/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-215328_game_walk-wb-sagamore-f1_s933133862.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 933133862,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:53:28"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-sagamore/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-215427_game_walk-wb-sagamore-f2_s1532563967.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1532563967,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:54:27"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-sagamore/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-215459_game_walk-wb-sagamore-f3_s125253454.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 125253454,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:54:59"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-sagamore/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-215533_game_walk-wb-sagamore-f4_s1887110503.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1887110503,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:55:33"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-sagamore/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-215605_game_walk-wb-sagamore-f5_s408491847.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 408491847,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:56:05"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-sagamore/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-215638_game_walk-wb-sagamore-f6_s1200326798.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1200326798,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:56:38"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-guide/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-215744_game_walk-wb-guide-f1_s1198241155.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1198241155,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:57:44"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-guide/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-215819_game_walk-wb-guide-f2_s266826289.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 266826289,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:58:19"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-guide/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-215853_game_walk-wb-guide-f3_s2028444612.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 2028444612,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:58:53"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-guide/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-215925_game_walk-wb-guide-f4_s2043001141.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 2043001141,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:59:25"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-guide/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-215957_game_walk-wb-guide-f5_s612310910.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 612310910,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:59:57"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-guide/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-220031_game_walk-wb-guide-f6_s1666837842.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1666837842,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:00:31"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-trader/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-220355_game_walk-wb-trader-f1_s1953747516.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1953747516,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:03:55"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-trader/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-220427_game_walk-wb-trader-f2_s436148165.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 436148165,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:04:27"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-trader/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-220501_game_walk-wb-trader-f3_s1193914064.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1193914064,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:05:01"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-trader/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-220535_game_walk-wb-trader-f4_s227289172.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 227289172,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:05:35"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-trader/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-220607_game_walk-wb-trader-f5_s934004191.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 934004191,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:06:07"
-    }
-   ]
-  },
-  "public/assets/sprites/hero-walk-wb-trader/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-220640_game_walk-wb-trader-f6_s1864115355.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1864115355,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:06:40"
-    }
-   ]
-  },
   "public/assets/sprites/heroes/wb-trader.webp": {
    "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
    "note": "Map figure: the trader's face made younger to match her portrait (art/incoming/fix-wb-trader)",
@@ -7283,6 +6779,1153 @@
      "reference_mode": "edit",
      "quality": "draft",
      "made": "2026-12-08T11:11:23"
+    }
+   ]
+  },
+  "public/assets/sprites/L-14/L-14-01.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "a wayside lean-to; the cut-out tidied in code",
+   "passes": [
+    {
+     "file": "20261215-115253_game_rc-site-leanto_s879891353.png",
+     "prompt": "A simple woodsman's lean-to camp for a strategy game map. One sloping roof of brown bark sheets, its low back edge resting on the ground, its high front edge on one ridge pole held up by two forked upright posts. The front is wide open: inside, dry brushwood bedding and two rolled blankets. A small campfire ring of stones stands just in front of the opening. Nothing else: no walls, no windows, no furniture, no people. One single compact object, centred, seen from a 3/4 overhead view at about 45 degrees. Image 1 is the style guide: copy its crisp pixel-art illustration look, clean dark outlines, painterly shading and camera angle; do not copy its log cabin. No ground, no grass, no trees, no shadow, transparent background.",
+     "seed": 879891353,
+     "reference_mode": "style",
+     "quality": "full",
+     "transparent": true,
+     "made": "2026-12-15T11:52:53"
+    },
+    {
+     "file": "leanto.png"
+    }
+   ]
+  },
+  "public/assets/scenes/L-10-winter-ground.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the ground under the trees, repainted as winter in pieces (tools/map_winter.py)",
+   "passes": [
+    {
+     "file": "20261215-115629_game_rc-winter-L-10-g0_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:56:29"
+    },
+    {
+     "file": "20261215-115658_game_rc-winter-L-10-g1_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:56:58"
+    },
+    {
+     "file": "20261215-115726_game_rc-winter-L-10-g2_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:57:26"
+    },
+    {
+     "file": "20261215-120046_game_rc-winter-L-10-g3_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:00:46"
+    },
+    {
+     "file": "20261215-120256_game_rc-winter-L-10-g4_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:02:56"
+    },
+    {
+     "file": "20261215-120115_game_rc-winter-L-10-g5_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:01:15"
+    }
+   ]
+  },
+  "public/assets/scenes/L-10-winter-crowns.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the map repainted as winter in pieces; the crowns cut where the autumn ones were",
+   "passes": [
+    {
+     "file": "20261215-120754_game_rc-winter-L-10-h0_s13.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 13,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:07:54"
+    },
+    {
+     "file": "20261215-114227_game_rc-winter-L-10-h1_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:42:27"
+    },
+    {
+     "file": "20261215-114256_game_rc-winter-L-10-h2_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:42:56"
+    },
+    {
+     "file": "20261215-120823_game_rc-winter-L-10-h3_s13.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 13,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:08:23"
+    },
+    {
+     "file": "20261215-114412_game_rc-winter-L-10-h4_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:44:12"
+    },
+    {
+     "file": "20261215-114440_game_rc-winter-L-10-h5_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:44:40"
+    }
+   ]
+  },
+  "public/assets/scenes/L-10-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the same, small, for the minimap",
+   "passes": [
+    {
+     "file": "20261215-120754_game_rc-winter-L-10-h0_s13.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 13,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:07:54"
+    },
+    {
+     "file": "20261215-114227_game_rc-winter-L-10-h1_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:42:27"
+    },
+    {
+     "file": "20261215-114256_game_rc-winter-L-10-h2_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:42:56"
+    },
+    {
+     "file": "20261215-120823_game_rc-winter-L-10-h3_s13.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 13,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:08:23"
+    },
+    {
+     "file": "20261215-114412_game_rc-winter-L-10-h4_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:44:12"
+    },
+    {
+     "file": "20261215-114440_game_rc-winter-L-10-h5_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:44:40"
+    }
+   ]
+  },
+  "public/assets/scenes/B-01-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the battlefield repainted as winter",
+   "passes": [
+    {
+     "file": "20261215-121012_game_rc-winter-B-01_s12.png",
+     "prompt": "Turn this autumn battlefield painting into early winter after the first snowfall. Cover the ground in white snow with soft pale blue shadows, a few tufts of dry grass and trodden patches showing through so it is not a flat white. Snow lies on the pines, which stay dark green, and on the autumn trees, whose leaves are faded russet brown, and on roofs, walls and rocks. Keep every tree, rock, building, wall, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:10:12"
+    }
+   ]
+  },
+  "public/assets/scenes/B-02-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the battlefield repainted as winter",
+   "passes": [
+    {
+     "file": "20261215-120930_game_rc-winter-B-02_s11.png",
+     "prompt": "Turn this autumn battlefield painting into early winter after the first snowfall. Cover the ground in white snow with soft pale blue shadows, a few tufts of dry grass and trodden patches showing through so it is not a flat white. Snow lies on the pines, which stay dark green, and on the autumn trees, whose leaves are faded russet brown, and on roofs, walls and rocks. The shallow ford down the middle is frozen over: pale blue-white ice with a dusting of snow and some stones showing. Keep every tree, rock, building, wall, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:09:30"
+    }
+   ]
+  },
+  "public/assets/scenes/B-03-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the battlefield repainted as winter",
+   "passes": [
+    {
+     "file": "20261215-121042_game_rc-winter-B-03_s11.png",
+     "prompt": "Turn this autumn battlefield painting into early winter after the first snowfall. Cover the ground in white snow with soft pale blue shadows, a few tufts of dry grass and trodden patches showing through so it is not a flat white. Snow lies on the pines, which stay dark green, and on the autumn trees, whose leaves are faded russet brown, and on roofs, walls and rocks. Keep every tree, rock, building, wall, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:10:42"
+    }
+   ]
+  },
+  "public/assets/scenes/B-04-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the battlefield repainted as winter",
+   "passes": [
+    {
+     "file": "20261215-121112_game_rc-winter-B-04_s11.png",
+     "prompt": "Turn this autumn battlefield painting into early winter after the first snowfall. Cover the ground in white snow with soft pale blue shadows, a few tufts of dry grass and trodden patches showing through so it is not a flat white. Snow lies on the pines, which stay dark green, and on the autumn trees, whose leaves are faded russet brown, and on roofs, walls and rocks. The water stays open, dark cold blue. Keep every tree, rock, building, wall, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:11:12"
+    }
+   ]
+  },
+  "public/assets/scenes/B-05-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the battlefield repainted as winter",
+   "passes": [
+    {
+     "file": "20261215-121153_game_rc-winter-B-05_s11.png",
+     "prompt": "Turn this autumn battlefield painting into early winter after the first snowfall. Cover the ground in white snow with soft pale blue shadows, a few tufts of dry grass and trodden patches showing through so it is not a flat white. Snow lies on the pines, which stay dark green, and on the autumn trees, whose leaves are faded russet brown, and on roofs, walls and rocks. Keep every tree, rock, building, wall, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:11:53"
+    }
+   ]
+  },
+  "public/assets/scenes/B-11-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the battlefield repainted as winter",
+   "passes": [
+    {
+     "file": "20261215-121222_game_rc-winter-B-11_s11.png",
+     "prompt": "Turn this autumn battlefield painting into early winter after the first snowfall. Cover the ground in white snow with soft pale blue shadows, a few tufts of dry grass and trodden patches showing through so it is not a flat white. Snow lies on the pines, which stay dark green, and on the autumn trees, whose leaves are faded russet brown, and on roofs, walls and rocks. The water stays open, dark cold blue. Keep every tree, rock, building, wall, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:12:22"
+    }
+   ]
+  },
+  "public/assets/scenes/B-12-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the battlefield repainted as winter",
+   "passes": [
+    {
+     "file": "20261215-121438_game_rc-winter-B-12b_s12.png",
+     "prompt": "Turn this autumn battlefield painting into early winter after the first snowfall. Cover the ground in white snow with soft pale blue shadows, a few tufts of dry grass and trodden patches showing through so it is not a flat white. Snow lies on the pines, which stay dark green, and on the autumn trees, whose leaves are faded russet brown, and on the rocks. The bark-covered lodges keep exactly the same brown and tan sheets of bark as now, with only a thin line of snow lying along their tops; they are not white. The water stays open, dark cold blue. Keep every tree, rock, lodge, field, canoe and path in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:14:38"
+    }
+   ]
+  },
+  "public/assets/scenes/L-20-winter-ground.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the ground under the trees, repainted as winter in pieces (tools/map_winter.py)",
+   "passes": [
+    {
+     "file": "20261215-120144_game_rc-winter-L-20-g0_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:01:44"
+    },
+    {
+     "file": "20261215-120213_game_rc-winter-L-20-g1_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. The wide lake stays open, dark blue water, not frozen. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:02:13"
+    },
+    {
+     "file": "20261215-120543_game_rc-winter-L-20-g2_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:05:43"
+    },
+    {
+     "file": "20261215-120612_game_rc-winter-L-20-g3_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:06:12"
+    },
+    {
+     "file": "20261215-120641_game_rc-winter-L-20-g4_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:06:41"
+    },
+    {
+     "file": "20261215-120456_game_rc-winter-L-20-g5_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Add no trees. Keep every rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:04:56"
+    },
+    {
+     "file": "20261215-121507_game_rc-winter-L-20-g6_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The wide lake stays open, dark blue water, not frozen. Add no trees. Keep every rock, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:15:07"
+    },
+    {
+     "file": "20261215-121536_game_rc-winter-L-20-g7_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The wide lake stays open, dark blue water, not frozen. Add no trees. Keep every rock, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:15:36"
+    },
+    {
+     "file": "20261215-121605_game_rc-winter-L-20-g8_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The wide lake stays open, dark blue water, not frozen. Add no trees. Keep every rock, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:16:05"
+    },
+    {
+     "file": "20261215-121633_game_rc-winter-L-20-g9_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The wide lake stays open, dark blue water, not frozen. Add no trees. Keep every rock, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:16:33"
+    },
+    {
+     "file": "20261215-121701_game_rc-winter-L-20-g10_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The wide lake stays open, dark blue water, not frozen. Add no trees. Keep every rock, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:17:01"
+    },
+    {
+     "file": "20261215-121730_game_rc-winter-L-20-g11_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the fallen leaves, the paths and the rocks in white snow with soft pale blue shadows, with tufts of dry grass, twigs and a few brown leaves showing through, and the paths still readable as trodden, slightly browner snow. The wide lake stays open, dark blue water, not frozen. Add no trees. Keep every rock, path and bank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T12:17:30"
+    }
+   ]
+  },
+  "public/assets/scenes/L-20-winter-crowns.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the map repainted as winter in pieces; the crowns cut where the autumn ones were",
+   "passes": [
+    {
+     "file": "20261215-114509_game_rc-winter-L-20-h0_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:45:09"
+    },
+    {
+     "file": "20261215-115413_game_rc-winter-L-20-h1_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. The wide lake stays open, dark blue water, not frozen. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:54:13"
+    },
+    {
+     "file": "20261215-114650_game_rc-winter-L-20-h2_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:46:50"
+    },
+    {
+     "file": "20261215-114719_game_rc-winter-L-20-h3_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:47:19"
+    },
+    {
+     "file": "20261215-114748_game_rc-winter-L-20-h4_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:47:48"
+    },
+    {
+     "file": "20261215-114829_game_rc-winter-L-20-h5_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:48:29"
+    },
+    {
+     "file": "20261215-114858_game_rc-winter-L-20-h6_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:48:58"
+    },
+    {
+     "file": "20261215-114927_game_rc-winter-L-20-h7_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:49:27"
+    },
+    {
+     "file": "20261215-115013_game_rc-winter-L-20-h8_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:50:13"
+    },
+    {
+     "file": "20261215-115042_game_rc-winter-L-20-h9_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:50:42"
+    },
+    {
+     "file": "20261215-115204_game_rc-winter-L-20-h10_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:52:04"
+    },
+    {
+     "file": "20261215-115327_game_rc-winter-L-20-h11_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:53:27"
+    }
+   ]
+  },
+  "public/assets/scenes/L-20-winter.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the same, small, for the minimap",
+   "passes": [
+    {
+     "file": "20261215-114509_game_rc-winter-L-20-h0_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:45:09"
+    },
+    {
+     "file": "20261215-115413_game_rc-winter-L-20-h1_s12.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. The wide lake stays open, dark blue water, not frozen. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 12,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:54:13"
+    },
+    {
+     "file": "20261215-114650_game_rc-winter-L-20-h2_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:46:50"
+    },
+    {
+     "file": "20261215-114719_game_rc-winter-L-20-h3_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:47:19"
+    },
+    {
+     "file": "20261215-114748_game_rc-winter-L-20-h4_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:47:48"
+    },
+    {
+     "file": "20261215-114829_game_rc-winter-L-20-h5_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:48:29"
+    },
+    {
+     "file": "20261215-114858_game_rc-winter-L-20-h6_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:48:58"
+    },
+    {
+     "file": "20261215-114927_game_rc-winter-L-20-h7_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:49:27"
+    },
+    {
+     "file": "20261215-115013_game_rc-winter-L-20-h8_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:50:13"
+    },
+    {
+     "file": "20261215-115042_game_rc-winter-L-20-h9_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:50:42"
+    },
+    {
+     "file": "20261215-115204_game_rc-winter-L-20-h10_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:52:04"
+    },
+    {
+     "file": "20261215-115327_game_rc-winter-L-20-h11_s11.png",
+     "prompt": "Turn this autumn map painting into early winter after the first snowfall. Cover the grass, the paths and the rocks in white snow with soft pale blue shadows, with a few tufts of dry grass showing through and the paths still readable as trodden, slightly browner snow. Put snow on the crowns of every tree: the pines stay dark green under white snow, the autumn trees keep their shape but their leaves are faded russet brown under snow. The river stays open, dark cold blue water. Where the river is shallow and stony (the ford) it is frozen: pale blue-white ice with a dusting of snow. Keep every tree, rock, path and riverbank in exactly the same place with the same outline and size, in the same crisp pixel-art style with painterly shading and the same 3/4 overhead camera.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T11:53:27"
+    }
+   ]
+  },
+  "public/assets/sprites/heroes/en-captain.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "standing pose redrawn from walk pose 3, so it matches the walk",
+   "passes": [
+    {
+     "file": "20261215-113855_game_rc-en-captain-stand_s719695401.png",
+     "prompt": "Change only the legs of the horse: the horse now stands still and square, all four legs straight down with all four hooves flat on the ground, none raised. All four legs are visible. Keep the rider, the horse's head, neck, body, tail, saddle, reins, colours, the direction it faces, the size and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 719695401,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": false,
+     "made": "2026-12-15T11:38:55"
+    }
+   ]
+  },
+  "public/assets/sprites/heroes/en-colonel.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "standing pose redrawn from walk pose 3, so it matches the walk",
+   "passes": [
+    {
+     "file": "20261215-113923_game_rc-en-colonel-stand_s1136443321.png",
+     "prompt": "Change only the legs of the horse: the horse now stands still and square, all four legs straight down with all four hooves flat on the ground, none raised. All four legs are visible. Keep the rider, the horse's head, neck, body, tail, saddle, reins, colours, the direction it faces, the size and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1136443321,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": false,
+     "made": "2026-12-15T11:39:23"
+    }
+   ]
+  },
+  "public/assets/towns/english/base.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "the bay evened out with a repaint (tools/town_water.py)",
+   "passes": [
+    {
+     "file": "20261215-113827_game_rc-en-water_s11.png",
+     "prompt": "Repaint the water of the bay as one even stretch of open river water: the same clear blue as the water at the right edge, with fine small ripples and scattered light glints everywhere, no dark patches, no hard edges between lighter and darker blocks, no streaks, no leftover bits of rope, ladder or posts in the water. Keep the shoreline, the reeds and small stones along it, the grey boulders, the little watchtower, the trees, the grass and the soldiers exactly as they are, in the same place, in the same crisp pixel-art style with painterly shading.",
+     "seed": 11,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "transparent": false,
+     "made": "2026-12-15T11:38:27"
+    }
+   ]
+  },
+  "art/walk/en-colonel/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-214441_game_walk-en-colonel-f1_s927153533.png",
+     "prompt": "Change the pose of the legs of the white horse: its legs are now in a long walking stride: the front legs spread wide, one reaching forward and one pushing back, and the hind legs likewise. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 927153533,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:44:41"
+    }
+   ]
+  },
+  "art/walk/en-colonel/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-214514_game_walk-en-colonel-f2_s457710437.png",
+     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 457710437,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:45:14"
+    }
+   ]
+  },
+  "art/walk/en-colonel/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-214546_game_walk-en-colonel-f3_s1479722565.png",
+     "prompt": "Change the pose of the legs of the white horse: its legs are now gathered under the body instead of spread: one foreleg is raised high with the knee bent and the other three hooves are on the ground. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1479722565,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:45:46"
+    }
+   ]
+  },
+  "art/walk/en-colonel/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-214650_game_walk-en-colonel-f4_s1098935262.png",
+     "prompt": "Change the pose of the legs of the white horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1098935262,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:46:50"
+    }
+   ]
+  },
+  "art/walk/en-colonel/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-214723_game_walk-en-colonel-f5_s167448833.png",
+     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 167448833,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:47:23"
+    }
+   ]
+  },
+  "art/walk/en-colonel/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-214827_game_walk-en-colonel-f6_s1389541123.png",
+     "prompt": "Change the pose of the legs of the white horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1389541123,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:48:27"
+    }
+   ]
+  },
+  "art/walk/en-captain/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-214926_game_walk-en-captain-f1_s217994816.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 217994816,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:49:26"
+    }
+   ]
+  },
+  "art/walk/en-captain/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-214959_game_walk-en-captain-f2_s1414661698.png",
+     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1414661698,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:49:59"
+    }
+   ]
+  },
+  "art/walk/en-captain/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-215031_game_walk-en-captain-f3_s450171907.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 450171907,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:50:31"
+    }
+   ]
+  },
+  "art/walk/en-captain/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-215103_game_walk-en-captain-f4_s1996644149.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1996644149,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:51:03"
+    }
+   ]
+  },
+  "art/walk/en-captain/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-215134_game_walk-en-captain-f5_s775797121.png",
+     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 775797121,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:51:34"
+    }
+   ]
+  },
+  "art/walk/en-captain/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-215206_game_walk-en-captain-f6_s1690615768.png",
+     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
+     "seed": 1690615768,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:52:06"
+    }
+   ]
+  },
+  "art/walk/en-ranger/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-214031_game_walk-en-ranger-f1_s702051839.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 702051839,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:40:31"
+    }
+   ]
+  },
+  "art/walk/en-ranger/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-214105_game_walk-en-ranger-f2_s1581785031.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1581785031,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:41:05"
+    }
+   ]
+  },
+  "art/walk/en-ranger/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-214138_game_walk-en-ranger-f3_s365264110.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 365264110,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:41:38"
+    }
+   ]
+  },
+  "art/walk/en-ranger/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-214213_game_walk-en-ranger-f4_s453960577.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 453960577,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:42:13"
+    }
+   ]
+  },
+  "art/walk/en-ranger/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-214246_game_walk-en-ranger-f5_s643055934.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 643055934,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:42:46"
+    }
+   ]
+  },
+  "art/walk/en-ranger/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-214318_game_walk-en-ranger-f6_s998485713.png",
+     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 998485713,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:43:18"
+    }
+   ]
+  },
+  "art/walk/wb-sagamore/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-215328_game_walk-wb-sagamore-f1_s933133862.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 933133862,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:53:28"
+    }
+   ]
+  },
+  "art/walk/wb-sagamore/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-215427_game_walk-wb-sagamore-f2_s1532563967.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1532563967,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:54:27"
+    }
+   ]
+  },
+  "art/walk/wb-sagamore/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-215459_game_walk-wb-sagamore-f3_s125253454.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 125253454,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:54:59"
+    }
+   ]
+  },
+  "art/walk/wb-sagamore/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-215533_game_walk-wb-sagamore-f4_s1887110503.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1887110503,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:55:33"
+    }
+   ]
+  },
+  "art/walk/wb-sagamore/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-215605_game_walk-wb-sagamore-f5_s408491847.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 408491847,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:56:05"
+    }
+   ]
+  },
+  "art/walk/wb-sagamore/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-215638_game_walk-wb-sagamore-f6_s1200326798.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1200326798,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:56:38"
+    }
+   ]
+  },
+  "art/walk/wb-guide/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-215744_game_walk-wb-guide-f1_s1198241155.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1198241155,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:57:44"
+    }
+   ]
+  },
+  "art/walk/wb-guide/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-215819_game_walk-wb-guide-f2_s266826289.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 266826289,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:58:19"
+    }
+   ]
+  },
+  "art/walk/wb-guide/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-215853_game_walk-wb-guide-f3_s2028444612.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 2028444612,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:58:53"
+    }
+   ]
+  },
+  "art/walk/wb-guide/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-215925_game_walk-wb-guide-f4_s2043001141.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 2043001141,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:59:25"
+    }
+   ]
+  },
+  "art/walk/wb-guide/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-215957_game_walk-wb-guide-f5_s612310910.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 612310910,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:59:57"
+    }
+   ]
+  },
+  "art/walk/wb-guide/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-220031_game_walk-wb-guide-f6_s1666837842.png",
+     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1666837842,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:00:31"
+    }
+   ]
+  },
+  "art/walk/wb-trader/frame-1.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 1",
+   "passes": [
+    {
+     "file": "20261207-220355_game_walk-wb-trader-f1_s1953747516.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1953747516,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:03:55"
+    }
+   ]
+  },
+  "art/walk/wb-trader/frame-2.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 2",
+   "passes": [
+    {
+     "file": "20261207-220427_game_walk-wb-trader-f2_s436148165.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 436148165,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:04:27"
+    }
+   ]
+  },
+  "art/walk/wb-trader/frame-3.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 3",
+   "passes": [
+    {
+     "file": "20261207-220501_game_walk-wb-trader-f3_s1193914064.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1193914064,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:05:01"
+    }
+   ]
+  },
+  "art/walk/wb-trader/frame-4.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 4",
+   "passes": [
+    {
+     "file": "20261207-220535_game_walk-wb-trader-f4_s227289172.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 227289172,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:05:35"
+    }
+   ]
+  },
+  "art/walk/wb-trader/frame-5.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 5",
+   "passes": [
+    {
+     "file": "20261207-220607_game_walk-wb-trader-f5_s934004191.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 934004191,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:06:07"
+    }
+   ]
+  },
+  "art/walk/wb-trader/frame-6.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 6",
+   "passes": [
+    {
+     "file": "20261207-220640_game_walk-wb-trader-f6_s1864115355.png",
+     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1864115355,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T22:06:40"
+    }
+   ]
+  },
+  "public/assets/sprites/heroes/wb-sagamore.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "standing pose taken from walk pose 2 (art/walk/wb-sagamore), so it matches the walk",
+   "passes": [
+    {
+     "file": "20261207-215427_game_walk-wb-sagamore-f2_s1532563967.png",
+     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
+     "seed": 1532563967,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-07T21:54:27"
     }
    ]
   }

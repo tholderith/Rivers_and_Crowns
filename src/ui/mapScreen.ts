@@ -8,7 +8,9 @@ import {
   activeHero, selectHero, heroById, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
   routeHold, ROUTE_OBJECTS, routeDaysToWin, scenarioOf, deserializeWorld, whyUnreachable, type AgreementKind, type TradeDeal, communityOf, boatFee,
+  type GameOptions, CONTRACT_INCOME, WINTER_FURS, chooseAtSite, heroStat, isWinter, logOf, siteOffer, swapItem,
 } from '../sim/world';
+import { EVENTS, ITEMS, type SiteChoice } from '../sim/finds';
 import { type BattleState, UNITS, begin } from '../sim/battle';
 import { fightOut } from '../sim/ai';
 import { type Difficulty, DIFFICULTY_NAME, aiTurn as playAiTurn, difficultyOf, homeTown, newWorld, seenEnemies } from '../sim/mapAi';
@@ -68,11 +70,11 @@ function aiRival(st: WorldState, ctrl: [Ctrl, Ctrl]): { p: number; difficulty: D
 }
 
 /** Start a new campaign (AI players at `aiDifficulty`, humans at normal; `factions` for the west and east starts), or resume a saved one. */
-export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState, aiDifficulty: Difficulty = 'normal', factions?: readonly string[], scenario = 'basin') {
+export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit: () => void, saved?: WorldState, aiDifficulty: Difficulty = 'normal', factions?: readonly string[], scenario = 'basin', options: GameOptions = {}) {
   control = ctrl;
   playBattle = play;
   exitToMenu = onExit;
-  world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')), factions, scenario);
+  world = saved ?? newWorld(Date.now() % 100000, ctrl.map(c => (c === 'ai' ? aiDifficulty : 'normal')), factions, scenario, options);
   busy = false;
   planned = null;
   reports = world.players.map(() => null);
@@ -146,17 +148,29 @@ function openSaveScreen() {
 const mapTrack = () => factionOf(world.players[viewer()].faction).music.map;
 const playMap = () => music.play(mapTrack(), factionOf(null).music.map);
 
+const itemImg = (id: string) => `<img src="${asset(`sprites/${ITEMS[id].sprite}.webp`)}" alt="${ITEMS[id].name}">`;
+const itemsHtml = (h: HeroState) => (h.items?.length ? `<div class="items">${h.items.map(id => `<button class="item" data-about="${id}" title="${ITEMS[id].name}: ${ITEMS[id].text}">${itemImg(id)}</button>`).join('')}</div>` : '');
+
 function heroDetail(h: HeroState): string {
   const next = xpForLevel(h.level + 1);
   const skills = Object.entries(h.skills).map(([s, l]) => `<span class="skill" title="${SKILLS[s].name} ${l}: ${SKILLS[s].text[l - 1]}"><img src="${skillIcon(s)}" alt="${SKILLS[s].name}"><i>${l}</i></span>`).join('');
-  const mx = maxMove(world, world.turn, h);
+  const mx = maxMove(world, viewer(), h);
   return `<div class="sidehero"><img src="${portraitUrl(h)}" alt=""><div><b>${h.name}</b><span>${h.title} · Level ${h.level}</span>
-      <span class="stats" title="Attack · Defense · Command">⚔ ${h.attack} · ⛨ ${h.defense} · ✦ ${h.command}</span></div></div>
+      <span class="stats" title="Attack · Defense · Command">⚔ ${heroStat(h, 'attack')} · ⛨ ${heroStat(h, 'defense')} · ✦ ${heroStat(h, 'command')}</span></div></div>
     <div class="xpbar" title="Experience"><i style="width:${Math.min(100, Math.round(((h.xp - xpForLevel(h.level)) / Math.max(1, next - xpForLevel(h.level))) * 100))}%"></i><span>XP ${h.xp} / ${next}</span></div>
     ${skills ? `<div class="skills">${skills}</div>` : ''}
+    ${itemsHtml(h)}
     ${h.pendingSkills.length && humanTurn() ? `<button class="btn cmd" id="btnLevel">Choose a new skill (${h.pendingSkills.length})</button>` : ''}
     <div class="mpbar" title="Movement left today"><i style="width:${Math.round((h.mp / Math.max(1, mx)) * 100)}%"></i><span>Movement ${Math.floor(h.mp / 10)} / ${Math.floor(mx / 10)}</span></div>
     <div class="army">${h.army.map(a => `<div class="slot" title="${UNITS[a.unit].name}"><img src="${poseUrl(a.unit, 'ready')}" alt="${UNITS[a.unit].name}"><b>${a.count}</b></div>`).join('')}</div>`;
+}
+
+/** The season under the date, and how soon winter comes. */
+function seasonHtml(): string {
+  if (!world.winterFrom) return '';
+  const left = world.winterFrom - world.day;
+  const what = 'In winter the fords freeze and are easy to cross, boats stop at the ice, marches are a tenth shorter, fields yield half and furs fetch half as much again';
+  return `<span class="season${isWinter(world) ? ' winter' : ''}" title="${what}">${isWinter(world) ? 'Winter' : left <= 7 ? `Winter in ${left} day${left === 1 ? '' : 's'}` : 'Autumn'}</span>`;
 }
 
 function render() {
@@ -167,21 +181,22 @@ function render() {
   $('mapres').innerHTML = resBar(me.resources);
   const held = ROUTE_OBJECTS.filter(id => world.objects.find(o => o.id === id)?.owner === v).length;
   const rival = aiRival(world, control);
-  $('mapday').innerHTML = `<b>Week ${weekOf(world.day)} · Day ${dayOfWeek(world.day)}</b>${pl.name} to move
+  $('mapday').innerHTML = `<b>Week ${weekOf(world.day)} · Day ${dayOfWeek(world.day)}</b>${seasonHtml()}${pl.name} to move
     ${rival ? `<span class="rival diff-${rival.difficulty}" title="${world.chapter != null ? `${CAMPAIGN.name}, chapter ${world.chapter + 1}: ${CAMPAIGN.chapters[world.chapter]?.name ?? ''}. ` : ''}The AI rival's difficulty, chosen at the start of the campaign">${world.chapter != null ? `Chapter ${world.chapter + 1} · vs` : 'Rival:'} ${world.players[rival.p].name} AI · ${DIFFICULTY_NAME[rival.difficulty]}</span>` : ''}
     ${routeDaysToWin(world) ? `<span class="routes" title="Hold the ford blockhouse, the portage camp and the Island Trading Post at the start of ${routeDaysToWin(world)} of your turns in a row to win">River routes ${held}/3${held === 3 ? ` · ${routeHold(world, v)}/${routeDaysToWin(world)} days` : ''}</span>` : `<span class="routes" title="${scenarioOf(world.scenario).name}: only taking the enemy town wins">Take the town</span>`}`;
-  const h = hero();
+  // the panel is always the player's own side: never the rival's heroes and towns while the AI moves
+  const h = activeHero(world, v);
   const ok = humanTurn() && !busy;
-  const heroes = pl.heroes.map((x, i) => `<button class="herochip${i === pl.active ? ' on' : ''}" data-hero="${x.id}" ${ok ? '' : 'disabled'} title="${x.name}, level ${x.level}">
+  const heroes = me.heroes.map((x, i) => `<button class="herochip${i === me.active ? ' on' : ''}" data-hero="${x.id}" ${ok ? '' : 'disabled'} title="${x.name}, level ${x.level}">
       <img src="${portraitUrl(x)}" alt=""><span>${x.name.split(' ')[0]}</span><i>${x.level}</i>${x.pendingSkills.length ? '<em>★</em>' : ''}
-      <u style="width:${Math.round((x.mp / Math.max(1, maxMove(world, world.turn, x))) * 100)}%"></u></button>`).join('');
+      <u style="width:${Math.round((x.mp / Math.max(1, maxMove(world, v, x))) * 100)}%"></u></button>`).join('');
   $('side').innerHTML = `
-    <div class="heroes">${heroes}${pl.heroes.length < MAX_HEROES ? `<span class="hirehint" title="Hire more heroes in a town (Heroes tab)">${pl.heroes.length}/${MAX_HEROES}</span>` : ''}</div>
+    <div class="heroes">${heroes}${me.heroes.length < MAX_HEROES ? `<span class="hirehint" title="Hire more heroes in a town (Heroes tab)">${me.heroes.length}/${MAX_HEROES}</span>` : ''}</div>
     ${h ? heroDetail(h) : '<p class="muted">No heroes in the field. Hire one in a town.</p>'}
     <h3 class="sidehead">Towns</h3>
-    <div class="towns">${world.objects.filter(o => o.type === 'town' && o.owner === world.turn && !o.gone).map(o => {
+    <div class="towns">${world.objects.filter(o => o.type === 'town' && o.owner === v && !o.gone).map(o => {
       const g = garrisonOf(o).reduce((n, a) => n + a.count, 0);
-      const here = pl.heroes.filter(x => townHere(world, world.turn, x)?.id === o.id).map(x => x.name.split(' ')[0]);
+      const here = me.heroes.filter(x => townHere(world, v, x)?.id === o.id).map(x => x.name.split(' ')[0]);
       const canBuild = o.builtDay !== world.day;
       return `<div class="towncardside">
         <button class="townthumb" data-town="${o.id}" ${ok ? '' : 'disabled'} title="Open ${o.name}"><img src="${asset(`sprites/${o.sprite}.webp`)}" alt=""></button>
@@ -193,12 +208,18 @@ function render() {
       <button class="btn cmd" id="btnEnd" ${ok ? '' : 'disabled'} title="End the day (E)">End turn</button>
       <div class="row2"><button class="btn" id="btnSave" ${ok ? '' : 'disabled'} title="Save to a slot, load, export or import">Save / load</button><button class="btn" id="btnMenu">Main menu</button></div>
     </div>
-    <ol class="log">${world.log.slice(-7).reverse().map(l => `<li>${l}</li>`).join('')}</ol>`;
+    <ol class="log">${logOf(world, v, 7).map(l => `<li>${l}</li>`).join('')}</ol>`;
   renderCoach();
   $('btnEnd').onclick = () => void nextTurn();
   $('btnSave').onclick = () => { sfx.click(); openSaveScreen(); };
   const lv = document.getElementById('btnLevel');
   if (lv) lv.onclick = () => void levelUps();
+  $('side').querySelectorAll<HTMLButtonElement>('[data-about]').forEach(b => b.onclick = () => { // the tooltip, for touch screens
+    if (busy) return;
+    const it = ITEMS[b.dataset.about!];
+    void answer(openDlg(`<div class="sitecard"><img class="sitepic" src="${asset(`sprites/${it.sprite}.webp`)}" alt=""><div><h2>${it.name}</h2><p>${it.text}.</p></div></div>
+      <div class="choices"><button class="choice primary" id="aboutOk"><b>Close</b></button></div>`), { aboutOk: true });
+  });
   $('side').querySelectorAll<HTMLButtonElement>('[data-hero]').forEach(b => b.onclick = () => pickHero(b.dataset.hero!));
   $('side').querySelectorAll<HTMLButtonElement>('[data-town]').forEach(b => b.onclick = () => void openTown(b.dataset.town!));
   $('side').querySelectorAll<HTMLButtonElement>('[data-locate]').forEach(b => b.onclick = () => { const o = world.objects.find(x => x.id === b.dataset.locate)!; view.centerOn([o.tile[0], o.tile[1] - 2]); });
@@ -226,7 +247,7 @@ function actionAt(t: Tile): { act: MapAction; mark: Tile[]; focus?: Tile; path: 
   if (other?.i === p) return { act: other.x === h ? 'select' : near(other.x.tile, h.tile) ? 'exchange' : 'select', mark: [other.x.tile], path: null };
   const o = objectAt(world, t);
   if (o?.type === 'town' && o.owner === p && townHere(world, p, h)?.id === o.id) return { act: 'enter', mark: townFootprint(o), focus: o.tile, path: null };
-  if (o?.type === 'village' && near(o.tile, h.tile)) return { act: 'talk', mark: [o.tile], path: null };
+  if ((o?.type === 'village' || (o?.type === 'site' && !o.used)) && near(o.tile, h.tile)) return { act: 'talk', mark: [o.tile], path: null };
   const r = findPath(world, p, t);
   if (!r) return { act: 'none', mark: [], path: null };
   const end = r.path[r.path.length - 1];
@@ -239,7 +260,7 @@ function actionAt(t: Tile): { act: MapAction; mark: Tile[]; focus?: Tile; path: 
   else if (o?.type === 'mine') act = o.owner === p ? 'visit' : 'capture';
   else if (o?.type === 'pickup') act = 'pickup';
   else if (o?.type === 'village') act = 'talk';
-  else if (o?.type === 'tower') act = 'visit';
+  else if (o?.type === 'tower' || o?.type === 'site') act = 'visit';
   else if (g) { act = 'attack'; mark = [g.tile]; } // stepping next to a guard starts a fight
   // too far for today: keep the action's icon only if it happens today, else show the travel icon
   if (act !== 'move' && act !== 'far' && r.cost[r.cost.length - 1] > h.mp) act = 'far';
@@ -266,8 +287,8 @@ function onHover(t: Tile | null) {
       : shelter ? `At the gate of ${shelter.name}: attacking it storms the town · ${strength(garrisonOf(shelter))}` : strength(other.h.army);
     lines.push(`<b>${other.h.name}</b>${world.players[other.i].name} · level ${other.h.level}${other.h.afloat ? ` · in a ${factionOf(world.players[other.i].faction).boat.name}` : ''}<small>${about}</small>`);
   } else if (o) {
-    if (o.type === 'guard') lines.push(`<b>${o.name}</b>${o.army!.map(a => `${a.count} ${UNITS[a.unit].name}`).join(', ')}<small>${strength(o.army!)}</small>`);
-    else if (o.type === 'mine') lines.push(`<b>${o.name}</b>+${Object.entries(o.income ?? {}).map(([r, n]) => `${n} ${r}`).join(', ')} a day${ROUTE_OBJECTS.includes(o.id) ? '<small>A river-route post</small>' : ''}${o.owner != null ? `<small>Held by ${world.players[o.owner].name}</small>` : '<small>Unclaimed</small>'}`);
+    if (o.type === 'guard') lines.push(`<b>${o.name}</b>${o.army!.map(a => `${a.count} ${UNITS[a.unit].name}`).join(', ')}<small>${strength(o.army!)}${o.loot?.length ? ` · They hold: ${o.loot.map(i => ITEMS[i].name.toLowerCase()).join(', ')}` : ''}</small>`);
+    else if (o.type === 'mine') lines.push(`<b>${o.name}</b>+${Object.entries(o.income ?? {}).map(([r, n]) => `${o.crop && isWinter(world) ? Math.floor(n / 2) : n} ${r}`).join(', ')} a day${o.crop && isWinter(world) ? ' in winter' : ''}${ROUTE_OBJECTS.includes(o.id) ? '<small>A river-route post</small>' : ''}${o.owner != null ? `<small>Held by ${world.players[o.owner].name}</small>` : '<small>Unclaimed</small>'}`);
     else if (o.type === 'town') lines.push(`<b>${o.name}</b>${world.players[o.owner ?? 0]?.name ?? ''}${o.owner !== world.turn ? `<small>Capture it to win · ${strength(garrisonOf(o))}</small>` : '<small>Your town: build, recruit, hire heroes</small>'}`);
     else if (o.type === 'village') {
       const kind = communityOf(o);
@@ -279,9 +300,11 @@ function onHover(t: Tile | null) {
       const fee = boatFee(world, world.turn);
       lines.push(`<b>${o.name}</b>${fee ? `Hire a ${boat.name} here: ${fee} coin` : `Your hired boatmen have a ${boat.name} ready`}<small>Afloat, a hero moves over water and steps ashore anywhere${boat.carried ? '. Canoes are carried over portages' : ''}</small>`);
     }
+    else if (o.type === 'site') lines.push(`<b>${o.name}</b>${o.used ? 'Nothing left to do here' : 'Visit to see what can be done here'}`);
+    else if (o.item) lines.push(`<b>${ITEMS[o.item].name}</b>${ITEMS[o.item].text}`);
     else lines.push(`<b>Supplies</b>${o.give ? Object.entries(o.give).map(([r, n]) => `${n} ${r}`).join(', ') : ''}${o.bonus === 'reveal' ? 'A chart of the whole basin' : ''}${o.bonus === 'command' ? ' · dispatches' : ''}`);
   } else {
-    lines.push(`<b>${TERRAIN_NAME[terrainAt(world, t)] ?? ''}</b>${g ? `Guarded by the ${g.name}` : ''}`);
+    lines.push(`<b>${terrainAt(world, t) === 'F' && isWinter(world) ? 'Frozen ford' : TERRAIN_NAME[terrainAt(world, t)] ?? ''}</b>${g ? `Guarded by the ${g.name}` : ''}`);
   }
   if (humanTurn()) {
     const r = action.path;
@@ -320,7 +343,7 @@ async function onClick(t: Tile) {
   const action = actionAt(t);
   const o = objectAt(world, t);
   // already there: a village next to the hero, or your town with the hero at its gate, opens straight away
-  if (action.act === 'talk' && !action.path && o) { openVillage(o.id); return; }
+  if (action.act === 'talk' && !action.path && o) { if (o.type === 'site') openSite(o.id); else openVillage(o.id); return; }
   if (action.act === 'enter' && !action.path && o) { sfx.click(); void openTown(o.id); return; }
   const r = action.path;
   if (!r) { planned = null; view.showPath(null, null, 0); return; }
@@ -358,6 +381,8 @@ async function walk(path: Tile[]) {
   if (town && here && humanTurn()) { townTab = 'army'; void openTown(here.id); }
   const vil = events.find((e): e is Extract<WorldEvent, { type: 'village' }> => e.type === 'village');
   if (vil && humanTurn()) openVillage(vil.object);
+  const site = events.find((e): e is Extract<WorldEvent, { type: 'site' }> => e.type === 'site');
+  if (site && humanTurn()) openSite(site.object);
 }
 
 async function animate(p: number, heroId: string, from: Tile, events: WorldEvent[]) {
@@ -367,9 +392,9 @@ async function animate(p: number, heroId: string, from: Tile, events: WorldEvent
   if (steps.length && visible) await view.walk(heroId, from, steps, stepEvents.map(e => !!e.afloat));
   const at = heroById(world, heroId)?.hero.tile ?? steps[steps.length - 1] ?? from;
   for (const e of events) {
-    if (e.type === 'collect') { view.float(e.text.split('.')[0], at); if (visible) sfx.coins(); }
-    if (e.type === 'flag') { view.float('Captured!', at, 0x8fd07a); if (visible) sfx.drum(); }
-    if (e.type === 'encounter') view.float('To arms!', at, 0xf0a06a);
+    if (e.type === 'collect') { if (visible) { view.float(e.text.split('. ')[0].replace(/\.$/, ''), at); sfx.coins(); } }
+    if (e.type === 'flag' && visible) { view.float('Captured!', at, 0x8fd07a); sfx.drum(); }
+    if (e.type === 'encounter' && visible) view.float('To arms!', at, 0xf0a06a);
   }
   view.sync(world, viewer());
 }
@@ -631,7 +656,7 @@ function openVillage(villageId: string) {
     offer.alliance && card('Alliance', `Warriors to recruit each week, and the ${offer.kind.name}'s eyes on the land around it.`, offer.alliance, 'alliance', 'Sign'),
     offer.guides && card('Guides', `Forest costs no more than open ground for all your heroes until the week ends.${until(offer.guides.activeUntil)}`, offer.guides, 'guides', 'Hire'),
     offer.boatmen && card('Boatmen', `Boats cost nothing at the landings, and every boat moves faster on the water, until the week ends.${until(offer.boatmen.activeUntil)}`, offer.boatmen, 'boatmen', 'Hire'),
-    offer.contract && card('Fur contract', `Pay now; the traders send ${costHtml(offer.contract.income)} every day for ${offer.contract.days} days.${offer.contract.activeUntil >= world.day ? ` Running to day ${offer.contract.activeUntil}.` : ''}`, offer.contract, 'contract', 'Sign'),
+    offer.contract && card('Fur contract', `Pay now; the traders send ${costHtml({ coin: Math.round((CONTRACT_INCOME.coin ?? 0) * (isWinter(world) ? WINTER_FURS : 1)) })} every day for ${offer.contract.days} days.${offer.contract.activeUntil >= world.day ? ` Running to day ${offer.contract.activeUntil}.` : ''}`, offer.contract, 'contract', 'Sign'),
     offer.scouts && card('Scouts', 'Their scouts map the land all around the post for you, once.', offer.scouts, 'scouts', 'Hire'),
     ...(offer.trade ? offer.trade.deals.map(dl => `<div class="bcard"><div><b>Trade</b><span>Once a week.</span><div class="costs">${costHtml(dl.give)} → ${costHtml(dl.get)}</div>${reason(offer.trade!.reason)}</div>
       <button class="btn" data-vt="${dl.id}" ${offer.trade!.available && dl.affordable ? '' : 'disabled'}>Trade</button></div>`) : []),
@@ -650,6 +675,39 @@ function openVillage(villageId: string) {
   $('vClose').onclick = () => { closeDlg(); render(); };
 }
 
+/** What a choice costs and gives, for its button. */
+function choiceHtml(c: SiteChoice, item: string | undefined, troops: { unit: string; count: number } | undefined): string {
+  const cost = [c.cost ? costHtml(c.cost) : '', c.day ? 'the rest of the day' : ''].filter(Boolean);
+  const gain = [
+    c.give ? costHtml(c.give) : '', c.xp ? `${c.xp} experience` : '', c.item && item ? 'a piece of equipment' : '',
+    troops ? `${troops.count} ${UNITS[troops.unit].name}` : '', c.reveal === 'foe' ? 'sight of the rival town' : c.reveal ? 'the land around on your map' : '', c.rest ? 'a full day\'s movement back' : '',
+  ].filter(Boolean);
+  return `${cost.length ? `<span class="gives"><i>Costs</i> ${cost.join(', ')}</span>` : ''}<span class="gives"><i>Gives</i> ${gain.join(', ')}</span>`;
+}
+
+/** A place with a choice: its story, the two things a hero can do there, or walking on (it waits for the next visit). */
+function openSite(siteId: string) {
+  const o = world.objects.find(x => x.id === siteId), h = hero();
+  const offer = o && h && siteOffer(world, siteId, world.turn, h);
+  if (!o?.event || !h || !offer) return;
+  const ev = EVENTS[o.event];
+  const el = openDlg(`<div class="sitecard"><img class="sitepic" src="${asset(`sprites/${o.sprite}.webp`)}" alt=""><div><h2>${ev.name}</h2><p>${ev.text}</p></div></div>
+    <div class="choices two">${offer.map((x, i) => `<button class="choice" data-site="${i}" ${x.available ? '' : 'disabled'}><b>${x.choice.label}</b>${choiceHtml(x.choice, x.item, x.troops)}${x.reason ? `<span>${x.reason}</span>` : ''}</button>`).join('')}</div>
+    <div class="choices"><button class="choice" id="siteLeave"><b>Walk on</b><span>You can come back, unless someone else gets here first</span></button></div>`);
+  el.querySelectorAll<HTMLButtonElement>('[data-site]').forEach(b => b.onclick = async () => {
+    const r = chooseAtSite(world, siteId, h.id, Number(b.dataset.site));
+    if (!r) return;
+    sfx.coins();
+    const got = offer[Number(b.dataset.site)].item && ev.choices[Number(b.dataset.site)].item ? h.items![h.items!.length - 1] : null;
+    render();
+    const done = openDlg(`<div class="sitecard">${got ? `<img class="sitepic" src="${asset(`sprites/${ITEMS[got].sprite}.webp`)}" alt="">` : `<img class="sitepic" src="${asset(`sprites/${o.sprite}.webp`)}" alt="">`}<div><h2>${got ? ITEMS[got].name : ev.name}</h2><p>${got ? `${ITEMS[got].text}.` : r.text}</p></div></div>
+      <div class="choices"><button class="choice primary" id="siteOk"><b>March on</b></button></div>`);
+    await answer(done, { siteOk: true });
+    await levelUps();
+  });
+  $('siteLeave').onclick = () => { closeDlg(); sfx.click(); render(); };
+}
+
 function openExchange(aId: string, bId: string) {
   const a = heroById(world, aId)!.hero, b = heroById(world, bId)!.hero;
   const row = (h: HeroState, other: HeroState) => {
@@ -661,10 +719,15 @@ function openExchange(aId: string, bId: string) {
     }).join('');
     return slots + Array.from({ length: Math.max(0, MAX_STACKS - h.army.length) }, () => '<div class="aslot empty"></div>').join('');
   };
+  const kit = (h: HeroState, other: HeroState) => (h.items?.length ? `<div class="items give">${h.items.map(id => `<button class="item" data-item="${id}" data-giver="${h.id}" data-taker="${other.id}" title="${ITEMS[id].name}: ${ITEMS[id].text}. Click to give it to ${other.name}">${itemImg(id)}<span>${ITEMS[id].name}<small>${ITEMS[id].text}</small></span></button>`).join('')}</div>` : '');
   const el = openDlg(`<div class="townhead"><h2>Exchange</h2><button class="btn" id="xClose">Done</button></div>
-    <div class="armyrow"><h3>${a.name}</h3><div class="aslots">${row(a, b)}</div></div>
-    <div class="armyrow"><h3>${b.name}</h3><div class="aslots">${row(b, a)}</div></div>
-    <p class="muted">A hero must keep at least one figure.</p>`);
+    <div class="armyrow"><h3>${a.name}</h3><div class="aslots">${row(a, b)}</div>${kit(a, b)}</div>
+    <div class="armyrow"><h3>${b.name}</h3><div class="aslots">${row(b, a)}</div>${kit(b, a)}</div>
+    <p class="muted">A hero must keep at least one figure.${a.items?.length || b.items?.length ? ' Click a piece of equipment to hand it over.' : ''}</p>`);
+  el.querySelectorAll<HTMLButtonElement>('[data-item]').forEach(btn => btn.onclick = () => {
+    if (swapItem(world, btn.dataset.giver!, btn.dataset.taker!, btn.dataset.item!)) sfx.click();
+    render(); openExchange(aId, bId);
+  });
   el.querySelectorAll<HTMLButtonElement>('[data-from]').forEach(btn => btn.onclick = () => {
     if (swapArmies(world, btn.dataset.from!, btn.dataset.to!, Number(btn.dataset.i), Number(btn.dataset.c))) sfx.click();
     render(); openExchange(aId, bId);
@@ -812,6 +875,8 @@ function showMorning(p: number) {
   const lines: string[] = [];
   const inc = RESOURCES.filter(k => r.income[k]).map(k => `<span class="cost"><img src="${asset(`sprites/${RES_ICON[k]}.webp`)}" alt="${k}">+${r.income[k]}</span>`).join('');
   if (inc) lines.push(`<li><b>Income</b> ${inc}</li>`);
+  if (world.winterFrom && world.day === world.winterFrom) lines.push('<li><b>Winter:</b> the first snow has fallen. The fords are frozen and easy to cross, and boats stop at the ice. Marches are a tenth shorter, and fields yield half.</li>');
+  else if (world.winterFrom && world.winterFrom - world.day === 3) lines.push('<li><b>Hard frost:</b> winter is three days off. The fords will freeze.</li>');
   if (r.week) lines.push('<li><b>A new week:</b> fresh recruits gather in your towns.</li>');
   for (const o of world.objects) {
     const before = r.owned.get(o.id);
@@ -940,6 +1005,7 @@ function coachFinish() {
   select: (id: string) => pickHero(id),
   openTown: (id: string) => openTown(id),
   openVillage: (id: string) => openVillage(id),
+  openSite: (id: string) => openSite(id),
   save: () => save(),
   screenOf: (t: Tile) => { const r = $('mapstage').getBoundingClientRect(), p = view.tileToScreen(t); return { x: r.left + p.x, y: r.top + p.y + 24 }; },
   nextTurn: () => nextTurn(),

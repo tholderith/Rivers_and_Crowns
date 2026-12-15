@@ -17,6 +17,21 @@ describe('campaign chapters', () => {
     }
   });
 
+  it('carries equipment on, and leaves no second piece of it on the next map', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const c = newCampaign('french');
+      const w = chapterWorld(c, seed);
+      const lying = chapterWorld({ ...c, chapter: 1 }, seed).objects.find(o => o.item)!.item!;
+      w.players[0].heroes[0].items = [lying, 'boots'];
+      const next = chapterWorld(advance(c, w), seed);
+      expect(next.players[0].heroes[0].items).toEqual([lying, 'boots']);
+      const left = next.objects.map(o => o.item).filter(Boolean);
+      expect(left).not.toContain(lying);
+      expect(left).not.toContain('boots');
+      expect(new Set(left).size).toBe(left.length);
+    }
+  });
+
   it('starts each chapter with the player in the west against that chapter\'s rival', () => {
     for (const f of FACTION_IDS) {
       const c = newCampaign(f, 'hard');

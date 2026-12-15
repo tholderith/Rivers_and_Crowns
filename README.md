@@ -93,7 +93,7 @@ npm run preview    # then open http://localhost:4173 in Chrome or Edge
 
 Click **Install as an app** on the title screen (or the install icon in the address bar). The game opens in its
 own window, keeps its saves, and plays with no server or network once the title screen says *Ready to play
-offline* (it downloads the whole game, about 67 MB, the first time). After a new build, the title screen offers
+offline* (it downloads the whole game, about 70 MB, the first time). After a new build, the title screen offers
 **Restart to update**; only changed files are downloaded again. The service worker is `pwa/sw.js`; the build adds
 its file list (`pwa/vitePlugin.ts`). Icons: `python tools/make_icons.py`.
 

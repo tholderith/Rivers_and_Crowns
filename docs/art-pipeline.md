@@ -467,6 +467,14 @@ The other cutting tools still apply where the source is not a single object on p
   several edits of a piece). It writes `scenes/<map>-ground.webp`, `scenes/<map>-crowns.webp` (an atlas) and
   `src/data/canopy.json`, and checks that ground plus crowns rebuild the painting. Then rerun
   `tools/map_masks.py` (treetops now come from the crown mask) and look at `map_canopy.py preview`.
+- **Winter versions** of a map: `python tools/map_winter.py pieces L-10 --out <folder>` cuts the painting (`-h<i>`)
+  and its treeless ground (`-g<i>`) into pieces; `edit` each into winter (game style, the prompts are in
+  `art/model-provenance.json`), name them `rc-winter-<map>-h<i>` / `-g<i>`, then `python tools/map_winter.py build L-10`.
+  It matches the pieces' brightness on the snow, freezes the fords, and cuts the crowns exactly where the autumn ones
+  were cut. Seed 12 gave cleaner snow than seed 11 (teal, speckled) on most ground pieces. A battlefield is one edit:
+  `python tools/map_winter.py field B-01`. Sprites need no winter art: `src/render/snow.ts` puts snow on them.
+- **Town water**: `tools/town_water.py` evens out the English bay (a Studio repaint's ripples over one smooth colour).
+  Run it once, after `town_meadow.py english`.
 - **Siege walls** are drawn by code, not the image model: `art/incoming/siege-walls/v5/tools` (French,
   Haudenosaunee) and `v6/tools/make_walls_v6.py` (English, Wabanaki) render row slices into
   `public/assets/sprites/B-10/`. Run from its folder with an output folder and `--sheet`, look at the sheet,

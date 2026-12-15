@@ -5,6 +5,7 @@ import { type WorldState, dayOfWeek, deserializeWorld, scenarioOf, serializeWorl
 import { type CampaignState, CAMPAIGN } from '../sim/campaign';
 import { DIFFICULTIES, DIFFICULTY_NAME, difficultyOf } from '../sim/mapAi';
 import { UNITS } from '../sim/battle';
+import { EVENTS, ITEMS } from '../sim/finds';
 import { FACTION_IDS } from '../data/factions';
 
 export type Ctrl = 'human' | 'ai';
@@ -56,6 +57,8 @@ export function checkSave(data: unknown): SavedGame {
   if (w.winner != null || w.encounter) throw bad('the game in it is already over');
   const armies = [...w.players.flatMap(p => p.heroes.map(h => h.army)), ...w.objects.flatMap(o => (o.army ? [o.army] : []))];
   if (armies.some(a => !Array.isArray(a) || a.some(x => !UNITS[x.unit] || !Number.isFinite(x.count)))) throw bad('it has a unit this game does not know');
+  const items = [...w.players.flatMap(p => p.heroes.flatMap(h => h.items ?? [])), ...w.objects.flatMap(o => [...(o.item ? [o.item] : []), ...(o.loot ?? [])]), ...(s.campaign?.carry?.items ?? [])];
+  if (items.some(i => !ITEMS[i]) || w.objects.some(o => o.event && !EVENTS[o.event])) throw bad('it has a find this game does not know');
   if (hasMarkup(w)) throw bad('it has text in it that the game did not write');
   const c = s.campaign;
   const campaign = c && typeof c === 'object' && c.chapter === w.chapter && c.chapter < CAMPAIGN.chapters.length

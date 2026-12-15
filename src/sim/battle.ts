@@ -82,6 +82,9 @@ export interface BattleState {
   stacks: Stack[];
   woods: string[];
   rocks: string[];
+  deep?: string[]; // deep water: no one crosses it, but shots do
+  shallows?: string[]; // a ford: slow to wade, and anyone in it is an easier mark
+  winter?: boolean; // snow on the ground (drawing only)
   works: string[]; // hexes fortified by Fieldworks, and a besieged town's wall hexes (same cover rules)
   barriers?: string[]; // walled hex edges (edgeKey): no one crosses them; a blow struck over one into a wall hex does half damage
   walls?: { faction: string; level: number }; // town siege only: whose walls, which level (drawing; rules use works and barriers)
@@ -183,7 +186,7 @@ export interface ArmySetup {
 const DEPLOY_ROWS: Record<number, number[]> = { 1: [3], 2: [2, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [0, 2, 3, 4, 6], 6: [0, 1, 2, 4, 5, 6], 7: [0, 1, 2, 3, 4, 5, 6] };
 
 /** A battle between any two armies, e.g. a hero meeting map guards. */
-export function createCustomBattle(id: string, seed: number, left: ArmySetup, right: ArmySetup, background: string, woods: string[], rocks: string[]): BattleState {
+export function createCustomBattle(id: string, seed: number, left: ArmySetup, right: ArmySetup, background: string, woods: string[], rocks: string[], water: { deep?: string[]; shallows?: string[] } = {}): BattleState {
   const stacks: Stack[] = [];
   const sides = [left, right].map((side, i) => {
     const army = side.army.filter(a => a.count > 0).slice(0, 7);
@@ -202,6 +205,7 @@ export function createCustomBattle(id: string, seed: number, left: ArmySetup, ri
   const st: BattleState = {
     battleId: id, background, rng: seed | 0, round: 0, sides, stacks,
     woods: woods.filter(k => !taken.has(k)), rocks: rocks.filter(k => !taken.has(k)), works: [],
+    ...(water.deep ? { deep: [...water.deep] } : {}), ...(water.shallows ? { shallows: [...water.shallows] } : {}),
     queue: [], active: null, inspired: false, winner: null, log: [],
   };
   startRound(st, []);
@@ -224,10 +228,10 @@ export function fortify(st: BattleState, faction: string, level: number) {
   const ways = level >= 2 ? [key({ col: WALL_COL, row: 3 })] : middleFirst(['8,0', '8,2', '8,4', '8,6']);
   const order = { shoot: [...middleFirst(t.works), ...col(9), ...col(10)], melee: [...ways, ...middleFirst(t.works), ...col(9), ...col(10)] };
   const taken = new Set(st.stacks.filter(s => s.side === 0).map(s => key(s.hex)));
-  const blocked = (k: string) => taken.has(k) || st.rocks.includes(k);
+  const full = (k: string) => taken.has(k) || st.rocks.includes(k);
   const garrison = st.stacks.filter(s => s.side === 1);
   for (const s of [...garrison.filter(isShooter), ...garrison.filter(s => !isShooter(s))]) {
-    const k = (isShooter(s) ? order.shoot : order.melee).find(x => !blocked(x));
+    const k = (isShooter(s) ? order.shoot : order.melee).find(x => !full(x));
     if (!k) continue;
     s.hex = fromKey(k);
     taken.add(k);
@@ -254,6 +258,11 @@ export const byId = (st: BattleState, id: string): Stack => st.stacks.find(s => 
 export const activeStack = (st: BattleState): Stack | null => (st.active ? byId(st, st.active) : null);
 export const stackAt = (st: BattleState, h: Hex): Stack | undefined => st.stacks.find(s => s.count > 0 && same(s.hex, h));
 export const isWoods = (st: BattleState, h: Hex): boolean => st.woods.includes(key(h));
+/** Ground no one can stand on: rocks and deep water. */
+export const blocked = (st: BattleState, h: Hex): boolean => st.rocks.includes(key(h)) || !!st.deep?.includes(key(h));
+/** Wading at a ford: 2 movement a hex, and every hit on a unit standing in it does WADING more damage. */
+export const inShallows = (st: BattleState, h: Hex): boolean => !!st.shallows?.includes(key(h));
+export const WADING = 0.25;
 export const isCover = (st: BattleState, h: Hex): boolean => isWoods(st, h) || st.works.includes(key(h));
 export const isShooter = (s: Stack): boolean => unitOf(s).range > 0;
 
@@ -269,6 +278,8 @@ export const overWall = (st: BattleState, from: Hex, to: Hex): boolean => walled
 
 /** Fire at a unit on a strong town wall (walls 2: a stone rampart or a fortified palisade) does a third of its damage. */
 export const RAMPART_COVER = 1 / 3;
+/** Could Fieldworks be raised here: empty, dry ground that isn't cover already. */
+export const canDig = (st: BattleState, h: Hex): boolean => !stackAt(st, h) && !isCover(st, h) && !blocked(st, h) && !inShallows(st, h);
 /** Is h a hex of a strong town wall (walls 2 or more)? */
 export const onRampart = (st: BattleState, h: Hex): boolean =>
   !!st.walls && st.walls.level >= 2 && h.col === WALL_COL && h.row !== 3 && st.works.includes(key(h));
@@ -328,7 +339,8 @@ export function moraleOf(st: BattleState, s: Stack): number {
 }
 
 function moveCost(st: BattleState, s: Stack, h: Hex): number {
-  if (st.rocks.includes(key(h))) return Infinity;
+  if (blocked(st, h)) return Infinity;
+  if (inShallows(st, h)) return 2;
   if (isWoods(st, h)) {
     if (has(s, 'heavy')) return Infinity;
     return has(s, 'woodland') ? 1 : 2;
@@ -406,6 +418,7 @@ export function damageRoll(st: BattleState, a: Stack, d: Stack, o: HitOpts): { d
   let mult = diff >= 0 ? 1 + 0.05 * Math.min(diff, 40) : 1 - 0.025 * Math.min(-diff, 28);
   // cover: shots at a unit in woods or works, and blows struck over a wall at the unit behind it
   const cover = o.ranged ? isCover(st, d.hex) : overWall(st, o.from, d.hex);
+  if (inShallows(st, d.hex)) mult *= 1 + WADING;
   if (cover) mult *= o.ranged && onRampart(st, d.hex) ? RAMPART_COVER : 0.5;
   if (o.ranged) {
     if (distance(o.from, d.hex) > ua.range) mult *= 0.5;
@@ -676,7 +689,7 @@ function useAbility(st: BattleState, side: SideIndex, a: Extract<Action, { type:
     walk(st, s, a.hex, SLIP, events);
   } else {
     const h = a.hex;
-    if (!h || !inBounds(h) || stackAt(st, h) || isCover(st, h) || st.rocks.includes(key(h))) throw new Error('fieldworks need an empty open hex');
+    if (!h || !inBounds(h) || !canDig(st, h)) throw new Error('fieldworks need an empty open hex');
     if (!alive(st).some(s => s.side === side && distance(s.hex, h) === 1)) throw new Error('fieldworks must be next to one of your units');
     st.works.push(key(h));
   }

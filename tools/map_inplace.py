@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 T = 48
-SIZE = {'town': 6.6, 'mine': 2.2, 'tower': 2.0, 'pickup': 1.2, 'guard': 1.8, 'hero': 1.7, 'village': 2.6, 'landing': 1.9}
+SIZE = {'town': 6.6, 'mine': 2.2, 'tower': 2.0, 'pickup': 1.2, 'guard': 1.8, 'hero': 1.7, 'village': 2.6, 'landing': 1.9, 'site': 2.0}
 
 
 def frange(a, b, step=4):
@@ -65,8 +65,9 @@ def main():
             px, py, ax, ay = o['tile'][0] * T, (o['tile'][1] + 1) * T, 0.5, 0.95
             z = py - T
         else:
-            if sp.height * s > T * 2.4:
-                s = T * 2.4 / sp.height
+            tall = T * (1.35 if o['type'] == 'pickup' else 2.4)
+            if sp.height * s > tall:
+                s = tall / sp.height
             px, py, ax, ay = o['tile'][0] * T + T / 2, o['tile'][1] * T + T / 2 + T * 0.35, 0.5, 0.82
             z = o['tile'][1] * T + T / 2
         if o.get('flip'):

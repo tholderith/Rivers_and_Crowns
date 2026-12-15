@@ -10,8 +10,8 @@ North America around 1700. This is a personal project; none of it is meant as re
 | | |
 |---|---|
 | Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing; two maps (the River Basin and the Lake Crossing) and four scenarios, vs AI or hotseat; a three-chapter campaign for any faction |
-| Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 222 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`, `COMMANDS=1`) |
+| Code | ~7,200 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
+| Tests | 259 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`, `COMMANDS=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
 | Heroes | 12 (3 per faction), each with a portrait, a map figure and a walk cycle |
 | Install | A production build is an installable web app that plays offline (`src/pwa.ts`, `pwa/`); see the README. The artifact link plays online only. |
@@ -43,7 +43,12 @@ North America around 1700. This is a personal project; none of it is meant as re
 - Game and AI-vs-AI campaigns build a battle the same way (`encounterBattle` in `world.ts`), so the campaign
   reports include real sieges.
 - A scoring battle AI; AI-vs-AI fights auto-resolve. In a siege it marches for the gate, keeps the gate held and
-  doesn't sally out past the wall without good reason.
+  doesn't sally out past the wall without good reason. In a long stand-off melee troops stop waiting under cover and
+  close in.
+- Every fight on the map has its own ground (2026-12-15, `src/sim/fields.ts`): woods and rocks from the seed, the same
+  on both sides column for column. Fights on a ford or portage are fought at the river: deep water no one crosses,
+  and shallows that take 2 movement a hex, where every hit on a unit does a quarter more damage. In winter the
+  river is frozen right across.
 - HoMM-style cursors: boot (move), crosshair or arrow (fire, with a "½" badge for half damage),
   a sword pointing the way the blow lands, flag (Rally), spade (Fieldworks).
 
@@ -84,6 +89,25 @@ North America around 1700. This is a personal project; none of it is meant as re
 - Cursor and target ring show what a click does (move, enter, attack, claim, pick up, talk,
   visit, exchange); the tooltip starts with the same action for touch screens, and says why a tile can't be
   reached (deep water, rock, guards in the way, your own hero blocking).
+- Finds (2026-12-15, `src/sim/finds.ts`): 16 pieces of hero equipment (`src/data/equipment.json`), a few on each map,
+  drawn for each game from its seed. What a hero carries adds up (stats, movement, sight, morale, damage, surgery,
+  discounts) and shows in the side panel. Heroes side by side can hand it over in the Exchange window. A beaten
+  hero's equipment goes to the winner; guards who beat a hero keep it until someone clears them. A campaign hero
+  brings theirs into the next chapter.
+- Places with a choice (`src/data/events.json`): a burned trading house, an old battlefield, a cairn, a cabin, a
+  beached canoe, a wayside shelter. Each game draws an event for each place (12 in all, two choices each, with what
+  they cost and give on the button). The first choice settles a place; walking on leaves it for later. The AI uses
+  equipment and places too.
+- Fresh layout (title screen, `src/sim/shuffle.ts`): mines, finds, wild guards and places are laid out afresh from the
+  seed. Each may only move to ground about as far from both towns as its drawn place (within 5.5 tiles of open
+  ground), finds trade contents only on their own side, wild guards change kind but keep their strength, and whatever
+  could be reached without a fight still can. Towns, villages, crossings and river posts stay put.
+- Seasons: winter comes on day 15 (or never: "Autumn only" on the title screen). The fords freeze and cost no more
+  than open ground, boats stop at the ice, every march is a tenth shorter (not with snowshoes), fields yield half
+  (fishing camps don't), and fur contracts pay half as much again. Both maps and all seven battlefields have a
+  painted winter version; snow on the sprites is worked out from the autumn art (`src/render/snow.ts`).
+- The side panel and the log always show the player's own side, also while the AI moves; the rival's building,
+  recruiting and finds stay out of the log.
 - Keys: H (or Tab) next hero, T town, Space march the planned route, E end turn, Esc close; arrows/WASD scroll.
 - A morning report at the start of each human turn: overnight income, a new week's recruits, posts and mines
   lost, heroes beaten, and the enemy heroes in sight (with a Show button).
@@ -93,7 +117,7 @@ North America around 1700. This is a personal project; none of it is meant as re
   Save / load on the map and Saved games on the title screen (`src/ui/saves.ts`, `savesDialog.ts`). A slot can be
   exported as a piece of text (about 4 KB on day 1) or a file and imported in another browser, so a game can move
   between the artifact and the installed app; a campaign chapter takes its campaign along. Imports are checked: a save
-  with unknown units or factions, or with markup in its text, is refused.
+  with unknown units, factions or finds, or with markup in its text, is refused.
 
 ### Towns
 - Ten buildings per faction, drawn onto the town painting as they are built (layered art).
@@ -154,6 +178,28 @@ Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trad
 
 ## Latest test results (2026-12-15)
 
+- With finds, varied battlefields, winter and the larger English start army (20 campaigns per ordered pairing on the
+  basin, 12 on the lake, Normal; about ±5 points a row on the basin):
+
+  | | Basin, as drawn | Basin, fresh layouts | Lake | Basin before all this |
+  |---|---|---|---|---|
+  | Wabanaki | 58% | 52% | 86% | 61% |
+  | French | 59% | 51% | 19% | 42% |
+  | Haudenosaunee | 43% | 46% | 43% | 52% |
+  | English | 39% | 51% | 51% | 45% |
+  | West seat | 52% | 45% | 48% | 45% |
+
+  One feature off at a time: winter, fresh layouts and the new battlefields each move little; the finds (equipment or
+  places, either alone) lift the French against the English from 40% to about 70%. Without any change the English
+  fell to 28%, so their start army grew (Militia 17 to 22, Rangers 10 to 11, Regulars 7 to 8). A quicker English march
+  (22 instead of 20) evened things out about as well, but the slow march is part of who they are.
+- 240 AI battles on each kind of field: median 7–9 rounds, the longest 41, no draws. The river adds about a round.
+- 259 unit tests pass (11 gated reports skipped). New: finds, places, fresh layouts and winter (`tests/finds.test.ts`),
+  battlefields (`tests/fields.test.ts`), snow, winter paintings and walk strips (`tests/snow.test.ts`). Campaign runs
+  take `FRESH=1` (fresh layouts) and `WINTER=0` (autumn only).
+
+Earlier the same day, before the finds:
+
 - River basin with the faction commands (20 campaigns per ordered pairing, 240 in all, Normal), against the same seeds
   with the commands switched off:
 
@@ -173,7 +219,7 @@ Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trad
 - Equal armies by `armyPower`, with and without each side's own command (`COMMANDS=1`, 24 seeds): Make Ready +15
   points, Press On and Sudden Rush +3, Slip Away +1. The report also shows French armies losing to equal English
   ones 93% of the time: `armyPower` overrates the French there or underrates the English. Look at it in the balance pass.
-- 222 unit tests pass (11 gated reports skipped), including the commands (`tests/commands.test.ts`), saved games
+- 222 unit tests passed then (11 gated reports skipped), including the commands (`tests/commands.test.ts`), saved games
   (`tests/saves.test.ts`), the installable app (`tests/pwa.test.ts`), boats (`tests/boats.test.ts`), the communities
   (`tests/communities.test.ts`), the campaign (`tests/chapters.test.ts`) and the landing watch, the gate and the
   AI's sense of danger (`tests/landingWatch.test.ts`).
@@ -269,9 +315,14 @@ Phase 1 results (French and Haudenosaunee only, before the faction pass):
   pass brought the west seat to 52% overall.
 - Balance is only checked at Normal; Easy and Hard (which leaned Haudenosaunee in Phase 1) still need a run with
   four factions. The Haudenosaunee result swings a lot on about 20 points of start army.
-- Art weak spots: the two English riders' walk frames show the horse more side-on than the idle figure (a small
-  turn when they start walking); the Sagamore's group walks a little more spread out than it stands. Fixed
-  2026-12-08: the English level-2 siege wall is now the Star Fort's grey fieldstone and turf (it read as an
+- The French win 59% on the basin as drawn and the English 39% (2026-12-15): finds reward a quick march. On fresh
+  layouts all four are within 46–52%. For the balance pass.
+- In winter the town screens stay in autumn: only the maps, the battlefields and the sprites have snow.
+- Fixed 2026-12-15: heroes shrank about 7% when they started walking (every hero), and the English riders and the
+  Sagamore's group stood differently from how they walked; the dark block of water in the empty English bay; half a
+  soldier and palisade stumps on the same screen; background left between some heroes' legs; during the AI's turn the
+  side panel showed its heroes and towns, and the log its building and recruiting.
+- Art: fixed 2026-12-08: the English level-2 siege wall is now the Star Fort's grey fieldstone and turf (it read as an
   earthwork), and the empty English and Wabanaki town screens have painted meadow instead of a flat copied-grass
   fill (`tools/town_meadow.py`). (Fixed 2026-12-07: the English Star Fort is one stone rampart with bastions, the
   Wabanaki Fortified Palisade is the stockade made stronger in its own style, and the council house is a long bark

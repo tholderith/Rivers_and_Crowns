@@ -6,7 +6,7 @@ import MASKS from '../data/mapMask.json';
 import BOUNDS from '../data/spriteBounds.json';
 
 /** Sprite width in tiles. Towns fill their 6×4 footprint. */
-export const SIZE: Record<string, number> = { town: 6.6, mine: 2.2, tower: 2.0, pickup: 1.2, guard: 1.8, hero: 1.7, village: 2.6, landing: 1.9 };
+export const SIZE: Record<string, number> = { town: 6.6, mine: 2.2, tower: 2.0, pickup: 1.2, guard: 1.8, hero: 1.7, village: 2.6, landing: 1.9, site: 2.0 };
 
 export interface Bounds { w: number; h: number; box: [number, number, number, number]; bytes?: number; water?: number[][] }
 export const SPRITE_BOUNDS = BOUNDS as unknown as Record<string, Bounds>;
@@ -28,7 +28,8 @@ export function placeObject(o: { type: string; tile: Tile; flip?: boolean }, b: 
     x = o.tile[0] * TILE; y = (o.tile[1] + 1) * TILE; ax = 0.5; ay = 0.95;
     z = y - TILE; // heroes at the gate draw in front
   } else {
-    if (b.h * scale > TILE * 2.4) scale = (TILE * 2.4) / b.h;
+    const tall = TILE * (o.type === 'pickup' ? 1.35 : 2.4); // a lantern is no bigger than a chest
+    if (b.h * scale > tall) scale = tall / b.h;
     x = o.tile[0] * TILE + TILE / 2; y = o.tile[1] * TILE + TILE / 2 + TILE * 0.35; ax = 0.5; ay = 0.82;
     z = o.tile[1] * TILE + TILE / 2;
   }

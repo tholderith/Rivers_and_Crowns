@@ -94,9 +94,11 @@ export const portraitUrl = (id: string): string =>
   missingPortraits.has(id) ? portraitPath(`${FACTIONS[FACTION_IDS[0]].townHero.portrait.slice(0, 4)}-0${Number(id.slice(-1)) || 1}`) : portraitPath(id);
 
 /** Load the textures of one battle: only the units in it, so a faction with missing art cannot break other battles. */
-export async function loadBattleTextures(background: string, units: string[] = Object.keys(UNITS)): Promise<Record<string, Texture>> {
+/** A battlefield's painting, or the same ground under snow. */
+export const fieldUrl = (background: string, winter = false): string => asset(`scenes/${background}${winter ? '-winter' : ''}.webp`);
+export async function loadBattleTextures(background: string, units: string[] = Object.keys(UNITS), winter = false): Promise<Record<string, Texture>> {
   await probeArt(units);
-  const urls: string[] = [asset(`scenes/${background}.webp`), ...Object.values(PROPS)];
+  const urls: string[] = [fieldUrl(background, winter), ...Object.values(PROPS)];
   for (const w of Object.values(SIEGE_WALLS)) for (const lvl of Object.values(w)) urls.push(...Object.values(lvl));
   for (const id of new Set(units)) for (const p of POSES) urls.push(poseUrl(id, p));
   const loaded = await Assets.load([...new Set(urls)]);

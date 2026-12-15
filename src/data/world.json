@@ -31,382 +31,42 @@
   "..........ffff.~~~~~~~.ffffffff.fffffff."
  ],
  "objects": [
-  {
-   "id": "town-fr",
-   "type": "town",
-   "faction": "french",
-   "name": "Fort Saint-Laurent",
-   "tile": [
-    5,
-    12
-   ],
-   "sprite": "L-01/L-01-01",
-   "owner": 0
-  },
-  {
-   "id": "town-hd",
-   "type": "town",
-   "faction": "haudenosaunee",
-   "name": "Kanyen Town",
-   "tile": [
-    36,
-    13
-   ],
-   "sprite": "L-02/L-02-01",
-   "owner": 1
-  },
-  {
-   "id": "mine-saw",
-   "type": "mine",
-   "kind": "timber",
-   "name": "Sawmill",
-   "income": {
-    "timber": 2
-   },
-   "tile": [
-    11,
-    10
-   ],
-   "sprite": "L-04/L-04-01"
-  },
-  {
-   "id": "mine-lumber",
-   "type": "mine",
-   "kind": "timber",
-   "name": "Lumber Camp",
-   "income": {
-    "timber": 1
-   },
-   "tile": [
-    30,
-    18
-   ],
-   "sprite": "L-04/L-04-01"
-  },
-  {
-   "id": "mine-farm",
-   "type": "mine",
-   "kind": "provisions",
-   "name": "Farmstead",
-   "income": {
-    "provisions": 2
-   },
-   "tile": [
-    5,
-    18
-   ],
-   "sprite": "L-04/L-04-04"
-  },
-  {
-   "id": "mine-iron",
-   "type": "mine",
-   "kind": "iron",
-   "name": "Iron Mine",
-   "income": {
-    "iron": 1
-   },
-   "tile": [
-    28,
-    10
-   ],
-   "sprite": "L-04/L-04-02"
-  },
-  {
-   "id": "mine-weir",
-   "type": "mine",
-   "kind": "provisions",
-   "name": "Fishing Camp",
-   "income": {
-    "provisions": 2
-   },
-   "tile": [
-    26,
-    21
-   ],
-   "sprite": "L-04/L-04-05"
-  },
-  {
-   "id": "post-island",
-   "type": "mine",
-   "kind": "coin",
-   "name": "Island Trading Post",
-   "income": {
-    "coin": 250
-   },
-   "tile": [
-    20,
-    12
-   ],
-   "sprite": "L-05/L-05-02"
-  },
-  {
-   "id": "ford-blockhouse",
-   "type": "mine",
-   "kind": "route",
-   "name": "Ford Blockhouse",
-   "income": {
-    "coin": 100
-   },
-   "tile": [
-    18,
-    14
-   ],
-   "sprite": "L-05/L-05-04"
-  },
-  {
-   "id": "portage-camp",
-   "type": "mine",
-   "kind": "route",
-   "name": "Portage Camp",
-   "income": {
-    "coin": 100
-   },
-   "tile": [
-    26,
-    17
-   ],
-   "sprite": "L-06/L-06-01"
-  },
-  {
-   "id": "village",
-   "type": "village",
-   "name": "Riverside Village",
-   "tile": [
-    15,
-    20
-   ],
-   "sprite": "L-03/L-03-01",
-   "owner": null,
-   "stock": {
-    "U-HD-01": 8,
-    "U-HD-02": 10
-   }
-  },
-  {
-   "id": "tower-west",
-   "type": "tower",
-   "name": "Lookout Tower",
-   "radius": 12,
-   "tile": [
-    9,
-    3
-   ],
-   "sprite": "L-05/L-05-03"
-  },
-  {
-   "id": "pk-chest",
-   "type": "pickup",
-   "give": {
-    "coin": 500
-   },
-   "tile": [
-    2,
-    4
-   ],
-   "sprite": "L-07/L-07-05"
-  },
-  {
-   "id": "pk-logs",
-   "type": "pickup",
-   "give": {
-    "timber": 5
-   },
-   "tile": [
-    10,
-    20
-   ],
-   "sprite": "L-07/L-07-02"
-  },
-  {
-   "id": "pk-iron",
-   "type": "pickup",
-   "give": {
-    "iron": 3
-   },
-   "tile": [
-    32,
-    16
-   ],
-   "sprite": "L-07/L-07-03"
-  },
-  {
-   "id": "pk-corn",
-   "type": "pickup",
-   "give": {
-    "provisions": 5
-   },
-   "tile": [
-    35,
-    6
-   ],
-   "sprite": "L-07/L-07-04"
-  },
-  {
-   "id": "pk-satchel",
-   "type": "pickup",
-   "give": {
-    "coin": 300
-   },
-   "bonus": "command",
-   "tile": [
-    21,
-    15
-   ],
-   "sprite": "L-07/L-07-06"
-  },
-  {
-   "id": "pk-map",
-   "type": "pickup",
-   "bonus": "reveal",
-   "tile": [
-    14,
-    22
-   ],
-   "sprite": "L-07/L-07-07"
-  },
-  {
-   "id": "pk-crate",
-   "type": "pickup",
-   "give": {
-    "timber": 3,
-    "iron": 1
-   },
-   "tile": [
-    29,
-    14
-   ],
-   "sprite": "L-07/L-07-01"
-  },
-  {
-   "id": "pk-fire",
-   "type": "pickup",
-   "give": {
-    "coin": 200,
-    "provisions": 2
-   },
-   "tile": [
-    34,
-    24
-   ],
-   "sprite": "L-07/L-07-08"
-  },
-  {
-   "id": "g-wolves",
-   "type": "guard",
-   "name": "Wolf pack",
-   "army": [
-    {
-     "unit": "U-NE-01",
-     "count": 10
-    }
-   ],
-   "tile": [
-    9,
-    7
-   ],
-   "sprite": "L-08/L-08-01"
-  },
-  {
-   "id": "g-deserters",
-   "type": "guard",
-   "name": "Deserters at the ford",
-   "army": [
-    {
-     "unit": "U-NE-03",
-     "count": 14
-    },
-    {
-     "unit": "U-NE-01",
-     "count": 6
-    }
-   ],
-   "tile": [
-    15,
-    13
-   ],
-   "sprite": "L-08/L-08-03"
-  },
-  {
-   "id": "g-bear",
-   "type": "guard",
-   "name": "Black bear",
-   "army": [
-    {
-     "unit": "U-NE-02",
-     "count": 3
-    }
-   ],
-   "tile": [
-    27,
-    12
-   ],
-   "sprite": "L-08/L-08-02"
-  },
-  {
-   "id": "g-toughs",
-   "type": "guard",
-   "name": "River brigands at the portage",
-   "army": [
-    {
-     "unit": "U-NE-05",
-     "count": 10
-    },
-    {
-     "unit": "U-NE-03",
-     "count": 8
-    }
-   ],
-   "tile": [
-    24,
-    17
-   ],
-   "sprite": "L-08/L-08-04"
-  },
-  {
-   "id": "g-cat-west",
-   "type": "guard",
-   "name": "Catamounts",
-   "army": [
-    {
-     "unit": "U-NE-04",
-     "count": 4
-    }
-   ],
-   "tile": [
-    3,
-    5
-   ],
-   "sprite": "U-NE-04/U-NE-04-01"
-  },
-  {
-   "id": "g-cat-east",
-   "type": "guard",
-   "name": "Catamounts",
-   "army": [
-    {
-     "unit": "U-NE-04",
-     "count": 4
-    }
-   ],
-   "tile": [
-    33,
-    23
-   ],
-   "sprite": "U-NE-04/U-NE-04-01"
-  },
-  {
-   "id": "traders",
-   "type": "village",
-   "community": "traders",
-   "name": "Fur Traders' Post",
-   "tile": [
-    23,
-    10
-   ],
-   "sprite": "L-06/L-06-03",
-   "owner": null,
-   "stock": {}
-  }
+  {"id": "town-fr", "type": "town", "faction": "french", "name": "Fort Saint-Laurent", "tile": [5, 12], "sprite": "L-01/L-01-01", "owner": 0},
+  {"id": "town-hd", "type": "town", "faction": "haudenosaunee", "name": "Kanyen Town", "tile": [36, 13], "sprite": "L-02/L-02-01", "owner": 1},
+  {"id": "mine-saw", "type": "mine", "kind": "timber", "name": "Sawmill", "income": {"timber": 2}, "tile": [11, 10], "sprite": "L-04/L-04-01"},
+  {"id": "mine-lumber", "type": "mine", "kind": "timber", "name": "Lumber Camp", "income": {"timber": 1}, "tile": [30, 18], "sprite": "L-04/L-04-01"},
+  {"id": "mine-farm", "type": "mine", "kind": "provisions", "name": "Farmstead", "income": {"provisions": 2}, "tile": [5, 18], "sprite": "L-04/L-04-04", "crop": true},
+  {"id": "mine-iron", "type": "mine", "kind": "iron", "name": "Iron Mine", "income": {"iron": 1}, "tile": [28, 10], "sprite": "L-04/L-04-02"},
+  {"id": "mine-weir", "type": "mine", "kind": "provisions", "name": "Fishing Camp", "income": {"provisions": 2}, "tile": [26, 21], "sprite": "L-04/L-04-05"},
+  {"id": "post-island", "type": "mine", "kind": "coin", "name": "Island Trading Post", "income": {"coin": 250}, "tile": [20, 12], "sprite": "L-05/L-05-02"},
+  {"id": "ford-blockhouse", "type": "mine", "kind": "route", "name": "Ford Blockhouse", "income": {"coin": 100}, "tile": [18, 14], "sprite": "L-05/L-05-04"},
+  {"id": "portage-camp", "type": "mine", "kind": "route", "name": "Portage Camp", "income": {"coin": 100}, "tile": [26, 17], "sprite": "L-06/L-06-01"},
+  {"id": "village", "type": "village", "name": "Riverside Village", "tile": [15, 20], "sprite": "L-03/L-03-01", "owner": null, "stock": {"U-HD-01": 8, "U-HD-02": 10}},
+  {"id": "tower-west", "type": "tower", "name": "Lookout Tower", "radius": 12, "tile": [9, 3], "sprite": "L-05/L-05-03"},
+  {"id": "pk-chest", "type": "pickup", "give": {"coin": 500}, "tile": [2, 4], "sprite": "L-07/L-07-05"},
+  {"id": "pk-logs", "type": "pickup", "give": {"timber": 5}, "tile": [10, 20], "sprite": "L-07/L-07-02"},
+  {"id": "pk-iron", "type": "pickup", "give": {"iron": 3}, "tile": [32, 16], "sprite": "L-07/L-07-03"},
+  {"id": "pk-corn", "type": "pickup", "give": {"provisions": 5}, "tile": [35, 6], "sprite": "L-07/L-07-04"},
+  {"id": "pk-satchel", "type": "pickup", "give": {"coin": 300}, "bonus": "command", "tile": [21, 15], "sprite": "L-07/L-07-06"},
+  {"id": "pk-map", "type": "pickup", "bonus": "reveal", "tile": [14, 22], "sprite": "L-07/L-07-07"},
+  {"id": "pk-crate", "type": "pickup", "give": {"timber": 3, "iron": 1}, "tile": [29, 14], "sprite": "L-07/L-07-01"},
+  {"id": "pk-fire", "type": "pickup", "give": {"coin": 200, "provisions": 2}, "tile": [34, 24], "sprite": "L-07/L-07-08"},
+  {"id": "g-wolves", "type": "guard", "name": "Wolf pack", "army": [{"unit": "U-NE-01", "count": 10}], "tile": [9, 7], "sprite": "L-08/L-08-01"},
+  {"id": "g-deserters", "type": "guard", "fixed": true, "name": "Deserters at the ford", "army": [{"unit": "U-NE-03", "count": 14}, {"unit": "U-NE-01", "count": 6}], "tile": [15, 13], "sprite": "L-08/L-08-03"},
+  {"id": "g-bear", "type": "guard", "name": "Black bear", "army": [{"unit": "U-NE-02", "count": 3}], "tile": [27, 12], "sprite": "L-08/L-08-02"},
+  {"id": "g-toughs", "type": "guard", "fixed": true, "name": "River brigands at the portage", "army": [{"unit": "U-NE-05", "count": 10}, {"unit": "U-NE-03", "count": 8}], "tile": [24, 17], "sprite": "L-08/L-08-04"},
+  {"id": "g-cat-west", "type": "guard", "name": "Catamounts", "army": [{"unit": "U-NE-04", "count": 4}], "tile": [3, 5], "sprite": "U-NE-04/U-NE-04-01"},
+  {"id": "g-cat-east", "type": "guard", "name": "Catamounts", "army": [{"unit": "U-NE-04", "count": 4}], "tile": [33, 23], "sprite": "U-NE-04/U-NE-04-01"},
+  {"id": "traders", "type": "village", "community": "traders", "name": "Fur Traders' Post", "tile": [23, 10], "sprite": "L-06/L-06-03", "owner": null, "stock": {}},
+  {"id": "it-west", "type": "pickup", "item": "?", "tile": [8, 8], "sprite": "I-03/I-03-01"},
+  {"id": "it-east", "type": "pickup", "item": "?", "tile": [28, 13], "sprite": "I-03/I-03-01"},
+  {"id": "it-west-far", "type": "pickup", "item": "?", "tile": [1, 23], "sprite": "I-03/I-03-01"},
+  {"id": "it-east-far", "type": "pickup", "item": "?", "tile": [38, 22], "sprite": "I-03/I-03-01"},
+  {"id": "site-west", "type": "site", "kind": "?", "tile": [13, 6], "sprite": "L-06/L-06-02"},
+  {"id": "site-west-2", "type": "site", "kind": "?", "tile": [7, 20], "sprite": "L-06/L-06-02"},
+  {"id": "site-east", "type": "site", "kind": "?", "tile": [38, 17], "sprite": "L-06/L-06-02"},
+  {"id": "site-east-2", "type": "site", "kind": "?", "tile": [37, 7], "sprite": "L-06/L-06-02"},
+  {"id": "site-shore", "type": "site", "kind": "canoe", "tile": [18, 16], "sprite": "S-01/S-01-09"}
  ],
  "players": [
   {

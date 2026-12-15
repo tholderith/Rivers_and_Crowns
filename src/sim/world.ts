@@ -12,7 +12,10 @@ import scenariosJson from '../data/scenarios.json';
 import buildingsJson from '../data/buildings.json';
 import skillsJson from '../data/skills.json';
 import { DEFAULT_FACTIONS, factionOf } from '../data/factions';
+import { shuffleMap } from './shuffle';
+import { type Field, layField } from './fields';
 import communitiesJson from '../data/communities.json';
+import { EVENTS, type Effect, ITEMS, ITEM_IDS, PLACES, type SiteChoice, eventsOf, itemSum } from './finds';
 import { type ArmySetup, type BattleState, type Hero, type Trait, UNITS, battleInfo, createCustomBattle, fortify } from './battle';
 
 export interface BuildingDef {
@@ -51,7 +54,7 @@ export const MAX_SKILL_LEVEL = 3;
 
 export interface WObject {
   id: string;
-  type: 'town' | 'mine' | 'tower' | 'pickup' | 'guard' | 'village' | 'landing';
+  type: 'town' | 'mine' | 'tower' | 'pickup' | 'guard' | 'village' | 'landing' | 'site';
   name?: string;
   faction?: string;
   kind?: string;
@@ -71,6 +74,12 @@ export interface WObject {
   flip?: boolean; // draw the sprite mirrored (landings: the jetty faces the water)
   watch?: string; // landings: the town (by id) that keeps a watch here; its owner sees every boat on the water
   community?: string; // villages: which kind of community (communities.json); none = a plain village
+  fixed?: boolean; // stays put when a map is laid out afresh (the guards of a crossing)
+  crop?: boolean; // mines: fields, which yield half in winter
+  item?: string; // pickups: a piece of equipment lying here (equipment.json); '?' on a map: drawn for each game
+  loot?: string[]; // guards: equipment they took from a hero they beat; whoever clears them gets it
+  event?: string; // sites: what is found here (events.json), drawn for each game from the site's kind
+  used?: boolean; // sites: someone has made the choice here; it is only scenery now
 }
 
 /** A hero as defined in world.json (the hire pool). */
@@ -108,6 +117,7 @@ export interface HeroState {
   skills: Record<string, number>; // skill id -> level 1..3
   pendingSkills: [string, string][]; // one pair of choices per level gained; the first is applied next
   afloat?: boolean; // in a boat hired at a landing: moves over water, and steps ashore anywhere
+  items?: string[]; // equipment found on the map (equipment.json)
 }
 
 export interface PlayerState {
@@ -146,10 +156,13 @@ export interface WorldState {
   winner: number | null;
   winReason: WinReason | null;
   log: string[];
+  logFor?: number[]; // who each log line is for: a player, or -1 for everyone (missing in older saves: everyone)
   difficulty?: Difficulty[]; // per player; missing in older saves (= normal)
   map?: string; // which map (MAPS); missing in older saves (= basin)
   scenario?: string; // which scenario (SCENARIOS): its goals; missing in older saves (= basin)
   chapter?: number; // a chapter of the campaign (src/sim/campaign.ts), counted from 0; missing in a single game
+  winterFrom?: number; // the day winter begins (0 or missing: never)
+  shuffled?: boolean; // mines, guards and finds were laid out afresh for this game (src/sim/shuffle.ts)
 }
 
 export type WorldEvent =
@@ -159,11 +172,13 @@ export type WorldEvent =
   | { type: 'reveal'; player: number }
   | { type: 'town'; player: number; hero: string; object: string }
   | { type: 'village'; player: number; hero: string; object: string } // any community (a village, fishers, traders)
+  | { type: 'site'; player: number; hero: string; object: string } // a place with a choice to make
   | { type: 'encounter'; player: number; encounter: Encounter }
   | { type: 'level'; player: number; hero: string; level: number }
   | { type: 'defeat'; player: number; hero: string }
   | { type: 'day'; day: number; income: Partial<Record<Res, number>>[] }
   | { type: 'turn'; player: number }
+  | { type: 'winter' } // the first day of winter
   | { type: 'win'; player: number; how: WinReason };
 
 export const TILE = 48;
@@ -191,6 +206,8 @@ export interface Scenario {
   routeDays?: number;
   /** Extra starting resources for each side, by seat. */
   bonus?: Partial<Record<Res, number>>[];
+  /** The day winter begins (default WINTER_DAY). */
+  winterDay?: number;
 }
 export const SCENARIOS = scenariosJson as unknown as Scenario[];
 export const scenarioOf = (id = 'basin'): Scenario => SCENARIOS.find(s => s.id === id) ?? SCENARIOS[0];
@@ -201,6 +218,27 @@ export const mapWidth = (st: WorldState): number => st.terrain[0].length;
 export const mapHeight = (st: WorldState): number => st.terrain.length;
 /** Days of holding every route post that win this game (0: the routes don't win here). */
 export const routeDaysToWin = (st: WorldState): number => { const sc = scenarioOf(st.scenario); return sc.routes === false ? 0 : sc.routeDays ?? ROUTE_DAYS; };
+/** Winter begins on this day (week 3) unless the scenario or the player says otherwise. */
+export const WINTER_DAY = 15;
+export const isWinter = (st: WorldState): boolean => !!st.winterFrom && st.day >= st.winterFrom;
+/** What snow leaves of a hero's movement. */
+export const SNOW_MOVE = 0.9;
+/** Winter furs: contracts signed or running in winter pay this much more. */
+export const WINTER_FURS = 1.5;
+
+/** Add a line to the log: for player p alone, or for everyone (-1). */
+function note(st: WorldState, p: number, text: string) {
+  st.logFor = st.logFor ?? st.log.map(() => -1);
+  st.log.push(text);
+  st.logFor.push(p);
+}
+/** The last `n` log lines player p may read, newest first. */
+export function logOf(st: WorldState, p: number, n: number): string[] {
+  const out: string[] = [];
+  for (let i = st.log.length - 1; i >= 0 && out.length < n; i--) if ((st.logFor?.[i] ?? -1) < 0 || st.logFor![i] === p) out.push(st.log[i]);
+  return out;
+}
+
 const k = (t: Tile) => `${t[0]},${t[1]}`;
 const sameTile = (a: Tile, b: Tile) => a[0] === b[0] && a[1] === b[1];
 const cheb = (a: Tile, b: Tile) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
@@ -264,9 +302,34 @@ export function makeHero(def: HeroDef, tile: Tile, army: ArmyStack[]): HeroState
   return h;
 }
 
+/** Choices for a new game beyond sides and scenario. */
+export interface GameOptions {
+  /** Autumn turns to winter (default true). */
+  winter?: boolean;
+  /** Lay out mines, guards and finds afresh from the seed, within fair limits (default false: as the map was drawn). */
+  shuffle?: boolean;
+}
+
+/** A piece of equipment no one has found and that isn't lying anywhere on the map (undefined when all are out). */
+function unusedItem(st: WorldState, ...salt: (string | number)[]): string | undefined {
+  const out = new Set([...st.objects.flatMap(o => [...(o.item && !o.gone ? [o.item] : []), ...(o.loot ?? [])]), ...st.players.flatMap(pl => pl.heroes.flatMap(h => h.items ?? []))]);
+  const free = ITEM_IDS.filter(id => !out.has(id));
+  return free[Math.floor(hash01(st.seed, 'item', ...salt) * free.length)];
+}
+/** Put a piece of equipment on the map in place of another (a campaign hero may bring one that lies there). */
+export function rerollItem(st: WorldState, o: WObject) {
+  o.item = undefined;
+  layItem(o, unusedItem(st, o.id, 'again'));
+}
+function layItem(o: WObject, item: string | undefined) {
+  if (!item) { o.gone = true; return; }
+  o.item = item;
+  o.sprite = ITEMS[item].sprite;
+}
+
 /** A new game. `factions` chooses the faction of each start (west, east; default DEFAULT_FACTIONS): the start
  * town, hero, army and resources follow it. Use mapAi's newWorld to also apply the AI difficulty's starting bonus. */
-export function createWorld(seed = 1, difficulty?: Difficulty[], factions: readonly string[] = DEFAULT_FACTIONS, scenario = 'basin'): WorldState {
+export function createWorld(seed = 1, difficulty?: Difficulty[], factions: readonly string[] = DEFAULT_FACTIONS, scenario = 'basin', options: GameOptions = {}): WorldState {
   const sc = scenarioOf(scenario);
   const wj = MAPS[sc.map];
   if (!wj) throw new Error(`Unknown map: ${sc.map}`);
@@ -274,7 +337,7 @@ export function createWorld(seed = 1, difficulty?: Difficulty[], factions: reado
   fac.forEach(f => { if (!ROSTER[f] || !BUILDINGS[f]) throw new Error(`Unknown faction: ${f}`); });
   const st: WorldState = {
     seed, day: 1, turn: 0, terrain: [...wj.terrain], encounter: null, winner: null, winReason: null, log: [],
-    map: sc.map, scenario: sc.id,
+    map: sc.map, scenario: sc.id, winterFrom: options.winter === false ? 0 : sc.winterDay ?? WINTER_DAY,
     ...(difficulty ? { difficulty: [...difficulty] } : {}),
     objects: wj.objects.map(o => {
       const obj: WObject = { ...o, tile: [...o.tile] as Tile, owner: o.owner ?? null, army: o.army?.map(a => ({ ...a })), stock: o.stock ? { ...o.stock } : undefined };
@@ -297,6 +360,24 @@ export function createWorld(seed = 1, difficulty?: Difficulty[], factions: reado
       routeDays: 0, guidesUntil: 0, tradeWeek: 0, traded: {}, boatmenUntil: 0, contracts: [], scouted: [],
     })),
   };
+  // this game's finds: which equipment lies where, and what waits at each place
+  const drawn = new Set<string>();
+  for (const o of st.objects) {
+    if (o.item === '?') { o.item = undefined; layItem(o, unusedItem(st, o.id)); }
+    if (o.type === 'site') {
+      if (o.kind === '?') { // any kind that doesn't need a shore, each kind once before any comes twice
+        const kinds = Object.keys(PLACES).filter(x => x !== 'canoe' && eventsOf(x).some(id => !drawn.has(id)));
+        const fresh = kinds.filter(x => !st.objects.some(q => q !== o && q.type === 'site' && q.kind === x));
+        const from = fresh.length ? fresh : kinds;
+        o.kind = from[Math.floor(hash01(seed, 'place', o.id) * from.length)];
+        o.sprite = PLACES[o.kind];
+      }
+      const pool = eventsOf(o.kind).filter(id => !drawn.has(id));
+      o.event = pool[Math.floor(hash01(seed, 'event', o.id) * pool.length)];
+      if (o.event) { drawn.add(o.event); o.name = EVENTS[o.event].name; } else o.used = true;
+    }
+  }
+  if (options.shuffle) { shuffleMap(st); st.shuffled = true; }
   // the scenario's setup: more heroes, objects already held, extra resources
   st.players.forEach((pl, i) => {
     for (let n = 1; n < Math.min(MAX_HEROES, sc.heroes ?? 1); n++) {
@@ -334,9 +415,10 @@ export const skillValue = (hero: HeroState, skill: string): number => {
 };
 
 /** The best Diplomacy level among a player's heroes. */
+const penDiscount = (pl: PlayerState): number => Math.max(0, ...pl.heroes.map(h => itemSum(h, 'discount')));
 const diplomacyLevel = (pl: PlayerState): number => Math.max(0, ...pl.heroes.map(h => skillLevel(h, 'diplomacy')));
-/** Discount on village agreements (0..0.5) from Diplomacy. */
-export const agreementDiscount = (st: WorldState, p: number): number => { const l = diplomacyLevel(st.players[p]); return l ? SKILLS.diplomacy.values[l - 1] : 0; };
+/** Discount on village agreements (0..0.6) from Diplomacy and a writing box. */
+export const agreementDiscount = (st: WorldState, p: number): number => { const l = diplomacyLevel(st.players[p]); return Math.min(0.6, (l ? SKILLS.diplomacy.values[l - 1] : 0) + penDiscount(st.players[p])); };
 /** Discount on hiring heroes (0..0.3) from Diplomacy. */
 export const hireDiscount = (st: WorldState, p: number): number => { const l = diplomacyLevel(st.players[p]); return l ? SKILLS.diplomacy.hire![l - 1] : 0; };
 /** What it costs this player to hire a hero. */
@@ -345,9 +427,12 @@ export const hireCost = (st: WorldState, p: number): number => Math.round(HIRE_C
 const maxMoveOf = (h: HeroState) => Math.round(h.moveBase * (1 + skillValue(h, 'logistics')));
 /** Reset a hero's movement allowance to full (after its skills changed outside the game, as a campaign carry does). */
 export function refreshMove(h: HeroState) { h.mpMax = maxMoveOf(h); h.mp = h.mpMax; }
-const sightOf = (h: HeroState) => 8 + (skillLevel(h, 'scouting') ? SKILLS.scouting.values[skillLevel(h, 'scouting') - 1] : 0);
+export const sightOf = (h: HeroState) => 8 + itemSum(h, 'sight') + (skillLevel(h, 'scouting') ? SKILLS.scouting.values[skillLevel(h, 'scouting') - 1] : 0);
 /** Movement a hero gets at the start of its player's turn. */
-export const maxMove = (st: WorldState, p: number, h: HeroState) => h.mpMax + moveBonus(st, p);
+export const maxMove = (st: WorldState, p: number, h: HeroState) =>
+  Math.round((h.mpMax + itemSum(h, 'move') + moveBonus(st, p)) * (isWinter(st) && !itemSum(h, 'snow') ? SNOW_MOVE : 1));
+/** A hero's own stat with what its equipment adds. */
+export const heroStat = (h: HeroState, stat: 'attack' | 'defense' | 'command'): number => h[stat] + itemSum(h, stat as Effect);
 
 /** Experience needed to reach a level: 0, 1000, 2000, 3200, 4600, 6200, 8000, 10000, then +20% a step. */
 const LEVEL_XP = [0, 1000, 2000, 3200, 4600, 6200, 8000, 10000];
@@ -386,7 +471,7 @@ function levelUp(st: WorldState, p: number, hero: HeroState, events: WorldEvent[
   hero[stat] += 1;
   const pair = offerSkills(st, hero, hero.level);
   if (pair) hero.pendingSkills.push(pair);
-  st.log.push(`${hero.name} reaches level ${hero.level} (+1 ${stat}).`);
+  note(st, p, `${hero.name} reaches level ${hero.level} (+1 ${stat}).`);
   events.push({ type: 'level', player: p, hero: hero.id, level: hero.level });
 }
 
@@ -410,7 +495,7 @@ export function chooseSkill(st: WorldState, heroId: string, skill: string): bool
   if (!canTake(hero, skill)) return false;
   hero.skills[skill] = (hero.skills[skill] ?? 0) + 1;
   if (skill === 'logistics') { const mx = maxMoveOf(hero); hero.mp += mx - hero.mpMax; hero.mpMax = mx; }
-  st.log.push(`${hero.name} learns ${SKILLS[skill].name} (level ${hero.skills[skill]}).`);
+  note(st, f.player, `${hero.name} learns ${SKILLS[skill].name} (level ${hero.skills[skill]}).`);
   if (skill === 'scouting') revealAround(st, f.player);
   return true;
 }
@@ -421,8 +506,9 @@ export function battleHero(st: WorldState, heroId: string): Omit<Hero, 'commandM
   if (!f) throw new Error(`no such hero: ${heroId}`);
   const h = f.hero;
   return {
-    name: h.name, portrait: h.portrait, attack: h.attack, defense: h.defense, command: h.command,
-    morale: skillValue(h, 'leadership'), rangedBonus: skillValue(h, 'marksmanship'), meleeBonus: skillValue(h, 'tactics'),
+    name: h.name, portrait: h.portrait, attack: heroStat(h, 'attack'), defense: heroStat(h, 'defense'), command: heroStat(h, 'command'),
+    morale: skillValue(h, 'leadership') + itemSum(h, 'morale'), rangedBonus: skillValue(h, 'marksmanship') + itemSum(h, 'ranged'),
+    meleeBonus: skillValue(h, 'tactics') + itemSum(h, 'melee'),
   };
 }
 
@@ -476,7 +562,7 @@ export function hireHero(st: WorldState, townId: string, heroId: string): boolea
   town.hiredDay = st.day;
   pl.heroes.push(hero);
   revealAround(st, p);
-  st.log.push(`${pl.name} hire ${hero.name} at ${town.name}.`);
+  note(st, p, `${pl.name} hire ${hero.name} at ${town.name}.`);
   return true;
 }
 
@@ -489,7 +575,7 @@ function removeHero(st: WorldState, p: number, heroId: string, events: WorldEven
   if (i < pl.active) pl.active -= 1;
   else if (i === pl.active) pl.active = 0;
   pl.active = Math.max(0, Math.min(pl.active, pl.heroes.length - 1));
-  st.log.push(`${h.name} is beaten and leaves the field; the hero may be hired again.`);
+  note(st, -1, `${h.name} is beaten and leaves the field; the hero may be hired again.`);
   events.push({ type: 'defeat', player: p, hero: h.id });
   if (!pl.heroes.length && !st.objects.some(o => o.type === 'town' && !o.gone && o.owner === p) && st.winner === null) {
     st.winner = (p + 1) % st.players.length;
@@ -503,25 +589,26 @@ function removeHero(st: WorldState, p: number, heroId: string, events: WorldEven
 export const terrainAt = (st: WorldState, t: Tile): string => st.terrain[t[1]]?.[t[0]] ?? '~';
 export const inMap = (st: WorldState, t: Tile) => t[0] >= 0 && t[1] >= 0 && t[0] < mapWidth(st) && t[1] < mapHeight(st);
 
-export interface MoveMods { pathfinding: number; guides: boolean; boatmen?: boolean }
-/** The movement modifiers of a hero: its Pathfinding skill, the village guides and hired boatmen. */
+export interface MoveMods { pathfinding: number; guides: boolean; boatmen?: boolean; ford?: boolean }
+/** The movement modifiers of a hero: its Pathfinding skill and equipment, the village guides and hired boatmen. */
 export function moveMods(st: WorldState, p: number, hero: HeroState): MoveMods {
-  return { pathfinding: skillValue(hero, 'pathfinding'), guides: st.day <= st.players[p].guidesUntil, boatmen: st.day <= (st.players[p].boatmenUntil ?? 0) };
+  return { pathfinding: 1 - (1 - skillValue(hero, 'pathfinding')) * (1 - Math.min(1, itemSum(hero, 'woods'))), ford: itemSum(hero, 'ford') > 0, guides: st.day <= st.players[p].guidesUntil, boatmen: st.day <= (st.players[p].boatmenUntil ?? 0) };
 }
 /** What a boat costs player p at a landing now (nothing while hired boatmen serve it). */
 export const boatFee = (st: WorldState, p: number) => (st.day <= (st.players[p].boatmenUntil ?? 0) ? 0 : factionOf(st.players[p].faction).boat.fee);
 
-/** Movement cost (in tenths of a point) to step onto a tile. */
+/** Movement cost (in tenths of a point) to step onto a tile. In winter the fords are frozen: they cost no more than open ground. */
 export function stepCost(st: WorldState, faction: string, to: Tile, diagonal: boolean, mods?: MoveMods): number {
   const t = terrainAt(st, to);
   const m = factionOf(faction).move;
-  let c = t === '.' ? m.grass : t === 'f' ? (mods?.guides ? Math.min(m.forest, m.grass) : m.forest) : t === 'F' ? m.ford : t === 'P' ? m.portage : Infinity;
+  let c = t === '.' ? m.grass : t === 'f' ? (mods?.guides ? Math.min(m.forest, m.grass) : m.forest) : t === 'F' ? (mods?.ford || isWinter(st) ? Math.min(m.ford, m.grass) : m.ford) : t === 'P' ? (mods?.ford ? Math.min(m.portage, m.grass) : m.portage) : Infinity;
   if (mods?.pathfinding && (t === 'f' || t === 'F')) c = Math.round(m.grass + (c - m.grass) * (1 - mods.pathfinding));
   if (diagonal) c = Math.round(c * 1.4);
   return c;
 }
 
-const WATER = (t: string) => t === '~' || t === 'F';
+/** Water a boat can cross. Frozen fords carry no boats: a boat lands on the ice as on any shore. */
+const WATER = (st: WorldState, t: string) => t === '~' || (t === 'F' && !isWinter(st));
 /** A landing (where boats are hired) on this tile, if any. */
 export const landingAt = (st: WorldState, t: Tile) => st.objects.find(o => o.type === 'landing' && !o.gone && sameTile(o.tile, t));
 /** One step with boats: its cost and whether the hero is afloat after it (Infinity when it can't be taken).
@@ -533,7 +620,7 @@ export function boatStep(st: WorldState, faction: string, to: Tile, diagonal: bo
   const d = (c: number) => (diagonal ? Math.round(c * 1.4) : c);
   const water = boat.water - (mods?.boatmen ? BOATMEN_SPEED : 0);
   if (afloat) {
-    if (WATER(t)) return { cost: d(water), afloat: true };
+    if (WATER(st, t)) return { cost: d(water), afloat: true };
     if (t === 'P' && boat.carried) return { cost: stepCost(st, faction, to, diagonal, mods), afloat: true };
     return { cost: stepCost(st, faction, to, diagonal, mods), afloat: false };
   }
@@ -762,7 +849,7 @@ export function moveHero(st: WorldState, path: Tile[]): WorldEvent[] {
     if (obj) { visit(st, p, hero, obj, events); break; } // visiting an object ends the walk next to it
     if (step.afloat && !hero.afloat) {
       pl.resources.coin -= fee;
-      st.log.push(`${hero.name} ${fee ? `hires a ${boat.name} at the landing (${fee} coin)` : `takes a ${boat.name} with the hired boatmen`}.`);
+      note(st, p, `${hero.name} ${fee ? `hires a ${boat.name} at the landing (${fee} coin)` : `takes a ${boat.name} with the hired boatmen`}.`);
     }
     const ashore = !!hero.afloat && !step.afloat;
     hero.afloat = step.afloat;
@@ -777,32 +864,115 @@ export function moveHero(st: WorldState, path: Tile[]): WorldEvent[] {
   return events;
 }
 
+/** Give a hero a piece of equipment; what it adds to movement and sight counts from now. */
+export function takeItem(st: WorldState, p: number, hero: HeroState, item: string) {
+  const before = maxMove(st, p, hero);
+  hero.items = [...(hero.items ?? []), item];
+  hero.mp += Math.max(0, maxMove(st, p, hero) - before);
+  revealAround(st, p);
+}
+
+/** Hand a piece of equipment from one of the current player's heroes to another standing next to it. */
+export function swapItem(st: WorldState, from: string, to: string, item: string): boolean {
+  const p = st.turn, pl = st.players[p];
+  const a = pl.heroes.find(h => h.id === from), b = pl.heroes.find(h => h.id === to);
+  const i = a?.items?.indexOf(item) ?? -1;
+  if (!a || !b || a === b || i < 0 || cheb(a.tile, b.tile) > 1) return false;
+  a.items = a.items!.filter((_, j) => j !== i);
+  // no marching twice on one pair of boots: the giver loses the movement, the taker gains it tomorrow
+  a.mp = Math.min(a.mp, maxMove(st, p, a));
+  b.items = [...(b.items ?? []), item];
+  revealAround(st, p);
+  return true;
+}
+
+// ------------------------------------------------------------------ places with a choice
+
+/** One choice at a place, as it stands for a hero now. */
+export interface SiteOption { choice: SiteChoice; available: boolean; reason: string; item?: string; troops?: ArmyStack }
+
+/** What a hero can choose at a place, or null when there is nothing (left) to choose. */
+export function siteOffer(st: WorldState, siteId: string, p: number, hero: HeroState): SiteOption[] | null {
+  const o = st.objects.find(x => x.id === siteId && x.type === 'site' && !x.gone);
+  const ev = o?.event ? EVENTS[o.event] : undefined;
+  if (!o || !ev || o.used) return null;
+  const pl = st.players[p];
+  const here = cheb(hero.tile, o.tile) <= 1;
+  return ev.choices.map(choice => {
+    const out: SiteOption = { choice, available: false, reason: '' };
+    if (choice.item) out.item = unusedItem(st, siteId);
+    if (choice.troops) {
+      const unit = Object.keys(growthOf(pl.faction)).find(u => UNITS[u].tier === choice.troops!.tier);
+      if (unit) out.troops = { unit, count: choice.troops.count };
+    }
+    out.reason = !here ? 'No hero here'
+      : choice.cost && !canPay(pl, choice.cost) ? 'Cannot afford it'
+      : choice.item && !out.item ? 'Nothing left to find'
+      : choice.troops && (!out.troops || (hero.army.length >= MAX_STACKS && !hero.army.some(a => a.unit === out.troops!.unit))) ? 'No room in the army' : '';
+    out.available = !out.reason;
+    return out;
+  });
+}
+
+/** Make a choice at a place with the current player's hero standing by it. The first choice settles the place for good. */
+export function chooseAtSite(st: WorldState, siteId: string, heroId: string, index: number): { text: string; events: WorldEvent[] } | null {
+  const p = st.turn, pl = st.players[p];
+  const hero = pl.heroes.find(h => h.id === heroId);
+  const opt = hero && siteOffer(st, siteId, p, hero)?.[index];
+  if (!hero || !opt?.available || st.winner !== null || st.encounter) return null;
+  const o = st.objects.find(x => x.id === siteId)!, c = opt.choice;
+  const events: WorldEvent[] = [], got: string[] = [];
+  if (c.cost) pay(pl, c.cost);
+  if (c.give) { addRes(pl, c.give); got.push(resText(c.give)); }
+  if (c.troops && opt.troops) {
+    const slot = hero.army.find(a => a.unit === opt.troops!.unit);
+    if (slot) slot.count += opt.troops.count; else hero.army.push({ ...opt.troops });
+    got.push(`${opt.troops.count} ${UNITS[opt.troops.unit].name} join`);
+  }
+  if (opt.item && c.item) { takeItem(st, p, hero, opt.item); got.push(`${ITEMS[opt.item].name}: ${ITEMS[opt.item].text.toLowerCase()}`); }
+  if (c.reveal === 'foe') {
+    const foe = st.objects.find(x => x.type === 'town' && !x.gone && x.owner != null && x.owner !== p);
+    if (foe) { revealAround(st, p, 9, foe.tile); got.push(`the land round ${foe.name} is on your map`); }
+  } else if (c.reveal) { revealAround(st, p, c.reveal, o.tile); got.push('the land around is on your map'); }
+  if (c.rest) { hero.mp = maxMove(st, p, hero); got.push('rested, with a full day ahead'); }
+  if (c.day) hero.mp = 0;
+  if (c.xp) { got.push(`${c.xp} experience`); grantXp(st, p, hero, c.xp, events); }
+  o.used = true;
+  const text = `${got.join('; ')}.`;
+  note(st, p, `${hero.name}, ${EVENTS[o.event!].name.toLowerCase()}: ${text}`);
+  return { text: text[0].toUpperCase() + text.slice(1), events };
+}
+
 function visit(st: WorldState, p: number, hero: HeroState, o: WObject, events: WorldEvent[]) {
   const pl = st.players[p];
   if (o.type === 'pickup') {
     o.gone = true;
     if (o.give) addRes(pl, o.give);
     let text = o.give ? `Found ${resText(o.give)}.` : '';
+    if (o.item) { takeItem(st, p, hero, o.item); text += ` Found the ${ITEMS[o.item].name.toLowerCase()}. ${ITEMS[o.item].text}.`; }
     if (o.bonus === 'command') { hero.command += 1; text += ' The dispatches carry new orders: +1 Command.'; }
     if (o.bonus === 'reveal') { revealAround(st, p, 60, [Math.floor(mapWidth(st) / 2), Math.floor(mapHeight(st) / 2)]); text += ' The chart reveals the whole map.'; events.push({ type: 'reveal', player: p }); }
-    st.log.push(`${hero.name}: ${text.trim()}`);
+    note(st, p, `${hero.name}: ${text.trim()}`);
     events.push({ type: 'collect', player: p, hero: hero.id, object: o.id, text: text.trim() });
   } else if (o.type === 'mine') {
     if (o.owner !== p) {
+      const before = o.owner;
       o.owner = p;
-      st.log.push(`${pl.name} take the ${o.name} (+${resText(o.income ?? {})} a day).`);
+      note(st, before != null || ROUTE_OBJECTS.includes(o.id) ? -1 : p, `${pl.name} take the ${o.name} (+${resText(o.income ?? {})} a day).`);
       events.push({ type: 'flag', player: p, hero: hero.id, object: o.id });
       revealAround(st, p);
     }
   } else if (o.type === 'tower') {
     revealAround(st, p, o.radius ?? 10, o.tile);
-    st.log.push(`${hero.name} climbs the ${o.name} and surveys the land.`);
+    note(st, p, `${hero.name} climbs the ${o.name} and surveys the land.`);
     events.push({ type: 'reveal', player: p });
   } else if (o.type === 'town') {
     events.push({ type: 'town', player: p, hero: hero.id, object: o.id });
   } else if (o.type === 'village') {
-    st.log.push(`${hero.name} reaches ${o.name}.`);
+    note(st, p, `${hero.name} reaches ${o.name}.`);
     events.push({ type: 'village', player: p, hero: hero.id, object: o.id });
+  } else if (o.type === 'site') {
+    if (!o.used) events.push({ type: 'site', player: p, hero: hero.id, object: o.id });
   }
 }
 
@@ -843,7 +1013,7 @@ export function resolveBattle(st: WorldState, attackerWon: boolean, attackerSurv
   const apply = (army: ArmyStack[], counts: number[]) => army.forEach((a, i) => { a.count = counts[i] ?? a.count; });
   /** Surgery: some of the winner's fallen figures return. */
   const surgery = (hero: HeroState, before: ArmyStack[]) => {
-    const pct = skillValue(hero, 'surgery');
+    const pct = Math.min(0.75, skillValue(hero, 'surgery') + itemSum(hero, 'surgery'));
     if (!pct) return;
     hero.army.forEach((a, i) => { a.count += Math.round((before[i].count - a.count) * pct); });
   };
@@ -854,19 +1024,37 @@ export function resolveBattle(st: WorldState, attackerWon: boolean, attackerSurv
   att.army = att.army.filter(a => a.count > 0);
   if (e.kind === 'guard') {
     const o = st.objects.find(x => x.id === e.object)!;
-    if (attackerWon) { o.gone = true; st.log.push(`${att.name} clears the ${o.name}.`); }
-    else { apply(o.army!, defenderSurvivors); o.army = o.army!.filter(a => a.count > 0); if (!o.army.length) o.gone = true; }
+    if (attackerWon) {
+      o.gone = true;
+      note(st, p, `${att.name} clears the ${o.name}.`);
+      for (const it of o.loot ?? []) { takeItem(st, p, att, it); note(st, p, `${att.name} recovers the ${ITEMS[it]?.name.toLowerCase()}.`); }
+      o.loot = undefined;
+    } else {
+      // the guards keep what the beaten hero carried, for whoever clears them
+      if (att.items?.length) { o.loot = [...(o.loot ?? []), ...att.items]; att.items = []; }
+      apply(o.army!, defenderSurvivors); o.army = o.army!.filter(a => a.count > 0); if (!o.army.length) o.gone = true; }
   } else if (e.kind === 'town') {
     const o = st.objects.find(x => x.id === e.object)!;
     if (attackerWon) {
       o.owner = p;
       o.army = [];
-      st.log.push(`${pl.name} capture ${o.name}!`);
+      note(st, -1, `${pl.name} capture ${o.name}!`);
       st.winner = p;
       st.winReason = 'town';
       events.push({ type: 'win', player: p, how: 'town' });
-    } else { o.army = garrisonOf(o).map((a, i) => ({ ...a, count: defenderSurvivors[i] ?? a.count })).filter(a => a.count > 0); }
+    } else {
+      o.army = garrisonOf(o).map((a, i) => ({ ...a, count: defenderSurvivors[i] ?? a.count })).filter(a => a.count > 0);
+      const heir = o.owner != null ? st.players[o.owner].heroes[0] : undefined; // the town's people bring the spoils to their hero
+      if (heir) for (const it of att.items ?? []) takeItem(st, o.owner!, heir, it);
+      att.items = [];
+    }
   } else if (defHero) {
+    // the winner takes the loser's equipment
+    const [won, lost, q] = attackerWon ? [att, defHero, p] : [defHero, att, e.player];
+    const spoils = lost.items ?? [];
+    lost.items = [];
+    for (const it of spoils) takeItem(st, q, won, it);
+    if (spoils.length) note(st, -1, `${won.name} takes ${lost.name}'s ${spoils.map(i => ITEMS[i]?.name.toLowerCase()).join(', ')}.`);
     if (attackerWon) removeHero(st, e.player, defHero.id, events);
     else {
       apply(defHero.army, defenderSurvivors);
@@ -932,7 +1120,7 @@ export function build(st: WorldState, townId: string, id: string): boolean {
   o.builtDay = st.day;
   for (const u of def.dwelling ?? []) if (!(u in o.stock!)) o.stock![u] = growthOf(o.faction!)[u];
   if (def.reveal) revealAround(st, st.turn);
-  st.log.push(`${pl.name} build the ${def.name} at ${o.name}.`);
+  note(st, st.turn, `${pl.name} build the ${def.name} at ${o.name}.`);
   return true;
 }
 
@@ -980,7 +1168,7 @@ export function recruit(st: WorldState, townId: string, unit: string, n: number)
   town.stock[unit] = have - n;
   pl.resources.coin -= cost;
   if (slot) slot.count += n; else garrison.push({ unit, count: n });
-  st.log.push(`${pl.name} recruit ${n} ${UNITS[unit].name} at ${town.name}.`);
+  note(st, p, `${pl.name} recruit ${n} ${UNITS[unit].name} at ${town.name}.`);
   return true;
 }
 
@@ -1094,32 +1282,32 @@ export function signAgreement(st: WorldState, villageId: string, kind: Agreement
     if (!take(offer.alliance)) return false;
     v.owner = p;
     revealAround(st, p);
-    st.log.push(`${pl.name} sign an alliance with ${v.name}.`);
+    note(st, p, `${pl.name} sign an alliance with ${v.name}.`);
     return true;
   }
   if (kind === 'guides') {
     if (!take(offer.guides)) return false;
     pl.guidesUntil = weekOf(st.day) * 7;
-    st.log.push(`${pl.name} hire guides from ${v.name} until the week's end.`);
+    note(st, p, `${pl.name} hire guides from ${v.name} until the week's end.`);
     return true;
   }
   if (kind === 'boatmen') {
     if (!take(offer.boatmen)) return false;
     pl.boatmenUntil = weekOf(st.day) * 7;
-    st.log.push(`${pl.name} hire boatmen from ${v.name} until the week's end.`);
+    note(st, p, `${pl.name} hire boatmen from ${v.name} until the week's end.`);
     return true;
   }
   if (kind === 'contract') {
     if (!take(offer.contract)) return false;
     pl.contracts = [...(pl.contracts ?? []).filter(c => st.day <= c.until), { from: v.id, until: st.day + CONTRACT_DAYS, income: { ...CONTRACT_INCOME } }];
-    st.log.push(`${pl.name} sign a fur contract with ${v.name}: ${resText(CONTRACT_INCOME)} a day for ${CONTRACT_DAYS} days.`);
+    note(st, p, `${pl.name} sign a fur contract with ${v.name}: ${resText(CONTRACT_INCOME)} a day for ${CONTRACT_DAYS} days.`);
     return true;
   }
   if (kind === 'scouts') {
     if (!take(offer.scouts)) return false;
     pl.scouted = [...(pl.scouted ?? []), v.id];
     revealAround(st, p, SCOUTS_RADIUS, v.tile);
-    st.log.push(`Scouts from ${v.name} map the land for ${pl.name}.`);
+    note(st, p, `Scouts from ${v.name} map the land for ${pl.name}.`);
     return true;
   }
   if (kind === 'trade') {
@@ -1130,7 +1318,7 @@ export function signAgreement(st: WorldState, villageId: string, kind: Agreement
     addRes(pl, d.get);
     pl.traded = { ...(pl.traded ?? {}), [v.id]: weekOf(st.day) };
     pl.tradeWeek = weekOf(st.day);
-    st.log.push(`${pl.name} trade with ${v.name}: ${resText(d.give)} for ${resText(d.get)}.`);
+    note(st, p, `${pl.name} trade with ${v.name}: ${resText(d.give)} for ${resText(d.get)}.`);
     return true;
   }
   return false;
@@ -1150,7 +1338,7 @@ export function recruitAtVillage(st: WorldState, villageId: string, unit: string
   v.stock[unit] = have - n;
   pl.resources.coin -= cost;
   if (slot) slot.count += n; else hero.army.push({ unit, count: n });
-  st.log.push(`${pl.name} recruit ${n} ${UNITS[unit].name} at ${v.name}.`);
+  note(st, p, `${pl.name} recruit ${n} ${UNITS[unit].name} at ${v.name}.`);
   return true;
 }
 
@@ -1171,15 +1359,23 @@ export function endTurn(st: WorldState): WorldEvent[] {
       for (const o of st.objects) if (o.owner === i) for (const r of RESOURCES) {
         let v = (o.type === 'town' ? TOWN_INCOME[r] : o.income?.[r]) ?? 0;
         if (o.type === 'town') v += townDefs(o).reduce((n, b) => n + (b.income?.[r] ?? 0), 0);
+        if (o.crop && isWinter(st)) v = Math.floor(v / 2); // the fields lie under snow
         if (v) got[r] = (got[r] ?? 0) + v;
       }
       // fur contracts pay every day they run
-      for (const c of pl.contracts ?? []) if (st.day <= c.until) for (const r of RESOURCES) if (c.income[r]) got[r] = (got[r] ?? 0) + c.income[r]!;
+      for (const c of pl.contracts ?? []) if (st.day <= c.until) for (const r of RESOURCES) if (c.income[r]) got[r] = (got[r] ?? 0) + Math.round(c.income[r]! * (isWinter(st) ? WINTER_FURS : 1));
+      for (const h of pl.heroes) for (const r of ['coin', 'timber'] as const) { const v = itemSum(h, r); if (v) got[r] = (got[r] ?? 0) + v; }
       pl.contracts = (pl.contracts ?? []).filter(c => st.day < c.until);
       addRes(pl, got);
       return got;
     });
     events.push({ type: 'day', day: st.day, income });
+    if (st.winterFrom && st.day === st.winterFrom) {
+      note(st, -1, 'The first snow of winter: the fords are frozen and easy to cross, and every march is slower.');
+      events.push({ type: 'winter' });
+      // a boat lying on a ford is caught in the ice: its hero is ashore
+      for (const pl of st.players) for (const h of pl.heroes) if (h.afloat && terrainAt(st, h.tile) === 'F') h.afloat = false;
+    }
     if (dayOfWeek(st.day) === 1) {
       for (const o of st.objects) if (o.type === 'town' && o.stock) {
         const camp = factionOf(o.faction).campGrowth;
@@ -1187,7 +1383,7 @@ export function endTurn(st: WorldState): WorldEvent[] {
         const bonus = 1 + townDefs(o).reduce((n, b) => n + (b.growth ?? 0), 0) + (camp ? Math.min(camp.max, camp.per * held) : 0);
         for (const u of available(o)) o.stock[u] = (o.stock[u] ?? 0) + Math.round(growthOf(o.faction!)[u] * bonus);
       } else if (o.type === 'village') o.stock = { ...communityOf(o).stock };
-      st.log.push(`Week ${weekOf(st.day)} begins: new recruits gather in the towns.`);
+      note(st, -1, `Week ${weekOf(st.day)} begins: new recruits gather in the towns.`);
     }
   }
   const pl = st.players[st.turn];
@@ -1200,7 +1396,7 @@ export function endTurn(st: WorldState): WorldEvent[] {
   if (toWin && pl.routeDays >= toWin) {
     st.winner = st.turn;
     st.winReason = 'routes';
-    st.log.push(`${pl.name} have held the river routes for ${toWin} days and win!`);
+    note(st, -1, `${pl.name} have held the river routes for ${toWin} days and win!`);
     events.push({ type: 'win', player: st.turn, how: 'routes' });
   } else if (!pl.heroes.length && !st.objects.some(o => o.type === 'town' && !o.gone && o.owner === st.turn)) {
     st.winner = (st.turn + 1) % st.players.length;
@@ -1268,7 +1464,8 @@ export function deserializeWorld(json: string): WorldState {
 
 // ------------------------------------------------------------------ the battle for the pending encounter
 
-/** Woods and rocks of each battlefield painting. */
+/** Woods and rocks of each battlefield painting: the towns' own, and for the others the first layouts, which the
+ * balance reports still use (a fight on the map lays its field out from its seed, in fields.ts). */
 export const BATTLEFIELDS: Record<string, { woods: string[]; rocks: string[] }> = {
   'B-01': { woods: battleInfo('forest-edge').woods, rocks: battleInfo('forest-edge').rocks },
   'B-02': { woods: ['0,0', '1,0', '9,0', '10,0', '0,6', '10,6', '4,3'], rocks: ['5,1', '6,5'] },
@@ -1298,7 +1495,9 @@ export function encounterBattle(st: WorldState, id: string, seed: number): Battl
   const bg = town ? factionOf(d.defenderFaction).siegeBackground
     : d.terrain === 'f' ? 'B-03' : d.terrain === 'F' || d.terrain === 'P' ? 'B-02' : 'B-01';
   const right: ArmySetup = { faction: d.defenderFaction, name: d.defenderName, hero: rightHero, army: d.army };
-  const bst = createCustomBattle(id, seed, left, right, bg, BATTLEFIELDS[bg].woods, BATTLEFIELDS[bg].rocks);
+  const field: Field = town ? { background: bg, ...BATTLEFIELDS[bg] } : layField(bg, seed, isWinter(st));
+  const bst = createCustomBattle(id, seed, left, right, bg, field.woods, field.rocks, field);
+  if (isWinter(st)) bst.winter = true;
   if (town) fortify(bst, d.defenderFaction, wallsOf(town));
   return bst;
 }

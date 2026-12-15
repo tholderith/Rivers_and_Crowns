@@ -52,7 +52,7 @@
       "aiBuild": ["harbour", "farms", "market", "barracks", "regimental_depot", "ranger_camp", "foundry", "star_fort", "watchtower"],
       "move": { "grass": 20, "forest": 30, "ford": 40, "portage": 50 },
       "boat": { "name": "whaleboat", "sprite": "boats/bateau", "water": 14, "board": 40, "fee": 150, "carried": false },
-      "startArmy": [{ "unit": "U-EN-02", "count": 17 }, { "unit": "U-EN-03", "count": 10 }, { "unit": "U-EN-01", "count": 7 }, { "unit": "U-EN-07", "count": 1 }],
+      "startArmy": [{ "unit": "U-EN-02", "count": 22 }, { "unit": "U-EN-03", "count": 11 }, { "unit": "U-EN-01", "count": 8 }, { "unit": "U-EN-07", "count": 1 }],
       "startResources": { "coin": 1500, "timber": 10, "iron": 4, "provisions": 10 }
     },
     "wabanaki": {

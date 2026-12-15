@@ -9,7 +9,7 @@ import {
   ALLIANCE_COST, BUILDINGS, MAX_HEROES, MAX_STACKS, ROUTE_OBJECTS, SKILL_PRIORITY,
   RESOURCES, agreementDiscount, armyPower, createWorld, build, canPay, canTake, cannotBuild, chooseSkill, findPath, garrisonOf, heroById, heroNear, wallsOf,
   heroPool, hireCost, objectAt, guardsNear, hireHero, isExplored, keepsLandingWatch, maxMove, shelteringTown, moveHero, recruit, recruitAtVillage, scaleCost, selectHero, signAgreement,
-  skillValue, townDefs, townHere, transfer, unitCost, villageOffer, communityOf,
+  townDefs, townHere, transfer, unitCost, villageOffer, communityOf, type GameOptions, type SiteOption, chooseAtSite, siteOffer, sightOf,
 } from './world';
 
 const cheb = (a: Tile, b: Tile) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
@@ -57,8 +57,8 @@ export const aiProfile = (st: WorldState, p: number): AiProfile => AI_PROFILES[d
 
 /** A new game with a difficulty per player (only AI players' entries matter): createWorld plus
  * each AI's starting bonus (or penalty, never below zero). Pass 'normal' for human players. */
-export function newWorld(seed: number, difficulty: Difficulty[], factions?: readonly string[], scenario?: string): WorldState {
-  const st = createWorld(seed, difficulty, factions, scenario);
+export function newWorld(seed: number, difficulty: Difficulty[], factions?: readonly string[], scenario?: string, options?: GameOptions): WorldState {
+  const st = createWorld(seed, difficulty, factions, scenario, options);
   st.players.forEach((pl, p) => {
     const bonus = aiProfile(st, p).startBonus;
     for (const r of RESOURCES) pl.resources[r] = Math.max(0, pl.resources[r] + (bonus[r] ?? 0));
@@ -99,6 +99,10 @@ export async function aiTurn(st: WorldState, hooks: AiTurnHooks): Promise<void> 
       await hooks.moved?.(id, from, ev);
       if (st.encounter) await hooks.fight();
       else if (ev.some(e => e.type === 'town')) aiGarrison(st); // at the gate: hand over or collect troops now
+      else for (const e of ev) if (e.type === 'site') {
+        const i = aiSiteChoice(st, e.object, st.turn, h.hero);
+        if (i >= 0) { chooseAtSite(st, e.object, id, i); aiChooseSkills(st, st.turn); }
+      }
     }
   }
   aiManageTowns(st);
@@ -138,6 +142,25 @@ export function aiPickSkill(hero: HeroState, pair: [string, string]): string {
   const options = ok.length ? ok : pair;
   const rank = (s: string) => (hero.skills[s] ? 0 : 100) + SKILL_PRIORITY.indexOf(s);
   return [...options].sort((a, b) => rank(a) - rank(b))[0];
+}
+
+// ------------------------------------------------------------------ places with a choice
+
+/** What the AI thinks a choice is worth, in tens of coin: what it gives, less what it costs. */
+function siteWorth(o: SiteOption): number {
+  const worth: Record<Res, number> = { coin: 0.1, timber: 8, iron: 14, provisions: 7 };
+  const res = (c?: Partial<Record<Res, number>>) => RESOURCES.reduce((n, r) => n + (c?.[r] ?? 0) * worth[r], 0);
+  const c = o.choice;
+  return res(c.give) - res(c.cost) + (c.xp ?? 0) / 12 + (c.item ? 60 : 0) + (o.troops ? o.troops.count * unitCost(o.troops.unit) * 0.12 : 0)
+    + (c.reveal ? 8 : 0) + (c.rest ? 6 : 0) - (c.day ? 20 : 0);
+}
+/** The choice the AI would make at a place (its index), or -1 for none. `soon`: as if the hero already stood there. */
+export function aiSiteChoice(st: WorldState, siteId: string, p: number, hero: HeroState, soon = false): number {
+  const o = st.objects.find(x => x.id === siteId)!;
+  const offer = siteOffer(st, siteId, p, soon ? { ...hero, tile: o.tile } : hero) ?? [];
+  let best = -1, v = 0;
+  offer.forEach((x, i) => { const w = x.available ? siteWorth(x) : 0; if (w > v) { v = w; best = i; } });
+  return best;
 }
 
 // ------------------------------------------------------------------ hero targets
@@ -220,7 +243,10 @@ export function aiTarget(st: WorldState): Tile | null {
   const lacking = home ? buildShortfall(st, p, home) : [];
   for (const o of st.objects) {
     if (o.gone) continue;
-    if (o.type === 'pickup') consider(o.tile, 30);
+    // a find isn't worth walking into an army for
+    if ((o.type === 'pickup' || o.type === 'site') && risk(o.tile) < 1) continue;
+    if (o.type === 'pickup') consider(o.tile, o.item ? 55 : 30);
+    else if (o.type === 'site' && !o.used && cheb(o.tile, hero.tile) > 1 && aiSiteChoice(st, o.id, p, hero, true) >= 0) consider(o.tile, 35);
     else if (o.type === 'mine' && o.owner !== p) {
       // a mine making what the next building lacks is worth a detour, and a long one if nothing else makes it
       const lacks = RESOURCES.filter(r => o.income?.[r] && lacking.includes(r));
@@ -318,7 +344,7 @@ export interface SeenHero { player: number; hero: HeroState; power: number }
  * enemy heroes it can see. */
 export function aiSees(st: WorldState, p: number, t: Tile): boolean {
   const near = (c: Tile, r: number) => (t[0] - c[0]) ** 2 + (t[1] - c[1]) ** 2 <= r * r + r;
-  if (st.players[p].heroes.some(h => near(h.tile, 8 + skillValue(h, 'scouting')))) return true;
+  if (st.players[p].heroes.some(h => near(h.tile, sightOf(h)))) return true;
   return st.objects.some(o => o.owner === p && !o.gone && near(o.tile, o.type === 'town' ? Math.max(9, ...townDefs(o).map(b => b.reveal ?? 0)) : o.type === 'village' ? 10 : 4));
 }
 

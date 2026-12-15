@@ -1,0 +1,19 @@
+{
+  "_note": "What heroes can find and carry (src/sim/finds.ts). Effects add up over everything a hero carries. attack, defense, command, morale: points. ranged, melee: share of extra damage. surgery: share of the fallen who return after a won battle. move: tenths of a movement point a day. sight: tiles. woods: how much less forests and fords slow the hero (0..1). ford: fords and portages cost no more than open ground. snow: snow does not slow the hero. discount: share off agreements. coin, timber: a day.",
+  "compass": { "name": "Pocket compass", "sprite": "I-03/I-03-01", "effect": { "woods": 0.3 }, "text": "Forests and fords slow this hero a third less" },
+  "river-chart": { "name": "River chart", "sprite": "I-03/I-03-02", "effect": { "ford": 1 }, "text": "Fords and portages cost no more than open ground" },
+  "spyglass": { "name": "Spyglass", "sprite": "I-03/I-03-03", "effect": { "sight": 4 }, "text": "Sees 4 tiles further" },
+  "boots": { "name": "Good boots", "sprite": "I-03/I-03-04", "effect": { "move": 25 }, "text": "+2.5 movement a day" },
+  "fusil": { "name": "Fine fusil", "sprite": "I-03/I-03-05", "effect": { "ranged": 0.08 }, "text": "+8% ranged damage" },
+  "dispatch-case": { "name": "Dispatch case", "sprite": "I-03/I-03-06", "effect": { "command": 2 }, "text": "+2 Command in battle" },
+  "measuring-chain": { "name": "Measuring chain", "sprite": "I-03/I-03-07", "effect": { "timber": 1 }, "text": "Marks out good timber: +1 timber a day" },
+  "gorget": { "name": "Brass gorget", "sprite": "I-03/I-03-08", "effect": { "defense": 2 }, "text": "+2 Defense" },
+  "sword": { "name": "Small sword", "sprite": "I-04/I-04-01", "effect": { "attack": 2 }, "text": "+2 Attack" },
+  "powder-horn": { "name": "Engraved powder horn", "sprite": "I-04/I-04-02", "effect": { "ranged": 0.05, "attack": 1 }, "text": "+1 Attack and +5% ranged damage" },
+  "lantern": { "name": "Tin lantern", "sprite": "I-04/I-04-03", "effect": { "move": 15, "sight": 1 }, "text": "Marches on after dark: +1.5 movement a day, sees 1 tile further" },
+  "snowshoes": { "name": "Snowshoes", "sprite": "I-04/I-04-04", "effect": { "snow": 1, "woods": 0.15 }, "text": "Snow does not slow this hero, and forests slow it a little less" },
+  "blanket-roll": { "name": "Blanket roll", "sprite": "I-04/I-04-05", "effect": { "morale": 1 }, "text": "Rested troops: +1 morale" },
+  "trade-axe": { "name": "Trade axe", "sprite": "I-04/I-04-06", "effect": { "melee": 0.08 }, "text": "+8% melee damage" },
+  "surgeons-roll": { "name": "Surgeon's roll", "sprite": "I-04/I-04-07", "effect": { "surgery": 0.12 }, "text": "12% of the fallen return after a won battle" },
+  "writing-box": { "name": "Writing box", "sprite": "I-04/I-04-08", "effect": { "discount": 0.15, "command": 1 }, "text": "+1 Command, and 15% off agreements" }
+}

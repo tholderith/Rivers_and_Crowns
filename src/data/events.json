@@ -1,0 +1,100 @@
+{
+  "_note": "Short events at places on the map (src/sim/finds.ts). A place (an object of type 'site') has a kind (its sprite is in _places; '?' on a map: drawn for each game, never a canoe, which needs a shore); each game draws one of that kind's events for it, and the first hero to choose settles it. A choice may cost resources (cost) or the rest of the day (day), and gives resources (give), experience (xp), a piece of equipment (item), troops of the hero's own people (troops: tier and count), a look at the land (reveal: tiles around the place, or 'foe' for the rival town), or the day's movement back (rest).",
+  "_places": { "ruin": "L-06/L-06-02", "field": "L-06/L-06-07", "rise": "L-06/L-06-06", "cabin": "S-01/S-01-10", "shelter": "L-14/L-14-01", "canoe": "S-01/S-01-09" },
+  "burned-trading-house": {
+    "kind": "ruin", "name": "The burned trading house",
+    "text": "Charred posts stand round a trading house nobody came back to. The ash is cold and the door has fallen in over the cellar steps.",
+    "choices": [
+      { "label": "Dig out the ironwork", "day": true, "give": { "iron": 4 } },
+      { "label": "Feed a crew to clear the cellar", "cost": { "provisions": 4 }, "item": true }
+    ]
+  },
+  "last-shed": {
+    "kind": "ruin", "name": "The last shed standing",
+    "text": "Smoke rises from the one shed the fire missed. Eight people are living in it, with muskets stacked by the door and no one to lead them.",
+    "choices": [
+      { "label": "Take them on", "cost": { "coin": 250 }, "troops": { "tier": 1, "count": 8 } },
+      { "label": "Leave them food and point the way home", "cost": { "provisions": 5 }, "xp": 500 }
+    ]
+  },
+  "old-battlefield": {
+    "kind": "field", "name": "An old battlefield",
+    "text": "Broken carts, a split gun barrel and a few rough crosses. Grass has nearly covered it all.",
+    "choices": [
+      { "label": "Salvage the gun and the cart irons", "give": { "iron": 2, "timber": 2 } },
+      { "label": "Set the graves to rights", "day": true, "xp": 600 }
+    ]
+  },
+  "field-chest": {
+    "kind": "field", "name": "The paymaster's chest",
+    "text": "Rain has washed out a ditch, and in it a locked field chest. Whoever buried it never came back.",
+    "choices": [
+      { "label": "Break the lock and share out the coin", "give": { "coin": 600 } },
+      { "label": "Read the papers on top first", "give": { "coin": 200 }, "reveal": "foe" }
+    ]
+  },
+  "lookout-rise": {
+    "kind": "rise", "name": "A cairn on the rise",
+    "text": "Travellers have added stones here for longer than anyone remembers. From the top the whole country lies open.",
+    "choices": [
+      { "label": "Climb up and look", "reveal": 15 },
+      { "label": "Add a stone and rest a while", "rest": true }
+    ]
+  },
+  "surveyors-stores": {
+    "kind": "rise", "name": "The surveyors' stores",
+    "text": "In the lee of the rocks a surveying party has left its stores, with a note asking whoever finds them to pay fairly and send word.",
+    "choices": [
+      { "label": "Pay for one good piece of kit", "cost": { "coin": 250 }, "item": true },
+      { "label": "Copy their sketch of the country", "reveal": 12 }
+    ]
+  },
+  "trapper": {
+    "kind": "cabin", "name": "A trapper's cabin",
+    "text": "The trapper has a season's furs hung to the rafters and not a handful of flour.",
+    "choices": [
+      { "label": "Trade food for furs", "cost": { "provisions": 5 }, "give": { "coin": 700 } },
+      { "label": "Buy a piece of the trapper's own gear", "cost": { "coin": 300 }, "item": true }
+    ]
+  },
+  "empty-cabin": {
+    "kind": "cabin", "name": "An empty cabin",
+    "text": "The door is open and the hearth swept. Whoever lived here left in good order, and left the woodpile.",
+    "choices": [
+      { "label": "Take the stores and the cut timber", "give": { "provisions": 4, "timber": 3 } },
+      { "label": "Shelter here and drill the troops", "day": true, "xp": 550 }
+    ]
+  },
+  "split-canoe": {
+    "kind": "canoe", "name": "A canoe with a split seam",
+    "text": "A loaded canoe lies above the waterline, its cargo still tied down. One seam has opened from end to end.",
+    "choices": [
+      { "label": "Mend it and send the cargo to market", "cost": { "timber": 2 }, "give": { "coin": 700 } },
+      { "label": "Unload what your troops can use", "give": { "provisions": 4, "iron": 1 } }
+    ]
+  },
+  "the-carry": {
+    "kind": "canoe", "name": "A hard carry",
+    "text": "The paddlers sit beside their canoe with a heavy load, a long carry ahead and the light going.",
+    "choices": [
+      { "label": "Lend your people for the carry", "day": true, "give": { "coin": 350 }, "xp": 350 },
+      { "label": "Buy the load and spare them the walk", "cost": { "coin": 300 }, "give": { "iron": 2, "provisions": 4, "timber": 2 } }
+    ]
+  },
+  "family-on-the-road": {
+    "kind": "shelter", "name": "A family on the road",
+    "text": "A family has stopped here for the night. They have walked since the first frost and seen every army in the country go by.",
+    "choices": [
+      { "label": "Share your food and hear the news", "cost": { "provisions": 4 }, "xp": 350, "reveal": "foe" },
+      { "label": "Ask to share their fire", "rest": true }
+    ]
+  },
+  "two-hunters": {
+    "kind": "shelter", "name": "Two hunters",
+    "text": "Two hunters are out of the rain, arguing over which side will win. They would as soon settle it by taking part.",
+    "choices": [
+      { "label": "Hire them and their friends", "cost": { "coin": 350 }, "troops": { "tier": 2, "count": 5 } },
+      { "label": "Stand them a meal for what they know", "cost": { "provisions": 2 }, "reveal": 14 }
+    ]
+  }
+}

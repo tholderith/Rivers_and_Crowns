@@ -6,7 +6,8 @@ import { Application, Container, Graphics, Sprite, Text, type Texture, type Fede
 import { ABILITIES, type BattleEvent, type BattleState, type Stack, alive, byId, has, unitOf } from '../sim/battle';
 import { type Hex, COLS, allHexes } from '../sim/hex';
 import { FACTIONS } from '../data/factions';
-import { PROPS, siegeWallsOf, WALL_SLICE, asset, poseUrl, type Pose } from './assets';
+import { PROPS, siegeWallsOf, WALL_SLICE, fieldUrl, poseUrl, type Pose } from './assets';
+import { snowTexture } from './snow';
 import { sfx } from '../audio/sfx';
 
 export const W = 1600, H = 900;
@@ -72,15 +73,17 @@ export class BattleView {
   private fx = new Container();
   private units = new Map<string, UnitView>();
   private works = new Set<string>();
+  private winter = false;
   speed = 1;
   onHover: (h: Hex | null, x: number, y: number) => void = () => {};
   onClick: (h: Hex, x: number, y: number) => void = () => {};
 
-  async init(host: HTMLElement, textures: Record<string, Texture>, background: string) {
+  async init(host: HTMLElement, textures: Record<string, Texture>, background: string, winter = false) {
     this.tex = textures;
+    this.winter = winter;
     await this.app.init({ width: W, height: H, background: '#0b1428', antialias: true, resolution: Math.min(window.devicePixelRatio || 1, 2), autoDensity: true });
     host.appendChild(this.app.canvas);
-    const bg = new Sprite(this.tex[asset(`scenes/${background}.webp`)]);
+    const bg = new Sprite(this.tex[fieldUrl(background, winter)]);
     const s = Math.max(W / bg.texture.width, H / bg.texture.height);
     bg.scale.set(s);
     bg.position.set((W - bg.texture.width * s) / 2, (H - bg.texture.height * s) / 2);
@@ -101,6 +104,8 @@ export class BattleView {
     const grid = new Graphics();
     for (const h of allHexes()) grid.poly(hexPoints(h)).stroke({ width: 1.5, color: 0x1c2a10, alpha: 0.35 });
     for (const k of st.woods) grid.poly(hexPoints(fromKeyLocal(k), 2)).fill({ color: 0x1e3a14, alpha: 0.22 });
+    for (const k of st.shallows ?? []) grid.poly(hexPoints(fromKeyLocal(k), 3)).fill({ color: 0x9fd4ee, alpha: 0.16 }).stroke({ width: 1.5, color: 0xd6f0fb, alpha: 0.4 });
+    for (const k of st.deep ?? []) grid.poly(hexPoints(fromKeyLocal(k), 3)).fill({ color: 0x0c2d4f, alpha: 0.3 });
     this.ground.addChild(grid);
     st.woods.forEach((k, i) => {
       const h = fromKeyLocal(k);
@@ -138,7 +143,7 @@ export class BattleView {
 
   private addWall(url: string | undefined, h: Hex) {
     if (!url) return;
-    const sp = new Sprite(this.tex[url]);
+    const sp = new Sprite(this.winter ? snowTexture(this.tex[url], false) : this.tex[url]); // the slices join: no snow along each one's top
     sp.scale.set(WALL_SLICE.w / sp.texture.width);
     const c = center(h);
     sp.position.set(X0 + h.col * HW + HW / 4 + WALL_SLICE.dx, c.y + WALL_SLICE.dy); // same x for even and odd rows
@@ -147,7 +152,7 @@ export class BattleView {
   }
 
   private addProp(url: string, h: Hex, widthFrac: number, dy: number) {
-    const sp = new Sprite(this.tex[url]);
+    const sp = new Sprite(this.winter ? snowTexture(this.tex[url]) : this.tex[url]);
     sp.anchor.set(0.5, 0.9);
     sp.scale.set((HW * widthFrac) / sp.texture.width);
     const c = center(h);

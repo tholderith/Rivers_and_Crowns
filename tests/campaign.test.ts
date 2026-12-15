@@ -59,7 +59,8 @@ describe.skipIf(!process.env.CAMPAIGN)('campaign', () => {
     const scen = process.env.SCENARIO; // a scenario id (scenarios.json), default the basin
     // scenario tuning aid: SCEN='{"routeDays":6}' overrides the scenario's fields for this run only
     Object.assign(scenarioOf(scen), JSON.parse(process.env.SCEN ?? '{}'));
-    const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal'], factions, scen) : createWorld(seed, undefined, factions, scen));
+    const options = { shuffle: !!process.env.FRESH, winter: process.env.WINTER !== '0' }; // FRESH=1: a fresh layout each game; WINTER=0: autumn only
+    const make = (seed: number) => (d0 || d1 ? newWorld(seed, [d0 ?? 'normal', d1 ?? 'normal'], factions, scen, options) : createWorld(seed, undefined, factions, scen, options));
     const turnMs: number[] = [];
     const rows: { winner: number | null; how: string | null; day: number; xp: number; heroes: number }[] = [];
     for (let g = 0; g < Number(process.env.GAMES ?? 10); g++) {

@@ -3,7 +3,7 @@
 // of their army into the next one.
 import campaignJson from '../data/campaign.json';
 import { FACTION_IDS } from '../data/factions';
-import { type ArmyStack, type HeroState, type WorldState, MAX_STACKS, ROSTER, makeHero, maxMove, refreshMove } from './world';
+import { type ArmyStack, type HeroState, type WorldState, MAX_STACKS, ROSTER, makeHero, maxMove, refreshMove, rerollItem } from './world';
 import { type Difficulty, newWorld } from './mapAi';
 
 export interface ChapterDef { name: string; scenario: string; intro: string; won: string }
@@ -21,6 +21,7 @@ export interface Carry {
   skills: Record<string, number>;
   pendingSkills: [string, string][];
   army: ArmyStack[];
+  items?: string[]; // equipment
 }
 
 /** A campaign in progress: who plays, at what difficulty, the chapter to play next and what it starts with. */
@@ -61,6 +62,7 @@ export function carryFrom(st: WorldState, p = 0): Carry | null {
   return {
     id: best.id, xp: best.xp, level: best.level, attack: best.attack, defense: best.defense, command: best.command,
     skills: { ...best.skills }, pendingSkills: best.pendingSkills.map(x => [...x] as [string, string]),
+    ...(best.items?.length ? { items: [...best.items] } : {}),
     army: best.army.map(a => ({ unit: a.unit, count: Math.floor(a.count * CAMPAIGN.carryShare) })).filter(a => a.count > 0),
   };
 }
@@ -85,6 +87,10 @@ export function applyCarry(st: WorldState, p: number, carry: Carry): void {
     skills: { ...carry.skills }, pendingSkills: carry.pendingSkills.map(x => [...x] as [string, string]),
   });
   h.army = mergeArmy(h.army, carry.army);
+  if (carry.items?.length) {
+    h.items = [...carry.items];
+    for (const o of st.objects) if (o.item && h.items.includes(o.item)) rerollItem(st, o); // no second one on this map
+  }
   refreshMove(h);
   h.mp = maxMove(st, p, h);
   pl.active = 0;

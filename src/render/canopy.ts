@@ -13,6 +13,8 @@ export interface CanopyDef {
 }
 
 export const canopyFor = (image: string): CanopyDef | undefined => (CANOPY as Record<string, CanopyDef>)[image];
+/** The same map under snow (tools/map_winter.py): its ground, crowns (cut at the same places) and small map. */
+export const winterOf = (image: string) => ({ ground: `scenes/${image}-winter-ground.webp`, atlas: `scenes/${image}-winter-crowns.webp`, small: `scenes/${image}-winter.webp` });
 
 /** A box on the map and its draw order (zIndex in the map's object layer). */
 export interface Box { x0: number; y0: number; x1: number; y1: number; z: number }

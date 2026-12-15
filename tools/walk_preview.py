@@ -8,7 +8,7 @@ animation plays each row's cycle side by side, at the game's speed (95 ms a fram
 the size the game draws a hero (--game-height px tall).
 
     python tools/walk_preview.py hd-pathfinder \\
-        --row existing=public/assets/sprites/hero-walk-hd-pathfinder \\
+        --row existing=art/walk/hd-pathfinder \\
         --row new=art/incoming/walk-trial/hd-pathfinder/frames \\
         --sheet art/incoming/walk-trial/hd-pathfinder-compare.png \\
         --anim art/incoming/walk-trial/hd-pathfinder-walk.webp

@@ -107,6 +107,9 @@ def main():
     (ROOT / 'src/data/mapMask.json').write_text(json.dumps(mask, indent=1) + '\n', encoding='utf8')
 
     sprites = {o['sprite'] for w in maps for o in w['objects']} | {f['town']['sprite'] for f in factions.values()}
+    # what a game may draw for a '?': any equipment, any kind of place
+    load = lambda n: json.loads((ROOT / f'src/data/{n}.json').read_text(encoding='utf8'))
+    sprites |= {v['sprite'] for k, v in load('equipment').items() if not k.startswith('_')} | set(load('events')['_places'].values())
     bounds = {}
     for s in sorted(sprites):
         f = ROOT / f'public/assets/sprites/{s}.webp'
@@ -115,7 +118,7 @@ def main():
         (y0, x0), (y1, x1) = box.min(0), box.max(0) + 1
         bounds[s] = {'w': im.width, 'h': im.height, 'box': [int(x0), int(y0), int(x1), int(y1)], 'bytes': f.stat().st_size}
         water = sprite_water(im)
-        if water:
+        if water and not s.startswith('I-'):  # equipment: a compass card or a chart's rivers are not water
             bounds[s]['water'] = water
     (ROOT / 'src/data/spriteBounds.json').write_text(json.dumps(bounds, indent=1) + '\n', encoding='utf8')
     print(f"masks for {', '.join(w['image'] for w in maps)}; {len(bounds)} sprites")

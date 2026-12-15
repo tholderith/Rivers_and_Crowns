@@ -3,7 +3,7 @@ import './ui/style.css';
 import {
   ABILITIES, type Ability, type Action, type BattleState, type SideIndex, type Stack, abilityUsable, commandsOf, hasActed, slipHexes, act, activeStack,
   alive, engagedBy, battleInfo, begin, canFire, createBattle, firePositions, has, isCover, isShooter, preview,
-  reachable, stackAt, unitOf, UNITS, moraleOf, isWallHex, isWoods, onRampart,
+  reachable, stackAt, unitOf, UNITS, moraleOf, canDig, inShallows, isWallHex, isWoods, onRampart,
 } from './sim/battle';
 import { chooseAbility, chooseAction, fightOut } from './sim/ai';
 import { type Hex, distance, fromKey, key, neighbors, same } from './sim/hex';
@@ -12,7 +12,7 @@ import { asset, loadBattleTextures, poseUrl, portraitUrl } from './render/assets
 import { startCampaign, savedCampaign, continueCampaign, loadGame, storedCampaign, openChapter, savedChapter } from './ui/mapScreen';
 import { CAMPAIGN, newCampaign } from './sim/campaign';
 import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './sim/mapAi';
-import { SCENARIOS, scenarioOf } from './sim/world';
+import { type GameOptions, SCENARIOS, scenarioOf } from './sim/world';
 import { openSaves } from './ui/savesDialog';
 import { music, mountMusicControl } from './audio/music';
 import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionColor, factionName } from './data/factions';
@@ -70,6 +70,40 @@ let difficulty: Difficulty = storedDifficulty();
 const SCEN_KEY = 'rivers-and-crowns-scenario';
 let scenario = (() => { try { return scenarioOf(localStorage.getItem(SCEN_KEY) ?? undefined).id; } catch { return 'basin'; } })();
 
+// ------------------------------------------------------------------ how a new game is laid out, remembered in this browser
+
+const SETUP_KEY = 'rivers-and-crowns-setup';
+const setup: { layout: 'drawn' | 'fresh'; season: 'turns' | 'autumn' } = { layout: 'drawn', season: 'turns' };
+try { const s = JSON.parse(localStorage.getItem(SETUP_KEY) ?? '{}'); if (s.layout === 'fresh') setup.layout = 'fresh'; if (s.season === 'autumn') setup.season = 'autumn'; } catch { /* the defaults */ }
+const options = (): GameOptions => ({ shuffle: setup.layout === 'fresh', winter: setup.season === 'turns' });
+const SETUP_TEXT = {
+  drawn: 'Mines, guards and finds stand where the map was drawn.', fresh: 'Mines, guards and finds are laid out afresh for this game, as far from each side as before.',
+  turns: 'Winter comes in week 3: the fords freeze.', autumn: 'It stays autumn throughout.',
+};
+
+/** A row of buttons of which one is chosen: clicks and arrow keys move the choice. `attr` is the data attribute each value is in. */
+function radioRow<T extends string>(el: HTMLElement, attr: string, values: T[], get: () => T, set: (v: T) => void) {
+  const buttons = () => [...el.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`)];
+  const show = () => buttons().forEach(b => {
+    const on = b.dataset[attr] === get();
+    b.setAttribute('aria-checked', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  const pick = (v: T) => { set(v); show(); };
+  for (const b of buttons()) {
+    b.onclick = () => pick(b.dataset[attr] as T);
+    b.onkeydown = e => {
+      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const next = values[(values.indexOf(get()) + step + values.length) % values.length];
+      pick(next);
+      buttons().find(x => x.dataset[attr] === next)?.focus();
+    };
+  }
+  show();
+}
+
 // ------------------------------------------------------------------ start
 
 function startScreen() {
@@ -99,6 +133,11 @@ function startScreen() {
       </div>
     </div>
     <p id="scenText"></p>
+    <div class="diffpick setuppick">
+      <div class="pair"><span class="lbl" id="layLbl">Map</span><div class="seg" role="radiogroup" aria-labelledby="layLbl"><button type="button" role="radio" data-layout="drawn">As drawn</button><button type="button" role="radio" data-layout="fresh">Fresh layout</button></div></div>
+      <div class="pair"><span class="lbl" id="seaLbl">Season</span><div class="seg" role="radiogroup" aria-labelledby="seaLbl"><button type="button" role="radio" data-season="turns">Autumn into winter</button><button type="button" role="radio" data-season="autumn">Autumn only</button></div></div>
+      <span class="hint" id="setupHint"></span>
+    </div>
     <div class="choices">
       ${saved ? `<button class="choice primary" id="contGame"><b>Continue</b><span>${saved}</span></button>` : ''}
       <button class="choice" data-camp="west"><b>New game: ${factionName(WEST)}</b><span>Against the ${factionName(EAST)} AI · <i class="campdiff"></i></span></button>
@@ -131,7 +170,8 @@ function startScreen() {
     <ul>
       <li>Click an enemy to shoot it, or to march up and attack it in melee.</li>
       <li>Muskets must <b>reload</b> after every shot. Bows never do. That pause is your opponent's chance to close in.</li>
-      <li><b>Woods</b> halve incoming fire. Woodland units cross them at full speed.</li>
+      <li><b>Woods</b> halve incoming fire. Woodland units cross them at full speed. At a <b>ford</b> the shallows are slow to wade, and a unit standing in them takes a quarter more damage.</li>
+      <li>On the map, look for <b>equipment</b> your heroes can carry, and for places with a choice to make.</li>
       <li>In a siege no one crosses the town's <b>walls</b>: the way in is the gate, or the gaps between palisaded strongpoints. Troops on the walls take half damage from fire (a third behind a stone rampart or fortified palisade) and from blows struck over the wall.</li>
       <li>Your hero's <b>Command</b> points pay for Rally, Coordinated Volley, Fieldworks and your faction's own command, one per round.</li>
       <li><b>Finish battle</b> hands the rest of a fight to the AI, which plays it out for both sides at once.</li>
@@ -140,58 +180,27 @@ function startScreen() {
   </div>`;
   mountPwa();
   const showDifficulty = () => {
-    el.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach(b => {
-      const on = b.dataset.diff === difficulty;
-      b.setAttribute('aria-checked', String(on));
-      b.tabIndex = on ? 0 : -1;
-    });
     el.querySelectorAll('.campdiff').forEach(i => { i.textContent = DIFF_NAME[difficulty]; });
     $('diffHint').textContent = DIFF_TEXT[difficulty];
   };
-  const pickDifficulty = (d: Difficulty) => {
+  radioRow(el, 'diff', DIFFICULTIES, () => difficulty, d => {
     difficulty = d;
     try { localStorage.setItem(DIFF_KEY, d); } catch { /* best-effort */ }
     showDifficulty();
-  };
-  el.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach(b => {
-    b.onclick = () => pickDifficulty(b.dataset.diff as Difficulty);
-    b.onkeydown = e => { // arrow keys move through the radio group
-      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-      if (!step) return;
-      e.preventDefault();
-      const next = DIFFICULTIES[(DIFFICULTIES.indexOf(difficulty) + step + DIFFICULTIES.length) % DIFFICULTIES.length];
-      pickDifficulty(next);
-      el.querySelector<HTMLButtonElement>(`[data-diff="${next}"]`)?.focus();
-    };
   });
   showDifficulty();
-  const showScenario = () => {
-    el.querySelectorAll<HTMLButtonElement>('[data-scen]').forEach(b => {
-      const on = b.dataset.scen === scenario;
-      b.setAttribute('aria-checked', String(on));
-      b.tabIndex = on ? 0 : -1;
-    });
-    const sc = scenarioOf(scenario);
-    $('scenText').innerHTML = `<b>${sc.name}.</b> ${sc.blurb}`;
-  };
-  const pickScenario = (id: string) => {
+  const showScenario = () => { const sc = scenarioOf(scenario); $('scenText').innerHTML = `<b>${sc.name}.</b> ${sc.blurb}`; };
+  radioRow(el, 'scen', SCENARIOS.map(x => x.id), () => scenario, id => {
     scenario = id;
     try { localStorage.setItem(SCEN_KEY, id); } catch { /* best-effort */ }
     showScenario();
-  };
-  el.querySelectorAll<HTMLButtonElement>('[data-scen]').forEach(b => {
-    b.onclick = () => pickScenario(b.dataset.scen!);
-    b.onkeydown = e => {
-      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-      if (!step) return;
-      e.preventDefault();
-      const i = SCENARIOS.findIndex(x => x.id === scenario);
-      const next = SCENARIOS[(i + step + SCENARIOS.length) % SCENARIOS.length].id;
-      pickScenario(next);
-      el.querySelector<HTMLButtonElement>(`[data-scen="${next}"]`)?.focus();
-    };
   });
   showScenario();
+  const showSetup = () => { $('setupHint').textContent = `${SETUP_TEXT[setup.layout]} ${SETUP_TEXT[setup.season]}`; };
+  const keepSetup = () => { try { localStorage.setItem(SETUP_KEY, JSON.stringify(setup)); } catch { /* best-effort */ } showSetup(); };
+  radioRow(el, 'layout', ['drawn', 'fresh'], () => setup.layout, v => { setup.layout = v; keepSetup(); });
+  radioRow(el, 'season', ['turns', 'autumn'], () => setup.season, v => { setup.season = v; keepSetup(); });
+  showSetup();
   const cont = document.getElementById('contGame');
   if (cont) cont.onclick = () => { el.hidden = true; void continueCampaign(playBattle, startScreen).then(ok => { if (!ok) startScreen(); }); };
   $('loadGame').onclick = () => openSaves({ load: s => { el.hidden = true; void loadGame(s, playBattle, startScreen); } });
@@ -202,13 +211,13 @@ function startScreen() {
     const m = b.dataset.camp!;
     const ctrl: [Controller, Controller] = m === 'west' ? ['human', 'ai'] : m === 'east' ? ['ai', 'human'] : ['human', 'human'];
     el.hidden = true;
-    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, undefined, scenario);
+    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, undefined, scenario, options());
   }));
   $('customGo').onclick = () => {
     const pick = (id: string) => ($(id) as HTMLSelectElement).value;
     const ctrl: [Controller, Controller] = [pick('ctl0') as Controller, pick('ctl1') as Controller];
     el.hidden = true;
-    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, [pick('fac0'), pick('fac1')], scenario);
+    void startCampaign(ctrl, playBattle, startScreen, undefined, difficulty, [pick('fac0'), pick('fac1')], scenario, options());
   };
   el.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(b => b.addEventListener('click', () => {
     const m = b.dataset.mode!;
@@ -244,8 +253,8 @@ async function setupBattle(state: BattleState, ctrl: [Controller, Controller]) {
   $('game').hidden = false;
   $('stage').innerHTML = '';
   view = new BattleView();
-  const tex = await loadBattleTextures(st.background, [...new Set(st.stacks.map(s => s.unit))]);
-  await view.init($('stage'), tex, st.background);
+  const tex = await loadBattleTextures(st.background, [...new Set(st.stacks.map(s => s.unit))], st.winter);
+  await view.init($('stage'), tex, st.background, st.winter);
   view.build(st);
   view.onHover = onHover;
   view.onClick = onClick;
@@ -326,7 +335,7 @@ function intent(h: Hex, px = 0, py = 0): { action: Action; label: string; detail
     return slipHexes(st).some(x => same(x, h)) ? { action: { type: 'ability', ability: 'slipAway', hex: h }, label: 'Slip away to here', detail: `${unitOf(s).name} still take their turn`, cursor: { kind: 'move' } } : null;
   }
   if (armed === 'fieldworks') {
-    const ok = !t && !isCover(st, h) && !st.rocks.includes(key(h)) && alive(st).some(o => o.side === s.side && distance(o.hex, h) === 1);
+    const ok = canDig(st, h) && alive(st).some(o => o.side === s.side && distance(o.hex, h) === 1);
     return ok ? { action: { type: 'ability', ability: 'fieldworks', hex: h }, label: 'Build fieldworks here', cursor: { kind: 'dig' } } : null;
   }
   if (t && t.side !== s.side) {
@@ -362,7 +371,7 @@ function intent(h: Hex, px = 0, py = 0): { action: Action; label: string; detail
   }
   if (!t) {
     const r = reachable(st, s).get(key(h));
-    const coverText = onRampart(st, h) ? 'On the rampart: fire does a third of its damage' : isWallHex(st, h) ? 'Behind the wall: cover from fire' : st.works.includes(key(h)) ? 'Fieldworks: cover from fire' : isWoods(st, h) ? 'Woods: cover from fire' : undefined;
+    const coverText = onRampart(st, h) ? 'On the rampart: fire does a third of its damage' : isWallHex(st, h) ? 'Behind the wall: cover from fire' : st.works.includes(key(h)) ? 'Fieldworks: cover from fire' : isWoods(st, h) ? 'Woods: cover from fire' : inShallows(st, h) ? 'In the shallows: every hit on a unit here does a quarter more damage' : undefined;
     if (r && r.cost > 0) return { action: { type: 'move', to: h }, label: `Move here`, detail: coverText, cursor: { kind: 'move' } };
   }
   return null;
@@ -418,7 +427,7 @@ function drawHighlights(pending?: Action) {
 
 function allEmptyNearAllies(side: SideIndex): Hex[] {
   const out = new Map<string, Hex>();
-  for (const o of alive(st)) if (o.side === side) for (const n of neighbors(o.hex)) if (!stackAt(st, n) && !isCover(st, n) && !st.rocks.includes(key(n))) out.set(key(n), n);
+  for (const o of alive(st)) if (o.side === side) for (const n of neighbors(o.hex)) if (canDig(st, n)) out.set(key(n), n);
   return [...out.values()];
 }
 
@@ -476,7 +485,7 @@ function renderInfo(s?: Stack) {
   const status = [
     has(s, 'musket') ? (s.loaded ? 'Loaded' : 'Needs to reload') : '',
     s.wavering ? 'Wavering' : '', s.rallied > 0 ? 'Rallied' : '', s.rush ? 'Rushing: no strike back' : '', s.defending ? 'Defending' : '',
-    isCover(st, s.hex) ? 'In cover' : '', `Morale ${moraleOf(st, s) >= 0 ? '+' : ''}${moraleOf(st, s)}`,
+    isCover(st, s.hex) ? 'In cover' : '', inShallows(st, s.hex) ? 'Wading: takes a quarter more damage' : '', `Morale ${moraleOf(st, s) >= 0 ? '+' : ''}${moraleOf(st, s)}`,
   ].filter(Boolean).join(' · ');
   $('info').innerHTML = `<b>${u.name}</b> · ${s.count} of ${s.startCount} · ${st.sides[s.side].name}
     <div class="stats">Attack ${u.attack} · Defense ${u.defense} · Damage ${u.dmg[0]}–${u.dmg[1]} · Health ${u.hp} · Speed ${u.speed}${u.range ? ` · Range ${u.range}` : ' · Melee'}</div>

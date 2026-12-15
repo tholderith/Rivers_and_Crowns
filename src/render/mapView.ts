@@ -2,14 +2,16 @@
 // fog of war and path previews, seen through a scrolling, zoomable camera.
 // Reads the world state; never changes it.
 
-import { Application, Assets, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
-import { type Tile, type WorldState, type WObject, TILE, isExplored, showsHero, ROSTER, activeHero, mapImage, mapWidth, mapHeight } from '../sim/world';
+import { Application, Assets, Container, Graphics, Rectangle, Sprite, Text, Texture, type FederatedPointerEvent } from 'pixi.js';
+import { type Tile, type WorldState, type WObject, TILE, isExplored, showsHero, ROSTER, activeHero, isWinter, mapImage, mapWidth, mapHeight } from '../sim/world';
 import { asset } from './assets';
 import { factionColor, factionOf } from '../data/factions';
 import { sfx } from '../audio/sfx';
 import { SIZE, SPRITE_BOUNDS, placeObject } from './placement';
-import { type Box, type CanopyDef, canopyFor } from './canopy';
-import { type CrownRow, crownRows, fadeRows } from './canopyMesh';
+import { type Box, type CanopyDef, canopyFor, winterOf } from './canopy';
+import { type CrownRow, crownRows, fadeRows, recolourRows } from './canopyMesh';
+import { snowTexture } from './snow';
+import WALKS from '../data/walk.json';
 
 // The map on show: its size in tiles and pixels, and its painting. Set from the world by useMap.
 let MAP_W = 40, MAP_H = 26, MW = MAP_W * TILE, MH = MAP_H * TILE;
@@ -40,8 +42,11 @@ const VISIBLE_TILES = 20; // tiles across the view at the default zoom
 
 export const tileCenter = (t: Tile) => ({ x: t[0] * TILE + TILE / 2, y: t[1] * TILE + TILE / 2 });
 const spriteUrl = (s: string) => asset(`sprites/${s}.webp`);
-export const walkFrameUrls = (heroId: string) =>
-  [1, 2, 3, 4, 5, 6].map(i => asset(`sprites/hero-walk-${heroId}/frame-${i}.webp`));
+/** A hero's walk frames, side by side in one picture (tools/walk_pack.py), with the scale and anchor that make the
+ * walking figure as big as the standing one and stand in the same spot. */
+interface Walk { n: number; w: number; h: number; scale: number; ax: number; ay: number }
+const walkOf = (heroId: string): Walk | undefined => (WALKS as Record<string, Walk>)[heroId];
+const walkUrl = (heroId: string) => asset(`sprites/heroes/${heroId}-walk.webp`);
 /** Every hero that could appear: the starting heroes and everyone in the hire pools. */
 const allHeroIds = (world: WorldState) => {
   const ids = new Set<string>();
@@ -64,10 +69,8 @@ export async function loadMapTextures(world: WorldState): Promise<Record<string,
   heroIds.forEach((id, i) => { if (!own[i]) { urls.delete(spriteUrl(`heroes/${id}`)); urls.add(spriteUrl(standIn(id))); } });
   const tex = (await Assets.load([...urls])) as Record<string, Texture>;
   heroIds.forEach((id, i) => { if (!own[i]) tex[spriteUrl(`heroes/${id}`)] = tex[spriteUrl(standIn(id))]; });
-  // walk frames are optional: any that are missing are skipped, and with none the hero just bobs
-  await Promise.all(heroIds.flatMap(id => walkFrameUrls(id).map(async u => {
-    try { tex[u] = await Assets.load(u); } catch { /* frame not present */ }
-  })));
+  // walk strips are optional: without one the hero just bobs
+  await Promise.all(heroIds.filter(walkOf).map(async id => { try { tex[walkUrl(id)] = await Assets.load(walkUrl(id)); } catch { /* not there */ } }));
   return tex;
 }
 
@@ -76,7 +79,7 @@ function townPos(o: WObject) {
   return { x: o.tile[0] * TILE, y: (o.tile[1] + 1) * TILE };
 }
 
-interface HeroView { sprite: Sprite; idle: Texture; frames: Texture[]; baseScale: number; frameScale: number; player: number; boat: Texture; boatScale: number }
+interface HeroView { sprite: Sprite; idle: Texture; frames: Texture[]; baseScale: number; walk?: Walk; player: number; boat: Texture; boatScale: number }
 /** A hero afloat is drawn as its faction's boat, this many tiles wide. */
 const BOAT_TILES = 2.3;
 
@@ -106,6 +109,8 @@ export class MapView {
   private miniCanvas: HTMLCanvasElement | null = null;
   private lastWorld: WorldState | null = null;
   private lastViewer = 0;
+  private bg!: Sprite;
+  private snow = false; // the map is drawn under snow
   onHover: (t: Tile | null) => void = () => {};
   onClick: (t: Tile) => void = () => {};
 
@@ -116,7 +121,7 @@ export class MapView {
     this.cam = { x: MW / 2, y: MH / 2 };
     await this.app.init({ resizeTo: host, background: '#0b1428', antialias: true, resolution: Math.min(window.devicePixelRatio || 1, 2), autoDensity: true });
     host.appendChild(this.app.canvas);
-    const bg = new Sprite(this.tex[asset(GROUND)]);
+    const bg = this.bg = new Sprite(this.tex[asset(GROUND)]);
     bg.scale.set(MW / bg.texture.width);
     this.objLayer.sortableChildren = true;
     // the route goes over the trees, so it shows in the woods too
@@ -152,11 +157,30 @@ export class MapView {
       }
     }
 
+    if (isWinter(world)) await this.letItSnow(world);
     this.setupInput();
     const ro = new ResizeObserver(() => { this.app.resize(); this.fitZoom(false); this.applyCamera(); });
     ro.observe(host);
     this.fitZoom(true);
     this.app.ticker.add(() => this.tickCamera());
+  }
+
+  /** Change the map to winter: the snowy ground and woods, and snow on everything that stands there. */
+  private async letItSnow(world: WorldState) {
+    if (this.snow) return;
+    this.snow = true;
+    const w = winterOf(MAP_IMAGE);
+    try {
+      const tex = await Assets.load([asset(w.ground), ...(CANOPY ? [asset(w.atlas)] : [])]) as Record<string, Texture>;
+      this.bg.texture = tex[asset(w.ground)];
+      this.bg.scale.set(MW / this.bg.texture.width);
+      if (CANOPY) recolourRows(this.crowns, tex[asset(w.atlas)].source);
+    } catch { /* no winter painting: the ground stays as it is */ }
+    for (const o of world.objects) {
+      const sp = this.objSprites.get(o.id);
+      if (sp && !o.gone) sp.texture = snowTexture(sp.texture, o.type !== 'guard' && o.type !== 'pickup');
+    }
+    this.drawMinimap();
   }
 
   // ------------------------------------------------------------------ camera
@@ -307,13 +331,15 @@ export class MapView {
   }
 
   private miniBg: HTMLImageElement | null = null;
+  private miniSrc = '';
 
   private drawMinimap() {
     const cv = this.miniCanvas, world = this.lastWorld;
     if (!cv || !world) return;
     const g = cv.getContext('2d')!;
     const W = cv.width, H = cv.height, sx = W / MAP_W, sy = H / MAP_H;
-    if (!this.miniBg) { this.miniBg = new Image(); this.miniBg.src = asset(BG); this.miniBg.onload = () => this.drawMinimap(); }
+    const src = asset(this.snow ? winterOf(MAP_IMAGE).small : BG);
+    if (!this.miniBg || this.miniSrc !== src) { this.miniBg = new Image(); this.miniBg.src = this.miniSrc = src; this.miniBg.onload = () => this.drawMinimap(); }
     g.fillStyle = '#05080f';
     g.fillRect(0, 0, W, H);
     if (this.miniBg.complete && this.miniBg.naturalWidth) g.drawImage(this.miniBg, 0, 0, W, (this.miniBg.naturalHeight / this.miniBg.naturalWidth) * W);
@@ -346,6 +372,7 @@ export class MapView {
   sync(world: WorldState, viewer: number) {
     this.lastWorld = world;
     this.lastViewer = viewer;
+    if (isWinter(world)) void this.letItSnow(world);
     for (const o of world.objects) {
       const sp = this.objSprites.get(o.id)!;
       sp.visible = !o.gone;
@@ -469,14 +496,14 @@ export class MapView {
     if (hv) return hv;
     const boat = this.tex[spriteUrl(factionOf(this.lastWorld?.players[player]?.faction ?? '').boat.sprite)];
     const idle = this.tex[spriteUrl(`heroes/${id}`)];
-    const frames = walkFrameUrls(id).map(u => this.tex[u]).filter(Boolean);
+    const walk = walkOf(id), strip = walk && this.tex[walkUrl(id)];
+    const frames = walk && strip ? Array.from({ length: walk.n }, (_, i) => new Texture({ source: strip.source, frame: new Rectangle(i * walk.w, 0, walk.w, walk.h) })) : [];
     const sp = new Sprite(idle);
     sp.anchor.set(0.5, 0.92);
     const baseScale = (TILE * SIZE.hero) / Math.max(idle.width, idle.height);
     sp.scale.set(baseScale);
     this.objLayer.addChild(sp);
-    // frames are drawn at the same on-screen height as the idle sprite
-    hv = { sprite: sp, idle, frames: frames.length >= 4 ? frames : [], baseScale, frameScale: frames.length ? baseScale * (idle.height * 0.95) / frames[0].height : baseScale, player,
+    hv = { sprite: sp, idle, frames, baseScale, walk, player,
       boat, boatScale: boat ? (TILE * BOAT_TILES) / boat.width : baseScale };
     this.heroes.set(id, hv);
     return hv;
@@ -515,10 +542,11 @@ export class MapView {
       const boat = !!afloat[i];
       if (boat) this.pose(hv, true, dir);
       else {
-        const sc = hv.frames.length ? hv.frameScale : hv.baseScale;
-        sp.texture = hv.idle;
+        const walk = hv.frames.length ? hv.walk : undefined;
+        const sc = hv.baseScale * (walk?.scale ?? 1);
+        sp.texture = walk ? hv.frames[frame] : hv.idle;
         sp.scale.set(sc * dir, sc);
-        sp.anchor.set(0.5, hv.frames.length ? 0.97 : 0.92);
+        sp.anchor.set(walk?.ax ?? 0.5, walk?.ay ?? 0.92);
       }
       if (boat) this.splash(a.x, a.y + TILE * 0.3);
       else this.dust(a.x, a.y + TILE * 0.4);

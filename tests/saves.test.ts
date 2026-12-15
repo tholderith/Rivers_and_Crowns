@@ -53,6 +53,18 @@ describe('saved games', () => {
     expect(() => checkSave({ ctrl: ['human', 'ai'] })).toThrow('no game in it');
   });
 
+  it('keeps finds and the season, and refuses equipment or an event it does not know', async () => {
+    const w = game();
+    w.players[0].heroes[0].items = ['boots'];
+    const s = makeSave(w, ['human', 'ai'], null);
+    expect(await importSave(await exportSave(s))).toEqual(s);
+    w.players[0].heroes[0].items = ['excalibur'];
+    expect(() => checkSave(makeSave(w, ['human', 'ai'], null))).toThrow('a find this game does not know');
+    w.players[0].heroes[0].items = [];
+    w.objects.find(o => o.type === 'site')!.event = 'dragon';
+    expect(() => checkSave(makeSave(w, ['human', 'ai'], null))).toThrow('a find this game does not know');
+  });
+
   it('refuses an unknown unit or faction, and any markup in the game\'s text', () => {
     const tampered = (change: (w: ReturnType<typeof game>) => void) => { const w = game(); change(w); return () => checkSave(makeSave(w, ['human', 'ai'], null)); };
     expect(tampered(w => { w.players[0].heroes[0].army[0].unit = 'U-XX-01'; })).toThrow('a unit this game does not know');

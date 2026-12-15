@@ -92,3 +92,8 @@ export function fadeRows(rows: CrownRow[], things: Box[]) {
     u.update();
   }
 }
+
+/** Swap the crowns for another atlas cut at the same places (the same woods under snow). */
+export function recolourRows(rows: CrownRow[], source: TextureSource) {
+  for (const r of rows) r.mesh.shader!.resources.uTexture = source;
+}
