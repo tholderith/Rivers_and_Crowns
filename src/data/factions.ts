@@ -18,6 +18,8 @@ export interface FactionDef {
   townHero: { name: string; portrait: string };
   /** Optional: this building in a besieged town adds one of this unit to its defence. */
   townGun?: { building: string; unit: string };
+  /** The battle command only this faction's heroes give (ABILITIES in sim/battle.ts). */
+  command?: 'pressOn' | 'rush' | 'makeReady' | 'slipAway';
   garrison: FactionStack[];
   growth: Record<string, number>;
   /** Optional seasonal camps: weekly growth rises by `per` for each mine or route post the owner holds, up to `max`. */

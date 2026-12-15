@@ -27,8 +27,8 @@ describe.skipIf(!process.env.BALANCE)('balance', () => {
         const ab = chooseAbility(st);
         if (ab && ab.type === 'ability') {
           act(st, ab);
-          const a = (abilities[faction] ??= { rally: 0, volley: 0, fieldworks: 0 });
-          a[ab.ability]++;
+          const a = (abilities[faction] ??= {});
+          a[ab.ability] = (a[ab.ability] ?? 0) + 1;
         }
         for (const e of act(st, chooseAction(st))) {
           if (e.type !== 'destroyed') continue;

@@ -3,7 +3,7 @@
 // changes the state itself. Clicks and hovers are reported back as hexes.
 
 import { Application, Container, Graphics, Sprite, Text, type Texture, type FederatedPointerEvent } from 'pixi.js';
-import { type BattleEvent, type BattleState, type Stack, alive, byId, has, unitOf } from '../sim/battle';
+import { ABILITIES, type BattleEvent, type BattleState, type Stack, alive, byId, has, unitOf } from '../sim/battle';
 import { type Hex, COLS, allHexes } from '../sim/hex';
 import { FACTIONS } from '../data/factions';
 import { PROPS, siegeWallsOf, WALL_SLICE, asset, poseUrl, type Pose } from './assets';
@@ -377,7 +377,7 @@ export class BattleView {
           await this.tween(400, k => { v.root.alpha = 1 - 0.5 * k; });
           break;
         }
-        case 'ability': sfx.drum(); this.banner(abilityTitle(e.ability)); await this.wait(500); break;
+        case 'ability': sfx.drum(); this.banner(ABILITIES[e.ability].name); await this.wait(500); break;
         default: break;
       }
     }
@@ -390,10 +390,6 @@ export class BattleView {
   }
 
   livingCount(st: BattleState) { return alive(st).length; }
-}
-
-function abilityTitle(a: string) {
-  return a === 'rally' ? 'Rally!' : a === 'volley' ? 'Coordinated Volley' : 'Fieldworks';
 }
 
 function fromKeyLocal(k: string): Hex {

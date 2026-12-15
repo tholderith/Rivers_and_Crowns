@@ -58,6 +58,8 @@ button { font: inherit; color: inherit; }
 .info .tr { color: var(--ink); }
 .log { list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--muted); max-height: 92px; overflow: auto; display: flex; flex-direction: column-reverse; }
 .log li:first-child { color: var(--ink); }
+/* side by side, the panel keeps its height: a filling log would shrink the field and move the buttons under the pointer */
+@media (min-width: 1001px) { .hud .panel { height: 190px; } .hud .info { flex-shrink: 0; } .hud .log { flex: 1; min-height: 0; max-height: none; justify-content: flex-end; } }
 
 .screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: center / cover no-repeat var(--deep); padding: 24px; }
 .screen[hidden] { display: none; }
@@ -262,3 +264,29 @@ button { font: inherit; color: inherit; }
 .coach li.done { text-decoration: line-through; opacity: .6; }
 .btn.link { background: none; border: 0; padding: 0 2px; color: #9cc0ff; text-decoration: underline; min-height: 0; font-size: 13px; cursor: pointer; }
 .tip small.why { color: #f0a06a; }
+
+/* both armies before a battle, and what they lost after one left to the officers */
+.armies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.armies h3 { margin: 0; font: 700 17px/1.2 var(--ui); }
+.screen .armies ul { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; color: inherit; }
+.armies li { display: grid; grid-template-columns: 44px 34px 1fr; align-items: center; gap: 8px; }
+.armies li img { width: 44px; height: 40px; object-fit: contain; }
+.armies li b { text-align: right; font-size: 16px; }
+.armies li small { display: block; color: #f0a06a; font-size: 12px; }
+.armies li.gone { opacity: .6; }
+.screen .dlgcard { min-width: 0; box-sizing: border-box; }
+@media (max-width: 520px) { .armies { gap: 10px; } .armies li { grid-template-columns: 34px 24px minmax(0, 1fr); gap: 6px; font-size: 13px; overflow-wrap: anywhere; } .armies li img { width: 34px; height: 32px; } .choices.two { grid-template-columns: minmax(0, 1fr); } }
+
+/* saved games */
+#saves { z-index: 30; background: rgba(5,10,20,.72); overflow-y: auto; }
+.saverow { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid #6d5a2f; border-radius: 8px; background: #0e1a33; }
+.saverow > i { font: 700 18px/1 var(--display); color: var(--gold-hi); }
+.saverow > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.saverow span, .saverow small { font-size: 13px; color: var(--muted); }
+.savebtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.savename { display: flex; align-items: center; gap: 10px; }
+.savename input, #saves textarea { flex: 1; width: 100%; box-sizing: border-box; font: 500 15px/1.4 var(--ui); color: inherit; background: #0b1428; border: 1px solid #6d5a2f; border-radius: 6px; padding: 8px 10px; }
+#saves textarea { font: 12px/1.4 ui-monospace, monospace; resize: vertical; word-break: break-all; }
+.savename input:focus-visible, #saves textarea:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 1px; }
+.screen .savenote { min-height: 1.4em; color: var(--gold-hi); }
+.saverow .savebtns { grid-column: 2; }

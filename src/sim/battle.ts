@@ -4,7 +4,7 @@
 
 import unitsJson from '../data/units.json';
 import battlesJson from '../data/battles.json';
-import { DEFAULT_FACTIONS } from '../data/factions';
+import { DEFAULT_FACTIONS, FACTIONS } from '../data/factions';
 import { type Hex, key, fromKey, same, distance, neighbors, inBounds } from './hex';
 import { nextRandom, randInt } from './rng';
 
@@ -70,6 +70,7 @@ export interface Stack {
   wavering: boolean;
   volley: boolean; // Coordinated Volley bonus on its next shot this round
   rallied: number; // rounds of Rally morale left
+  rush?: boolean; // Sudden Rush: no one strikes back at it this round
 }
 
 export interface BattleState {
@@ -104,12 +105,26 @@ export type Action =
   | { type: 'ability'; ability: Ability; target?: string; hex?: Hex }
   | { type: 'retreat' };
 
-export type Ability = 'rally' | 'volley' | 'fieldworks';
-export const ABILITIES: Record<Ability, { name: string; cost: number; text: string }> = {
-  rally: { name: 'Rally', cost: 1, text: 'One of your units stops wavering and gains +2 morale for two rounds.' },
+export type Ability = 'rally' | 'volley' | 'fieldworks' | FactionAbility;
+/** A command only one faction's heroes give (`command` in factions.json). */
+export type FactionAbility = 'pressOn' | 'rush' | 'makeReady' | 'slipAway';
+/** `pick`: what the player chooses on the field after ordering it (nothing: it takes effect at once). */
+export const ABILITIES: Record<Ability, { name: string; cost: number; text: string; pick?: 'unit' | 'hex' }> = {
+  rally: { name: 'Rally', cost: 1, pick: 'unit', text: 'One of your units stops wavering and gains +2 morale for two rounds.' },
   volley: { name: 'Coordinated Volley', cost: 2, text: 'Your loaded shooting units deal +30% damage with their next shot this round.' },
-  fieldworks: { name: 'Fieldworks', cost: 2, text: 'An empty hex next to one of your units becomes cover for the rest of the battle.' },
+  fieldworks: { name: 'Fieldworks', cost: 2, pick: 'hex', text: 'An empty hex next to one of your units becomes cover for the rest of the battle.' },
+  pressOn: { name: 'Press On', cost: 2, pick: 'unit', text: 'One of your units that has already acted this round acts again before the round ends, reloaded if no enemy is next to it.' },
+  rush: { name: 'Sudden Rush', cost: 1, text: 'No one strikes back at your melee units for the rest of this round.' },
+  makeReady: { name: 'Make Ready', cost: 2, text: 'All your unloaded units reload at once, except those with an enemy next to them.' },
+  slipAway: { name: 'Slip Away', cost: 1, pick: 'hex', text: 'The unit whose turn it is, with an enemy next to it, moves up to 3 hexes and then still takes its turn.' },
 };
+/** How far Slip Away takes a unit (movement, so woods cost a heavy-footed unit double). */
+export const SLIP = 3;
+/** The commands a side's hero can give: the three every hero knows, then the faction's own. */
+export function commandsOf(faction: string): Ability[] {
+  const own = FACTIONS[faction]?.command;
+  return ['rally', 'volley', 'fieldworks', ...(own ? [own] : [])];
+}
 
 export type BattleEvent =
   | { type: 'round'; round: number }
@@ -450,6 +465,7 @@ function startRound(st: BattleState, events: BattleEvent[]) {
     s.retaliated = false;
     s.waited = false;
     s.volley = false;
+    s.rush = false;
     if (s.rallied > 0) s.rallied -= 1;
   }
   const order = alive(st).slice().sort((a, b) => {
@@ -528,7 +544,7 @@ export function act(st: BattleState, action: Action): BattleEvent[] {
       events.push(ev);
       ev.killed = applyDamage(st, t, hit.damage, events);
       st.log.push(`${name} attack ${unitOf(t).name}${hit.cover ? ' over the wall' : ''}: ${ev.killed} fall.`);
-      if (t.count > 0 && !t.retaliated) {
+      if (t.count > 0 && !t.retaliated && !s.rush) {
         t.retaliated = true;
         const back = damageRoll(st, t, s, { ranged: false, from: t.hex, moved: 0 });
         const ev2 = { type: 'melee' as const, stack: t.id, target: s.id, damage: back.damage, killed: 0, retaliation: true };
@@ -606,7 +622,28 @@ export function act(st: BattleState, action: Action): BattleEvent[] {
 
 export function abilityAllowed(st: BattleState, side: SideIndex, ability: Ability): boolean {
   const sd = st.sides[side];
-  return sd.usedAbilityRound !== st.round && sd.hero.command >= ABILITIES[ability].cost;
+  return commandsOf(sd.faction).includes(ability) && sd.usedAbilityRound !== st.round && sd.hero.command >= ABILITIES[ability].cost;
+}
+
+/** Has this unit finished its turn this round, so that Press On can bring it back? */
+export const hasActed = (st: BattleState, s: Stack): boolean => s.count > 0 && s.id !== st.active && !st.queue.includes(s.id);
+/** The units Make Ready would reload: unloaded muskets and guns with no enemy next to them. */
+export const readyable = (st: BattleState, side: SideIndex): Stack[] =>
+  alive(st).filter(s => s.side === side && has(s, 'musket') && !s.loaded && engagedBy(st, s).length === 0);
+/** Where Slip Away could take the active unit: nowhere unless an enemy stands next to it. */
+export function slipHexes(st: BattleState): Hex[] {
+  const s = activeStack(st);
+  return s && engagedBy(st, s).length ? [...reachable(st, s, SLIP)].filter(([, r]) => r.cost > 0).map(([k]) => fromKey(k)) : [];
+}
+
+/** May the side order this now, and would it do anything? */
+export function abilityUsable(st: BattleState, side: SideIndex, ability: Ability): boolean {
+  if (!abilityAllowed(st, side, ability)) return false;
+  if (ability === 'pressOn') return st.stacks.some(s => s.side === side && hasActed(st, s));
+  if (ability === 'rush') return alive(st).some(s => s.side === side && !isShooter(s));
+  if (ability === 'makeReady') return readyable(st, side).length > 0;
+  if (ability === 'slipAway') return slipHexes(st).length > 0;
+  return true;
 }
 
 function useAbility(st: BattleState, side: SideIndex, a: Extract<Action, { type: 'ability' }>, events: BattleEvent[]) {
@@ -619,6 +656,24 @@ function useAbility(st: BattleState, side: SideIndex, a: Extract<Action, { type:
     t.rallied = 2;
   } else if (a.ability === 'volley') {
     for (const s of alive(st)) if (s.side === side && isShooter(s)) s.volley = true;
+  } else if (a.ability === 'pressOn') {
+    const t = byId(st, a.target ?? '');
+    if (!t || t.side !== side || !hasActed(st, t)) throw new Error('press on needs one of your units that has already acted this round');
+    st.queue.push(t.id);
+    if (has(t, 'musket') && !t.loaded && !engagedBy(st, t).length) { t.loaded = true; events.push({ type: 'reload', stack: t.id }); }
+  } else if (a.ability === 'rush') {
+    const melee = alive(st).filter(s => s.side === side && !isShooter(s));
+    if (!melee.length) throw new Error('you have no melee units');
+    for (const s of melee) s.rush = true;
+  } else if (a.ability === 'makeReady') {
+    const units = readyable(st, side);
+    if (!units.length) throw new Error('no unit can reload now');
+    for (const s of units) { s.loaded = true; events.push({ type: 'reload', stack: s.id }); }
+  } else if (a.ability === 'slipAway') {
+    const s = activeStack(st)!;
+    if (!engagedBy(st, s).length) throw new Error('slip away needs an enemy next to the unit');
+    if (!a.hex || same(a.hex, s.hex)) throw new Error('slip away needs a hex to go to');
+    walk(st, s, a.hex, SLIP, events);
   } else {
     const h = a.hex;
     if (!h || !inBounds(h) || stackAt(st, h) || isCover(st, h) || st.rocks.includes(key(h))) throw new Error('fieldworks need an empty open hex');
@@ -627,7 +682,7 @@ function useAbility(st: BattleState, side: SideIndex, a: Extract<Action, { type:
   }
   sd.hero.command -= ABILITIES[a.ability].cost;
   sd.usedAbilityRound = st.round;
-  events.push({ type: 'ability', side, ability: a.ability, target: a.target, hex: a.hex });
+  events.unshift({ type: 'ability', side, ability: a.ability, target: a.target, hex: a.hex }); // the order comes before what it sets moving
   st.log.push(`${sd.hero.name} orders ${ABILITIES[a.ability].name}.`);
 }
 

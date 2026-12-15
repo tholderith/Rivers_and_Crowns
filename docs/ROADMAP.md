@@ -1,6 +1,6 @@
 # Rivers & Crowns: roadmap
 
-_Last updated 2026-12-09. Current state: [STATUS.md](STATUS.md)._
+_Last updated 2026-12-15. Current state: [STATUS.md](STATUS.md)._
 
 **Overnight run, decided 2026-12-07:** finish Phase 2, then Phases 3, 4 and 5 without stopping for review. Commit and
 push after each item once checks pass; republish the playable build at the end of each phase. What can't be done
@@ -50,7 +50,8 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [ ] Faction balance across all four (moved here from Phase 1). Second pass done 2026-12-08 on the basin at
       Normal, 60 campaigns per pairing: every faction wins 45–56%, the west seat 52% (it won about 80% of English
       games before). Still to do: French vs Haudenosaunee (35%); Easy and Hard with four factions; the
-      right-hand-seat lean in battles; the French palisade. The Wabanaki on the Lake Crossing (88% after the landing
+      right-hand-seat lean in battles; the French palisade. With the faction commands (2026-12-15, 240 games):
+      Wabanaki 61%, Haudenosaunee 52%, English 45%, French 42%. The Wabanaki on the Lake Crossing (88% after the landing
       watch, 94% before) are accepted for now as home ground; see STATUS known issues.
 
 ## Phase 3: Onboarding and feedback (no art cost)
@@ -93,6 +94,18 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
       `src/data/communities.json`, all used by the AI.
 - [x] A short campaign linking the scenarios: The Three Crossings, three chapters (basin, lake, treaty) playable as
       any faction against the other three in turn; the best hero's level, skills and half of each stack carry over.
+
+## Phase 6: Depth and replay (suggested 2026-12-15)
+
+- [x] Finish battle, and leaving a fight to your officers from the map.
+- [x] Three named save slots, with export and import.
+- [x] One battle command of its own for each faction.
+- [ ] Things to find on the map: hero equipment and short events with a choice.
+- [ ] More battlefields: woods and rocks varied by seed, a river crossing.
+- [ ] Randomised setups: guards, mines and pickups shuffled within fair limits.
+- [ ] Seasons: autumn into winter, frozen fords (needs map art and a balance pass).
+- [ ] Before sharing widely: watch two or three people play; ask Haudenosaunee and Wabanaki readers to look at the
+      names, art and words.
 
 ## Later
 

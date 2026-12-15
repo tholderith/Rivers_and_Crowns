@@ -81,6 +81,21 @@ forces takes planning.
 (+provisions), Wigwam Village (Raiders, Coast Watchers; +50% growth), Trade Landing (+iron), Coastal Trade
 (+coin, replaces it), Council House (Musket Hunters, War Party), Sagamore's Lodge (Sagamore's Band).
 
+## Faction commands (2026-12-15)
+
+One battle command only the faction's heroes give, next to the shared Rally, Coordinated Volley and Fieldworks. Each
+leans on how the faction already fights; costs are in command points, one command a round.
+
+| Faction | Command | Cost | Effect |
+|---|---|---|---|
+| New France | Press On | 2 | A unit that has already acted acts again this round, reloaded if no enemy is next to it |
+| Haudenosaunee | Sudden Rush | 1 | No one strikes back at your melee units for the rest of the round |
+| English Colony | Make Ready | 2 | Every unloaded unit with no enemy next to it reloads at once |
+| Wabanaki | Slip Away | 1 | The unit to move, if an enemy is next to it, moves up to 3 hexes and still takes its turn |
+
+Tried and dropped: Slip Away for any unit. As a 3-hex head start for melee it won the Wabanaki 65% instead of 30%
+against equal English armies and cost them games against the French, where the AI used it to run into fire.
+
 ## Code work (no art needed)
 
 The game hard-codes two factions in about 15 places: start screen, faction colours, music tracks, siege walls and

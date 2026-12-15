@@ -7,10 +7,10 @@ import {
   garrisonOf, transfer, MAX_STACKS, BUILDINGS, build, cannotBuild, type WObject, encounterBattle,
   activeHero, selectHero, heroById, chooseSkill, heroPool, hireHero, hireCost, MAX_HEROES,
   maxMove, xpForLevel, SKILLS, MAX_SKILL_LEVEL, villageOffer, signAgreement, recruitAtVillage, swapArmies,
-  routeHold, ROUTE_OBJECTS, routeDaysToWin, scenarioOf, serializeWorld, deserializeWorld, whyUnreachable, type AgreementKind, type TradeDeal, communityOf, boatFee,
+  routeHold, ROUTE_OBJECTS, routeDaysToWin, scenarioOf, deserializeWorld, whyUnreachable, type AgreementKind, type TradeDeal, communityOf, boatFee,
 } from '../sim/world';
-import { type BattleState, UNITS, act, begin } from '../sim/battle';
-import { chooseAbility, chooseAction } from '../sim/ai';
+import { type BattleState, UNITS, begin } from '../sim/battle';
+import { fightOut } from '../sim/ai';
 import { type Difficulty, DIFFICULTY_NAME, aiTurn as playAiTurn, difficultyOf, homeTown, newWorld, seenEnemies } from '../sim/mapAi';
 import { MapView, loadMapTextures } from '../render/mapView';
 import { asset, poseUrl, portraitUrl as portraitSrc } from '../render/assets';
@@ -21,14 +21,14 @@ import { townFootprint } from '../sim/world';
 import { FACTION_IDS, factionName, factionOf } from '../data/factions';
 import { type CampaignState, type Carry, CAMPAIGN, advance, campaignDone, chapterRival, chapterWorld } from '../sim/campaign';
 import { ROSTER } from '../sim/world';
+import { type Ctrl, type SavedGame, AUTOSAVE_KEY, describeSave, makeSave, readAutosave, suggestName, writeAutosave } from './saves';
+import { openSaves } from './savesDialog';
 
-type Ctrl = 'human' | 'ai';
 type PlayBattle = (st: BattleState, ctrl: [Ctrl, Ctrl]) => Promise<BattleState>;
 
 const $ = (id: string) => document.getElementById(id)!;
 const RES_ICON: Record<string, string> = { coin: 'I-01/I-01-01', timber: 'I-01/I-01-02', provisions: 'I-01/I-01-03', iron: 'I-01/I-01-04' };
 const TERRAIN_NAME: Record<string, string> = { '.': 'Open ground', f: 'Forest', F: 'Ford', P: 'Portage', '~': 'Water', '^': 'Rock' };
-const SAVE_KEY = 'rivers-and-crowns-save';
 const AGREEMENT_NAME: Record<AgreementKind, string> = { alliance: 'alliance', guides: 'guides', trade: 'trade', boatmen: 'boatmen', contract: 'fur contract', scouts: 'scouts' };
 
 let world: WorldState;
@@ -95,41 +95,49 @@ export async function startCampaign(ctrl: [Ctrl, Ctrl], play: PlayBattle, onExit
   else await levelUps();
 }
 
+/** The browser's storage, or null when it is blocked. */
+const store = (): Storage | null => { try { return localStorage; } catch { return null; } };
+const autosave = (): SavedGame | null => { const st = store(); return st && readAutosave(st); };
+
 /** Is there a saved campaign in this browser? Returns a short description, or null. */
 export function savedCampaign(): string | null {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const { ctrl, world: w } = JSON.parse(raw) as { ctrl: [Ctrl, Ctrl]; world: string };
-    const st = deserializeWorld(w);
-    const who = ctrl[0] === 'human' && ctrl[1] === 'human' ? 'Hotseat' : st.players[ctrl.indexOf('human')].name;
-    const rival = aiRival(st, ctrl);
-    return `${st.chapter != null ? `Chapter ${st.chapter + 1} · ` : ''}${scenarioOf(st.scenario).name} · ${who}${rival ? ` vs ${DIFFICULTY_NAME[rival.difficulty]} AI` : ''} · week ${weekOf(st.day)}, day ${dayOfWeek(st.day)}`;
-  } catch { return null; }
+  const s = autosave();
+  return s && describeSave(s);
 }
 
 /** The campaign chapter of the saved game (null if there is none, or it is a single game). */
 export function savedChapter(): number | null {
-  try {
-    const { world: w } = JSON.parse(localStorage.getItem(SAVE_KEY) ?? '') as { world: string };
-    return deserializeWorld(w).chapter ?? null;
-  } catch { return null; }
+  const s = autosave();
+  return s ? deserializeWorld(s.world).chapter ?? null : null;
 }
 
 export async function continueCampaign(play: PlayBattle, onExit: () => void): Promise<boolean> {
-  try {
-    const { ctrl, world: w } = JSON.parse(localStorage.getItem(SAVE_KEY) ?? '') as { ctrl: [Ctrl, Ctrl]; world: string };
-    await startCampaign(ctrl, play, onExit, deserializeWorld(w));
-    return true;
-  } catch { return false; }
+  const s = autosave();
+  if (s) await loadGame(s, play, onExit);
+  return !!s;
 }
 
-function save(quiet = false) {
+/** Play a saved game. A campaign chapter brings its campaign back with it. */
+export async function loadGame(s: SavedGame, play: PlayBattle, onExit: () => void) {
+  if (s.campaign) storeCampaign(s.campaign);
+  await startCampaign(s.ctrl, play, onExit, deserializeWorld(s.world));
+  save(); // Continue on the title screen now means this game
+}
+
+/** The autosave, behind Continue on the title screen. */
+function save() {
   if (world.encounter || world.winner !== null) return;
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ ctrl: control, world: serializeWorld(world) }));
-    if (!quiet) { const h = hero(); if (h) view.float('Game saved', h.tile, 0x9cc0ff); }
-  } catch { /* storage full or blocked: saving is best-effort */ }
+  try { writeAutosave(localStorage, makeSave(world, control, storedCampaign())); } catch { /* storage full or blocked: saving is best-effort */ }
+}
+
+/** The Saved games screen, with this game to save. */
+function openSaveScreen() {
+  if (busy || !humanTurn() || world.encounter) return;
+  openSaves({
+    current: { name: suggestName(world), make: name => makeSave(world, control, storedCampaign(), name) },
+    saved: () => save(),
+    load: s => { closeRecruit(); closeDlg(); hideMorning(); void loadGame(s, playBattle, exitToMenu); },
+  });
 }
 
 // ------------------------------------------------------------------ rendering
@@ -183,12 +191,12 @@ function render() {
     }).join('') || '<p class="muted">You hold no towns.</p>'}</div>
     <div class="sidebtns">
       <button class="btn cmd" id="btnEnd" ${ok ? '' : 'disabled'} title="End the day (E)">End turn</button>
-      <div class="row2"><button class="btn" id="btnSave" ${ok ? '' : 'disabled'}>Save</button><button class="btn" id="btnMenu">Main menu</button></div>
+      <div class="row2"><button class="btn" id="btnSave" ${ok ? '' : 'disabled'} title="Save to a slot, load, export or import">Save / load</button><button class="btn" id="btnMenu">Main menu</button></div>
     </div>
     <ol class="log">${world.log.slice(-7).reverse().map(l => `<li>${l}</li>`).join('')}</ol>`;
   renderCoach();
   $('btnEnd').onclick = () => void nextTurn();
-  $('btnSave').onclick = () => save();
+  $('btnSave').onclick = () => { sfx.click(); openSaveScreen(); };
   const lv = document.getElementById('btnLevel');
   if (lv) lv.onclick = () => void levelUps();
   $('side').querySelectorAll<HTMLButtonElement>('[data-hero]').forEach(b => b.onclick = () => pickHero(b.dataset.hero!));
@@ -378,20 +386,26 @@ async function fight() {
     return;
   }
   const defenderPlayer = e.kind === 'hero' ? e.player : e.kind === 'town' ? world.objects.find(x => x.id === e.object)!.owner ?? null : null;
-  const bst = encounterBattle(world, `map-${battleSeed}`, world.day * 1000 + battleSeed++);
+  const id = `map-${battleSeed}`, seed = world.day * 1000 + battleSeed++;
+  const bst = encounterBattle(world, id, seed);
   const ctrl: [Ctrl, Ctrl] = [control[p], defenderPlayer != null ? control[defenderPlayer] : 'ai'];
   let result: BattleState;
   if (ctrl[0] === 'ai' && ctrl[1] === 'ai') {
     result = autoResolve(bst);
+  } else if (ctrl[0] !== ctrl[1] && await choosesOfficers(bst, ctrl[0] === 'human' ? 0 : 1)
+    && await acceptsResult(autoResolve(bst), ctrl[0] === 'human' ? 0 : 1)) {
+    result = bst;
   } else {
+    const fresh = encounterBattle(world, id, seed); // fought by hand after all: from the start, same dice
     $('map').hidden = true;
-    result = await playBattle(bst, ctrl);
+    result = await playBattle(fresh, ctrl);
     $('map').hidden = false;
   }
   const survivors = (side: 0 | 1) => result.stacks.filter(s => s.side === side).map(s => s.count);
   const won = result.winner === 0;
   const events = resolveBattle(world, won, survivors(0), survivors(1));
-  view.float(won ? 'Victory' : 'Defeat', at, won ? 0x8fd07a : 0xf0a06a);
+  const good = ctrl[0] !== 'human' && ctrl[1] === 'human' ? !won : won; // told from the player's side
+  view.float(good ? 'Victory' : 'Defeat', at, good ? 0x8fd07a : 0xf0a06a);
   for (const ev of events) {
     if (ev.type === 'level' && control[ev.player] === 'human') { sfx.fanfare(); const lh = heroById(world, ev.hero); if (lh) view.float(`${lh.hero.name}: level ${ev.level}!`, lh.hero.tile, 0xf2d68c); }
   }
@@ -399,12 +413,45 @@ async function fight() {
 
 function autoResolve(bst: BattleState): BattleState {
   begin(bst);
-  for (let n = 0; n < 3000 && bst.winner === null; n++) {
-    const ab = chooseAbility(bst);
-    if (ab) act(bst, ab);
-    act(bst, chooseAction(bst));
-  }
-  return bst;
+  return fightOut(bst);
+}
+
+/** Both armies of a battle side by side, the player's first; after a battle, with what each stack lost. */
+function armiesHtml(bst: BattleState, me: 0 | 1, after = false): string {
+  return `<div class="armies">${([me, 1 - me] as (0 | 1)[]).map(side => {
+    const rows = bst.stacks.filter(s => s.side === side).map(s => `<li class="${after && s.count === 0 ? 'gone' : ''}"><img src="${poseUrl(s.unit, after && s.count === 0 ? 'defeated' : 'ready')}" alt=""><b>${after ? s.count : s.startCount}</b><span>${UNITS[s.unit].name}${after && s.count < s.startCount ? `<small>lost ${s.startCount - s.count}</small>` : ''}</span></li>`).join('');
+    const sd = bst.sides[side];
+    return `<div><h3>${sd.hero.name}</h3><p class="muted">${[sd.name !== sd.hero.name ? sd.name : 'Not led by a hero', side === me ? 'You' : ''].filter(Boolean).join(' · ')}</p><ul>${rows}</ul></div>`;
+  }).join('')}</div>`;
+}
+
+/** Before a battle against the AI: true if the player leaves it to their officers (the AI plays it out unseen). */
+function choosesOfficers(bst: BattleState, me: 0 | 1): Promise<boolean> {
+  const power = (side: number) => armyPower(bst.stacks.filter(s => s.side === side).map(s => ({ unit: s.unit, count: s.count })));
+  const r = power(1 - me) / Math.max(1, power(me));
+  const odds = r < 0.5 ? 'The enemy is much weaker than your army.' : r < 0.85 ? 'The enemy is weaker than your army.' : r < 1.2 ? 'The two sides are about even.' : r < 2 ? 'The enemy is stronger than your army.' : 'The enemy is far stronger than your army.';
+  const walls = bst.walls ? (me === 1 ? ' Your troops fight from behind the walls.' : ' They fight from behind their walls, which count for more than their numbers.') : '';
+  const el = openDlg(`<h2>${me === 0 ? 'To arms' : 'You are attacked'}</h2><p>${odds}${walls}</p>${armiesHtml(bst, me)}
+    <div class="choices two" data-must><button class="choice primary" id="fightSelf"><b>Lead the battle</b><span>Give the orders yourself</span></button>
+    <button class="choice" id="fightAuto"><b>Leave it to your officers</b><span>Fought out at once. You see the result before you accept it.</span></button></div>`);
+  return answer(el, { fightSelf: false, fightAuto: true });
+}
+
+/** The result of a battle left to the officers: true if the player accepts it, false to lead the battle after all. */
+function acceptsResult(bst: BattleState, me: 0 | 1): Promise<boolean> {
+  const title = bst.winner === me ? 'Victory' : bst.winner === 'draw' ? 'A draw' : 'Defeat';
+  const el = openDlg(`<h2>${title}</h2><p>Your officers fought for ${bst.round} round${bst.round === 1 ? '' : 's'}.</p>${armiesHtml(bst, me, true)}
+    <div class="choices two" data-must><button class="choice primary" id="resultOk"><b>Accept</b><span>Back to the map</span></button>
+    <button class="choice" id="resultRedo"><b>Lead it yourself</b><span>Fight this battle from the start instead</span></button></div>`);
+  return answer(el, { resultOk: true, resultRedo: false });
+}
+
+/** Wait for one of a dialog's buttons (by id) and close it. */
+function answer(el: HTMLElement, buttons: Record<string, boolean>): Promise<boolean> {
+  return new Promise(res => {
+    for (const [id, value] of Object.entries(buttons)) $(id).onclick = () => { closeDlg(); sfx.click(); res(value); };
+    el.querySelector<HTMLButtonElement>('.choice.primary')?.focus();
+  });
 }
 
 async function aiTurn() {
@@ -436,7 +483,7 @@ async function nextTurn() {
   if (world.winner !== null) return finish();
   if (hot) await passScreen();
   if (humanTurn()) {
-    save(true); // autosave at the start of each human turn
+    save(); // autosave at the start of each human turn
     view.centerOn(homeTile());
     showMorning(world.turn);
     await levelUps();
@@ -455,7 +502,7 @@ function passScreen(): Promise<void> {
 function finish() {
   const humansWon = control.map((c, i) => (c === 'human' ? i : -1)).filter(i => i >= 0);
   music.play(humansWon.length !== 1 || humansWon[0] === world.winner ? 'victory' : 'defeat');
-  try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
+  try { localStorage.removeItem(AUTOSAVE_KEY); } catch { /* ignore */ }
   const el = $('end');
   const w = world.winner!;
   const humans = control.map((c, i) => (c === 'human' ? i : -1)).filter(i => i >= 0);
@@ -805,11 +852,11 @@ function installHotkeys() {
     const k = ev.key.toLowerCase();
     if (k === 'escape') {
       if (!$('recruit').hidden) { ev.preventDefault(); closeRecruit(); render(); }
-      else if (!$('dlg').hidden && !$('dlg').querySelector('[data-skill]')) { ev.preventDefault(); closeDlg(); render(); }
+      else if (!$('dlg').hidden && !$('dlg').querySelector('[data-skill], [data-must]')) { ev.preventDefault(); closeDlg(); render(); }
       else hideMorning();
       return;
     }
-    if (!$('recruit').hidden || !$('dlg').hidden || !$('pass').hidden || !humanTurn() || busy) return;
+    if (!$('saves').hidden || !$('recruit').hidden || !$('dlg').hidden || !$('pass').hidden || !humanTurn() || busy) return;
     if (k === 'h' || k === 'tab') { ev.preventDefault(); nextHero(); }
     else if (k === 't') { ev.preventDefault(); const t = townForKey(); if (t) { sfx.click(); void openTown(t.id); } }
     else if (k === 'e') { ev.preventDefault(); void nextTurn(); }
@@ -893,7 +940,7 @@ function coachFinish() {
   select: (id: string) => pickHero(id),
   openTown: (id: string) => openTown(id),
   openVillage: (id: string) => openVillage(id),
-  save: () => save(true),
+  save: () => save(),
   screenOf: (t: Tile) => { const r = $('mapstage').getBoundingClientRect(), p = view.tileToScreen(t); return { x: r.left + p.x, y: r.top + p.y + 24 }; },
   nextTurn: () => nextTurn(),
   coach: () => coach,

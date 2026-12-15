@@ -1,6 +1,6 @@
 # Rivers & Crowns: development status
 
-_Last updated 2026-12-09 · Phases 3–5 done, Phase 2 balance and art polish left · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
+_Last updated 2026-12-15 · Phases 3–5 done, Phase 2 balance and art polish left · [play the current build](https://claude.ai/artifact/FueUfCZq7Kuejc8hN91gi8)_
 
 A HoMM II-style turn-based strategy game set in a fictional river basin inspired by northeastern
 North America around 1700. This is a personal project; none of it is meant as real history.
@@ -11,7 +11,7 @@ North America around 1700. This is a personal project; none of it is meant as re
 |---|---|
 | Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing; two maps (the River Basin and the Lake Crossing) and four scenarios, vs AI or hotseat; a three-chapter campaign for any faction |
 | Code | ~5,100 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 207 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`) |
+| Tests | 222 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`, `COMMANDS=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
 | Heroes | 12 (3 per faction), each with a portrait, a map figure and a walk cycle |
 | Install | A production build is an installable web app that plays offline (`src/pwa.ts`, `pwa/`); see the README. The artifact link plays online only. |
@@ -23,7 +23,16 @@ North America around 1700. This is a personal project; none of it is meant as re
 - 11×7 hex field with woods (cover, half damage), rocks and field works.
 - Fire and reload: muskets must reload after shooting; bows never do. Skirmishers can move and fire.
 - Melee with strike-backs, charge bonuses, morale, units that steady or inspire their neighbours.
-- Hero Command abilities: Rally, Coordinated Volley, Fieldworks (one per round).
+- Hero Command abilities (one per round): every hero knows Rally, Coordinated Volley and Fieldworks, and each faction
+  has one of its own (2026-12-15; `command` in `factions.json`, rules in `ABILITIES`):
+  - New France, **Press On** (2): a unit that has already acted acts again this round, reloaded if no enemy is next to it.
+  - Haudenosaunee, **Sudden Rush** (1): no one strikes back at your melee units for the rest of the round.
+  - English Colony, **Make Ready** (2): every unloaded unit with no enemy next to it reloads at once.
+  - Wabanaki, **Slip Away** (1): the unit to move, if an enemy is next to it, moves up to 3 hexes and still takes its turn.
+- **Finish battle** (2026-12-15): two clicks hand the rest of a battle to the AI, for both sides at once, at any point
+  (also while it is moving, and when watching AI vs AI). Before a fight against the AI the map shows both armies and
+  offers to leave it to your officers: the AI fights it out unseen, and you accept the result or fight it yourself from
+  the start with the same dice. Hotseat battles between two people skip that card.
 - Hero skills feed in: Leadership (morale), Marksmanship (ranged), Tactics (melee).
 - Town sieges (`fortify`): the walls run along the attackers' edges of column 8 and block movement both ways.
   Level 1 (palisade) is three walled strongpoints with gaps between; level 2 (rampart or fortified palisade) closes
@@ -80,7 +89,11 @@ North America around 1700. This is a personal project; none of it is meant as re
   lost, heroes beaten, and the enemy heroes in sight (with a Show button).
 - A first-day coach for a new one-player campaign (move, claim a mine, recruit, build, end the day), shown once
   per browser, with Show me buttons and Skip.
-- Save button, autosave at the start of each human turn, Continue on the title screen.
+- Autosave at the start of each human turn, behind Continue on the title screen. Three named slots (2026-12-15) under
+  Save / load on the map and Saved games on the title screen (`src/ui/saves.ts`, `savesDialog.ts`). A slot can be
+  exported as a piece of text (about 4 KB on day 1) or a file and imported in another browser, so a game can move
+  between the artifact and the installed app; a campaign chapter takes its campaign along. Imports are checked: a save
+  with unknown units or factions, or with markup in its text, is refused.
 
 ### Towns
 - Ten buildings per faction, drawn onto the town painting as they are built (layered art).
@@ -139,9 +152,29 @@ Heroes: Élise Marchand (Leadership), Antoine Lefèvre (Logistics), Jean-Baptist
 (Pathfinding); War Captain (Tactics), Clan Mother (Diplomacy), Pathfinder (Scouting); Edward Hartwell, Samuel
 Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trader (Wabanaki).
 
-## Latest test results (2026-12-09)
+## Latest test results (2026-12-15)
 
-- 207 unit tests pass (10 gated reports skipped), including the installable app (`tests/pwa.test.ts`), boats (`tests/boats.test.ts`), the communities
+- River basin with the faction commands (20 campaigns per ordered pairing, 240 in all, Normal), against the same seeds
+  with the commands switched off:
+
+  | | With | Without |
+  |---|---|---|
+  | Wabanaki | 61% | 64% |
+  | Haudenosaunee | 52% | 54% |
+  | English | 45% | 35% |
+  | French | 42% | 47% |
+  | West seat | 45% | 48% |
+
+  About ±5 points of noise a row. Make Ready closes most of the English gap; Press On does not lift the French.
+- Lake Crossing with the commands (12 campaigns per ordered pairing): Wabanaki 86%, Haudenosaunee 49%, English 39%,
+  French 26%; west seat 51%: as before within noise.
+- `armyPower` with the commands (`POWER=1`): the stronger army wins 96.6% of the time (98% before), French–Haudenosaunee
+  bias 0.013 (0.002 before).
+- Equal armies by `armyPower`, with and without each side's own command (`COMMANDS=1`, 24 seeds): Make Ready +15
+  points, Press On and Sudden Rush +3, Slip Away +1. The report also shows French armies losing to equal English
+  ones 93% of the time: `armyPower` overrates the French there or underrates the English. Look at it in the balance pass.
+- 222 unit tests pass (11 gated reports skipped), including the commands (`tests/commands.test.ts`), saved games
+  (`tests/saves.test.ts`), the installable app (`tests/pwa.test.ts`), boats (`tests/boats.test.ts`), the communities
   (`tests/communities.test.ts`), the campaign (`tests/chapters.test.ts`) and the landing watch, the gate and the
   AI's sense of danger (`tests/landingWatch.test.ts`).
 - Lake Crossing after the landing watch, the gate rule and the AI's sense of danger (12 ordered pairings, 12

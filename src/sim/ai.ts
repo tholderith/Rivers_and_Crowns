@@ -2,7 +2,7 @@
 // Deterministic (no dice): uses expected damage from `preview`.
 
 import {
-  type Action, type BattleState, type Stack, ABILITIES, abilityAllowed, activeStack, alive, engagedBy,
+  type Action, type BattleState, type Stack, ABILITIES, abilityAllowed, act, activeStack, alive, engagedBy, hasActed, readyable, slipHexes,
   WALL_COL, canFire, firePositions, has, isCover, isShooter, preview, reachable, unitOf, walled,
 } from './battle';
 import { type Hex, allHexes, distance, fromKey, key, neighbors, same } from './hex';
@@ -30,7 +30,7 @@ const POINT = 2;
 const HOLD = 2;
 const HOLD_SKIRMISH = 1;
 
-/** The hero ability to use before this turn's action, if any: Rally, Volley or Fieldworks, whichever pays best for its cost. */
+/** The hero ability to use before this turn's action, if any: one of the shared three or the faction's own, whichever pays best for its cost. */
 export function chooseAbility(st: BattleState): Action | null {
   const s = activeStack(st);
   if (!s) return null;
@@ -50,6 +50,24 @@ export function chooseAbility(st: BattleState): Action | null {
     const spot = fieldworksSpot(st, s, mine, enemies);
     if (spot) options.push({ action: { type: 'ability', ability: 'fieldworks', hex: spot.hex }, value: spot.value });
   }
+  if (abilityAllowed(st, s.side, 'pressOn')) {
+    // the unit with most to gain from a second turn, once it has had its first
+    const again = mine.filter(o => o.id !== s.id).map(o => ({ o, v: secondTurn(st, o, enemies) })).sort((a, b) => b.v - a.v)[0];
+    if (again && hasActed(st, again.o)) options.push({ action: { type: 'ability', ability: 'pressOn', target: again.o.id }, value: again.v });
+  }
+  if (abilityAllowed(st, s.side, 'rush')) {
+    const value = mine.filter(o => !isShooter(o) && (o.id === s.id || st.queue.includes(o.id))).reduce((sum, o) => sum + strikeBack(st, o, enemies), 0);
+    if (value > 0) options.push({ action: { type: 'ability', ability: 'rush' }, value });
+  }
+  if (abilityAllowed(st, s.side, 'makeReady')) {
+    // every unit reloaded saves the turn it would spend reloading: now if it has still to act, else next round
+    const value = readyable(st, s.side).reduce((sum, o) => sum + loadedShot(st, o, enemies) * (hasActed(st, o) ? 0.75 : 0.9), 0);
+    if (value > 0) options.push({ action: { type: 'ability', ability: 'makeReady' }, value });
+  }
+  if (abilityAllowed(st, s.side, 'slipAway')) {
+    const spot = slipSpot(st, s, enemies);
+    if (spot) options.push({ action: { type: 'ability', ability: 'slipAway', hex: spot.hex }, value: spot.value });
+  }
   let best: Option | null = null;
   for (const o of options) {
     if (o.action.type !== 'ability') continue;
@@ -64,6 +82,59 @@ function output(st: BattleState, s: Stack, enemies: Stack[]): number {
   const ranged = isShooter(s) && (!has(s, 'musket') || s.loaded);
   let best = 0;
   for (const t of enemies) best = Math.max(best, worth(t, preview(st, s, t, ranged, s.hex).damage));
+  return best;
+}
+
+/** Can a melee stack get to this enemy in one turn (as the crow flies)? */
+const inReach = (s: Stack, t: Stack): boolean => distance(s.hex, t.hex) <= unitOf(s).speed + 1;
+
+/** Worth of a musket or gun's best shot from where it stands, as if it were loaded. */
+function loadedShot(st: BattleState, s: Stack, enemies: Stack[]): number {
+  let best = 0;
+  for (const t of enemies) best = Math.max(best, worth(t, preview(st, s, t, true, s.hex).damage));
+  return best;
+}
+
+/** What one more turn this round is worth to a stack: another shot, or a blow it can reach. */
+function secondTurn(st: BattleState, s: Stack, enemies: Stack[]): number {
+  if (isShooter(s)) {
+    if (engagedBy(st, s).length) return 0;
+    return loadedShot(st, s, enemies); // Press On reloads a musket, so it fires again
+  }
+  let best = 0;
+  for (const t of enemies) if (inReach(s, t)) best = Math.max(best, worth(t, preview(st, s, t, false, t.hex).damage));
+  return best;
+}
+
+/** What a melee stack would lose to the strike-back for its best blow this round. */
+function strikeBack(st: BattleState, s: Stack, enemies: Stack[]): number {
+  let best = 0, back = 0;
+  for (const t of enemies) {
+    if (!inReach(s, t)) continue;
+    const p = preview(st, s, t, false, t.hex), v = worth(t, p.damage);
+    if (v <= best) continue;
+    best = v;
+    back = t.retaliated || p.killed >= t.count ? 0 : worth(s, preview(st, t, s, false, t.hex).damage * (t.count - p.killed) / t.count);
+  }
+  return back;
+}
+
+/**
+ * Where the active stack should slip away to before its turn: most often a pinned shooter, to a hex it can fire or
+ * reload from. Worth what its best action gains, less the new danger.
+ */
+function slipSpot(st: BattleState, s: Stack, enemies: Stack[]): { hex: Hex; value: number } | null {
+  const now = bestOption(st);
+  if (!slipHexes(st).length) return null; // no enemy next to it
+  const home = s.hex, here = danger(st, s, home, enemies);
+  let best: { hex: Hex; value: number } | null = null;
+  for (const h of slipHexes(st)) {
+    s.hex = h;
+    const then = bestOption(st);
+    const value = then.value - now.value - (danger(st, s, h, enemies) - here) * 0.5;
+    s.hex = home;
+    if (!best || value > best.value) best = { hex: h, value };
+  }
   return best;
 }
 
@@ -139,7 +210,19 @@ function danger(st: BattleState, s: Stack, h: Hex, enemies: Stack[]): number {
   return d;
 }
 
-export function chooseAction(st: BattleState): Action {
+export const chooseAction = (st: BattleState): Action => bestOption(st).action;
+
+/** Let the AI play every side to the end: battles no one is watching, and the Finish battle button. Starts from the battle as it stands. */
+export function fightOut(st: BattleState): BattleState {
+  for (let n = 0; n < 3000 && st.winner === null; n++) {
+    const ab = chooseAbility(st);
+    if (ab) act(st, ab);
+    act(st, chooseAction(st));
+  }
+  return st;
+}
+
+function bestOption(st: BattleState): Option {
   const s = activeStack(st);
   if (!s) throw new Error('no active stack');
   const enemies = alive(st).filter(o => o.side !== s.side);
@@ -174,7 +257,7 @@ export function chooseAction(st: BattleState): Action {
       if (!r) continue;
       const p = preview(st, s, t, false, h, r.cost);
       const left = Math.max(0, t.count - p.killed);
-      const back = left > 0 && !t.retaliated ? preview(st, t, s, false, t.hex).damage * (left / t.count) : 0;
+      const back = left > 0 && !t.retaliated && !s.rush ? preview(st, t, s, false, t.hex).damage * (left / t.count) : 0;
       let v = worth(t, p.damage) + (left === 0 ? 3 : 0) - worth(s, back) * 0.7 - sally(st, s, h) + holdsGate(st, s, h, enemies);
       if (isShooter(s) && !has(s, 'bayonet')) v -= 1 + (h === s.hex ? 0 : (danger(st, s, h, enemies) - here) * 0.5); // shooters belong at range
       options.push({ action: { type: 'attack', target: t.id, from: h }, value: v });
@@ -213,7 +296,7 @@ export function chooseAction(st: BattleState): Action {
   }
 
   options.sort((a, b) => b.value - a.value);
-  return options[0].action;
+  return options[0];
 }
 
 /**

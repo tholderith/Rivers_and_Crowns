@@ -1,18 +1,19 @@
 import { type BattleCursor, battleCursor } from './ui/battleCursors';
 import './ui/style.css';
 import {
-  ABILITIES, type Ability, type Action, type BattleState, type SideIndex, type Stack, abilityAllowed, act, activeStack,
+  ABILITIES, type Ability, type Action, type BattleState, type SideIndex, type Stack, abilityUsable, commandsOf, hasActed, slipHexes, act, activeStack,
   alive, engagedBy, battleInfo, begin, canFire, createBattle, firePositions, has, isCover, isShooter, preview,
   reachable, stackAt, unitOf, UNITS, moraleOf, isWallHex, isWoods, onRampart,
 } from './sim/battle';
-import { chooseAbility, chooseAction } from './sim/ai';
+import { chooseAbility, chooseAction, fightOut } from './sim/ai';
 import { type Hex, distance, fromKey, key, neighbors, same } from './sim/hex';
 import { BattleView, center } from './render/battleView';
 import { asset, loadBattleTextures, poseUrl, portraitUrl } from './render/assets';
-import { startCampaign, savedCampaign, continueCampaign, storedCampaign, openChapter, savedChapter } from './ui/mapScreen';
+import { startCampaign, savedCampaign, continueCampaign, loadGame, storedCampaign, openChapter, savedChapter } from './ui/mapScreen';
 import { CAMPAIGN, newCampaign } from './sim/campaign';
 import { type Difficulty, DIFFICULTIES, DIFFICULTY_NAME as DIFF_NAME } from './sim/mapAi';
 import { SCENARIOS, scenarioOf } from './sim/world';
+import { openSaves } from './ui/savesDialog';
 import { music, mountMusicControl } from './audio/music';
 import { DEFAULT_FACTIONS, FACTIONS, FACTION_IDS, factionColor, factionName } from './data/factions';
 import { initPwa, mountPwa, pwaSlot } from './pwa';
@@ -44,6 +45,8 @@ let busy = false;
 let armed: Ability | null = null;
 let hover: Hex | null = null;
 let retreatArmed = false;
+let finishArmed = false;
+let finishing = false; // Finish battle was confirmed: the AI plays out both sides at once
 let seed = Date.now() % 100000;
 
 // ------------------------------------------------------------------ campaign rival's difficulty, remembered in this browser
@@ -101,6 +104,7 @@ function startScreen() {
       <button class="choice" data-camp="west"><b>New game: ${factionName(WEST)}</b><span>Against the ${factionName(EAST)} AI · <i class="campdiff"></i></span></button>
       <button class="choice" data-camp="east"><b>New game: ${factionName(EAST)}</b><span>Against the ${factionName(WEST)} AI · <i class="campdiff"></i></span></button>
       <button class="choice" data-camp="hotseat"><b>Hotseat game</b><span>Two players, one screen</span></button>
+      <button class="choice" id="loadGame"><b>Saved games</b><span>Load, export or import a game</span></button>
     </div>
     <div class="diffpick">
       <span class="lbl" id="diffLbl">Rival AI</span>
@@ -129,7 +133,8 @@ function startScreen() {
       <li>Muskets must <b>reload</b> after every shot. Bows never do. That pause is your opponent's chance to close in.</li>
       <li><b>Woods</b> halve incoming fire. Woodland units cross them at full speed.</li>
       <li>In a siege no one crosses the town's <b>walls</b>: the way in is the gate, or the gaps between palisaded strongpoints. Troops on the walls take half damage from fire (a third behind a stone rampart or fortified palisade) and from blows struck over the wall.</li>
-      <li>Your hero's <b>Command</b> points pay for Rally, Coordinated Volley and Fieldworks, one per round.</li>
+      <li>Your hero's <b>Command</b> points pay for Rally, Coordinated Volley, Fieldworks and your faction's own command, one per round.</li>
+      <li><b>Finish battle</b> hands the rest of a fight to the AI, which plays it out for both sides at once.</li>
     </ul>
     <p class="credits">Sound effects: “Oculus Audio Pack 01” by Oculus VR, LLC (CC BY 4.0); Kenney (CC0); Musket Mod by ewewukek (MIT/CC0). Details in assets/sfx/CREDITS.md.</p>
   </div>`;
@@ -189,6 +194,7 @@ function startScreen() {
   showScenario();
   const cont = document.getElementById('contGame');
   if (cont) cont.onclick = () => { el.hidden = true; void continueCampaign(playBattle, startScreen).then(ok => { if (!ok) startScreen(); }); };
+  $('loadGame').onclick = () => openSaves({ load: s => { el.hidden = true; void loadGame(s, playBattle, startScreen); } });
   $('campGo').onclick = () => { el.hidden = true; openChapter(newCampaign(($('campFac') as HTMLSelectElement).value, difficulty), playBattle, startScreen); };
   const resume = document.getElementById('campResume');
   if (resume && resumable) resume.onclick = () => { el.hidden = true; openChapter({ ...resumable, difficulty }, playBattle, startScreen); };
@@ -244,10 +250,12 @@ async function setupBattle(state: BattleState, ctrl: [Controller, Controller]) {
   view.onHover = onHover;
   view.onClick = onClick;
   armed = null;
-  busy = false;
+  retreatArmed = finishArmed = finishing = false;
+  busy = true;
   const events = begin(st);
   await view.play(st, events);
   view.banner('Round 1');
+  busy = false;
   render();
   void loop();
 }
@@ -266,6 +274,7 @@ async function loop() {
   while (st.winner === null && !busy) {
     const s = activeStack(st);
     if (!s) return;
+    if (finishing) { fightOut(st); view.sync(st); break; }
     if (control[s.side] === 'human') { render(); return; }
     busy = true;
     render();
@@ -283,7 +292,7 @@ async function submit(action: Action) {
   if (busy || !isHumanTurn()) return;
   busy = true;
   armed = null;
-  retreatArmed = false;
+  retreatArmed = finishArmed = false;
   try {
     await apply(action);
   } catch (err) {
@@ -309,6 +318,12 @@ function intent(h: Hex, px = 0, py = 0): { action: Action; label: string; detail
   const t = stackAt(st, h);
   if (armed === 'rally') {
     return t && t.side === s.side ? { action: { type: 'ability', ability: 'rally', target: t.id }, label: `Rally ${unitOf(t).name}`, cursor: { kind: 'rally' } } : null;
+  }
+  if (armed === 'pressOn') {
+    return t && t.side === s.side && hasActed(st, t) ? { action: { type: 'ability', ability: 'pressOn', target: t.id }, label: `${unitOf(t).name} act again`, cursor: { kind: 'rally' } } : null;
+  }
+  if (armed === 'slipAway') {
+    return slipHexes(st).some(x => same(x, h)) ? { action: { type: 'ability', ability: 'slipAway', hex: h }, label: 'Slip away to here', detail: `${unitOf(s).name} still take their turn`, cursor: { kind: 'move' } } : null;
   }
   if (armed === 'fieldworks') {
     const ok = !t && !isCover(st, h) && !st.rocks.includes(key(h)) && alive(st).some(o => o.side === s.side && distance(o.hex, h) === 1);
@@ -340,7 +355,7 @@ function intent(h: Hex, px = 0, py = 0): { action: Action; label: string; detail
     const from = spots.find(n => same(n, s.hex)) ?? spots[0];
     const moved = reach.get(key(from))!.cost;
     const p = preview(st, s, t, false, from, moved);
-    const back = p.killed < t.count && !t.retaliated ? preview(st, t, s, false, t.hex) : null;
+    const back = p.killed < t.count && !t.retaliated && !s.rush ? preview(st, t, s, false, t.hex) : null;
     const cf = center(from), ct = center(t.hex);
     const backText = back ? `They strike back for about ${Math.round(back.damage * (t.count - p.killed) / t.count)}` : 'No strike back';
     return { cursor: { kind: 'melee', angle: (Math.atan2(ct.y - cf.y, ct.x - cf.x) * 180) / Math.PI, half: p.cover }, action: { type: 'attack', target: t.id, from }, label: `${p.cover ? 'Storm the wall' : 'Attack'}: about ${p.damage} damage, ${p.killed} fall`, detail: p.cover ? `Over the wall: half damage. ${backText}` : backText };
@@ -390,6 +405,8 @@ function drawHighlights(pending?: Action) {
   const targets = human && !armed ? alive(st).filter(o => o.side !== s.side && intent(o.hex)).map(o => o.hex) : [];
   let pick: Hex[] = [];
   if (human && armed === 'rally') pick = alive(st).filter(o => o.side === s.side).map(o => o.hex);
+  if (human && armed === 'pressOn') pick = st.stacks.filter(o => o.side === s.side && hasActed(st, o)).map(o => o.hex);
+  if (human && armed === 'slipAway') pick = slipHexes(st);
   if (human && armed === 'fieldworks') pick = st.stacks.length ? allEmptyNearAllies(s.side) : [];
   let path: Hex[] | undefined;
   if (pending && (pending.type === 'move' || pending.type === 'attack' || pending.type === 'fire')) {
@@ -439,10 +456,13 @@ function render() {
     `<button class="btn" data-a="defend" ${human ? '' : 'disabled'}>Defend</button>`,
     `<button class="btn" data-a="wait" ${human && s && !s.waited ? '' : 'disabled'}>Wait</button>`,
     `<button class="btn warn" data-a="retreat" ${human ? '' : 'disabled'}>${retreatArmed ? 'Click again to retreat' : 'Retreat'}</button>`,
+    `<button class="btn" data-a="finish" ${st.winner === null && !finishing ? '' : 'disabled'} title="The AI plays out the rest of the battle at once, for both sides">${finishing ? 'Finishing…' : finishArmed ? 'Click again to finish' : 'Finish battle'}</button>`,
     `<button class="btn" data-a="speed">Speed ${view.speed}×</button>`,
   ].join('');
-  $('abilities').innerHTML = (Object.keys(ABILITIES) as Ability[]).map(a => {
-    const ok = human && !!s && abilityAllowed(st, s.side, a);
+  // the commands of the side to move, or of the player waiting for the AI
+  const orders = human && s ? s.side : Math.max(0, control.indexOf('human'));
+  $('abilities').innerHTML = commandsOf(st.sides[orders].faction).map(a => {
+    const ok = human && !!s && abilityUsable(st, s.side, a);
     return `<button class="btn cmd${armed === a ? ' armed' : ''}" data-ab="${a}" title="${ABILITIES[a].text}" ${ok ? '' : 'disabled'}>${ABILITIES[a].name} <span class="c">◆${ABILITIES[a].cost}</span></button>`;
   }).join('');
   $('log').innerHTML = st.log.slice(-8).reverse().map(l => `<li>${l}</li>`).join('');
@@ -455,7 +475,7 @@ function renderInfo(s?: Stack) {
   const u = unitOf(s);
   const status = [
     has(s, 'musket') ? (s.loaded ? 'Loaded' : 'Needs to reload') : '',
-    s.wavering ? 'Wavering' : '', s.rallied > 0 ? 'Rallied' : '', s.defending ? 'Defending' : '',
+    s.wavering ? 'Wavering' : '', s.rallied > 0 ? 'Rallied' : '', s.rush ? 'Rushing: no strike back' : '', s.defending ? 'Defending' : '',
     isCover(st, s.hex) ? 'In cover' : '', `Morale ${moraleOf(st, s) >= 0 ? '+' : ''}${moraleOf(st, s)}`,
   ].filter(Boolean).join(' · ');
   $('info').innerHTML = `<b>${u.name}</b> · ${s.count} of ${s.startCount} · ${st.sides[s.side].name}
@@ -468,6 +488,14 @@ document.addEventListener('click', e => {
   if (!b || !st) return;
   const s = activeStack(st);
   if (b.dataset.a === 'speed') { view.speed = view.speed === 1 ? 2 : view.speed === 2 ? 4 : 1; render(); return; }
+  if (b.dataset.a === 'finish') {
+    if (st.winner !== null || finishing) return;
+    if (!finishArmed) { finishArmed = true; render(); return; }
+    finishing = true;
+    render();
+    void loop(); // does nothing while a move is being shown: the turn loop picks it up after that
+    return;
+  }
   if (!s || !isHumanTurn() || busy) return;
   if (b.dataset.a === 'reload') void submit({ type: 'reload' });
   if (b.dataset.a === 'defend') void submit({ type: 'defend' });
@@ -475,7 +503,7 @@ document.addEventListener('click', e => {
   if (b.dataset.a === 'retreat') { if (retreatArmed) void submit({ type: 'retreat' }); else { retreatArmed = true; render(); } }
   if (b.dataset.ab) {
     const a = b.dataset.ab as Ability;
-    if (a === 'volley') void abilityNow({ type: 'ability', ability: 'volley' });
+    if (!ABILITIES[a].pick) void abilityNow({ type: 'ability', ability: a });
     else { armed = armed === a ? null : a; render(); }
   }
 });
@@ -483,9 +511,11 @@ document.addEventListener('click', e => {
 async function abilityNow(action: Action) {
   if (busy) return;
   busy = true;
+  armed = null;
   try { await apply(action); } catch (err) { st.log.push(`Can't do that: ${(err as Error).message}.`); }
   busy = false;
   render();
+  if (finishing) void loop();
 }
 
 // ------------------------------------------------------------------ end
@@ -507,7 +537,7 @@ function endScreen() {
     ? `<button class="choice primary" data-end="continue"><b>Continue</b><span>Back to the map</span></button>`
     : `<button class="choice primary" data-end="again"><b>Fight again</b><span>Same sides, new dice</span></button>
        <button class="choice" data-end="menu"><b>Main menu</b><span>Choose sides</span></button>`;
-  el.innerHTML = `<div class="card"><h2>${title}</h2><p>The battle lasted ${st.round} rounds.</p><ul>${losses}</ul><div class="choices">${buttons}</div></div>`;
+  el.innerHTML = `<div class="card"><h2>${title}</h2><p>The battle lasted ${st.round} round${st.round === 1 ? '' : 's'}.</p><ul>${losses}</ul><div class="choices">${buttons}</div></div>`;
   el.hidden = false;
   el.querySelectorAll<HTMLButtonElement>('[data-end]').forEach(b => b.addEventListener('click', () => {
     el.hidden = true;
