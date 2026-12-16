@@ -105,7 +105,7 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [x] Randomised setups: guards, mines and pickups shuffled within fair limits (2026-12-15).
 - [x] Seasons: autumn into winter, frozen fords, winter paintings of both maps and every battlefield (2026-12-15).
 - [x] A real gallop in eight directions for the three mounted heroes (2026-12-15).
-- [ ] The same for the nine heroes on foot: more views, and the whole party walking.
+- [x] The same for the nine heroes on foot: the whole party walks, in eight directions (2026-12-15).
 - [ ] Snow on the town screens in winter; more than 12 events; a winter campaign chapter.
 - [ ] Before sharing widely: watch two or three people play; ask Haudenosaunee and Wabanaki readers to look at the
       names, art and words.
@@ -122,7 +122,7 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 
 ## Tooling debt
 
-- [x] Walk-cycle scripts in `tools/` (`walk_prepare.py`, `walk_normalise.py`, `walk_preview.py`, `walk_README.md`).
+- [x] Scripts for heroes on the move in `tools/` (`foot_README.md`, `ride_README.md`; the first walk-strip scripts are gone).
 - [x] Artifact packaging script (`npm run package:artifact`).
 - [x] Studio cutout script as a CLI (`tools/cutout.py`).
 - [x] Favicon.

@@ -7411,510 +7411,6 @@
     }
    ]
   },
-  "art/walk/en-colonel/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-214441_game_walk-en-colonel-f1_s927153533.png",
-     "prompt": "Change the pose of the legs of the white horse: its legs are now in a long walking stride: the front legs spread wide, one reaching forward and one pushing back, and the hind legs likewise. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 927153533,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:44:41"
-    }
-   ]
-  },
-  "art/walk/en-colonel/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-214514_game_walk-en-colonel-f2_s457710437.png",
-     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 457710437,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:45:14"
-    }
-   ]
-  },
-  "art/walk/en-colonel/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-214546_game_walk-en-colonel-f3_s1479722565.png",
-     "prompt": "Change the pose of the legs of the white horse: its legs are now gathered under the body instead of spread: one foreleg is raised high with the knee bent and the other three hooves are on the ground. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1479722565,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:45:46"
-    }
-   ]
-  },
-  "art/walk/en-colonel/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-214650_game_walk-en-colonel-f4_s1098935262.png",
-     "prompt": "Change the pose of the legs of the white horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1098935262,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:46:50"
-    }
-   ]
-  },
-  "art/walk/en-colonel/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-214723_game_walk-en-colonel-f5_s167448833.png",
-     "prompt": "Change the pose of the legs of the white horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 167448833,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:47:23"
-    }
-   ]
-  },
-  "art/walk/en-colonel/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-colonel/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-214827_game_walk-en-colonel-f6_s1389541123.png",
-     "prompt": "Change the pose of the legs of the white horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his red coat, tricorne and red saddle cloth, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1389541123,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:48:27"
-    }
-   ]
-  },
-  "art/walk/en-captain/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-214926_game_walk-en-captain-f1_s217994816.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 217994816,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:49:26"
-    }
-   ]
-  },
-  "art/walk/en-captain/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-214959_game_walk-en-captain-f2_s1414661698.png",
-     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1414661698,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:49:59"
-    }
-   ]
-  },
-  "art/walk/en-captain/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-215031_game_walk-en-captain-f3_s450171907.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 450171907,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:50:31"
-    }
-   ]
-  },
-  "art/walk/en-captain/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-215103_game_walk-en-captain-f4_s1996644149.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now in a long walking stride: one foreleg reaches far forward and the other foreleg pushes back under the chest, one hind leg reaches forward under the belly and the other hind leg pushes far back; all four legs and hooves are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1996644149,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:51:03"
-    }
-   ]
-  },
-  "art/walk/en-captain/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-215134_game_walk-en-captain-f5_s775797121.png",
-     "prompt": "Change the pose of the legs of the brown horse: one foreleg is now planted under the chest and the other foreleg is lifting with a bent knee, while one hind leg steps forward under the belly and the other hind leg stands behind; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 775797121,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:51:34"
-    }
-   ]
-  },
-  "art/walk/en-captain/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-captain/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-215206_game_walk-en-captain-f6_s1690615768.png",
-     "prompt": "Change the pose of the legs of the brown horse: its four legs are now gathered under the body instead of spread: the near foreleg is raised with the knee bent and the hoof off the ground, the far foreleg stands straight under the chest with its hoof on the ground, and both hind legs stand under the belly with their hooves on the ground; all four legs are visible. The rider stays seated the same way. Keep everything else exactly the same: the rider's face, his brown coat and black hat, the saddle, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the hooves and the plain flat parchment background (#F0E2C0).",
-     "seed": 1690615768,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:52:06"
-    }
-   ]
-  },
-  "art/walk/en-ranger/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-214031_game_walk-en-ranger-f1_s702051839.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 702051839,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:40:31"
-    }
-   ]
-  },
-  "art/walk/en-ranger/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-214105_game_walk-en-ranger-f2_s1581785031.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1581785031,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:41:05"
-    }
-   ]
-  },
-  "art/walk/en-ranger/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-214138_game_walk-en-ranger-f3_s365264110.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 365264110,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:41:38"
-    }
-   ]
-  },
-  "art/walk/en-ranger/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-214213_game_walk-en-ranger-f4_s453960577.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 453960577,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:42:13"
-    }
-   ]
-  },
-  "art/walk/en-ranger/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-214246_game_walk-en-ranger-f5_s643055934.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 643055934,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:42:46"
-    }
-   ]
-  },
-  "art/walk/en-ranger/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-en-ranger/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-214318_game_walk-en-ranger-f6_s998485713.png",
-     "prompt": "Change the pose of the legs of the man in front (the bearded ranger in the knitted cap and red-brown coat): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man in the green coat behind him keeps the legs as they are. Keep their breeches, leggings and boots the same. Keep everything else exactly the same: faces, clothing, colours, muskets, powder horn and packs, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 998485713,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:43:18"
-    }
-   ]
-  },
-  "art/walk/wb-sagamore/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-215328_game_walk-wb-sagamore-f1_s933133862.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 933133862,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:53:28"
-    }
-   ]
-  },
-  "art/walk/wb-sagamore/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-215427_game_walk-wb-sagamore-f2_s1532563967.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1532563967,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:54:27"
-    }
-   ]
-  },
-  "art/walk/wb-sagamore/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-215459_game_walk-wb-sagamore-f3_s125253454.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 125253454,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:54:59"
-    }
-   ]
-  },
-  "art/walk/wb-sagamore/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-215533_game_walk-wb-sagamore-f4_s1887110503.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1887110503,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:55:33"
-    }
-   ]
-  },
-  "art/walk/wb-sagamore/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-215605_game_walk-wb-sagamore-f5_s408491847.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 408491847,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:56:05"
-    }
-   ]
-  },
-  "art/walk/wb-sagamore/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-sagamore/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-215638_game_walk-wb-sagamore-f6_s1200326798.png",
-     "prompt": "Change the pose of the legs of the man in the middle (the sagamore in the long dark blue coat with the wampum collar): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The two men beside him keep their legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, muskets, packs and the red and white sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1200326798,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:56:38"
-    }
-   ]
-  },
-  "art/walk/wb-guide/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-215744_game_walk-wb-guide-f1_s1198241155.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1198241155,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:57:44"
-    }
-   ]
-  },
-  "art/walk/wb-guide/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-215819_game_walk-wb-guide-f2_s266826289.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 266826289,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:58:19"
-    }
-   ]
-  },
-  "art/walk/wb-guide/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-215853_game_walk-wb-guide-f3_s2028444612.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 2028444612,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:58:53"
-    }
-   ]
-  },
-  "art/walk/wb-guide/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-215925_game_walk-wb-guide-f4_s2043001141.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his legs are now wide apart in a long stride: the front foot is far forward to the right with the heel down and the toes up, and the back foot is far behind with the heel raised and only the toes touching the ground. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 2043001141,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:59:25"
-    }
-   ]
-  },
-  "art/walk/wb-guide/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-215957_game_walk-wb-guide-f5_s612310910.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now only a short step apart instead of a long stride: the front foot is flat on the ground with the knee slightly bent to take the weight, and the back foot is pushing off with the heel raised high. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 612310910,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T21:59:57"
-    }
-   ]
-  },
-  "art/walk/wb-guide/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-guide/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-220031_game_walk-wb-guide-f6_s1666837842.png",
-     "prompt": "Change the pose of the legs of the man in front (the guide in the blue checked shirt with the red headband and the paddle): his feet are now close together under his body instead of apart; his front leg stands straight with the foot flat on the ground, and his back foot is lifted off the ground with the knee bent, passing beside the standing leg. The man behind him keeps his legs as they are. Keep their leggings and moccasins the same. Keep everything else exactly the same: faces, clothing, colours, paddle and sash, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1666837842,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:00:31"
-    }
-   ]
-  },
-  "art/walk/wb-trader/frame-1.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 1",
-   "passes": [
-    {
-     "file": "20261207-220355_game_walk-wb-trader-f1_s1953747516.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1953747516,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:03:55"
-    }
-   ]
-  },
-  "art/walk/wb-trader/frame-2.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 2",
-   "passes": [
-    {
-     "file": "20261207-220427_game_walk-wb-trader-f2_s436148165.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 436148165,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:04:27"
-    }
-   ]
-  },
-  "art/walk/wb-trader/frame-3.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 3",
-   "passes": [
-    {
-     "file": "20261207-220501_game_walk-wb-trader-f3_s1193914064.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1193914064,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:05:01"
-    }
-   ]
-  },
-  "art/walk/wb-trader/frame-4.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 4",
-   "passes": [
-    {
-     "file": "20261207-220535_game_walk-wb-trader-f4_s227289172.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now wide apart in a long stride under her skirt, the front moccasin far forward to the right with the heel down, the back moccasin far behind with the heel raised, and the hem of her long skirt swings forward with the stride. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 227289172,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:05:35"
-    }
-   ]
-  },
-  "art/walk/wb-trader/frame-5.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 5",
-   "passes": [
-    {
-     "file": "20261207-220607_game_walk-wb-trader-f5_s934004191.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now a short step apart under her skirt, the front moccasin flat on the ground and the back moccasin pushing off with the heel raised, the hem of her long skirt swaying slightly. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 934004191,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:06:07"
-    }
-   ]
-  },
-  "art/walk/wb-trader/frame-6.webp": {
-   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
-   "note": "Walk cycle: six leg-pose edits of the idle map figure (art/incoming/walk-wb-trader/canvas.png), normalised with tools/walk_normalise.py; frame 6",
-   "passes": [
-    {
-     "file": "20261207-220640_game_walk-wb-trader-f6_s1864115355.png",
-     "prompt": "Change the pose of the woman in front (the trader in the brown shawl and long patterned skirt) to walking: her feet are now close together under her skirt, one moccasin flat on the ground and the other lifted just off the ground behind it, passing forward; the hem of her long skirt hangs straight. The two men behind her keep their legs as they are. Keep everything else exactly the same: her young face, braids, shawl and folded hands, the men's faces, muskets and packs, colours, size and position, the painterly pixel-art style with crisp pixels and clean dark outlines, a soft dark shadow under the feet and the plain flat parchment background (#F0E2C0).",
-     "seed": 1864115355,
-     "reference_mode": "edit",
-     "quality": "draft",
-     "made": "2026-12-07T22:06:40"
-    }
-   ]
-  },
   "public/assets/sprites/heroes/wb-sagamore.webp": {
    "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
    "note": "standing pose taken from walk pose 2 (art/walk/wb-sagamore), so it matches the walk",
@@ -8592,6 +8088,926 @@
      "reference_mode": "edit",
      "quality": "draft",
      "made": "2026-12-15T17:46:20"
+    }
+   ]
+  },
+  "art/foot/fr-jb1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-200108_game_rc-fr-jb1-e-sbc_s886423766.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 886423766,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:01:08"
+    },
+    {
+     "file": "20261215-195827_game_rc-fr-jb1-se-abc_s1369643830.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1369643830,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T19:58:27"
+    },
+    {
+     "file": "20261215-200355_game_rc-fr-jb1-ne-abc_s1359546200.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, clothes, arms, hands, pack, paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1359546200,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:03:55"
+    },
+    {
+     "file": "20261215-195854_game_rc-fr-jb1-s-slr_s850369149.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 850369149,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T19:58:54"
+    },
+    {
+     "file": "20261215-200520_game_rc-fr-jb1-n-slr_s1469738619.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, clothes, arms, hands, pack, paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1469738619,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:05:20"
+    }
+   ]
+  },
+  "art/foot/fr-jb2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-195609_game_rc-t-jb2-e-3_s1647712047.png",
+     "prompt": "The same man is drawn three times in a row. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two boots for each man. Keep every man's head, face, cap, coat, arms, hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1647712047,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T19:56:09"
+    },
+    {
+     "file": "20261215-200233_game_rc-fr-jb2-se-abc_s1680916852.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1680916852,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:02:33"
+    },
+    {
+     "file": "20261215-200643_game_rc-fr-jb2-ne-abc_s1248240557.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, clothes, arms, hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1248240557,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:06:43"
+    },
+    {
+     "file": "20261215-200809_game_rc-fr-jb2-s-slr_s362243093.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 362243093,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:08:09"
+    },
+    {
+     "file": "20261215-200933_game_rc-fr-jb2-n-slr_s1147545169.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, clothes, arms, hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1147545169,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:09:33"
+    }
+   ]
+  },
+  "art/foot/wb-sagamore1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-203230_game_rc-wb-sagamore1-e-sbc_s325298986.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 325298986,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:32:30"
+    },
+    {
+     "file": "20261215-203353_game_rc-wb-sagamore1-se-abc_s2108822669.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2108822669,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:33:53"
+    },
+    {
+     "file": "20261215-203518_game_rc-wb-sagamore1-ne-abc_s1187771387.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1187771387,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:35:18"
+    },
+    {
+     "file": "20261215-203640_game_rc-wb-sagamore1-s-slr_s1019125486.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1019125486,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:36:40"
+    },
+    {
+     "file": "20261215-203803_game_rc-wb-sagamore1-n-slr_s2144958780.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2144958780,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:38:03"
+    }
+   ]
+  },
+  "art/foot/wb-sagamore2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-203926_game_rc-wb-sagamore2-e-sbc_s1239397253.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1239397253,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:39:26"
+    },
+    {
+     "file": "20261215-204051_game_rc-wb-sagamore2-se-abc_s876893012.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 876893012,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:40:51"
+    },
+    {
+     "file": "20261215-204214_game_rc-wb-sagamore2-ne-abc_s529230308.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 529230308,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:42:14"
+    },
+    {
+     "file": "20261215-204339_game_rc-wb-sagamore2-s-slr_s596554857.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 596554857,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:43:39"
+    },
+    {
+     "file": "20261215-204505_game_rc-wb-sagamore2-n-slr_s79188941.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 79188941,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:45:05"
+    }
+   ]
+  },
+  "art/foot/wb-sagamore3": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-204631_game_rc-wb-sagamore3-e-sbc_s1330235728.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1330235728,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:46:31"
+    },
+    {
+     "file": "20261215-204806_game_rc-wb-sagamore3-se-abc_s1600744123.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1600744123,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:48:06"
+    },
+    {
+     "file": "20261215-204932_game_rc-wb-sagamore3-ne-abc_s1082545183.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1082545183,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:49:32"
+    },
+    {
+     "file": "20261215-205108_game_rc-wb-sagamore3-s-slr_s1672129312.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1672129312,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:51:08"
+    },
+    {
+     "file": "20261215-205138_game_rc-wb-sagamore3-n-slr_s2127039121.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2127039121,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:51:38"
+    }
+   ]
+  },
+  "art/foot/wb-trader1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210052_game_rc-wb-trader1-e-sbc_s583906024.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 583906024,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:00:52"
+    },
+    {
+     "file": "20261215-210216_game_rc-wb-trader1-se-abc_s1663918868.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1663918868,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:02:16"
+    },
+    {
+     "file": "20261215-210340_game_rc-wb-trader1-ne-abc_s1091138715.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1091138715,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:03:40"
+    },
+    {
+     "file": "20261215-210504_game_rc-wb-trader1-s-slr_s867237603.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 867237603,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:05:04"
+    },
+    {
+     "file": "20261215-210629_game_rc-wb-trader1-n-slr_s224522788.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 224522788,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:06:29"
+    }
+   ]
+  },
+  "art/foot/wb-trader2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210752_game_rc-wb-trader2-e-sbc_s876223324.png",
+     "prompt": "The same woman is drawn three times in a row, walking to the right. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk. Her skirt stays as long as it is and her legs stay hidden under it.\nLeft drawing: a walking step: one shoe reaches forward from under the skirt with the heel on the ground, the other shoe is far behind with only the toes on the ground, and the hem is spread between them.\nMiddle drawing: her feet are close together under the skirt, one flat on the ground and the heel of the other lifted behind; the hem hangs straight.\nRight drawing: one foot is flat on the ground and the other is lifted just off the ground and moving forward, its toe showing in front of the hem, which her knee pushes forward a little.\nTwo feet for each woman. Keep her head, face, clothes, arms, hands folded in front, colours, size, place and the plain background exactly as they are, in the same pixel-art style. She carries nothing.",
+     "seed": 876223324,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:07:52"
+    },
+    {
+     "file": "20261215-210917_game_rc-wb-trader2-se-abc_s364547095.png",
+     "prompt": "The same woman is drawn three times in a row, walking down and to the right. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk. Her skirt stays as long as it is and her legs stay hidden under it.\nLeft drawing: a walking step: one shoe reaches forward from under the skirt, down and to the right, with the heel on the ground, the other shoe is far behind with only the toes on the ground, and the hem is spread between them.\nMiddle drawing: her feet are close together under the skirt, one flat on the ground and the heel of the other lifted behind; the hem hangs straight.\nRight drawing: one foot is flat on the ground and the other is lifted just off the ground and moving forward, its toe showing in front of the hem, which her knee pushes forward a little.\nTwo feet for each woman. Keep her head, face, clothes, arms, hands folded in front, colours, size, place and the plain background exactly as they are, in the same pixel-art style. She carries nothing.",
+     "seed": 364547095,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:09:17"
+    },
+    {
+     "file": "20261215-211040_game_rc-wb-trader2-ne-abc_s929349936.png",
+     "prompt": "The same woman is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk. Her skirt stays as long as it is and her legs stay hidden under it.\nLeft drawing: a walking step: one shoe reaches forward from under the skirt, up and to the right, away from us, the other shoe is far behind, towards us, with the heel raised and only the toes on the ground, and the hem is spread between them.\nMiddle drawing: her feet are close together under the skirt, one flat on the ground and the heel of the other lifted behind, so the sole shows; the hem hangs straight.\nRight drawing: one foot is flat on the ground and the other is lifted just off the ground and moving forward, up and to the right, the hem pushed forward a little by her knee.\nTwo feet for each woman. Keep her head (back of the head), braids, clothes, colours, size, place and the plain background exactly as they are, in the same pixel-art style. She carries nothing.",
+     "seed": 929349936,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:10:40"
+    },
+    {
+     "file": "20261215-211205_game_rc-wb-trader2-s-slr_s104889183.png",
+     "prompt": "The same woman is drawn three times in a row, walking straight towards us. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk. Her skirt stays as long as it is and her legs stay hidden under it.\nLeft drawing: she stands still, both feet flat on the ground side by side under the straight hem.\nMiddle drawing: the foot on the left side of the picture steps forward towards us from under the hem, and the hem swings to that side; the other foot stays flat on the ground.\nRight drawing: the foot on the right side of the picture steps forward towards us from under the hem, and the hem swings to that side; the other foot stays flat on the ground.\nTwo feet for each woman. Keep her head, face, clothes, arms, hands folded in front, colours, size, place and the plain background exactly as they are, in the same pixel-art style. She carries nothing.",
+     "seed": 104889183,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:12:05"
+    },
+    {
+     "file": "20261215-211334_game_rc-wb-trader2-n-slr_s948971739.png",
+     "prompt": "The same woman is drawn three times in a row, seen from behind, walking straight away from us. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk. Her skirt stays as long as it is and her legs stay hidden under it.\nLeft drawing: she stands still, both feet flat on the ground side by side under the straight hem.\nMiddle drawing: the foot on the left side of the picture is lifted behind her, its sole showing under the hem, and the hem swings to that side; the other foot stays flat on the ground.\nRight drawing: the foot on the right side of the picture is lifted behind her, its sole showing under the hem, and the hem swings to that side; the other foot stays flat on the ground.\nTwo feet for each woman. Keep her head (back of the head), braids, clothes, colours, size, place and the plain background exactly as they are, in the same pixel-art style. She carries nothing.",
+     "seed": 948971739,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:13:34"
+    }
+   ]
+  },
+  "art/foot/wb-trader3": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-211459_game_rc-wb-trader3-e-sbc_s263642364.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 263642364,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:14:59"
+    },
+    {
+     "file": "20261215-211626_game_rc-wb-trader3-se-abc_s877879204.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 877879204,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:16:26"
+    },
+    {
+     "file": "20261215-211751_game_rc-wb-trader3-ne-abc_s1661537981.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1661537981,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:17:51"
+    },
+    {
+     "file": "20261215-212207_game_rc-wb-trader3-s-slr_s923981652.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us, seen from the front. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: his left-hand leg in the picture is lifted high, the knee bent and raised towards us, the foot clearly off the ground and hanging below the knee; the other leg is straight with its foot flat on the ground.\nRight drawing: his right-hand leg in the picture is lifted high, the knee bent and raised towards us, the foot clearly off the ground and hanging below the knee; the other leg is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 923981652,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:22:07"
+    },
+    {
+     "file": "20261215-212041_game_rc-wb-trader3-n-slr_s734045583.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head (back of the head), clothes, arms, hands, pack, musket held in both hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 734045583,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:20:41"
+    }
+   ]
+  },
+  "art/foot/en-ranger1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-205308_game_rc-en-ranger1-e-sbc_s1335874602.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1335874602,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:53:08"
+    },
+    {
+     "file": "20261215-205409_game_rc-en-ranger1-se-abc_s479650707.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 479650707,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:54:09"
+    },
+    {
+     "file": "20261215-210120_game_rc-en-ranger1-ne-abc_s2062470942.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, clothes, arms, hands, musket, colours, size, place and the plain background exactly as they are, no pack, in the same pixel-art style.",
+     "seed": 2062470942,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:01:20"
+    },
+    {
+     "file": "20261215-205706_game_rc-en-ranger1-s-slr_s203409770.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 203409770,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:57:06"
+    },
+    {
+     "file": "20261215-205830_game_rc-en-ranger1-n-slr_s1469269807.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, clothes, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1469269807,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T20:58:30"
+    }
+   ]
+  },
+  "art/foot/en-ranger2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210244_game_rc-en-ranger2-e-sbc_s1356304528.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, hat, clothes, arms, empty hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1356304528,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:02:44"
+    },
+    {
+     "file": "20261215-210409_game_rc-en-ranger2-se-abc_s1689781645.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, hat, clothes, arms, empty hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1689781645,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:04:09"
+    },
+    {
+     "file": "20261215-210533_game_rc-en-ranger2-ne-abc_s1157009901.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, hat, clothes, arms, empty hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1157009901,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:05:33"
+    },
+    {
+     "file": "20261215-210657_game_rc-en-ranger2-s-slr_s1741856389.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, hat, clothes, arms, empty hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1741856389,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:06:57"
+    },
+    {
+     "file": "20261215-210821_game_rc-en-ranger2-n-slr_s468135878.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, hat, clothes, arms, empty hands, pack, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 468135878,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:08:21"
+    }
+   ]
+  },
+  "art/foot/fr-antoine1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210945_game_rc-fr-antoine1-e-sbc_s1669943295.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, hat, clothes, arms, hands, paper map, rolled plan, satchel, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1669943295,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:09:45"
+    },
+    {
+     "file": "20261215-211108_game_rc-fr-antoine1-se-abc_s2097732172.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, hat, clothes, arms, hands, paper map, rolled plan, satchel, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2097732172,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:11:08"
+    },
+    {
+     "file": "20261215-211237_game_rc-fr-antoine1-ne-abc_s628783646.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, hat, clothes, arms, hands, satchel, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 628783646,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:12:37"
+    },
+    {
+     "file": "20261215-211403_game_rc-fr-antoine1-s-slr_s360796638.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, hat, clothes, arms, hands, paper map, rolled plan, satchel, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 360796638,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:14:03"
+    },
+    {
+     "file": "20261215-211528_game_rc-fr-antoine1-n-slr_s1226885524.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, hat, clothes, arms, hands, satchel, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1226885524,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:15:28"
+    }
+   ]
+  },
+  "art/foot/fr-antoine2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-211654_game_rc-fr-antoine2-e-sbc_s1511988790.png",
+     "prompt": "The same boy is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each boy. Keep every boy's head, face, hair, coat, arms, hands, wooden tripod with brass instrument held just off the ground beside him, coiled measuring chain, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1511988790,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:16:54"
+    },
+    {
+     "file": "20261215-211820_game_rc-fr-antoine2-se-abc_s2136398828.png",
+     "prompt": "The same boy is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each boy. Keep every boy's head, face, hair, coat, arms, hands, wooden tripod with brass instrument held just off the ground beside him, coiled measuring chain, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2136398828,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:18:20"
+    },
+    {
+     "file": "20261215-211944_game_rc-fr-antoine2-ne-abc_s1802668837.png",
+     "prompt": "The same boy is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each boy. Keep every boy's back of the head, hair, coat, arms, hands, wooden tripod with brass instrument held just off the ground beside him, coiled measuring chain, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1802668837,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:19:44"
+    },
+    {
+     "file": "20261215-214011_game_rc-fr-antoine2-s-slr_s763672286.png",
+     "prompt": "Change only the colour of the stockings on all three boys: bright snow white, with a thick unbroken dark outline all round each leg. Keep everything else exactly as it is: the positions of all the legs and shoes, the boys, coats, tripods, chains, size, place and the plain background, in the same pixel-art style.",
+     "seed": 763672286,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:40:11"
+    },
+    {
+     "file": "20261215-212236_game_rc-fr-antoine2-n-slr_s1482848327.png",
+     "prompt": "The same boy is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each boy. Keep every boy's back of the head, hair, coat, arms, hands, wooden tripod with brass instrument held just off the ground beside him, coiled measuring chain, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1482848327,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:22:36"
+    }
+   ]
+  },
+  "art/foot/hd-captain1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210023_game_rc-hd-captain1-e-sbc_s1879935639.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1879935639,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:00:23"
+    },
+    {
+     "file": "20261215-211013_game_rc-hd-captain1-se-abc_s838845911.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 838845911,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:10:13"
+    },
+    {
+     "file": "20261215-214618_game_rc-hd-captain1-ne-abc_s310626183.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking calmly away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of an ordinary walk.\nLeft drawing: a walking stride with both feet on the ground: one leg reaches forward to the right with its foot flat on the ground, the other leg slopes back to the left with the heel raised and the toes on the ground. Neither foot is in the air.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised a little backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent a little and moves forward to the right, with its foot just lifted off the ground.\nTwo legs and two feet for each man. Keep every man's back of the head, topknot, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 310626183,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:46:19"
+    },
+    {
+     "file": "20261215-213001_game_rc-hd-captain1-s-slr_s1759942476.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the leg on the right side of his body in the picture is lifted, with its knee bent and raised towards us and its foot off the ground; the leg on the left is straight with its foot flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1759942476,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:30:01"
+    },
+    {
+     "file": "20261215-213638_game_rc-hd-captain1-n-slr_s1395093138.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1395093138,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:36:38"
+    }
+   ]
+  },
+  "art/foot/hd-captain2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210148_game_rc-hd-captain2-e-sbc_s523882223.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, cap, clothes, tan cloak, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 523882223,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:01:48"
+    },
+    {
+     "file": "20261215-211136_game_rc-hd-captain2-se-abc_s1709738573.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, cap, clothes, tan cloak, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1709738573,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:11:36"
+    },
+    {
+     "file": "20261215-212604_game_rc-hd-captain2-ne-abc_s148007457.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), cap, clothes, tan cloak, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 148007457,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:26:04"
+    },
+    {
+     "file": "20261215-213238_game_rc-hd-captain2-s-slr_s206992221.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the right side of the picture is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the left side of the picture is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head, face, cap, clothes, tan cloak, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 206992221,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:32:38"
+    },
+    {
+     "file": "20261215-213752_game_rc-hd-captain2-n-slr_s1083820542.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), cap, clothes, tan cloak, arms, hands, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1083820542,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:37:52"
+    }
+   ]
+  },
+  "art/foot/hd-captain3": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210312_game_rc-hd-captain3-e-sbc_s1928591817.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1928591817,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:03:12"
+    },
+    {
+     "file": "20261215-211306_game_rc-hd-captain3-se-abc_s1893045429.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1893045429,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:13:06"
+    },
+    {
+     "file": "20261215-214647_game_rc-hd-captain3-ne-abc_s1574588948.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking calmly away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of an ordinary walk.\nLeft drawing: a walking stride with both feet on the ground: one leg reaches forward to the right with its foot flat on the ground, the other leg slopes back to the left with the heel raised and the toes on the ground. Neither foot is in the air.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it to the left, its lower leg raised a little backwards towards us, so the sole of the lifted foot shows beside the standing leg.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent a little and moves forward to the right, with its foot just lifted off the ground.\nTwo legs and two feet for each man. Keep every man's hair, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1574588948,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:46:47"
+    },
+    {
+     "file": "20261215-213306_game_rc-hd-captain3-s-slr_s2059849487.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the right side of the picture is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the left side of the picture is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2059849487,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:33:06"
+    },
+    {
+     "file": "20261215-213848_game_rc-hd-captain3-n-slr_s115623802.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 115623802,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:38:48"
+    }
+   ]
+  },
+  "art/foot/hd-clanmother1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-213611_game_rc-hd-clanmother1-e-sbc_s721807464.png",
+     "prompt": "The same woman is drawn three times in a row, walking to the right. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk.\nLeft drawing: she stands still, both feet flat on the ground side by side, the hem hangs straight.\nMiddle drawing: her feet are close together under the skirt, one flat on the ground and the heel of the other lifted behind; the hem hangs straight.\nRight drawing: one foot is flat on the ground and the other is lifted just off the ground and moving forward, its toe showing in front of the hem, which her knee pushes forward a little.\nTwo feet for each woman. Her skirt stays as long as it is and her legs stay hidden under it. Keep every woman's head, face, hair, braid, necklace, shawl, apron, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 721807464,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:36:11"
+    },
+    {
+     "file": "20261215-212012_game_rc-hd-clanmother1-se-abc_s1014920651.png",
+     "prompt": "The same woman is drawn three times in a row, walking down and to the right. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a walking step: one shoe reaches forward from under the skirt with the heel on the ground, the other shoe is far behind with only the toes on the ground, and the hem is spread between them.\nMiddle drawing: her feet are close together under the skirt, one flat on the ground and the heel of the other lifted behind; the hem hangs straight.\nRight drawing: one foot is flat on the ground and the other is lifted just off the ground and moving forward, its toe showing in front of the hem, which her knee pushes forward a little.\nTwo feet for each woman. Her skirt stays as long as it is and her legs stay hidden under it. Keep every woman's head, face, hair, clothes, arms, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1014920651,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:20:12"
+    },
+    {
+     "file": "20261215-212916_game_rc-hd-clanmother1-ne-abc_s1276267925.png",
+     "prompt": "The same woman is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a walking step: one shoe reaches forward from under the skirt, up and to the right, the other shoe is far behind, towards us, with only the toes on the ground, and the hem is spread between them.\nMiddle drawing: her feet are close together under the skirt, one flat on the ground and the heel of the other lifted behind, so the sole shows; the hem hangs straight.\nRight drawing: one foot is flat on the ground and the other is lifted just off the ground and moving forward, up and to the right, which her knee pushes forward a little under the hem.\nTwo feet for each woman. Her skirt stays as long as it is and her legs stay hidden under it. Keep every woman's head (the back of the head, no face), hair, braid, shawl, clothes, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1276267925,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:29:16"
+    },
+    {
+     "file": "20261215-213543_game_rc-hd-clanmother1-s-slr_s1126380787.png",
+     "prompt": "The same woman is drawn three times in a row, walking straight towards us. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk.\nLeft drawing: she stands still, both feet flat on the ground side by side at the same height, the hem hangs straight.\nMiddle drawing: the foot on the left side of the picture steps forward towards us, its toe showing in front of the hem, and the hem swings to the left side; the foot on the right is flat on the ground.\nRight drawing: the foot on the right side of the picture steps forward towards us, its toe showing in front of the hem, and the hem swings to the right side; the foot on the left is flat on the ground.\nTwo feet for each woman. Her skirt stays as long as it is and her legs stay hidden under it. Keep every woman's head, face, hair, braid, necklace, shawl, apron, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1126380787,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:35:43"
+    },
+    {
+     "file": "20261215-214217_game_rc-hd-clanmother1-n-slr_s438105225.png",
+     "prompt": "The same woman is drawn three times in a row, seen from behind, walking straight away from us. Change only her feet and the hem of her skirt, differently in each drawing, so they show three moments of a walk.\nLeft drawing: she stands still, both feet flat on the ground side by side, the hem hangs straight.\nMiddle drawing: the foot on the left side of the picture is lifted behind, its sole showing under the hem, and the hem swings to that side; the foot on the right is flat on the ground.\nRight drawing: the foot on the right side of the picture is lifted behind, its sole showing under the hem, and the hem swings to the right side; the foot on the left is flat on the ground.\nTwo feet for each woman. Her skirt stays as long as it is and her legs stay hidden under it. Keep every woman's head (the back of the head, no face), hair, braid, shawl, clothes, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 438105225,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:42:17"
+    }
+   ]
+  },
+  "art/foot/hd-pathfinder1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210437_game_rc-hd-pathfinder1-e-sbc_s1691727119.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, headband and feathers, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1691727119,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:04:37"
+    },
+    {
+     "file": "20261215-211431_game_rc-hd-pathfinder1-se-abc_s1769170243.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, headband and feathers, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1769170243,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:14:31"
+    },
+    {
+     "file": "20261215-212722_game_rc-hd-pathfinder1-ne-abc_s737173330.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), headband and feathers, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 737173330,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:27:22"
+    },
+    {
+     "file": "20261215-213335_game_rc-hd-pathfinder1-s-slr_s474100834.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the right side of the picture is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the left side of the picture is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head, face, headband and feathers, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 474100834,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:33:35"
+    },
+    {
+     "file": "20261215-213943_game_rc-hd-pathfinder1-n-slr_s2036415512.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), headband and feathers, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2036415512,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:39:43"
+    }
+   ]
+  },
+  "art/foot/hd-pathfinder2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210601_game_rc-hd-pathfinder2-e-sbc_s1224866725.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1224866725,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:06:01"
+    },
+    {
+     "file": "20261215-211557_game_rc-hd-pathfinder2-se-abc_s94347843.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 94347843,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:15:57"
+    },
+    {
+     "file": "20261215-212751_game_rc-hd-pathfinder2-ne-abc_s1090140451.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1090140451,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:27:51"
+    },
+    {
+     "file": "20261215-213402_game_rc-hd-pathfinder2-s-slr_s638367135.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the right side of the picture is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the left side of the picture is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head, face, clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 638367135,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:34:02"
+    },
+    {
+     "file": "20261215-214038_game_rc-hd-pathfinder2-n-slr_s348270928.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), clothes, arms, hands, pack, musket, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 348270928,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:40:38"
+    }
+   ]
+  },
+  "art/foot/wb-guide1": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210724_game_rc-wb-guide1-e-sbc_s2029508287.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, headband, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2029508287,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:07:24"
+    },
+    {
+     "file": "20261215-211722_game_rc-wb-guide1-se-abc_s1632230244.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, headband, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1632230244,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:17:22"
+    },
+    {
+     "file": "20261215-212819_game_rc-wb-guide1-ne-abc_s777656410.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), headband, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 777656410,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:28:19"
+    },
+    {
+     "file": "20261215-213725_game_rc-wb-guide1-s-slr_s1700133912.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is lifted, with its knee bent and raised high towards us and its foot well off the ground; the leg on the right side of the picture is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is lifted, with its knee bent and raised high towards us and its foot well off the ground; the leg on the left side of the picture stays straight and its foot stays flat on the ground.\nTwo legs and two feet for each man. Keep every man's head, face, headband, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1700133912,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:37:25"
+    },
+    {
+     "file": "20261215-214121_game_rc-wb-guide1-n-slr_s1983833667.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), headband, clothes, arms, hands, canoe paddle, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1983833667,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:41:21"
+    }
+   ]
+  },
+  "art/foot/wb-guide2": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "leg positions of one person in five views, packed into the hero sheets by tools/foot_pack.py",
+   "passes": [
+    {
+     "file": "20261215-210848_game_rc-wb-guide2-e-sbc_s1478901203.png",
+     "prompt": "The same man is drawn three times in a row, walking to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, hair, clothes, blanket, arms, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1478901203,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:08:48"
+    },
+    {
+     "file": "20261215-211848_game_rc-wb-guide2-se-abc_s1374744676.png",
+     "prompt": "The same man is drawn three times in a row, walking down and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, down and to the right, with the heel on the ground, and the other leg is stretched far back, up and to the left, with only the toes on the ground. The knees are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards, the foot lifted off the ground behind him.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised in front, with its foot lifted off the ground, hanging below the knee.\nTwo legs and two feet for each man. Keep every man's head, face, hair, clothes, blanket, arms, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1374744676,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:18:48"
+    },
+    {
+     "file": "20261215-212848_game_rc-wb-guide2-ne-abc_s1425091113.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking away from us up and to the right. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: a long walking stride: one leg reaches far forward, up and to the right, away from us, and the other leg is stretched far back, down and to the left, towards us, with the heel raised and only the toes on the ground. The legs are wide apart.\nMiddle drawing: one leg stands straight down under the body with the foot flat on the ground, and the other leg is bent behind it, its lower leg raised backwards towards us, so the sole of the lifted foot shows.\nRight drawing: one leg stands straight under the body with the foot flat on the ground, and the other knee is bent and raised forward, up and to the right, with its foot lifted off the ground.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), hair, clothes, blanket, arms, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1425091113,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:28:48"
+    },
+    {
+     "file": "20261215-213515_game_rc-wb-guide2-s-slr_s952814508.png",
+     "prompt": "The same man is drawn three times in a row, walking straight towards us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the right side of the picture is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is lifted, with its knee bent and raised towards us and its foot well off the ground; the leg on the left side of the picture is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head, face, hair, clothes, blanket, arms, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 952814508,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:35:15"
+    },
+    {
+     "file": "20261215-214149_game_rc-wb-guide2-n-slr_s156043447.png",
+     "prompt": "The same man is drawn three times in a row, seen from behind, walking straight away from us. Change only the legs, differently in each drawing, so they show three moments of a walk.\nLeft drawing: he stands still, both legs straight down side by side, both feet flat on the ground at the same height.\nMiddle drawing: the leg on the left side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the right is straight with its foot flat on the ground.\nRight drawing: the opposite of the middle drawing: the leg on the right side of the picture is bent at the knee with its lower leg raised back towards us, so the sole of that foot faces us, off the ground; the leg on the left is straight with its foot flat on the ground at the bottom.\nTwo legs and two feet for each man. Keep every man's head (the back of the head, no face), hair, clothes, blanket, arms, hands, colours, size, place and the plain background exactly as they are, in the same pixel-art style.",
+     "seed": 156043447,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T21:41:49"
     }
    ]
   }

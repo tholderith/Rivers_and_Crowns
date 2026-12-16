@@ -11,9 +11,9 @@ North America around 1700. This is a personal project; none of it is meant as re
 |---|---|
 | Playable | Four factions (New France, Haudenosaunee, English Colony, Wabanaki), any pairing; two maps (the River Basin and the Lake Crossing) and four scenarios, vs AI or hotseat; a three-chapter campaign for any faction |
 | Code | ~7,200 lines of TypeScript in `src/` (Vite, PixiJS v8, plain HTML/CSS UI) |
-| Tests | 262 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`, `COMMANDS=1`) |
+| Tests | 261 passing (Vitest), plus gated reports (`BALANCE=1`, `CAMPAIGN=1`, `CHAPTERS=1`, `UNITS=1`, `POWER=1`, `SIEGE=1`, `COMMANDS=1`) |
 | Units | 33: 7 per faction + 5 neutral guards |
-| Heroes | 12 (3 per faction), each with a portrait and a map figure; the three riders gallop in eight directions, the nine on foot have a walk cycle |
+| Heroes | 12 (3 per faction), each with a portrait and a map figure; the three riders gallop and the nine parties on foot walk, in eight directions |
 | Install | A production build is an installable web app that plays offline (`src/pwa.ts`, `pwa/`); see the README. The artifact link plays online only. |
 | Art | Made on the Mac Studio (local models, no per-image cost; [art-pipeline.md](art-pipeline.md)). The old OpenRouter scripts are kept as legacy ($2.78 of credit left). |
 
@@ -64,10 +64,11 @@ North America around 1700. This is a personal project; none of it is meant as re
   chapters (the basin, the lake, the Village Treaty) against the other three factions in turn. The best hero carries
   their level, skills and half of each stack into the next chapter; a lost chapter can be tried again.
 - Scrolling, zooming camera; minimap; fog of war; town labels.
-- Mounted heroes gallop (2026-12-15): five drawn views mirrored to eight directions, six frames a stride tied to the
-  ground covered, so the hooves don't slide; the horse turns with the path and stays facing the way it stopped
-  (`src/render/ride.ts`, sheets from `tools/ride_pack.py`). Heroes on foot still have one view and a six-frame walk in
-  which mostly one man's legs move.
+- Mounted heroes gallop and heroes on foot walk with their party (2026-12-15): five drawn views mirrored to eight directions, six frames a stride tied to the
+  ground covered, so feet and hooves don't slide; the hero turns with the path and stays facing the way it stopped
+  (`src/render/ride.ts`, sheets from `tools/ride_pack.py`). On foot every
+  person was drawn alone and put together by `tools/foot_pack.py`, so everybody's legs move, out of step, and the one
+  nearer to us is in front in every view. The Clan Mother walks with the Captain's two men.
 - Up to 3 heroes per side: hire in a town (1,500 coin), select from the sidebar or map, swap
   troops between adjacent heroes. Defeated heroes return to the hire pool.
 - Experience and levels: each level offers a choice of two skills from eight, three levels each
@@ -198,8 +199,8 @@ Pemberton, Josiah Whitcomb (English, all fictional); Sagamore, River Guide, Trad
   fell to 28%, so their start army grew (Militia 17 to 22, Rangers 10 to 11, Regulars 7 to 8). A quicker English march
   (22 instead of 20) evened things out about as well, but the slow march is part of who they are.
 - 240 AI battles on each kind of field: median 7–9 rounds, the longest 41, no draws. The river adds about a round.
-- 262 unit tests pass (11 gated reports skipped). New: finds, places, fresh layouts and winter (`tests/finds.test.ts`),
-  battlefields (`tests/fields.test.ts`), snow, winter paintings and walk strips (`tests/snow.test.ts`), and the riders' gallop (`tests/ride.test.ts`). Campaign runs
+- 261 unit tests pass (11 gated reports skipped). New: finds, places, fresh layouts and winter (`tests/finds.test.ts`),
+  battlefields (`tests/fields.test.ts`), snow and winter paintings (`tests/snow.test.ts`), and the heroes' gallop and walk (`tests/ride.test.ts`). Campaign runs
   take `FRESH=1` (fresh layouts) and `WINTER=0` (autumn only).
 
 Earlier the same day, before the finds:
@@ -380,7 +381,7 @@ BALANCE=1 npx vitest run tests/balance.test.ts --reporter=verbose
 ```
 
 - Art: the Mac Studio pipeline in [art-pipeline.md](art-pipeline.md) (explore, generate, clean up, `tools/cutout.py`,
-  post-process). Walk cycles: `tools/walk_README.md`. Siege walls are modelled in code:
+  post-process). Heroes on the move: `tools/foot_README.md` and `tools/ride_README.md`. Siege walls are modelled in code:
   `art/incoming/siege-walls/v5/tools/make_walls_v5.py`
   (English and Wabanaki walls: `art/incoming/siege-walls/v6/tools/make_walls_v6.py`). Town layers:
   `tools/town_layers.py`, `tools/town_fill.py`, `tools/town_upgrade.py`.

@@ -1,13 +1,11 @@
 // Snow worked out from the autumn sprites (src/render/snow.ts).
 
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { snowPixels } from '../src/render/snow';
 import { winterOf } from '../src/render/canopy';
 import { FACTIONS, FACTION_IDS } from '../src/data/factions';
-import { MAPS, ROSTER } from '../src/sim/world';
-import { rideOf } from '../src/render/ride';
-import WALKS from '../src/data/walk.json';
+import { MAPS } from '../src/sim/world';
 
 /** A picture of one colour, see-through at the top row. */
 const block = (rgb: number[], w = 4, h = 40) => {
@@ -40,20 +38,5 @@ describe('winter paintings', () => {
   it('every map and battlefield has one', () => {
     for (const m of Object.values(MAPS)) for (const f of Object.values(winterOf(m.image))) expect(existsSync(`public/assets/${f}`), f).toBe(true);
     for (const b of ['B-01', 'B-02', 'B-03', ...FACTION_IDS.map(f => FACTIONS[f].siegeBackground)]) expect(existsSync(`public/assets/scenes/${b}-winter.webp`), b).toBe(true);
-  });
-});
-
-describe('walk strips', () => {
-  it('every hero on foot has one, the size its numbers say', () => {
-    for (const h of Object.values(ROSTER).flat()) {
-      if (rideOf(h.id)) continue; // gallops instead (tests/ride.test.ts)
-      const w = (WALKS as Record<string, { n: number; w: number; h: number; scale: number }>)[h.id];
-      expect(w, h.id).toBeDefined();
-      const b = readFileSync(`public/assets/sprites/heroes/${h.id}-walk.webp`);
-      expect(b.toString('ascii', 12, 16)).toBe('VP8X');
-      expect([1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]).toEqual([w.n * w.w, w.h]);
-      expect(w.scale).toBeGreaterThan(0.8);
-      expect(w.scale).toBeLessThan(1.25);
-    }
   });
 });

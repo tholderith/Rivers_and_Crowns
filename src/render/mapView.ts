@@ -11,8 +11,7 @@ import { SIZE, SPRITE_BOUNDS, placeObject } from './placement';
 import { type Box, type CanopyDef, canopyFor, winterOf } from './canopy';
 import { type CrownRow, crownRows, fadeRows, recolourRows } from './canopyMesh';
 import { snowTexture } from './snow';
-import WALKS from '../data/walk.json';
-import { type Facing, GALLOP, LANDING, RIDER_H, RIDE_MS, type Ride, type View, facing, gallopFrame, rideOf } from './ride';
+import { type Facing, FRAMES, GALLOP, type Gait, type Sheet, type View, facing, moverOf, strideFrame } from './ride';
 
 // The map on show: its size in tiles and pixels, and its painting. Set from the world by useMap.
 let MAP_W = 40, MAP_H = 26, MW = MAP_W * TILE, MH = MAP_H * TILE;
@@ -43,12 +42,6 @@ const VISIBLE_TILES = 20; // tiles across the view at the default zoom
 
 export const tileCenter = (t: Tile) => ({ x: t[0] * TILE + TILE / 2, y: t[1] * TILE + TILE / 2 });
 const spriteUrl = (s: string) => asset(`sprites/${s}.webp`);
-/** A hero's walk frames, side by side in one picture (tools/walk_pack.py), with the scale and anchor that make the
- * walking figure as big as the standing one and stand in the same spot. */
-interface Walk { n: number; w: number; h: number; scale: number; ax: number; ay: number }
-const walkOf = (heroId: string): Walk | undefined => (WALKS as Record<string, Walk>)[heroId];
-const walkUrl = (heroId: string) => asset(`sprites/heroes/${heroId}-walk.webp`);
-const rideUrl = (heroId: string) => asset(`sprites/heroes/${heroId}-ride.webp`);
 /** Every hero that could appear: the starting heroes and everyone in the hire pools. */
 const allHeroIds = (world: WorldState) => {
   const ids = new Set<string>();
@@ -71,8 +64,8 @@ export async function loadMapTextures(world: WorldState): Promise<Record<string,
   heroIds.forEach((id, i) => { if (!own[i]) { urls.delete(spriteUrl(`heroes/${id}`)); urls.add(spriteUrl(standIn(id))); } });
   const tex = (await Assets.load([...urls])) as Record<string, Texture>;
   heroIds.forEach((id, i) => { if (!own[i]) tex[spriteUrl(`heroes/${id}`)] = tex[spriteUrl(standIn(id))]; });
-  // walk strips are optional: without one the hero just bobs
-  const strips = heroIds.map(id => (rideOf(id) ? rideUrl(id) : walkOf(id) ? walkUrl(id) : '')).filter(Boolean);
+  // the sheets of riders and walkers are optional: without one the hero just bobs
+  const strips = heroIds.map(id => { const m = moverOf(id); return m ? spriteUrl(m.file) : ''; }).filter(Boolean);
   await Promise.all(strips.map(async u => { try { tex[u] = await Assets.load(u); } catch { /* not there */ } }));
   return tex;
 }
@@ -82,9 +75,9 @@ function townPos(o: WObject) {
   return { x: o.tile[0] * TILE, y: (o.tile[1] + 1) * TILE };
 }
 
-interface HeroView { sprite: Sprite; idle: Texture; frames: Texture[]; baseScale: number; walk?: Walk; player: number; boat: Texture; boatScale: number;
-  /** Riders: the standing picture and the gallop in each view. */
-  ride?: Ride & { pics: Record<View, Texture[]> };
+interface HeroView { sprite: Sprite; idle: Texture; baseScale: number; player: number; boat: Texture; boatScale: number;
+  /** The standing picture and the stride in each view, and how it moves. */
+  mover?: { sheet: Sheet; gait: Gait; pics: Record<View, Texture[]> };
   /** Which way the hero last went; it stays facing that way when it stops. */
   facing: Facing }
 /** A hero afloat is drawn as its faction's boat, this many tiles wide. */
@@ -477,8 +470,8 @@ export class MapView {
       sp.texture = hv.boat;
       sp.anchor.set(0.5, 0.7);
       sp.scale.set(hv.boatScale * dir, hv.boatScale);
-    } else if (hv.ride) {
-      this.ridePic(hv, hv.ride.pics[view][0]);
+    } else if (hv.mover) {
+      this.movePic(hv, hv.mover.pics[view][0]);
     } else {
       sp.texture = hv.idle;
       sp.anchor.set(0.5, 0.92);
@@ -486,11 +479,11 @@ export class MapView {
     }
   }
 
-  /** Put one picture of a rider on show, standing on the ground line and facing its way. */
-  private ridePic(hv: HeroView, pic: Texture) {
-    const sp = hv.sprite, ride = hv.ride!, k = RIDER_H / ride.figure;
+  /** Put one picture of a hero's sheet on show, standing on the ground line and facing its way. */
+  private movePic(hv: HeroView, pic: Texture) {
+    const sp = hv.sprite, { sheet, gait } = hv.mover!, k = gait.tall / sheet.figure;
     sp.texture = pic;
-    sp.anchor.set(ride.ax, ride.ay);
+    sp.anchor.set(sheet.ax, sheet.ay);
     sp.scale.set(k * hv.facing.dir, k);
   }
 
@@ -503,8 +496,8 @@ export class MapView {
       if (!sp.visible || sp.parent !== this.objLayer) continue;
       const w = Math.abs(sp.scale.x) * sp.texture.width, h = sp.scale.y * sp.texture.height;
       const x0 = sp.x - sp.anchor.x * w, y0 = sp.y - sp.anchor.y * h;
-      // a rider's cell is as wide as the horse at full stretch: the trees fade round the horse itself
-      if (hv.ride && sp.texture !== hv.boat) heroes.push({ x0: sp.x - TILE * 0.8, y0: sp.y - RIDER_H, x1: sp.x + TILE * 0.8, y1: sp.y, z: sp.zIndex });
+      // a cell is as wide as the horse at full stretch: the trees fade round the hero itself
+      if (hv.mover && sp.texture !== hv.boat) heroes.push({ x0: sp.x - TILE * 0.8, y0: sp.y - hv.mover.gait.tall, x1: sp.x + TILE * 0.8, y1: sp.y, z: sp.zIndex });
       else heroes.push({ x0, y0, x1: x0 + w, y1: y0 + h, z: sp.zIndex });
     }
     fadeRows(this.crowns, [...heroes, ...this.stillBoxes]);
@@ -515,17 +508,15 @@ export class MapView {
     if (hv) return hv;
     const boat = this.tex[spriteUrl(factionOf(this.lastWorld?.players[player]?.faction ?? '').boat.sprite)];
     const idle = this.tex[spriteUrl(`heroes/${id}`)];
-    const walk = walkOf(id), strip = walk && this.tex[walkUrl(id)];
-    const frames = walk && strip ? Array.from({ length: walk.n }, (_, i) => new Texture({ source: strip.source, frame: new Rectangle(i * walk.w, 0, walk.w, walk.h) })) : [];
-    const cut = rideOf(id), sheet = cut && this.tex[rideUrl(id)];
-    const ride = cut && sheet ? { ...cut, pics: Object.fromEntries(Object.entries(cut.views).map(([v, row]) => [v, Array.from({ length: GALLOP + 1 }, (_, i) =>
-      new Texture({ source: sheet.source, frame: new Rectangle(i * cut.w, row * cut.h, cut.w, cut.h) }))])) as Record<View, Texture[]> } : undefined;
+    const m = moverOf(id), src = m && this.tex[spriteUrl(m.file)];
+    const mover = m && src ? { sheet: m.sheet, gait: m.gait, pics: Object.fromEntries(Object.entries(m.sheet.views).map(([v, row]) => [v, Array.from({ length: FRAMES + 1 }, (_, i) =>
+      new Texture({ source: src.source, frame: new Rectangle(i * m.sheet.w, row * m.sheet.h, m.sheet.w, m.sheet.h) }))])) as Record<View, Texture[]> } : undefined;
     const sp = new Sprite(idle);
     sp.anchor.set(0.5, 0.92);
     const baseScale = (TILE * SIZE.hero) / Math.max(idle.width, idle.height);
     sp.scale.set(baseScale);
     this.objLayer.addChild(sp);
-    hv = { sprite: sp, idle, frames, baseScale, walk, player, ride, facing: { view: 'se', dir: player === 1 ? -1 : 1 },
+    hv = { sprite: sp, idle, baseScale, player, mover, facing: { view: 'se', dir: player === 1 ? -1 : 1 },
       boat, boatScale: boat ? (TILE * BOAT_TILES) / boat.width : baseScale };
     this.heroes.set(id, hv);
     return hv;
@@ -547,20 +538,20 @@ export class MapView {
     });
   }
 
-  /** Move a hero along tiles in one unbroken motion. Riders gallop, the frames following the ground they cover and
-   *  the horse turning with the path; heroes on foot walk with a gait bob and a lean. Steps taken afloat
+  /** Move a hero along tiles in one unbroken motion. Riders gallop and parties on foot walk, the frames following the
+   *  ground they cover and the hero turning with the path; one without a sheet bobs along. Steps taken afloat
    *  (afloat[i]) show the boat instead, rocking gently, with a splash. */
   async walk(heroId: string, from: Tile, steps: Tile[], afloat: boolean[] = []) {
     const hv = this.heroes.get(heroId);
     if (!hv || !steps.length) return;
     const sp = hv.sprite;
-    const riding = (i: number) => !!hv.ride && !afloat[i];
+    const mover = hv.mover, drawn = (i: number) => !!mover && !afloat[i];
     // when each leg of the way starts and how long it takes
     let at = 0;
     const legs = steps.map((t, i) => {
       const f = i ? steps[i - 1] : from, a = tileCenter(f), b = tileCenter(t);
       const len = Math.hypot(b.x - a.x, b.y - a.y);
-      const ms = riding(i) ? (RIDE_MS * len) / TILE : 230;
+      const ms = drawn(i) ? (mover!.gait.ms * len) / TILE : 230;
       const leg = { a, b, f, t, ms, t0: at, len };
       at += ms;
       return leg;
@@ -576,26 +567,19 @@ export class MapView {
         const { a, f, t } = legs[on], boat = !!afloat[on];
         hv.facing = facing(f, t, hv.facing.dir);
         if (boat) { this.pose(hv, true); this.splash(a.x, a.y + TILE * 0.3); sfx.step(); }
-        else if (!riding(on)) {
-          const walk = hv.frames.length ? hv.walk : undefined, sc = hv.baseScale * (walk?.scale ?? 1);
-          if (!walk) sp.texture = hv.idle;
-          sp.scale.set(sc * hv.facing.dir, sc);
-          sp.anchor.set(walk?.ax ?? 0.5, walk?.ay ?? 0.92);
-          this.dust(a.x, a.y + TILE * 0.4);
-          sfx.step();
-        }
+        else if (!drawn(on)) { this.pose(hv, false); this.dust(a.x, a.y + TILE * 0.4); sfx.step(); }
       }
       const { a, b, ms, t0, len } = legs[on];
       const part = Math.min(1, (now - t0) / ms);
       const x = a.x + (b.x - a.x) * part, y = a.y + (b.y - a.y) * part;
       const phase = now / 115;
-      if (riding(on)) {
-        const gone = covered + len * part, f = gallopFrame(gone);
-        this.ridePic(hv, hv.ride!.pics[hv.facing.view][f + 1]);
+      if (drawn(on)) {
+        const { gait, pics } = mover!, f = strideFrame(gait, covered + len * part), gallop = gait === GALLOP;
+        this.movePic(hv, pics[hv.facing.view][f + 1]);
         sp.position.set(x, y + TILE * 0.42);
         sp.rotation = 0;
         if (f !== landed) {
-          if (LANDING.includes(f)) { this.dust(x - (b.x - a.x) * 0.2, y + TILE * 0.4, 0.75); sfx.hoof(); }
+          if (gait.landing.includes(f)) { this.dust(x - (b.x - a.x) * 0.2, y + TILE * 0.4, gallop ? 0.75 : 0.5); if (gallop) sfx.hoof(); else sfx.step(); }
           landed = f;
         }
       } else if (afloat[on]) {
@@ -604,7 +588,6 @@ export class MapView {
       } else {
         sp.position.set(x, y + TILE * 0.42 - Math.abs(Math.sin(phase * Math.PI)) * 5);
         sp.rotation = Math.sin(phase * Math.PI) * 0.035 * hv.facing.dir;
-        if (hv.frames.length) sp.texture = hv.frames[Math.floor(now / 95) % hv.frames.length];
       }
       sp.zIndex = y + 1;
       this.fadeCrowns();
