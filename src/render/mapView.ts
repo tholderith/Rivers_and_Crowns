@@ -12,6 +12,7 @@ import { type Box, type CanopyDef, canopyFor, winterOf } from './canopy';
 import { type CrownRow, crownRows, fadeRows, recolourRows } from './canopyMesh';
 import { snowTexture } from './snow';
 import WALKS from '../data/walk.json';
+import { type Facing, GALLOP, LANDING, RIDER_H, RIDE_MS, type Ride, type View, facing, gallopFrame, rideOf } from './ride';
 
 // The map on show: its size in tiles and pixels, and its painting. Set from the world by useMap.
 let MAP_W = 40, MAP_H = 26, MW = MAP_W * TILE, MH = MAP_H * TILE;
@@ -47,6 +48,7 @@ const spriteUrl = (s: string) => asset(`sprites/${s}.webp`);
 interface Walk { n: number; w: number; h: number; scale: number; ax: number; ay: number }
 const walkOf = (heroId: string): Walk | undefined => (WALKS as Record<string, Walk>)[heroId];
 const walkUrl = (heroId: string) => asset(`sprites/heroes/${heroId}-walk.webp`);
+const rideUrl = (heroId: string) => asset(`sprites/heroes/${heroId}-ride.webp`);
 /** Every hero that could appear: the starting heroes and everyone in the hire pools. */
 const allHeroIds = (world: WorldState) => {
   const ids = new Set<string>();
@@ -70,7 +72,8 @@ export async function loadMapTextures(world: WorldState): Promise<Record<string,
   const tex = (await Assets.load([...urls])) as Record<string, Texture>;
   heroIds.forEach((id, i) => { if (!own[i]) tex[spriteUrl(`heroes/${id}`)] = tex[spriteUrl(standIn(id))]; });
   // walk strips are optional: without one the hero just bobs
-  await Promise.all(heroIds.filter(walkOf).map(async id => { try { tex[walkUrl(id)] = await Assets.load(walkUrl(id)); } catch { /* not there */ } }));
+  const strips = heroIds.map(id => (rideOf(id) ? rideUrl(id) : walkOf(id) ? walkUrl(id) : '')).filter(Boolean);
+  await Promise.all(strips.map(async u => { try { tex[u] = await Assets.load(u); } catch { /* not there */ } }));
   return tex;
 }
 
@@ -79,7 +82,11 @@ function townPos(o: WObject) {
   return { x: o.tile[0] * TILE, y: (o.tile[1] + 1) * TILE };
 }
 
-interface HeroView { sprite: Sprite; idle: Texture; frames: Texture[]; baseScale: number; walk?: Walk; player: number; boat: Texture; boatScale: number }
+interface HeroView { sprite: Sprite; idle: Texture; frames: Texture[]; baseScale: number; walk?: Walk; player: number; boat: Texture; boatScale: number;
+  /** Riders: the standing picture and the gallop in each view. */
+  ride?: Ride & { pics: Record<View, Texture[]> };
+  /** Which way the hero last went; it stays facing that way when it stops. */
+  facing: Facing }
 /** A hero afloat is drawn as its faction's boat, this many tiles wide. */
 const BOAT_TILES = 2.3;
 
@@ -391,7 +398,7 @@ export class MapView {
       const c = tileCenter(h.tile);
       hv.sprite.position.set(c.x, c.y + TILE * 0.42);
       hv.sprite.zIndex = c.y + 1;
-      this.pose(hv, !!h.afloat, i === 1 ? -1 : 1);
+      this.pose(hv, !!h.afloat);
       hv.sprite.rotation = 0;
     }));
     for (const [id, hv] of this.heroes) if (!alive.has(id)) { hv.sprite.destroy(); this.heroes.delete(id); }
@@ -464,17 +471,27 @@ export class MapView {
 
   /** The sprite for a hero, made the first time the hero is seen (hired heroes appear mid-game). */
   /** Show a hero standing (idle sprite) or afloat (its boat), facing right (1) or left (-1). */
-  private pose(hv: HeroView, afloat: boolean, dir: number) {
-    const sp = hv.sprite;
+  private pose(hv: HeroView, afloat: boolean) {
+    const sp = hv.sprite, { view, dir } = hv.facing;
     if (afloat) {
       sp.texture = hv.boat;
       sp.anchor.set(0.5, 0.7);
       sp.scale.set(hv.boatScale * dir, hv.boatScale);
+    } else if (hv.ride) {
+      this.ridePic(hv, hv.ride.pics[view][0]);
     } else {
       sp.texture = hv.idle;
       sp.anchor.set(0.5, 0.92);
       sp.scale.set(hv.baseScale * dir, hv.baseScale);
     }
+  }
+
+  /** Put one picture of a rider on show, standing on the ground line and facing its way. */
+  private ridePic(hv: HeroView, pic: Texture) {
+    const sp = hv.sprite, ride = hv.ride!, k = RIDER_H / ride.figure;
+    sp.texture = pic;
+    sp.anchor.set(ride.ax, ride.ay);
+    sp.scale.set(k * hv.facing.dir, k);
   }
 
   /** Fade the crowns in front of every hero on show (and, from sync, every object). */
@@ -486,7 +503,9 @@ export class MapView {
       if (!sp.visible || sp.parent !== this.objLayer) continue;
       const w = Math.abs(sp.scale.x) * sp.texture.width, h = sp.scale.y * sp.texture.height;
       const x0 = sp.x - sp.anchor.x * w, y0 = sp.y - sp.anchor.y * h;
-      heroes.push({ x0, y0, x1: x0 + w, y1: y0 + h, z: sp.zIndex });
+      // a rider's cell is as wide as the horse at full stretch: the trees fade round the horse itself
+      if (hv.ride && sp.texture !== hv.boat) heroes.push({ x0: sp.x - TILE * 0.8, y0: sp.y - RIDER_H, x1: sp.x + TILE * 0.8, y1: sp.y, z: sp.zIndex });
+      else heroes.push({ x0, y0, x1: x0 + w, y1: y0 + h, z: sp.zIndex });
     }
     fadeRows(this.crowns, [...heroes, ...this.stillBoxes]);
   }
@@ -498,12 +517,15 @@ export class MapView {
     const idle = this.tex[spriteUrl(`heroes/${id}`)];
     const walk = walkOf(id), strip = walk && this.tex[walkUrl(id)];
     const frames = walk && strip ? Array.from({ length: walk.n }, (_, i) => new Texture({ source: strip.source, frame: new Rectangle(i * walk.w, 0, walk.w, walk.h) })) : [];
+    const cut = rideOf(id), sheet = cut && this.tex[rideUrl(id)];
+    const ride = cut && sheet ? { ...cut, pics: Object.fromEntries(Object.entries(cut.views).map(([v, row]) => [v, Array.from({ length: GALLOP + 1 }, (_, i) =>
+      new Texture({ source: sheet.source, frame: new Rectangle(i * cut.w, row * cut.h, cut.w, cut.h) }))])) as Record<View, Texture[]> } : undefined;
     const sp = new Sprite(idle);
     sp.anchor.set(0.5, 0.92);
     const baseScale = (TILE * SIZE.hero) / Math.max(idle.width, idle.height);
     sp.scale.set(baseScale);
     this.objLayer.addChild(sp);
-    hv = { sprite: sp, idle, frames, baseScale, walk, player,
+    hv = { sprite: sp, idle, frames, baseScale, walk, player, ride, facing: { view: 'se', dir: player === 1 ? -1 : 1 },
       boat, boatScale: boat ? (TILE * BOAT_TILES) / boat.width : baseScale };
     this.heroes.set(id, hv);
     return hv;
@@ -525,57 +547,73 @@ export class MapView {
     });
   }
 
-  /** Walk a hero along tiles: walk-cycle frames if we have them, plus a gait bob, a lean and hoof dust.
-   *  Steps taken afloat (afloat[i]) show the boat instead, rocking gently, with a splash. */
+  /** Move a hero along tiles in one unbroken motion. Riders gallop, the frames following the ground they cover and
+   *  the horse turning with the path; heroes on foot walk with a gait bob and a lean. Steps taken afloat
+   *  (afloat[i]) show the boat instead, rocking gently, with a splash. */
   async walk(heroId: string, from: Tile, steps: Tile[], afloat: boolean[] = []) {
     const hv = this.heroes.get(heroId);
-    if (!hv) return;
+    if (!hv || !steps.length) return;
     const sp = hv.sprite;
-    const STEP_MS = 230;
+    const riding = (i: number) => !!hv.ride && !afloat[i];
+    // when each leg of the way starts and how long it takes
+    let at = 0;
+    const legs = steps.map((t, i) => {
+      const f = i ? steps[i - 1] : from, a = tileCenter(f), b = tileCenter(t);
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      const ms = riding(i) ? (RIDE_MS * len) / TILE : 230;
+      const leg = { a, b, f, t, ms, t0: at, len };
+      at += ms;
+      return leg;
+    });
     this.ring.visible = false;
-    let prev = from, frame = 0, elapsed = 0;
-    const start = tileCenter(from);
-    this.keepInView(start.x, start.y);
-    for (const [i, t] of steps.entries()) {
-      const a = tileCenter(prev), b = tileCenter(t);
-      const dir = b.x === a.x ? Math.sign(sp.scale.x) || 1 : b.x > a.x ? 1 : -1;
-      const boat = !!afloat[i];
-      if (boat) this.pose(hv, true, dir);
-      else {
-        const walk = hv.frames.length ? hv.walk : undefined;
-        const sc = hv.baseScale * (walk?.scale ?? 1);
-        sp.texture = walk ? hv.frames[frame] : hv.idle;
-        sp.scale.set(sc * dir, sc);
-        sp.anchor.set(walk?.ax ?? 0.5, walk?.ay ?? 0.92);
+    this.keepInView(legs[0].a.x, legs[0].a.y);
+    let on = -1, covered = 0, landed = -1;
+    await this.tween(at, k => {
+      const now = k * at;
+      while (on + 1 < legs.length && now >= legs[on + 1].t0) {
+        if (on >= 0) covered += legs[on].len;
+        on++;
+        const { a, f, t } = legs[on], boat = !!afloat[on];
+        hv.facing = facing(f, t, hv.facing.dir);
+        if (boat) { this.pose(hv, true); this.splash(a.x, a.y + TILE * 0.3); sfx.step(); }
+        else if (!riding(on)) {
+          const walk = hv.frames.length ? hv.walk : undefined, sc = hv.baseScale * (walk?.scale ?? 1);
+          if (!walk) sp.texture = hv.idle;
+          sp.scale.set(sc * hv.facing.dir, sc);
+          sp.anchor.set(walk?.ax ?? 0.5, walk?.ay ?? 0.92);
+          this.dust(a.x, a.y + TILE * 0.4);
+          sfx.step();
+        }
       }
-      if (boat) this.splash(a.x, a.y + TILE * 0.3);
-      else this.dust(a.x, a.y + TILE * 0.4);
-      if (boat) sfx.step(); else if (hv.player === 0 && hv.frames.length >= 6) sfx.hoof(); else sfx.step();
-      await this.tween(STEP_MS, k => {
-        const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
-        const phase = (elapsed + k * STEP_MS) / 115;
-        if (boat) {
-          sp.position.set(x, y + TILE * 0.42 + Math.sin(phase * Math.PI * 0.5) * 2);
-          sp.rotation = Math.sin(phase * Math.PI * 0.5) * 0.02;
-        } else {
-          sp.position.set(x, y + TILE * 0.42 - Math.abs(Math.sin(phase * Math.PI)) * 5);
-          sp.rotation = Math.sin(phase * Math.PI) * 0.035 * dir;
+      const { a, b, ms, t0, len } = legs[on];
+      const part = Math.min(1, (now - t0) / ms);
+      const x = a.x + (b.x - a.x) * part, y = a.y + (b.y - a.y) * part;
+      const phase = now / 115;
+      if (riding(on)) {
+        const gone = covered + len * part, f = gallopFrame(gone);
+        this.ridePic(hv, hv.ride!.pics[hv.facing.view][f + 1]);
+        sp.position.set(x, y + TILE * 0.42);
+        sp.rotation = 0;
+        if (f !== landed) {
+          if (LANDING.includes(f)) { this.dust(x - (b.x - a.x) * 0.2, y + TILE * 0.4, 0.75); sfx.hoof(); }
+          landed = f;
         }
-        sp.zIndex = y + 1;
-        this.fadeCrowns();
-        if (hv.frames.length && !boat) {
-          const f = Math.floor((elapsed + k * STEP_MS) / 95) % hv.frames.length;
-          if (f !== frame) { frame = f; sp.texture = hv.frames[f]; }
-        }
-        this.keepInView(x, y);
-      });
-      elapsed += STEP_MS;
-      prev = t;
-    }
+      } else if (afloat[on]) {
+        sp.position.set(x, y + TILE * 0.42 + Math.sin(phase * Math.PI * 0.5) * 2);
+        sp.rotation = Math.sin(phase * Math.PI * 0.5) * 0.02;
+      } else {
+        sp.position.set(x, y + TILE * 0.42 - Math.abs(Math.sin(phase * Math.PI)) * 5);
+        sp.rotation = Math.sin(phase * Math.PI) * 0.035 * hv.facing.dir;
+        if (hv.frames.length) sp.texture = hv.frames[Math.floor(now / 95) % hv.frames.length];
+      }
+      sp.zIndex = y + 1;
+      this.fadeCrowns();
+      this.keepInView(x, y);
+    });
     this.ring.visible = true;
-    this.pose(hv, !!afloat[steps.length - 1], Math.sign(sp.scale.x || 1));
+    this.pose(hv, !!afloat[steps.length - 1]);
     sp.rotation = 0;
-    const end = tileCenter(prev);
+    const end = tileCenter(steps[steps.length - 1]);
     sp.position.set(end.x, end.y + TILE * 0.42);
     this.fadeCrowns();
   }
@@ -589,9 +627,10 @@ export class MapView {
     void this.tween(600, k => { g.alpha = 1 - k; g.scale.set(1 + k * 1.2, 1 + k * 0.4); }).then(() => g.destroy());
   }
 
-  private dust(x: number, y: number) {
+  /** Dust under a foot or a hoof; loose snow in winter. */
+  private dust(x: number, y: number, size = 1) {
     const g = new Graphics();
-    for (let i = 0; i < 3; i++) g.circle((i - 1) * 7, -i * 2, 5 + i).fill({ color: 0xd8c49a, alpha: 0.55 });
+    for (let i = 0; i < 3; i++) g.circle((i - 1) * 7 * size, -i * 2, (5 + i) * size).fill({ color: this.snow ? 0xf4f8ff : 0xd8c49a, alpha: this.snow ? 0.75 : 0.55 });
     g.position.set(x, y);
     this.fx.addChild(g);
     void this.tween(520, k => { g.alpha = 1 - k; g.scale.set(1 + k * 0.8); g.y = y - k * 8; }).then(() => g.destroy());

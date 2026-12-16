@@ -1,5 +1,7 @@
 # Walk cycles: how to make them
 
+For heroes on foot. Mounted heroes gallop in five views instead: see [ride_README.md](ride_README.md).
+
 A hero's walk cycle is six frames (three heroes have five), kept in `art/walk/<heroId>/frame-1..6.webp`.
 `tools/walk_pack.py` puts them side by side in `public/assets/sprites/heroes/<heroId>-walk.webp`, which the game
 plays at 95 ms a frame while the hero moves, and works out (in `src/data/walk.json`) the scale and anchor that

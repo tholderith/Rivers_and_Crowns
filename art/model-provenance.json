@@ -7928,6 +7928,672 @@
      "made": "2026-12-07T21:54:27"
     }
    ]
+  },
+  "public/assets/sprites/heroes/fr-elise-ride.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "gallop frames in five views, packed by tools/ride_pack.py (sources in art/ride)",
+   "passes": [
+    {
+     "file": "20261215-171049_game_rc-fr-elise-e-stand_s1604687925.png",
+     "prompt": "Change only the horse's legs and tail: the horse now stands still and square, all four legs straight down with the hooves flat on the ground, the two near legs in front and the two far legs a little behind them, and the tail hangs straight down at rest. All four legs are visible. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1604687925,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:10:49"
+    },
+    {
+     "file": "20261215-165935_game_rc-horse-gallop-a_s1378513972.png",
+     "prompt": "Turn the horse and rider to a full side view, in exact profile, facing right: the whole length of the horse is seen from its right side, with its head in profile pointing right and its tail on the left. The horse gallops at full stretch: both front legs reach far forward, both hind legs are stretched far back, the neck is stretched forward and the mane and tail stream out behind. The rider leans slightly forward in the saddle, in profile, holding the reins in both hands. Same rider, same grey-white coat with blue cuffs, blue breeches, black boots and black tricorne with gold trim, same brown horse, blue saddle cloth with gold edge and bridle, in the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 1378513972,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T16:59:35"
+    },
+    {
+     "file": "20261215-170119_game_rc-horse-gallop-b_s1196595786.png",
+     "prompt": "Change the horse's four legs to the next moment of the gallop: both front legs now point straight down under the chest with the hooves touching the ground, and both hind legs are still stretched out behind, lifted off the ground, with the hooves tucked up. The tail drops a little. All four legs are visible. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1196595786,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:01:19"
+    },
+    {
+     "file": "20261215-170310_game_rc-horse-gallop-c_s109937003.png",
+     "prompt": "Change the horse's four legs to the moment of the gallop when the front feet leave the ground: both front legs slope backwards under the chest towards the belly with the hooves just lifting off, and both hind legs swing forward, bent at the hock, halfway between stretched back and under the belly, off the ground. The tail drops in a curve. All four legs are visible. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 109937003,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:03:10"
+    },
+    {
+     "file": "20261215-170147_game_rc-horse-gallop-d_s745981878.png",
+     "prompt": "Change the horse's four legs to the gathered moment of the gallop, when all four feet are off the ground and bunched together under the belly: both front legs are folded back under the chest with bent knees and the hooves pointing backwards, and both hind legs are swung forward under the belly with the hooves close behind the front hooves. The tail hangs lower in a curve. All four legs are visible. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 745981878,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:01:47"
+    },
+    {
+     "file": "20261215-170215_game_rc-horse-gallop-e_s667116066.png",
+     "prompt": "Change the horse's four legs to the moment of the gallop when the hind feet land: both hind legs are planted on the ground under the middle of the belly, reaching forward, and both front legs are lifted high in front with the knees strongly bent and the hooves hanging down. The tail curves up. All four legs are visible. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 667116066,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:02:15"
+    },
+    {
+     "file": "20261215-170242_game_rc-horse-gallop-f_s775312222.png",
+     "prompt": "Change the horse's four legs to the push-off of the gallop: both hind legs stand on the ground below the hips and slope backwards, pushing off, with the hooves on the ground, and both front legs are raised and reach forward with slightly bent knees, off the ground. All four legs are visible. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 775312222,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:02:42"
+    },
+    {
+     "file": "20261215-171406_game_rc-fr-elise-se-stand_s373744078.png",
+     "prompt": "Change only the horse's legs and tail: the horse now stands still and square, all four legs straight down with the hooves flat on the ground, and the tail hangs straight down at rest. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 373744078,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:14:06"
+    },
+    {
+     "file": "20261215-170455_game_rc-horse-se-a_s994281950.png",
+     "prompt": "Change the horse to a gallop at full stretch, coming towards us down and to the right: both front legs reach far forward towards us, both hind legs are stretched far back behind, and the tail streams out behind. All four legs are visible. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style. No ground, no shadow.",
+     "seed": 994281950,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:04:55"
+    },
+    {
+     "file": "20261215-171433_game_rc-fr-elise-se-b_s1680130022.png",
+     "prompt": "Change the horse's legs to the next moment of the gallop: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are still stretched out behind, lifted off the ground, with the hooves tucked up. The tail drops a little. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1680130022,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:14:33"
+    },
+    {
+     "file": "20261215-171501_game_rc-fr-elise-se-c_s1189544335.png",
+     "prompt": "Change the horse's legs to a moment of the gallop: both hind legs swing forward, strongly bent at the hock, with the hooves lifted off the ground, and both front legs are lifted with bent knees. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1189544335,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:15:01"
+    },
+    {
+     "file": "20261215-171529_game_rc-fr-elise-se-d_s2018451857.png",
+     "prompt": "Change the horse's legs to the gathered moment of the gallop, when all four feet are off the ground and bunched together under the belly: both front legs are folded back under the chest with bent knees and the hooves pointing backwards, and both hind legs are swung forward under the belly with the hooves close behind the front hooves. The tail hangs lower in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2018451857,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:15:29"
+    },
+    {
+     "file": "20261215-171557_game_rc-fr-elise-se-e_s1936868248.png",
+     "prompt": "Change the horse's legs to the moment of the gallop when the hind feet land: both hind legs are planted on the ground under the middle of the belly, reaching forward, and both front legs are lifted high in front with the knees strongly bent and the hooves hanging down. The tail curves up. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1936868248,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:15:57"
+    },
+    {
+     "file": "20261215-171624_game_rc-fr-elise-se-f_s320278344.png",
+     "prompt": "Change the horse's legs to the push-off of the gallop: both hind legs slope backwards from the hips, pushing off, with the hooves just leaving the ground, and both front legs are raised and reach forward with slightly bent knees, off the ground. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 320278344,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:16:24"
+    },
+    {
+     "file": "20261215-170031_game_rc-horse-ne_s410157354.png",
+     "prompt": "Show the same horse and rider from behind, riding away from us up and to the right: we see the horse's rump and tail nearest to us on the left, its back, and the back of its neck and ears further away on the right, and the rider's back, the back of the coat and the back of the black tricorne with gold trim. We do not see the horse's face or the rider's face. The horse stands with all four legs straight down. Same grey-white coat with blue cuffs, blue breeches, black boots, same brown horse with dark mane and tail, same blue saddle cloth with gold edge, the same 3/4 overhead camera, the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 410157354,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:00:31"
+    },
+    {
+     "file": "20261215-171118_game_rc-fr-elise-ne-a_s825152620.png",
+     "prompt": "Change the horse's legs to a gallop at full stretch, still seen from behind and riding away up and to the right: both hind legs are stretched back towards us, off the ground, with the undersides of the two hind hooves showing, and both front legs reach forward away from us, side by side, one a little ahead of the other, so two separate front legs with two front hooves are seen to the right of the rider's boot. The tail streams out behind. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 825152620,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:11:18"
+    },
+    {
+     "file": "20261215-171146_game_rc-fr-elise-ne-b_s1962030131.png",
+     "prompt": "Change the horse's legs to the next moment of a gallop, still seen from behind and riding away up and to the right: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are stretched back towards us, lifted off the ground, with the undersides of the hind hooves showing. The tail drops a little. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1962030131,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:11:46"
+    },
+    {
+     "file": "20261215-171213_game_rc-fr-elise-ne-c_s19698343.png",
+     "prompt": "Change the horse's legs to a moment of a gallop, still seen from behind and riding away up and to the right: both hind legs swing forward, strongly bent at the hock, with the hooves lifted off the ground, and both front legs are lifted with bent knees. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 19698343,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:12:13"
+    },
+    {
+     "file": "20261215-170427_game_rc-horse-ne-d_s2018856077.png",
+     "prompt": "Change the horse's legs to the gathered moment of a gallop, still seen from behind and riding away up and to the right: all four feet are off the ground and bunched together under the belly, the hind legs swung forward under the body with bent hocks, the front legs folded back under the chest with bent knees. The tail hangs in a curve. All four legs are visible. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2018856077,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:04:27"
+    },
+    {
+     "file": "20261215-171241_game_rc-fr-elise-ne-e_s456842638.png",
+     "prompt": "Change the horse's legs to the moment of a gallop when the hind feet land, still seen from behind and riding away up and to the right: both hind legs are planted on the ground, reaching forward under the belly, and both front legs are lifted high in front with strongly bent knees and the hooves hanging down, seen to the right of the rider's boot. The tail curves up. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 456842638,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:12:41"
+    },
+    {
+     "file": "20261215-171309_game_rc-fr-elise-ne-f_s1210774174.png",
+     "prompt": "Change the horse's legs to the push-off of a gallop, still seen from behind and riding away up and to the right: both hind legs slope back towards us from the hips, pushing off, with the hooves just leaving the ground, and both front legs are raised and reach forward with slightly bent knees, seen to the right of the rider's boot. The tail streams behind. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1210774174,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:13:09"
+    },
+    {
+     "file": "20261215-171652_game_rc-fr-elise-s-stand_s840696480.png",
+     "prompt": "Change only the horse's legs: the horse now stands still and square, facing us, both front legs straight down side by side with their hooves flat on the ground at the same height, and the two hind legs just visible behind them. Keep the rider, the horse's head, chest, bridle, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 840696480,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:16:52"
+    },
+    {
+     "file": "20261215-170523_game_rc-horse-s_s2031785435.png",
+     "prompt": "Turn the horse and rider to face straight towards us, riding down towards the viewer, seen from a little above: the horse's head and chest are nearest, in the middle, with its body behind it, and the rider's face, chest and both knees are seen from the front, one leg on each side of the horse. The horse canters: one front leg is lifted with a bent knee, the other front leg is planted. Same rider, grey-white coat with blue cuffs, blue waistcoat and breeches, black boots and black tricorne with gold trim, same brown horse with a white blaze, bridle and blue saddle cloth with gold edge, in the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 2031785435,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:05:23"
+    },
+    {
+     "file": "20261215-171719_game_rc-fr-elise-s-d_s2001031227.png",
+     "prompt": "Change only the horse's legs: the horse gallops straight towards us and all four feet are off the ground, gathered up under it. Both front legs are folded: the knees are lifted towards us, side by side at the same height, and the lower legs are tucked back under them so the hooves hang just below the knees. The hind hooves are just visible between and below them. Keep the rider, the horse's head, chest, bridle, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2001031227,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:17:19"
+    },
+    {
+     "file": "20261215-171747_game_rc-fr-elise-n-stand_s473541579.png",
+     "prompt": "Change only the horse's hind legs and tail: the horse now stands still and square, seen from behind, both hind legs straight down side by side with their hooves flat on the ground at the same height, and the tail hangs straight down between them. The front legs are hidden behind. Keep the rider, coat, hat, the horse's rump, ears, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 473541579,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:17:47"
+    },
+    {
+     "file": "20261215-170551_game_rc-horse-n_s1887542102.png",
+     "prompt": "Turn the horse and rider to ride straight away from us, up the picture, seen from behind and a little above: the horse's rump and tail are nearest, in the middle, the rider's back and the back of the tricorne above them, and only the tips of the horse's ears and the top of its neck show beyond the rider. One of the rider's legs is on each side of the horse. The horse canters: one hind leg is lifted with the underside of the hoof showing, the other is planted. Same colours, coat, hat and saddle cloth, in the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 1887542102,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:05:51"
+    },
+    {
+     "file": "20261215-171815_game_rc-fr-elise-n-a_s1461566103.png",
+     "prompt": "Change only the horse's hind legs and tail: the horse gallops straight away from us and both hind feet are off the ground together, kicked back towards us side by side at the same height, so the undersides of both hind hooves face us. The tail is lifted and swings a little to one side. Keep the rider, coat, hat, the horse's rump, ears, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1461566103,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:18:15"
+    }
+   ]
+  },
+  "public/assets/sprites/heroes/en-captain-ride.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "gallop frames in five views, packed by tools/ride_pack.py (sources in art/ride)",
+   "passes": [
+    {
+     "file": "20261215-172529_game_rc-en-captain-e-stand_s993440897.png",
+     "prompt": "Change only the horse's legs and tail: the horse now stands still and square, all four legs straight down with the hooves flat on the ground, and the tail hangs straight down at rest. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 993440897,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:25:29"
+    },
+    {
+     "file": "20261215-172337_game_rc-en-captain-e-a_s1561541703.png",
+     "prompt": "Turn the horse and rider to a full side view, in exact profile, facing right: the whole length of the horse is seen from its right side, with its head in profile pointing right and its tail on the left. The horse gallops at full stretch: both front legs reach far forward, both hind legs are stretched far back, the neck is stretched forward and the mane and tail stream out behind. The rider leans slightly forward in the saddle, in profile, holding the reins in both hands. The rider MUST wear his black, flat, very wide-brimmed round hat with a low round crown, seen from the side, on his head. Same rider: a young man with short dark brown hair, a plain dark brown coat with silver buttons, a small white collar, a brown leather strap across his chest with a silver ring, dark grey breeches and black boots. Same horse: a chestnut brown horse with a white blaze, dark brown mane and tail, brown bridle, and a dark red-brown saddle cloth with a light tan edge. In the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 1561541703,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:23:37"
+    },
+    {
+     "file": "20261215-172623_game_rc-en-captain-e-b_s1986705070.png",
+     "prompt": "Change the horse's legs to the next moment of the gallop: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are still stretched out behind, lifted off the ground, with the hooves tucked up. The tail drops a little. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1986705070,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:26:23"
+    },
+    {
+     "file": "20261215-174830_game_rc-en-captain-e-c_s2055423582.png",
+     "prompt": "Change the horse's legs: the two hind legs no longer stretch backwards. They now hang down below the rump, swinging forward, strongly bent at the hock, with both hind hooves directly under the hips and off the ground. Both front legs are lifted with bent knees, the hooves hanging below the chest. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2055423582,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:48:30"
+    },
+    {
+     "file": "20261215-172815_game_rc-en-captain-e-d_s712939345.png",
+     "prompt": "Change the horse's legs to the gathered moment of the gallop, when all four feet are off the ground and bunched together under the belly: both front legs are folded back under the chest with bent knees and the hooves pointing backwards, and both hind legs are swung forward under the belly with the hooves close behind the front hooves. The tail hangs lower in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 712939345,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:28:15"
+    },
+    {
+     "file": "20261215-172911_game_rc-en-captain-e-e_s830572364.png",
+     "prompt": "Change the horse's legs to the moment of the gallop when the hind feet land: both hind legs are planted on the ground under the middle of the belly, reaching forward, and both front legs are lifted high in front with the knees strongly bent and the hooves hanging down. The tail curves up. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 830572364,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:29:11"
+    },
+    {
+     "file": "20261215-173006_game_rc-en-captain-e-f_s489318375.png",
+     "prompt": "Change the horse's legs to the push-off of the gallop: both hind legs slope backwards from the hips, pushing off, with the hooves just leaving the ground, and both front legs are raised and reach forward with slightly bent knees, off the ground. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 489318375,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:30:06"
+    },
+    {
+     "file": "20261215-173102_game_rc-en-captain-se-stand_s1624215059.png",
+     "prompt": "Change only the horse's legs and tail: the horse now stands still and square, all four legs straight down with the hooves flat on the ground, and the tail hangs straight down at rest. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1624215059,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:31:02"
+    },
+    {
+     "file": "20261215-174552_game_rc-en-captain-se-a_s1941179430.png",
+     "prompt": "Change the horse's legs to a gallop at full stretch: both front legs reach far forward towards us, and both hind legs are stretched straight out far behind the horse, off the ground, with the hind hooves far to the left of the rump, under the tail. The tail streams out behind. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1941179430,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:45:52"
+    },
+    {
+     "file": "20261215-173157_game_rc-en-captain-se-b_s691069391.png",
+     "prompt": "Change the horse's legs to the next moment of the gallop: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are still stretched out behind, lifted off the ground, with the hooves tucked up. The tail drops a little. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 691069391,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:31:57"
+    },
+    {
+     "file": "20261215-173253_game_rc-en-captain-se-c_s2096339377.png",
+     "prompt": "Change the horse's legs to a moment of the gallop: both hind legs swing forward, strongly bent at the hock, with the hooves lifted off the ground, and both front legs are lifted with bent knees. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2096339377,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:32:53"
+    },
+    {
+     "file": "20261215-173348_game_rc-en-captain-se-d_s368737826.png",
+     "prompt": "Change the horse's legs to the gathered moment of the gallop, when all four feet are off the ground and bunched together under the belly: both front legs are folded back under the chest with bent knees and the hooves pointing backwards, and both hind legs are swung forward under the belly with the hooves close behind the front hooves. The tail hangs lower in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 368737826,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:33:48"
+    },
+    {
+     "file": "20261215-173443_game_rc-en-captain-se-e_s1437010638.png",
+     "prompt": "Change the horse's legs to the moment of the gallop when the hind feet land: both hind legs are planted on the ground under the middle of the belly, reaching forward, and both front legs are lifted high in front with the knees strongly bent and the hooves hanging down. The tail curves up. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1437010638,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:34:43"
+    },
+    {
+     "file": "20261215-174925_game_rc-en-captain-se-f_s1152347337.png",
+     "prompt": "Change the horse's legs a little: both hind legs still slope backwards behind the rump, but lower, pushing off, with the hind hooves just above the ground, and both front legs are raised in front with bent knees and the hooves hanging down, off the ground. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, tail, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1152347337,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:49:25"
+    },
+    {
+     "file": "20261215-172142_game_rc-en-captain-ne-stand_s778752495.png",
+     "prompt": "Show the same horse and rider from behind, riding away from us up and to the right: we see the horse's rump and tail nearest to us on the left, its back, and the back of its neck and ears further away on the right, and the rider's back, the back of the coat and the back of the hat. We do not see the horse's face or the rider's face. The horse stands with all four legs straight down. Same rider: a young man with short dark brown hair and no hat other than a black, flat, very wide-brimmed round hat, a plain dark brown coat with silver buttons, a small white collar, a brown leather strap across his chest with a silver ring, dark grey breeches and black boots. Same horse: a chestnut brown horse with a white blaze, dark brown mane and tail, brown bridle, and a dark red-brown saddle cloth with a light tan edge. The same 3/4 overhead camera, the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 778752495,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:21:42"
+    },
+    {
+     "file": "20261215-173635_game_rc-en-captain-ne-a_s836643903.png",
+     "prompt": "Change the horse's legs to a gallop at full stretch, still seen from behind and riding away up and to the right: both hind legs are stretched back towards us, off the ground, with the undersides of the two hind hooves showing, and both front legs reach forward away from us, side by side, one a little ahead of the other, so two separate front legs with two front hooves are seen to the right of the rider's boot. The tail streams out behind. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 836643903,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:36:35"
+    },
+    {
+     "file": "20261215-173730_game_rc-en-captain-ne-b_s2113586567.png",
+     "prompt": "Change the horse's legs to the next moment of a gallop, still seen from behind and riding away up and to the right: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are stretched back towards us, lifted off the ground, with the undersides of the hind hooves showing. The tail drops a little. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2113586567,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:37:30"
+    },
+    {
+     "file": "20261215-173827_game_rc-en-captain-ne-c_s1378621326.png",
+     "prompt": "Change the horse's legs to a moment of a gallop, still seen from behind and riding away up and to the right: both hind legs swing forward, strongly bent at the hock, with the hooves lifted off the ground, and both front legs are lifted with bent knees. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1378621326,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:38:27"
+    },
+    {
+     "file": "20261215-173922_game_rc-en-captain-ne-d_s1320688278.png",
+     "prompt": "Change the horse's legs to the gathered moment of a gallop, still seen from behind and riding away up and to the right: all four feet are off the ground and bunched together under the belly, the hind legs swung forward under the body with bent hocks, the front legs folded back under the chest with bent knees. The tail hangs in a curve. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1320688278,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:39:22"
+    },
+    {
+     "file": "20261215-174018_game_rc-en-captain-ne-e_s1576481650.png",
+     "prompt": "Change the horse's legs to the moment of a gallop when the hind feet land, still seen from behind and riding away up and to the right: both hind legs are planted on the ground, reaching forward under the belly, and both front legs are lifted high in front with strongly bent knees and the hooves hanging down, seen to the right of the rider's boot. The tail curves up. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1576481650,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:40:18"
+    },
+    {
+     "file": "20261215-174114_game_rc-en-captain-ne-f_s790130750.png",
+     "prompt": "Change the horse's legs to the push-off of a gallop, still seen from behind and riding away up and to the right: both hind legs slope back towards us from the hips, pushing off, with the hooves just leaving the ground, and both front legs are raised and reach forward with slightly bent knees, seen to the right of the rider's boot. The tail streams behind. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 790130750,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:41:14"
+    },
+    {
+     "file": "20261215-174210_game_rc-en-captain-s-stand_s224478677.png",
+     "prompt": "Change only the horse's legs: the horse now stands still and square, facing us, both front legs straight down side by side with their hooves flat on the ground at the same height, and the two hind legs just visible behind them. Keep the rider, the horse's head, chest, bridle, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 224478677,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:42:10"
+    },
+    {
+     "file": "20261215-172240_game_rc-en-captain-s-l_s51963163.png",
+     "prompt": "Turn the horse and rider to face straight towards us, riding down towards the viewer, seen from a little above: the horse's head and chest are nearest, in the middle, with its body behind it, and the rider's face, chest and both knees are seen from the front, one leg on each side of the horse. The horse canters: one front leg is lifted with a bent knee, the other front leg is planted. Same rider: a young man with short dark brown hair and no hat other than a black, flat, very wide-brimmed round hat, a plain dark brown coat with silver buttons, a small white collar, a brown leather strap across his chest with a silver ring, dark grey breeches and black boots. Same horse: a chestnut brown horse with a white blaze, dark brown mane and tail, brown bridle, and a dark red-brown saddle cloth with a light tan edge. In the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 51963163,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:22:40"
+    },
+    {
+     "file": "20261215-174306_game_rc-en-captain-s-d_s1016104692.png",
+     "prompt": "Change only the horse's legs: the horse gallops straight towards us and all four feet are off the ground, gathered up under it. Both front legs are folded: the knees are lifted towards us, side by side at the same height, and the lower legs are tucked back under them so the hooves hang just below the knees. The hind hooves are just visible between and below them. Keep the rider, the horse's head, chest, bridle, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1016104692,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:43:06"
+    },
+    {
+     "file": "20261215-174401_game_rc-en-captain-n-stand_s565811352.png",
+     "prompt": "Change only the horse's hind legs and tail: the horse now stands still and square, seen from behind, both hind legs straight down side by side with their hooves flat on the ground at the same height, and the tail hangs straight down between them. The front legs are hidden behind. Keep the rider, coat, hat, the horse's rump, ears, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 565811352,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:44:01"
+    },
+    {
+     "file": "20261215-172433_game_rc-en-captain-n-l_s71915615.png",
+     "prompt": "Turn the horse and rider to ride straight away from us, up the picture, seen from behind and a little above: the horse's rump and tail are nearest, in the middle, the rider's back and the back of the hat above them, and only the tips of the horse's ears and the top of its neck show beyond the rider. One of the rider's legs is on each side of the horse. The horse canters: one hind leg is lifted with the underside of the hoof showing, the other is planted. Same colours, coat, hat and saddle cloth, in the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 71915615,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:24:33"
+    },
+    {
+     "file": "20261215-174457_game_rc-en-captain-n-a_s1910043187.png",
+     "prompt": "Change only the horse's hind legs and tail: the horse gallops straight away from us and both hind feet are off the ground together, kicked back towards us side by side at the same height, so the undersides of both hind hooves face us. The tail is lifted and swings a little to one side. Keep the rider, coat, hat, the horse's rump, ears, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1910043187,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:44:57"
+    }
+   ]
+  },
+  "public/assets/sprites/heroes/en-colonel-ride.webp": {
+   "model": "Qwen-Image 2.1 (Osprey Studio 'game' style)",
+   "note": "gallop frames in five views, packed by tools/ride_pack.py (sources in art/ride)",
+   "passes": [
+    {
+     "file": "20261215-172556_game_rc-en-colonel-e-stand_s1555165444.png",
+     "prompt": "Change only the horse's legs and tail: the horse now stands still and square, all four legs straight down with the hooves flat on the ground, and the tail hangs straight down at rest. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1555165444,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:25:56"
+    },
+    {
+     "file": "20261215-172114_game_rc-en-colonel-e-a_s218481108.png",
+     "prompt": "Turn the horse and rider to a full side view, in exact profile, facing right: the whole length of the horse is seen from its right side, with its head in profile pointing right and its tail on the left. The horse gallops at full stretch: both front legs reach far forward, both hind legs are stretched far back, the neck is stretched forward and the mane and tail stream out behind. The rider leans slightly forward in the saddle, in profile, holding the reins in both hands. Same rider: an older officer with a long white powdered wig tied at the back, a black tricorne hat with gold trim, a red coat with blue cuffs, blue lapels, gold buttons and gold epaulettes, a white neckcloth, buff waistcoat, buff breeches and black boots. Same horse: a white-grey horse with a light grey mane and tail, dark brown bridle and reins, and a red saddle cloth with a gold edge. In the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 218481108,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:21:14"
+    },
+    {
+     "file": "20261215-172652_game_rc-en-colonel-e-b_s139621673.png",
+     "prompt": "Change the horse's legs to the next moment of the gallop: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are still stretched out behind, lifted off the ground, with the hooves tucked up. The tail drops a little. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 139621673,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:26:52"
+    },
+    {
+     "file": "20261215-174857_game_rc-en-colonel-e-c_s573588186.png",
+     "prompt": "Change the horse's legs: the two hind legs no longer stretch backwards. They now hang down below the rump, swinging forward, strongly bent at the hock, with both hind hooves directly under the hips and off the ground. Both front legs are lifted with bent knees, the hooves hanging below the chest. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 573588186,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:48:57"
+    },
+    {
+     "file": "20261215-172843_game_rc-en-colonel-e-d_s933741447.png",
+     "prompt": "Change the horse's legs to the gathered moment of the gallop, when all four feet are off the ground and bunched together under the belly: both front legs are folded back under the chest with bent knees and the hooves pointing backwards, and both hind legs are swung forward under the belly with the hooves close behind the front hooves. The tail hangs lower in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 933741447,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:28:43"
+    },
+    {
+     "file": "20261215-172939_game_rc-en-colonel-e-e_s378838117.png",
+     "prompt": "Change the horse's legs to the moment of the gallop when the hind feet land: both hind legs are planted on the ground under the middle of the belly, reaching forward, and both front legs are lifted high in front with the knees strongly bent and the hooves hanging down. The tail curves up. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 378838117,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:29:39"
+    },
+    {
+     "file": "20261215-173034_game_rc-en-colonel-e-f_s656140976.png",
+     "prompt": "Change the horse's legs to the push-off of the gallop: both hind legs slope backwards from the hips, pushing off, with the hooves just leaving the ground, and both front legs are raised and reach forward with slightly bent knees, off the ground. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, side view and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 656140976,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:30:34"
+    },
+    {
+     "file": "20261215-173129_game_rc-en-colonel-se-stand_s1364232763.png",
+     "prompt": "Change only the horse's legs and tail: the horse now stands still and square, all four legs straight down with the hooves flat on the ground, and the tail hangs straight down at rest. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1364232763,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:31:29"
+    },
+    {
+     "file": "20261215-173225_game_rc-en-colonel-se-a_s1548453775.png",
+     "prompt": "Change the horse's legs to a gallop at full stretch: both front legs reach far forward towards us, and both hind legs are stretched straight out far behind the horse, off the ground, with the hind hooves far to the left of the rump, under the tail. The tail streams out behind. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1548453775,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:32:25"
+    },
+    {
+     "file": "20261215-173320_game_rc-en-colonel-se-b_s1891980664.png",
+     "prompt": "Change the horse's legs to the next moment of the gallop: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are still stretched out behind, lifted off the ground, with the hooves tucked up. The tail drops a little. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1891980664,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:33:20"
+    },
+    {
+     "file": "20261215-173416_game_rc-en-colonel-se-c_s1008091153.png",
+     "prompt": "Change the horse's legs to a moment of the gallop: both hind legs swing forward, strongly bent at the hock, with the hooves lifted off the ground, and both front legs are lifted with bent knees. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1008091153,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:34:16"
+    },
+    {
+     "file": "20261215-173511_game_rc-en-colonel-se-d_s1325520848.png",
+     "prompt": "Change the horse's legs to the gathered moment of the gallop, when all four feet are off the ground and bunched together under the belly: both front legs are folded back under the chest with bent knees and the hooves pointing backwards, and both hind legs are swung forward under the belly with the hooves close behind the front hooves. The tail hangs lower in a curve. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1325520848,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:35:11"
+    },
+    {
+     "file": "20261215-173606_game_rc-en-colonel-se-e_s1977232220.png",
+     "prompt": "Change the horse's legs to the moment of the gallop when the hind feet land: both hind legs are planted on the ground under the middle of the belly, reaching forward, and both front legs are lifted high in front with the knees strongly bent and the hooves hanging down. The tail curves up. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1977232220,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:36:06"
+    },
+    {
+     "file": "20261215-174953_game_rc-en-colonel-se-f_s2024140252.png",
+     "prompt": "Change the horse's legs a little: both hind legs still slope backwards behind the rump, but lower, pushing off, with the hind hooves just above the ground, and both front legs are raised in front with bent knees and the hooves hanging down, off the ground. Four legs and four hooves in all. Keep the rider, the horse's head, neck, body, tail, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 2024140252,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:49:53"
+    },
+    {
+     "file": "20261215-172405_game_rc-en-colonel-ne-stand_s1879435831.png",
+     "prompt": "Show the same horse and rider from directly behind, riding away from us up and to the right: we see the horse's rump and tail nearest to us on the left, its back, and the back of its neck and the back of its ears further away on the right, and the rider's back, the back of the coat and the back of the hat. The horse's head is turned away from us and hidden behind the rider; no horse face, no eye, no nose, no bridle front is visible. The horse stands with all four legs straight down. Same rider: an older officer with a long white powdered wig tied at the back, a black tricorne hat with gold trim, a red coat with blue cuffs, blue lapels, gold buttons and gold epaulettes, white neckcloth, buff breeches and black boots. Same horse: a white-grey horse with a light grey mane and tail, and a red saddle cloth with a gold edge. The same 3/4 overhead camera, the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 1879435831,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:24:05"
+    },
+    {
+     "file": "20261215-173951_game_rc-en-colonel-ne-a_s314625262.png",
+     "prompt": "Change the horse's legs to a gallop at full stretch, still seen from behind and riding away up and to the right: both hind legs are stretched back towards us, off the ground, with the undersides of the two hind hooves showing, and both front legs reach forward away from us, side by side, one a little ahead of the other, so two separate front legs with two front hooves are seen to the right of the rider's boot. The tail streams out behind. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 314625262,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:39:51"
+    },
+    {
+     "file": "20261215-174046_game_rc-en-colonel-ne-b_s855358187.png",
+     "prompt": "Change the horse's legs to the next moment of a gallop, still seen from behind and riding away up and to the right: both front legs point straight down under the chest with their hooves on the ground, and both hind legs are stretched back towards us, lifted off the ground, with the undersides of the hind hooves showing. The tail drops a little. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 855358187,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:40:46"
+    },
+    {
+     "file": "20261215-174141_game_rc-en-colonel-ne-c_s1418958523.png",
+     "prompt": "Change the horse's legs to a moment of a gallop, still seen from behind and riding away up and to the right: both hind legs swing forward, strongly bent at the hock, with the hooves lifted off the ground, and both front legs are lifted with bent knees. All four feet are off the ground. The tail drops in a curve. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1418958523,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:41:41"
+    },
+    {
+     "file": "20261215-174238_game_rc-en-colonel-ne-d_s536276734.png",
+     "prompt": "Change the horse's legs to the gathered moment of a gallop, still seen from behind and riding away up and to the right: all four feet are off the ground and bunched together under the belly, the hind legs swung forward under the body with bent hocks, the front legs folded back under the chest with bent knees. The tail hangs in a curve. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 536276734,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:42:38"
+    },
+    {
+     "file": "20261215-174333_game_rc-en-colonel-ne-e_s1895786990.png",
+     "prompt": "Change the horse's legs to the moment of a gallop when the hind feet land, still seen from behind and riding away up and to the right: both hind legs are planted on the ground, reaching forward under the belly, and both front legs are lifted high in front with strongly bent knees and the hooves hanging down, seen to the right of the rider's boot. The tail curves up. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1895786990,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:43:33"
+    },
+    {
+     "file": "20261215-174430_game_rc-en-colonel-ne-f_s1003652050.png",
+     "prompt": "Change the horse's legs to the push-off of a gallop, still seen from behind and riding away up and to the right: both hind legs slope back towards us from the hips, pushing off, with the hooves just leaving the ground, and both front legs are raised and reach forward with slightly bent knees, seen to the right of the rider's boot. The tail streams behind. Four legs and four hooves in all. Keep the rider, the rider's back, coat and hat, the horse's body, neck, head, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1003652050,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:44:30"
+    },
+    {
+     "file": "20261215-173759_game_rc-en-colonel-s-stand_s875880321.png",
+     "prompt": "Change only the horse's legs: the horse now stands still and square, facing us, both front legs straight down side by side with their hooves flat on the ground at the same height, and the two hind legs just visible behind them. Keep the rider, the horse's head, chest, bridle, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 875880321,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:37:59"
+    },
+    {
+     "file": "20261215-172308_game_rc-en-colonel-s-l_s37932622.png",
+     "prompt": "Turn the horse and rider to face straight towards us, riding down towards the viewer, seen from a little above: the horse's head and chest are nearest, in the middle, with its body behind it, and the rider's face, chest and both knees are seen from the front, one leg on each side of the horse. The horse canters: one front leg is lifted with a bent knee, the other front leg is planted. Same rider: an older officer with a long white powdered wig tied at the back, a black tricorne hat with gold trim, a red coat with blue cuffs, blue lapels, gold buttons and gold epaulettes, a white neckcloth, buff waistcoat, buff breeches and black boots. Same horse: a white-grey horse with a light grey mane and tail, dark brown bridle and reins, and a red saddle cloth with a gold edge. In the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 37932622,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:23:08"
+    },
+    {
+     "file": "20261215-173855_game_rc-en-colonel-s-d_s255798609.png",
+     "prompt": "Change only the horse's legs: the horse gallops straight towards us and all four feet are off the ground, gathered up under it. Both front legs are folded: the knees are lifted towards us, side by side at the same height, and the lower legs are tucked back under them so the hooves hang just below the knees. The hind hooves are just visible between and below them. Keep the rider, the horse's head, chest, bridle, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 255798609,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:38:55"
+    },
+    {
+     "file": "20261215-174525_game_rc-en-colonel-n-stand_s521316374.png",
+     "prompt": "Change only the horse's hind legs and tail: the horse now stands still and square, seen from behind, both hind legs straight down side by side with their hooves flat on the ground at the same height, and the tail hangs straight down between them. The front legs are hidden behind. Keep the rider, coat, hat, the horse's rump, ears, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 521316374,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:45:25"
+    },
+    {
+     "file": "20261215-172501_game_rc-en-colonel-n-l_s1880216239.png",
+     "prompt": "Turn the horse and rider to ride straight away from us, up the picture, seen from behind and a little above: the horse's rump and tail are nearest, in the middle, the rider's back and the back of the hat above them, and only the tips of the horse's ears and the top of its neck show beyond the rider. One of the rider's legs is on each side of the horse. The horse canters: one hind leg is lifted with the underside of the hoof showing, the other is planted. Same colours, coat, hat and saddle cloth, in the same crisp pixel-art style with dark outlines and painterly shading. No ground, no shadow, plain background.",
+     "seed": 1880216239,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:25:01"
+    },
+    {
+     "file": "20261215-174620_game_rc-en-colonel-n-a_s1516724347.png",
+     "prompt": "Change only the horse's hind legs and tail: the horse gallops straight away from us and both hind feet are off the ground together, kicked back towards us side by side at the same height, so the undersides of both hind hooves face us. The tail is lifted and swings a little to one side. Keep the rider, coat, hat, the horse's rump, ears, saddle cloth, colours, size, viewing angle and plain background exactly as they are, in the same pixel-art style.",
+     "seed": 1516724347,
+     "reference_mode": "edit",
+     "quality": "draft",
+     "made": "2026-12-15T17:46:20"
+    }
+   ]
   }
  },
  "public/assets/towns/english/base.webp": {

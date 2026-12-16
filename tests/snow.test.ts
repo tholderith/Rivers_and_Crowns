@@ -6,6 +6,7 @@ import { snowPixels } from '../src/render/snow';
 import { winterOf } from '../src/render/canopy';
 import { FACTIONS, FACTION_IDS } from '../src/data/factions';
 import { MAPS, ROSTER } from '../src/sim/world';
+import { rideOf } from '../src/render/ride';
 import WALKS from '../src/data/walk.json';
 
 /** A picture of one colour, see-through at the top row. */
@@ -43,8 +44,9 @@ describe('winter paintings', () => {
 });
 
 describe('walk strips', () => {
-  it('every hero has one, the size its numbers say', () => {
+  it('every hero on foot has one, the size its numbers say', () => {
     for (const h of Object.values(ROSTER).flat()) {
+      if (rideOf(h.id)) continue; // gallops instead (tests/ride.test.ts)
       const w = (WALKS as Record<string, { n: number; w: number; h: number; scale: number }>)[h.id];
       expect(w, h.id).toBeDefined();
       const b = readFileSync(`public/assets/sprites/heroes/${h.id}-walk.webp`);

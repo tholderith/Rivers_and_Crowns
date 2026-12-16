@@ -104,6 +104,9 @@ Design: [factions.md](factions.md). The Wabanaki come without boats: fords and p
 - [x] More battlefields: woods and rocks varied by seed, a river crossing (2026-12-15).
 - [x] Randomised setups: guards, mines and pickups shuffled within fair limits (2026-12-15).
 - [x] Seasons: autumn into winter, frozen fords, winter paintings of both maps and every battlefield (2026-12-15).
+- [x] A real gallop in eight directions for the three mounted heroes (2026-12-15).
+- [ ] The same for the nine heroes on foot: more views, and the whole party walking.
+- [ ] Snow on the town screens in winter; more than 12 events; a winter campaign chapter.
 - [ ] Before sharing widely: watch two or three people play; ask Haudenosaunee and Wabanaki readers to look at the
       names, art and words.
 

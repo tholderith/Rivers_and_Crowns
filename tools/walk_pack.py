@@ -49,8 +49,11 @@ def make_idle(hero: str, pose: Path, raws: list[Path], join: int):
 
 def pack():
     data = {}
+    riders = json.loads((ROOT / 'src/data/ride.json').read_text(encoding='utf8'))  # they gallop: tools/ride_pack.py
     for d in sorted(p for p in FRAMES.iterdir() if p.is_dir()):
         hero = d.name
+        if hero in riders:
+            continue
         frames = [Image.open(f).convert('RGBA') for f in sorted(d.glob('frame-*.webp'))]
         w, h = frames[0].size
         assert all(f.size == (w, h) for f in frames), hero
